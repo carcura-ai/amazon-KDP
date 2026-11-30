@@ -36,3 +36,17 @@ Problem Folge 2 v1: jeder Clip erfand Raum, Figuren, Shirt neu; Totalen verfäls
 ## Einblendungen (Nutzer, 30.11.2026)
 **Keine POV-Texte, keine POV-Box, keine Ersatzüberschrift** – in keiner Folge. Erlaubt bleiben nur Spiel-HUD (Tag, Quest, Party) und Dialoguntertitel.
 **Lippensynchron:** TTS-Zeilen wortweise an den Sprecheinsatz der Original-Seedance-Stimme (demucs-Vocals, Pegelhüllkurve) legen; Mund vor/bei erstem Laut prüfen.
+
+## Rohschnitt vor Higgsfield (Nutzer, 30.11.2026) – gilt für jede neue Folge
+1. **Animatic zuerst (0 Credits):** Referenzbilder/Standbilder, einfache Ausschnitte vorhandener Clips + **finale Dialogstimmen**
+   zu einem Rohschnitt in Ziellänge schneiden. Darin müssen Einstieg, Sprecherwechsel, Reaktionspause und Pointe schon funktionieren.
+2. **Rohschnitt = Zeitvorgabe** für jede Animation (Dauer, Einsatz der Zeile, Pause).
+3. **Höchstens 3 Regieprinzipien** aus der Referenz pro Folge, vorab benannt (F2: gemeinsamer Bildraum · Omas sichtbare Reaktion auf
+   Glitch · Pause, in der ihre Pointe wirkt).
+4. **Vor jeder kostenpflichtigen Generierung** dem Nutzer nur die Einstellung zeigen, die im Rohschnitt tatsächlich fehlt – mit Preis.
+5. **Higgsfield-Budget aktuell 0 Credits** (Pause ab 30.11.2026) – bis der Nutzer ein Budget freigibt.
+
+## Bild-und-Ton-Prüfung (Gemini, Skill `gemini-api-dev`)
+Kurze Ausschnitte (2–3 s, mit Vor-/Nachlauf) per FFmpeg; Kontrollkopie mit +500 ms verschobener Stimme unter neutralem Namen
+zum Kalibrieren. Erkennt der Prüfer Fehler + Richtung nicht → Verfahren für unsere Figuren unzuverlässig, keine weiteren Aufrufe.
+Vor jedem externen Upload: Ausschnitte, Dienst, Kosten dem Nutzer nennen. Nur bezahlter API-Zugang (Free Tier nutzt Inhalte zum Training).

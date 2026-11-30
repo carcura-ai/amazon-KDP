@@ -1,0 +1,1 @@
+clip_x = stelle_a (Original) · clip_y = stelle_a mit Stimme +500 ms später (Kontrolle)

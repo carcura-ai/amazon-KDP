@@ -472,3 +472,10 @@ Behalten, weil in CLAUDE.md genannt oder Carcura-/KDP-Kern: godmode, l99, ooda, 
 - **Funktionale Mängel:** Das Skript erzeugt nur eine Kugel und simuliert den LLM-Aufruf („en vrai, appeler l'API“). Feste Pfade eines fremden Rechners (`/home/celluloid/...`). Das Beispiel `model_generator.py` ruft `add_cylinder(..., rotation_angle=...)` auf, das es nicht gibt, und bricht ab. Im Shell-Skript wird die Eingabe ungeprüft per `sed` in ein Python-Skript eingesetzt (Eingaben mit `|` oder `"""` brechen oder verändern den Code).
 - **Zweck:** STL-Dateien für den 3D-Druck (Trimesh). Carcura braucht Web-3D (three.js) und Video (Blender, motion-design).
 - **Entscheidung:** **Nicht installiert.** Kein Nutzen für Carcura/KDP, funktional unfertig. Prüfordner: `/home/user/dvcrn/` (außerhalb des Projekts).
+
+## gemini-api-dev (google-gemini/gemini-skills, Stand main 30.11.2026)
+- Quelle: offizielles Google-Repo, 2 Dateien (SKILL.md 506 Z., references/migration.md 226 Z.), **keine Skripte, kein ausführbarer Code**.
+- Inhalt: Anleitung zur Gemini-API (Modelle, SDK `google-genai`, Doku-Links). Agent-Anweisungen nur API-bezogen
+  („vor dem Coden Doku-Seite lesen“, veraltete Modelle meiden). Keine Datenweitergabe, keine versteckten Befehle, keine Prompt-Injection gefunden.
+- Risiko: niedrig. Hinweis: Free-Tier-Inhalte werden laut Google-Preisseite zur Produktverbesserung genutzt → für Projektmaterial
+  nur bezahlten API-Zugang verwenden. Installiert nach `.claude/skills/gemini-api-dev/`.
