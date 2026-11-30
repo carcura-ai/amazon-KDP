@@ -68,3 +68,6 @@ reel-studio/projekte/ki-kanal/**/k*.jpg
 reel-studio/projekte/ki-kanal/**/*.wav
 reel-studio/projekte/ki-kanal/**/stems/
 reel-studio/projekte/ki-kanal/**/qc*.jpg
+reel-studio/projekte/ki-kanal/**/*.png
+!reel-studio/projekte/ki-kanal/**/master.png
+!reel-studio/projekte/ki-kanal/**/glitch_nah.png
