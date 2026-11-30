@@ -1,5 +1,5 @@
 <!-- wp:html -->
-<!-- CARCURA · WHATSAPP JE LEISTUNG · v1.0 (28.10.2026) · Skript ohne Und-Zeichen (WordPress wandelt sie im Block um) · Setzt neben jede Leistung einen WhatsApp-Knopf mit vorausgefülltem Text und zählt jeden WhatsApp-Klick (GA4-Ereignis cc_whatsapp_klick + anonymer Zähler im Lead-Alarm-Plugin ab v1.1). -->
+<!-- CARCURA · WHATSAPP JE LEISTUNG · v1.1 (30.11.2026, Hilfe-Hinweis wenn WhatsApp nicht aufgeht) · Skript ohne Und-Zeichen (WordPress wandelt sie im Block um) · Setzt neben jede Leistung einen WhatsApp-Knopf mit vorausgefülltem Text und zählt jeden WhatsApp-Klick (GA4-Ereignis cc_whatsapp_klick + anonymer Zähler im Lead-Alarm-Plugin ab v1.1). -->
 <style>
 .cc-wa-mini{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(37,211,102,.6);background:rgba(37,211,102,.12);color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 13px/1.2 Poppins,Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;transition:background .2s,color .2s,transform .2s;box-sizing:border-box}
 .cc-wa-mini:hover{background:#25d366;color:#07140c!important;-webkit-text-fill-color:#07140c!important;transform:translateY(-1px)}
@@ -10,6 +10,16 @@
 .cc-wa-line{margin:10px 0 0}
 .cc-wa-line .cc-wa-mini{min-height:36px;font-size:12.5px!important}
 @media (max-width:680px){.cc-lp__row .cc-wa-acts{grid-column:1/-1;justify-content:flex-start}.cc-wa-col{align-items:stretch}}
+.cc-wa-fb{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:99999;max-width:440px;margin:0 auto;padding:14px 16px 16px;border-radius:16px;background:#101014;border:1px solid rgba(37,211,102,.5);box-shadow:0 12px 40px rgba(0,0,0,.55);color:#f2f1ee;font:500 14px/1.45 Poppins,Inter,system-ui,sans-serif;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;box-sizing:border-box}
+.cc-wa-fb.on{opacity:1;transform:none}
+.cc-wa-fb b{display:block;font-weight:700;font-size:15px;margin:0 34px 4px 0;color:#fff}
+.cc-wa-fb p{margin:0 0 12px;color:#c9cad0}
+.cc-wa-fb-acts{display:flex;gap:8px;flex-wrap:wrap}
+.cc-wa-fb a.cc-wa-fb-btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 14px/1.2 Poppins,Inter,system-ui,sans-serif!important;text-decoration:none!important;box-sizing:border-box}
+.cc-wa-fb a.cc-wa-fb-call{background:#e8f320;border-color:#e8f320;color:#07070a!important;-webkit-text-fill-color:#07070a!important}
+.cc-wa-fb-x{position:absolute;top:6px;right:8px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+@media (min-width:810px){.cc-wa-fb{left:auto;right:24px;bottom:24px;margin:0}}
+@media (prefers-reduced-motion:reduce){.cc-wa-fb{transition:none}}
 </style>
 <script>
 (function () {
@@ -96,6 +106,42 @@
       gen[a4].setAttribute("data-wa-service", pageSvc);
     }
   }
+  // 6. Hilfe, wenn WhatsApp nach dem Tippen nicht aufgeht (z. B. im Instagram-Browser oder am PC ohne WhatsApp)
+  var fbTimer = 0;
+  function showFb() {
+    if (document.querySelector(".cc-wa-fb")) { return; }
+    var onForm = path.indexOf("/anfragen") === 0;
+    var box = document.createElement("div");
+    box.className = "cc-wa-fb";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-live", "polite");
+    box.innerHTML = '<button type="button" class="cc-wa-fb-x" aria-label="Schließen">×</button>'
+      + "<b>WhatsApp geht nicht auf?</b>"
+      + "<p>" + (onForm ? "Kein Problem: Ruf uns kurz an oder trag deine Anfrage einfach hier im Formular ein." : "Kein Problem: Ruf uns kurz an oder schick uns die Anfrage über das Formular.") + "</p>"
+      + '<div class="cc-wa-fb-acts"><a class="cc-wa-fb-btn cc-wa-fb-call" href="tel:+491706669516">📞 0170 6669516</a>'
+      + (onForm ? "" : '<a class="cc-wa-fb-btn" href="/anfragen/">Zum Formular</a>') + "</div>";
+    document.body.appendChild(box);
+    requestAnimationFrame(function () { box.classList.add("on"); });
+    function close() { if (box.parentNode) { box.parentNode.removeChild(box); } }
+    box.querySelector(".cc-wa-fb-x").addEventListener("click", close);
+    setTimeout(close, 20000);
+    try { if (typeof window.gtag === "function") { window.gtag("event", "cc_whatsapp_hilfe", { cc_page: path }); } } catch (e3) {}
+  }
+  function armFb() {
+    if (fbTimer) { clearTimeout(fbTimer); }
+    var left = false;
+    function gone() { left = true; }
+    window.addEventListener("blur", gone, { once: true });
+    window.addEventListener("pagehide", gone, { once: true });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { left = true; } }, { once: true });
+    fbTimer = setTimeout(function () {
+      window.removeEventListener("blur", gone);
+      if (left) { return; }
+      if (document.hidden) { return; }
+      if (document.hasFocus) { if (!document.hasFocus()) { return; } }
+      showFb();
+    }, 2500);
+  }
   // 5. Jeden Klick auf einen WhatsApp-Knopf zählen
   document.addEventListener("click", function (ev) {
     var t = ev.target;
@@ -113,6 +159,7 @@
       if (navigator.sendBeacon) { navigator.sendBeacon(url, new Blob([body], { type: "application/json" })); }
       else { fetch(url, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: body }); }
     } catch (e2) {}
+    armFb();
   }, true);
 })();
 </script>
