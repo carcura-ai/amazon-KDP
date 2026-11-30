@@ -62,3 +62,5 @@ carcura-web/Carcura_Claude_Gesamtprojekt/dist-offline/
 reel-studio/projekte/ki-kanal/*/raw/
 reel-studio/projekte/ki-kanal/**/*.mp4
 reel-studio/projekte/ki-kanal/**/*.wav
+reel-studio/projekte/ki-kanal/**/qc_*.jpg
+reel-studio/projekte/ki-kanal/**/last*.jpg
