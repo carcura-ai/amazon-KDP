@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,VT323,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,7,3,2,60,60,420,1
+Style: Hook,VT323,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,1,0,3,18,0,8,70,70,300,1
+Style: HUD,VT323,64,&H0000FF66,&H0000FF66,&H00000000,&H96000000,0,0,0,0,100,100,1,0,3,10,0,7,50,50,140,1
+Style: HUDRed,VT323,64,&H004040FF,&H004040FF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,3,10,0,7,50,50,140,1
+Style: Stamp,VT323,150,&H004040FF,&H004040FF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,4,-8,1,6,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:01.76,0:00:02.75,Sub,,0,0,0,,COME ON, MOM.
+Dialogue: 1,0:00:02.80,0:00:03.60,Sub,,0,0,0,,BEDTIME.
+Dialogue: 1,0:00:04.45,0:00:05.75,Sub,,0,0,0,,I USED TO PUT YOU TO BED.
+Dialogue: 1,0:00:07.62,0:00:08.60,Sub,,0,0,0,,EIGHT O'CLOCK.
+Dialogue: 1,0:00:08.62,0:00:10.10,Sub,,0,0,0,,JUST FOR GRANDMA?
+Dialogue: 1,0:00:10.28,0:00:11.00,Sub,,0,0,0,,HOUSE RULE.
+Dialogue: 1,0:00:11.66,0:00:12.75,Sub,,0,0,0,,WHOLE HOUSE?
+Dialogue: 1,0:00:13.80,0:00:14.75,Sub,,0,0,0,,DID I STUTTER?
+Dialogue: 1,0:00:18.60,0:00:19.70,Sub,,0,0,0,,NIGHT, THEN.
+Dialogue: 1,0:00:19.75,0:00:20.65,Sub,,0,0,0,,GOOD NIGHT, MOM.
+Dialogue: 1,0:00:25.15,0:00:26.60,Sub,,0,0,0,,GOOD NIGHT, SWEETHEART.
+Dialogue: 2,0:00:00.00,0:00:26.90,HUD,,0,0,0,,DAY 3\NQUEST: BED BY 8:00 0/1
+Dialogue: 2,0:00:26.90,0:00:28.27,HUDRed,,0,0,0,,DAY 3\NBEDTIME: COMPLETE (MOM)

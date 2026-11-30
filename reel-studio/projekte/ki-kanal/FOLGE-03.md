@@ -29,3 +29,13 @@ Abgang gestrichen. Witz = direkter Schnitt vom erhobenen rechten Zeigefinger am 
 4,2–6,0 Mutter hebt rechten Zeigefinger: „It's in the script.“ · 6,0–6,45 Uhr 7:59 · 6,45–7,2 Uhr 8:00 + Gong
 7,2–11,5 Schlafzimmer: Mutter angezogen im Bett, Finger oben, Augen wandern zur Tür; Knuspern aus dem Esszimmer; HUD BEDTIME: COMPLETE (MOM) ab 9,0 s.
 Keine Oma-Dialogzeile am Ende. Storyboards lokal gezeichnet (sb_*.png).
+
+## FINAL (folge-03neu/UNLOOPD_Folge03_Final.mp4, 28,3 s) – nach Nutzer-Drehbuch 30.11.2026
+1 Mutter+Oma (s1 32563022): Mutter schiebt Pommes weg „Come on, Mom. Bedtime.“ – Oma „I used to put you to bed.“ – Mutter-Blick
+2 Glitch frontal (s2 c01d89f3): hört auf zu kauen, Blick zur Uhr, „Eight o'clock. Just for Grandma?“ (Ende läuft über Mutter-Reaktion)
+3 Mutter einzeln mit Wanduhr (s3 7bb1f877): „House rule.“ – Glitch off „Whole house?“ – richtet sich auf, rechter Finger hoch „Did I stutter?“
+4 Glitch+Oma (s4 9cdb6bc0): Glitch schiebt Pommes zurück, Blick zur Uhr, Oma zieht Schachtel zu sich, „Night, then.“ – Standbild, Mutter off „Good night, Mom.“
+5 Mutter mit Finger, lokale Uhr 7:59→8:00, Gong → Schnitt
+6 Bett (s6 84835201): Augen zur Tür, Finger sinkt, Knuspern, Oma off „Good night, sweetheart.“, Mutter begreift; HUD BEDTIME: COMPLETE (MOM) ab 26,9 s
+Gesicht Mutter am Tisch 29 %/45 %, im Bett 29 %/47 %; Finger am Tisch links vom Gesicht, im Bett rechts (Modell-Pose) – nicht exakt gleich.
+Credits Final-Durchgang: 135,6 (Saldo 368,8 → 233,2); davor Entwurf 46,5.

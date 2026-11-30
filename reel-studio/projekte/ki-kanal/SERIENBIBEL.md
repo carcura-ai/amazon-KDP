@@ -59,3 +59,8 @@ FOLGE-03.md (Koffer/„pack light“/„I left the piano“) beruht auf der verw
 ## Einblendungen (Nutzer, 30.11.2026)
 **Keine POV-Texte, keine POV-Box, keine Ersatzüberschrift** – in keiner Folge. Erlaubt bleiben nur Spiel-HUD (Tag, Quest, Party) und Dialoguntertitel.
 **Lippensynchron:** TTS-Zeilen wortweise an den Sprecheinsatz der Original-Seedance-Stimme (demucs-Vocals, Pegelhüllkurve) legen; Mund vor/bei erstem Laut prüfen.
+
+## F3 Bedtime Is at Eight (fertig, 30.11.2026)
+Mutter schickt Oma um 8 ins Bett, legt sich auf „House rule – whole house“ fest; um 8 liegt SIE angezogen im Bett. Oma (erwacht) bleibt
+am Tisch mit Glitchs Pommes. **Wer weiß was:** Mutter weiß jetzt, dass Glitch sie ausgetrickst hat; Oma und Glitch sind Verbündete.
+Endzustand: Mutter im Bett, Finger gesunken, Blick zur Tür; Oma + Glitch im Esszimmer (Abend, ~8:00). Glitch-Shirt schwarz QUEST DECLINED.
