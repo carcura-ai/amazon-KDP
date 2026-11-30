@@ -18,3 +18,17 @@ Problem Folge 2 v1: jeder Clip erfand Raum, Figuren, Shirt neu; Totalen verfäls
 - Vor jeder Generierung Prompt gegen Startbild abgleichen: Was im Bild steht, darf der Prompt nicht anders beschreiben.
 - QC prüft Einzelbilder in voller Größe an den kritischen Stellen, nicht nur Kontaktbogen-Miniaturen.
 - Nachbesserung immer nur die fehlerhafte Einstellung (kurz), nie ganze 15-s-Clips.
+
+## Dauerprompt „wenige Fehlgenerierungen“ (Nutzer, 30.11.2026) – vor jeder Produktion anwenden
+1. **Witz zuerst:** 3 Sätze (Regel · wer bricht sie · sichtbare Konsequenz) + Schnittliste, 1 Zeile/Einstellung (Dauer, Handlung,
+   Reaktion, Material). Wiederholungen nur mit neuer Information. Pointen-Besitzer markieren, Zeit zum Lesen. Entscheidung vor HUD.
+2. **Material-Triage pro Einstellung:** *Vorhanden* (Datei + Zeitbereich) · *Im Schnitt lösbar* · *Neu erforderlich* (Handlung, Dauer,
+   Grund). Erst Arbeitsfassung mit Platzhaltern schneiden, dann über Generierung entscheiden.
+3. **Früh prüfen:** bestätigte Raumansicht + feste Referenzen; Startbild im 9:16-Ausschnitt prüfen (Gesicht, Kleidung, Platz,
+   Blickrichtung, Hände/Gegenstand). Nie fehlerhafte Frames als Referenz.
+4. **Spielbare Prompts:** Referenz, Kamera, Haupthandlung, sichtbare Reaktion, Endzustand; Bewegung über Clipgrenzen (Richtung,
+   Tempo, Hand). Kürzeste geeignete Länge.
+5. **Kosten:** Preis vorab summieren (neue Folge ~140 Credits; Revision nur fehlende Einstellungen). Ein Take, prüfen, dann Folgeclip.
+   Kein blinder Retry – Fehlerursache benennen und gezielt ändern. Ohne freigegebenen Creditrahmen: erst alle Schnittkorrekturen,
+   dann EINE gesammelte Entscheidungsvorlage (Jobs, Zweck, Kosten). Kurz berichten: Änderungen, Entscheidung, Credits.
+6. **Abnahme:** Kontaktbögen + Übergänge in Bewegung; einmal stumm (Regel/Bruch/Reaktion), einmal mit Ton; Ungeprüftes benennen.
