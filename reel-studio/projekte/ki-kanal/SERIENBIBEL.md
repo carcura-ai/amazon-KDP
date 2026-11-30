@@ -23,10 +23,10 @@ Regel: NPCs klingen flach, Erwachte und Glitch klingen echt.
 ## Was passiert ist (fertige Fassungen)
 1. **F1 Monday.exe (gepostet):** Montag 9:01, Glitch (weißes UNLOOPD-Shirt) lehnt Pflicht-Meeting per DECLINE ab, NPCs frieren ein,
    er geht aufs Dach. Chef bleibt allein: „Mandatory… meeting…“. Offen: Chef will Glitch zurück im Skript.
-2. **F2 Family Dinner (Fassung 3 ausgeliefert, Freigabe offen):** Familienritual „How was work?“ – alle „Productive.“ (auch die Oma,
+2. **F2 Family Dinner (Fassung 4 ausgeliefert, Freigabe offen):** Oma hält nach Glitchs Antwort die Gabel an und schaut zu ihm; Familienritual „How was work?“ – alle „Productive.“ (auch die Oma,
    obwohl in Rente). Glitch: „Didn't go.“ Beim Neustart bleibt Omas Antwort aus, Onkel sagt ihr Wort allein. Oma legt Gabel ab:
    „I'm retired.“ (bunter Umriss = erwacht), Glitch ist erstmals überrascht und schiebt ihr seine Pommes zu, sie isst mit den Fingern
-   und antwortet der Mutter „Didn't go.“ **Endzustand:** Familie erstarrt mit erhobenen Gabeln, Oma mit Pommes-Schachtel vor sich,
+   und antwortet der Mutter „Didn't go.“ **Endzustand:** Oma hat Glitchs Pommes-Schachtel (gefangen), letzter Blick und Nicken zu Glitch; Familie erstarrt,
    Glitch Brille auf den Augen. **Wer weiß was:** Mutter, Tante, Onkel haben Omas Erwachen gesehen. Ältere Fassungen (Pack light) ungültig.
 
 ## Offene Fragen (Serienfaden)

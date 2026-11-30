@@ -1,4 +1,4 @@
-# UNLOOPD – Folge 2 „Family Dinner“ · Fassung 3 – AUSGELIEFERT 30.11.2026, wartet auf Freigabe
+# UNLOOPD – Folge 2 „Family Dinner“ · Fassung 4 – AUSGELIEFERT 30.11.2026, wartet auf Freigabe
 Alte Fassungen (Clips 4cec6c56/d201ac34/4075042b, 107ab37a/1836f20f) verworfen: wechselndes Shirt, Omas Gesicht, Lampe, Raum;
 Familie wirkte wie Büro-Chef/Kollegen; Omas Erwachen nur als Lächeln/Effekt.
 Hinweis: Die erwähnte Bildschirmaufnahme von unemployed_corp liegt mir nicht vor (nicht hochgeladen) – Regieprinzipien aus der Beschreibung übernommen.
@@ -53,3 +53,10 @@ Abweichungen: Glitch hält Pommes in der LINKEN Hand (so in Totale + Nah). Oma i
 Ton: Lautheit −15,3 LUFS, Spitze −1,5 dBTP (Ziel ~−14, knapp darunter). Whisper: alle 13 Zeilen korrekt.
 QC-Agent: Startbild, Clip1 (Glitch-Nah verworfen → ersetzt), Clip2, Inserts (A einmal neu wegen fehlendem Aufdruck), Gesamtschnitt.
 Nicht technisch prüfbar hier: Lippensynchronität im Detail (nur Stichproben an Standbildern), echtes Abhören (nur Spracherkennung + Pegelmessung).
+
+## Fassung 4 (Überarbeitung nach Nutzer, folge-02v3/UNLOOPD_Folge02_v4.mp4, 31,8 s)
+Schnitt: Clip1 0–7,4 · Insert A 1,6–4,0 · Clip1 10,04–11,3 · **Oma-Blick** (Gabel steht, schaut zu Glitch, ohne Kontur; off: Mutter/Tante/Onkel)
+· Clip2 0–6,21 (Onkel allein, Gabel ab, „I'm retired“, Kontur) · Insert B 2–4 (Glitch schiebt) · **Oma fängt Schachtel** · Clip2 9,6–14,4
+(Mutter, Pommes, „Didn't go“) · **Oma Schlussblick** zu Glitch, Ende auf ihr. HUD: PARTY: 2 ab 19,1 s (nach Entscheidung).
+Neue Jobs: 275cc3b5 (Blick), 348225ac (Fangen), a5fee0af (Ende) = 54 Credits. Ton −14,8 LUFS, Whisper ok, QC ok.
+Ungeprüft: Lippensynchronität nur stichprobenartig; nicht real abgehört.
