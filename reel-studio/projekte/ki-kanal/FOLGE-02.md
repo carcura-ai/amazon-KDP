@@ -1,16 +1,47 @@
-# UNLOOPD – Folge 2 „Family Dinner“ (~28 s)
+# UNLOOPD – Folge 2 „Family Dinner“ · Fassung 3 (Neuproduktion, Auftrag 30.11.2026)
+Alte Fassungen (Clips 4cec6c56/d201ac34/4075042b, 107ab37a/1836f20f) verworfen: wechselndes Shirt, Omas Gesicht, Lampe, Raum;
+Familie wirkte wie Büro-Chef/Kollegen; Omas Erwachen nur als Lächeln/Effekt.
+Hinweis: Die erwähnte Bildschirmaufnahme von unemployed_corp liegt mir nicht vor (nicht hochgeladen) – Regieprinzipien aus der Beschreibung übernommen.
 
-Lehren aus den Referenzen (unemployed_corp, 3ddamien): Alltagssituation, die jeder kennt (Familie prahlt) · Steigerung in 3 Stufen ·
-kurze Wechsel wie echte Gespräche (Unterbrechen, Reaktion) · trockener Einzeiler · am Ende ein Twist, der neugierig macht.
-Neu: erste „Erwachte“ (Oma) – NPCs klingen flach, Erwachte und Glitch klingen echt.
+## Drei Sätze
+1. **Will:** Die Familie will ihr Abendritual durchziehen: Mutter fragt „How was work?“, jeder antwortet „Productive.“
+2. **Entscheidung:** Glitch antwortet „Didn't go.“ – die Schleife stockt, die Mutter startet neu. Diesmal bleibt Omas Stimme aus.
+3. **Veränderung:** Oma legt die Gabel weg, sagt zum ersten Mal einen eigenen Satz („I'm retired.“), isst Glitchs Pommes mit der Hand
+   und antwortet am Ende selbst „Didn't go.“ – sie ist erwacht.
 
-Shirt 2 (schwarz „QUEST DECLINED“) · Hook: **pov: your family compares careers at dinner** · HUD: `DAY 2` · `QUEST: Impress the family 0/1`
+## Verbindliche Festlegungen
+- **Raum:** ein Esszimmer, Nacht. **Eine** konische Hängelampe mittig über dem Tisch (einzige Lichtquelle, warm). Hinter dem Kopfende
+  ein Fenster mit dunkelblauer Nacht und beigen Vorhängen. Wände grau-beige, an der Wand rechts (von Glitch aus) eine Tür zum Flur.
+- **Tisch:** rechteckig, weiße Tischdecke. **Kopfende (unter dem Fenster): Oma.** Von Glitch aus gesehen: **links** am Tisch Mutter
+  (neben Oma), Tante (neben Glitch); **rechts** Onkel (neben Oma). **Glitch am nahen Ende**, Oma direkt gegenüber – er schaut zu ihr,
+  indem er geradeaus den Tisch entlang schaut.
+- **Requisiten:** vor jedem Familienmitglied Teller mit Steak + Erbsen, Wasserglas, Gabel + Messer. **Vor Glitch: offene Pommes-Schachtel,
+  kein Teller.** Oma hält ihre Gabel in der rechten Hand.
+- **Figuren:** Mutter: kurzer brauner Bob, beige Bluse, Perlenohrringe. Tante: grauer Bob, grauer Cardigan, Perlenkette. Onkel: Halbglatze,
+  braune Haare an den Seiten, **Schnurrbart**, grüne Pullunderweste über weißem Hemd (unterscheidbar vom Büro). Oma: weißer Dutt,
+  **runde Brille**, roter Cardigan über cremefarbener Bluse. Erwacht: dieselbe Oma + bunter RGB-Umriss + echte Stimme.
+  Glitch: schwarzes QUEST-DECLINED-Shirt, Kette, Brille auf den Augen, Locken. **Kein Chef, keine Kollegen.**
+- **Stimmen:** Mutter Helena, Tante Petra, Onkel Emmett, Oma Mabel (NPC-Zeile „Productive.“ flach im Familienrhythmus; erwacht: natürlich),
+  Glitch Knox.
+- **Kamera-Hintergründe:** Totale vom nahen Ende über Glitchs Schulter: Tisch, Oma unter dem Fenster, Lampe. Nah Oma: Fenster + Vorhang
+  hinter ihr. Nah Glitch (Gegenschuss von Omas Seite): graue Wand + Tür zum Flur hinter ihm.
 
-| Clip | Bild | Dialog |
-|---|---|---|
-| 1 (10 s) | Grauer Vorort-Esszimmer, NPC-Familie schneidet Steak exakt im Gleichtakt | TANTE: „My son works seventy hours a week.“ ONKEL: „Mine hasn't taken a vacation in six years.“ MUTTER: „And you, Glitch? What do you do?“ |
-| 2 (10 s) | Glitch lümmelt, isst Pommes mit der Hand. Alle frieren ein, Gabel fällt | GLITCH: „Whatever I want.“ TANTE: „That's… not a job.“ GLITCH: „Exactly.“ |
-| 3 (8 s) | Oma am Tischende legt die Gabel ab, ihr Umriss flackert (Glitch-Effekt), beugt sich rüber. HUD: `NEW PLAYER JOINED` | OMA (flüstert, echt): „Take me with you.“ GLITCH (grinst, Brille runter): „Pack light, grandma.“ |
+## Szenenfolge (~30 s) – wer spricht, wer hört, welche Reaktion löst den nächsten Schnitt aus
+| s | Einstellung | Handlung (spielbar) | Ton |
+|---|---|---|---|
+| 0–2 | Totale über Glitchs rechte Schulter | Alle (außer Glitch) heben gleichzeitig die Gabel. Mutter fragt, ohne jemanden anzusehen. | MUTTER: „How was work?“ |
+| 2–5 | Totale | Tante, Onkel, Oma antworten reihum im gleichen Takt, jeder nickt beim Wort einmal. Glitch isst eine Pommes. | „Productive.“ ×3 |
+| 5–7 | Totale | Mutter dreht den Kopf zu Glitch, Gabel bleibt erhoben. Alle Köpfe drehen synchron mit. | MUTTER: „How was work?“ |
+| 7–10 | Nah Glitch | Er lässt sie warten: kaut zu Ende, dann erst Antwort, Kinn leicht hoch. | GLITCH: „Didn't go.“ |
+| 10–13 | Totale | Alle Gabeln bleiben auf halbem Weg stehen. Mutter blinzelt zweimal, setzt neu an. | MUTTER: „How was work?“ |
+| **≈13–15 (Übergang)** | Totale | Tante: „Productive.“ Onkel: „Productive.“ – Zuschauer hat das Muster jetzt zweimal gesehen. | |
+| 15–18 | Totale (Clip 2) | **Omas Takt bleibt leer.** Onkel sagt ihr Wort allein noch einmal, lauter. Seine Gabel stoppt vor dem Mund, erst jetzt dreht er den Kopf zu ihr. | ONKEL: „…Productive.“ |
+| 18–22 | **Nah Oma** (ihr Moment) | Oma legt die Gabel langsam auf den Teller, schaut den Tisch entlang zu Glitch. Bunter Umriss flackert auf. | OMA (echt): „I'm retired.“ |
+| 22–24 | Nah Glitch | Erstmals überrascht: Pommes stoppt vor dem Mund, Mundwinkel hebt sich, er schiebt ihr die Schachtel über den Tisch. | – |
+| 24–27 | Halbnah Oma + Mutter | Oma nimmt eine Pommes mit den Fingern und isst. Mutter, Gabel noch erhoben, startet erneut. | MUTTER (flach): „…How was work?“ |
+| 27–30 | **Nah Oma**, halten | Oma kauend, entspannt: | OMA: „Didn't go.“ – Stille, Lampe summt → Loop zum Gabelheben |
 
-Beschreibung: `day 2. grandma just unlocked. 👵🎮` / `what would YOU answer at that table? 👇` / Hashtags wie Folge 1 + #familydinner
-Angepinnt: `who's the grandma at your family dinner? 👀`
+**Pointe gehört Oma.** Loop: Ende mit erstarrter Familie, Anfang mit „How was work?“ – Omas Erwachen bleibt (Umriss sichtbar).
+POV-Text: *pov: your family's dinner script* · HUD: `DAY 2` · `QUEST: Answer „productive“ 0/1` → nach „Didn't go.“ `QUEST: DECLINED`,
+ab Omas Satz `PARTY: 2`.
+Beschreibung: `day 2. grandma said something that wasn't in the script. 👵` / `what's YOUR family's dinner question? 👇` · Angepinnt: `she's been "productive" for 40 years. she's retired. 💀`
