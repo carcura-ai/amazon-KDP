@@ -2,13 +2,14 @@
 /**
  * Plugin Name: Carcura Lead-Alarm
  * Description: Schickt jede neue Website-Anfrage sofort in eure Telegram-Gruppe (Alex + Richy), mit allen Kundendaten, gewählten Leistungen, Richtwert und WhatsApp-Knopf. Optional zusätzlich per E-Mail. Unabhängig davon, was das Revenue-Plugin speichert.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Carcura GbR
  * Requires PHP: 7.4
  *
  * Einrichtung: Werkzeuge → Carcura Lead-Alarm.
  * Ab 1.1: zählt Klicks auf die WhatsApp-Knöpfe der Website (anonym, ohne IP oder Cookie) – pro Leistung und Seite.
  * Ab 1.2: Route /carcura-lead-alarm/v1/bericht – der Assistent schickt den Wochenbericht in die Telegram-Gruppe (nur Administrator).
+ * Ab 1.2.1: Mehrfach-Tippen zählt einmal, Bots werden ignoriert, höchstens eine Telegram-Meldung pro Besucher in 5 Minuten, mit Gerätetyp.
  */
 
 if (!defined('ABSPATH')) {
@@ -352,11 +353,17 @@ function ccla_wa_track(WP_REST_Request $req) {
     if (!$from || strtolower($from) !== strtolower($host)) {
         return new WP_REST_Response(array('ok' => false), 403);
     }
-    // Grober Schutz gegen Massenaufrufe: höchstens 30 Klicks pro Stunde und Absender (Kennung nur 1 h im Zwischenspeicher).
-    $ip  = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
-    $key = 'ccla_wa_' . substr(hash('sha256', $ip . wp_salt('nonce') . gmdate('YmdH')), 0, 20);
-    $n   = (int) get_transient($key);
-    if ($n >= 30) {
+    // Ab 1.2.1: offensichtliche Bots nicht zählen (Kennung wird nur geprüft, nicht gespeichert).
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+    if ($ua === '' || preg_match('~bot|crawl|spider|headless|python|curl|wget|scan~i', $ua)) {
+        return array('ok' => true);
+    }
+    // Grober Schutz gegen Massenaufrufe: höchstens 10 Klicks pro Stunde und Absender (Kennung nur 1 h im Zwischenspeicher).
+    $ip   = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+    $who  = substr(hash('sha256', $ip . wp_salt('nonce') . gmdate('YmdH')), 0, 20);
+    $key  = 'ccla_wa_' . $who;
+    $n    = (int) get_transient($key);
+    if ($n >= 10) {
         return new WP_REST_Response(array('ok' => false), 429);
     }
     set_transient($key, $n + 1, HOUR_IN_SECONDS);
@@ -368,6 +375,14 @@ function ccla_wa_track(WP_REST_Request $req) {
     $where   = mb_substr(trim(wp_strip_all_tags((string) ($p['l'] ?? ''))), 0, 40);
     $service = $service !== '' ? $service : 'allgemein';
     $page    = preg_replace('~[^a-z0-9/_-]~i', '', $page) ?: '/';
+
+    // Ab 1.2.1: Mehrfach-Tippen auf denselben Knopf (z. B. weil WhatsApp nicht aufgeht) nur einmal zählen.
+    $dup = 'ccla_wad_' . substr(hash('sha256', $who . $service . $page), 0, 20);
+    if (get_transient($dup)) {
+        set_transient($dup, 1, MINUTE_IN_SECONDS);
+        return array('ok' => true, 'doppelt' => true);
+    }
+    set_transient($dup, 1, MINUTE_IN_SECONDS);
 
     $data = get_option(CCLA_WA, array());
     $data = is_array($data) ? $data : array();
@@ -382,8 +397,13 @@ function ccla_wa_track(WP_REST_Request $req) {
     update_option(CCLA_WA, $data, false);
 
     $s = ccla_settings();
-    if (!empty($s['wa_ping']) && $s['token'] !== '' && $s['chat_id'] !== '') {
-        ccla_telegram_send($s['token'], $s['chat_id'], '👆 WhatsApp-Klick: <b>' . ccla_h($service) . '</b> auf ' . ccla_h($page) . ' – kommt gleich eine Nachricht?');
+    // Ab 1.2.1: höchstens eine Sofortmeldung pro Absender in 5 Minuten, mit Gerätetyp.
+    $pk = 'ccla_wap_' . $who;
+    if (!empty($s['wa_ping']) && $s['token'] !== '' && $s['chat_id'] !== '' && !get_transient($pk)) {
+        set_transient($pk, 1, 5 * MINUTE_IN_SECONDS);
+        $geraet = preg_match('~Instagram|FBAN|FBAV|FB_IAB~', $ua) ? 'Handy, im Instagram-/Facebook-Browser'
+            : (preg_match('~Mobile|Android|iPhone~i', $ua) ? 'Handy' : 'PC (ohne WhatsApp-App geht oft nichts auf)');
+        ccla_telegram_send($s['token'], $s['chat_id'], '👆 WhatsApp-Klick: <b>' . ccla_h($service) . '</b> auf ' . ccla_h($page) . ' · ' . ccla_h($geraet) . ' – kommt gleich eine Nachricht?');
     }
     return array('ok' => true);
 }
