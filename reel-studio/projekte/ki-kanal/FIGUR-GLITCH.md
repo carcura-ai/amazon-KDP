@@ -14,3 +14,7 @@ heavy-lidded eyes, slow half-smile – doesn't care because he doesn't have to. 
 (gestresst, verwirrt). Fester Cast: Chef (billiger grauer Anzug, schwitzt, zeigt auf Uhr), 2 Kollegen, Mutter, Personaler.
 
 **Welt:** System = grau-beige Büro, Bahn, Meetingraum · Freiheit = kräftige Farben (Strand, Dach bei Nacht, Roadtrip).
+
+**Feste Stimmen (Higgsfield `seed_audio`, preset):** Glitch = Knox `195e386a-cb61-5c1b-a53b-0e2f0669c408` ·
+Chef = Desmond `563f728c-e249-5a85-97ab-8461e8c09da6` · Kollegen-Chor = Benji `e6f9b893-51b1-51d3-afe9-9e0482cb7ac1` (3-fach, ±6 % verstimmt).
+Ablauf: Seedance-Ton per demucs in Stimme/Hintergrund trennen, Stimmen ersetzen. Achtung: TTS halluziniert manchmal Silben am Anfang → jede Zeile per Whisper prüfen.
