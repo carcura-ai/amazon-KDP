@@ -1,4 +1,4 @@
-# UNLOOPD – Folge 2 „Family Dinner“ · Fassung 3 (Neuproduktion, Auftrag 30.11.2026)
+# UNLOOPD – Folge 2 „Family Dinner“ · Fassung 3 – AUSGELIEFERT 30.11.2026, wartet auf Freigabe
 Alte Fassungen (Clips 4cec6c56/d201ac34/4075042b, 107ab37a/1836f20f) verworfen: wechselndes Shirt, Omas Gesicht, Lampe, Raum;
 Familie wirkte wie Büro-Chef/Kollegen; Omas Erwachen nur als Lächeln/Effekt.
 Hinweis: Die erwähnte Bildschirmaufnahme von unemployed_corp liegt mir nicht vor (nicht hochgeladen) – Regieprinzipien aus der Beschreibung übernommen.
@@ -45,3 +45,11 @@ Hinweis: Die erwähnte Bildschirmaufnahme von unemployed_corp liegt mir nicht vo
 POV-Text: *pov: your family's dinner script* · HUD: `DAY 2` · `QUEST: Answer „productive“ 0/1` → nach „Didn't go.“ `QUEST: DECLINED`,
 ab Omas Satz `PARTY: 2`.
 Beschreibung: `day 2. grandma said something that wasn't in the script. 👵` / `what's YOUR family's dinner question? 👇` · Angepinnt: `she's been "productive" for 40 years. she's retired. 💀`
+
+## Ausgelieferte Fassung (folge-02v3/UNLOOPD_Folge02_v3.mp4, 33,9 s)
+Schnitt: Clip1 0–8,04 · Insert A (Glitch „Didn't go“) · Clip1 10,04–15 · Clip2 0–6,21 · Insert B (Glitch überrascht, schiebt Pommes) · Clip2 6,21–15.
+Jobs: Startbild cdf5ee95 · Clip1 810a761a · Clip2 174e43cc · Glitch-Nahbild 1f495ce4 · Insert A df8af859 · Insert B 5b75a5e5.
+Abweichungen: Glitch hält Pommes in der LINKEN Hand (so in Totale + Nah). Oma isst die Pommes klein im Bild (25–29 s).
+Ton: Lautheit −15,3 LUFS, Spitze −1,5 dBTP (Ziel ~−14, knapp darunter). Whisper: alle 13 Zeilen korrekt.
+QC-Agent: Startbild, Clip1 (Glitch-Nah verworfen → ersetzt), Clip2, Inserts (A einmal neu wegen fehlendem Aufdruck), Gesamtschnitt.
+Nicht technisch prüfbar hier: Lippensynchronität im Detail (nur Stichproben an Standbildern), echtes Abhören (nur Spracherkennung + Pegelmessung).

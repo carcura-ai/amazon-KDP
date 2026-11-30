@@ -11,8 +11,8 @@ Status-Begriffe: **gepostet** · **fertig** (freigegeben, Datei geliefert) · **
 | Büro-Kollegen (2) | beige Hemden, sprechen im Chor | Benji `e6f9b893…` (3-fach) | Skript-Sätze, kein Gedächtnis |
 | Mutter | kurzes braunes Haar, beige Bluse | Helena `3c2b83c0…` | NPC; erlebt F2 mit |
 | Tante | grauer Bob, grauer Cardigan | Petra `0c63637d…` | NPC; prahlt mit Sohn (70 h) |
-| Onkel | braunes Haar, beiges Hemd | Emmett `3c7d32be…` | NPC; „kein Urlaub seit 6 Jahren“ |
-| Oma | weißer Dutt, **roter** Cardigan, einzige farbige Figur; Glitch-Umriss seit F2 | Mabel `fa64fba4…` (echt, verschmitzt) | **erwacht (F2)**; will mit Glitch los |
+| Onkel | Halbglatze, Schnurrbart, grüne Pullunderweste über weißem Hemd | Emmett `3c7d32be…` | NPC; „kein Urlaub seit 6 Jahren“ |
+| Oma | weißer Dutt, **runde Brille**, roter Cardigan über cremefarbener Bluse; Glitch-Umriss seit F2 (Ref. folge-02v3/master.png) | Mabel `fa64fba4…` (NPC: flach im Chor; erwacht: natürlich) | **erwacht (F2)**: „I'm retired.“ |
 Regel: NPCs klingen flach, Erwachte und Glitch klingen echt.
 
 ## Orte (bestätigt)
@@ -23,9 +23,11 @@ Regel: NPCs klingen flach, Erwachte und Glitch klingen echt.
 ## Was passiert ist (fertige Fassungen)
 1. **F1 Monday.exe (gepostet):** Montag 9:01, Glitch (weißes UNLOOPD-Shirt) lehnt Pflicht-Meeting per DECLINE ab, NPCs frieren ein,
    er geht aufs Dach. Chef bleibt allein: „Mandatory… meeting…“. Offen: Chef will Glitch zurück im Skript.
-2. **F2 Family Dinner (fertig):** Abend, Glitch (schwarzes QUEST-DECLINED-Shirt) beim Familienessen, „Whatever I want.“ – „Exactly.“
-   Oma erwacht, „Take me with you.“ – „Pack light, grandma.“ **Endzustand:** Familie erstarrt am Tisch, Glitch hat die
-   Sonnenbrille **über die Augen** geschoben, Oma sitzt am Kopfende, erwacht. Abweichung vom Skript: Ort blieb Esszimmer.
+2. **F2 Family Dinner (Fassung 3 ausgeliefert, Freigabe offen):** Familienritual „How was work?“ – alle „Productive.“ (auch die Oma,
+   obwohl in Rente). Glitch: „Didn't go.“ Beim Neustart bleibt Omas Antwort aus, Onkel sagt ihr Wort allein. Oma legt Gabel ab:
+   „I'm retired.“ (bunter Umriss = erwacht), Glitch ist erstmals überrascht und schiebt ihr seine Pommes zu, sie isst mit den Fingern
+   und antwortet der Mutter „Didn't go.“ **Endzustand:** Familie erstarrt mit erhobenen Gabeln, Oma mit Pommes-Schachtel vor sich,
+   Glitch Brille auf den Augen. **Wer weiß was:** Mutter, Tante, Onkel haben Omas Erwachen gesehen. Ältere Fassungen (Pack light) ungültig.
 
 ## Offene Fragen (Serienfaden)
 - Wer hält die Schleife am Laufen? → **The Admin** (noch nicht gezeigt, erst angedeutet ab F3).
@@ -49,3 +51,7 @@ Regel: NPCs klingen flach, Erwachte und Glitch klingen echt.
 - Untertitel/Einblendungen über Glitchs Gesicht → Untertitel MarginV 560, Stempel oben (y≈430).
 - Soul ID (Higgsfield-Gesichtstraining) noch nicht eingerichtet – braucht die Trainingsoberfläche in Higgsfield; erwägen,
   wenn Glitchs Gesicht trotz Referenz abweicht.
+
+## Hinweis Folge 3
+FOLGE-03.md (Koffer/„pack light“/„I left the piano“) beruht auf der verworfenen F2-Fassung → vor Weiterarbeit an F2 v3 anpassen
+(Oma kennt nun „Didn't go“ statt „pack light“; Mutter hat das Erwachen gesehen). Clips F3 (09a765a4, 923a95f3) ggf. unbrauchbar.
