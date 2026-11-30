@@ -71,3 +71,4 @@ reel-studio/projekte/ki-kanal/**/qc*.jpg
 reel-studio/projekte/ki-kanal/**/*.png
 !reel-studio/projekte/ki-kanal/**/master.png
 !reel-studio/projekte/ki-kanal/**/glitch_nah.png
+reel-studio/projekte/ki-kanal/**/*.ass.bak
