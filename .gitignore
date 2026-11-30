@@ -57,3 +57,8 @@ reel-studio/pipeline/daten/*.task
 # 3D-Studio: Render-Ausgaben (gross, jederzeit neu erzeugbar)
 3d-studio/out/
 carcura-web/Carcura_Claude_Gesamtprojekt/dist-offline/
+
+# KI-Kanal: Videos/Audio nicht committen
+reel-studio/projekte/ki-kanal/*/raw/
+reel-studio/projekte/ki-kanal/**/*.mp4
+reel-studio/projekte/ki-kanal/**/*.wav

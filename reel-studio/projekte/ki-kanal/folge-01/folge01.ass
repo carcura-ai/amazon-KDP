@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,VT323,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,7,3,2,60,60,700,1
+Style: Hook,VT323,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,1,0,3,18,0,8,70,70,300,1
+Style: HUD,VT323,50,&H0000FF66,&H0000FF66,&H00000000,&H96000000,0,0,0,0,100,100,1,0,3,10,0,7,50,50,140,1
+Style: HUDRed,VT323,50,&H004040FF,&H004040FF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,3,10,0,7,50,50,140,1
+Style: Stamp,VT323,150,&H004040FF,&H004040FF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,4,-8,1,6,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.69,Sub,,0,0,0,,GLITCH!
+Dialogue: 1,0:00:00.72,0:00:01.91,Sub,,0,0,0,,IT'S 9 .01!
+Dialogue: 1,0:00:02.10,0:00:02.75,Sub,,0,0,0,,MONDAY!
+Dialogue: 1,0:00:03.02,0:00:04.25,Sub,,0,0,0,,MANDATORY MEETING!
+Dialogue: 1,0:00:04.76,0:00:05.59,Sub,,0,0,0,,MANDATORY?
+Dialogue: 1,0:00:05.78,0:00:06.69,Sub,,0,0,0,,FOR WHO?
+Dialogue: 1,0:00:06.78,0:00:07.61,Sub,,0,0,0,,FOR EVERYONE!
+Dialogue: 1,0:00:07.82,0:00:08.57,Sub,,0,0,0,,IT'S IN THE
+Dialogue: 1,0:00:08.42,0:00:08.93,Sub,,0,0,0,,SCRIPT!
+Dialogue: 1,0:00:09.04,0:00:09.67,Sub,,0,0,0,,IT'S IN THE
+Dialogue: 1,0:00:09.52,0:00:10.05,Sub,,0,0,0,,SCRIPT.
+Dialogue: 1,0:00:13.00,0:00:13.83,Sub,,0,0,0,,SYNERGY!
+Dialogue: 1,0:00:13.80,0:00:14.37,Sub,,0,0,0,,SYNERGY!
+Dialogue: 1,0:00:14.38,0:00:15.23,Sub,,0,0,0,,YOU CAN'T JUST
+Dialogue: 1,0:00:15.08,0:00:15.83,Sub,,0,0,0,,DECLINE?
+Dialogue: 1,0:00:16.06,0:00:16.51,Sub,,0,0,0,,BRO,
+Dialogue: 1,0:00:16.78,0:00:18.05,Sub,,0,0,0,,I JUST DID.
+Dialogue: 1,0:00:22.66,0:00:24.17,Sub,,0,0,0,,MANDATORY MEETING.
+Dialogue: 2,0:00:00.00,0:00:03.60,Hook,,0,0,0,,pov: you're the only NPC\Nwho stopped following the script
+Dialogue: 2,0:00:00.00,0:00:11.60,HUD,,0,0,0,,DAY 1\NQUEST: BE PRODUCTIVE 0/1
+Dialogue: 2,0:00:11.60,0:00:26.30,HUDRed,,0,0,0,,DAY 1\NQUEST: DECLINED
+Dialogue: 3,0:00:24.20,0:00:26.30,Stamp,,0,0,0,,{\fad(80,0)\t(0,180,\fscx100\fscy100)\fscx140\fscy140}QUEST\NDECLINED
