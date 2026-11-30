@@ -21,3 +21,11 @@ im Bett, Finger noch oben, nur die Augen bewegen sich.
 | 13,6–19,0 | Mutter im Bett, angezogen, Finger oben, Augen wandern | OMA (off, echt): „Oh… that felt good.“ · HUD ab 16,8: BEDTIME: COMPLETE (MOM) |
 Stimmen wiederverwendet: F3-alt l3/l5 (Helena), F1 f2 (Knox), F3-alt l7 (Mabel). Shirt: schwarz QUEST DECLINED (Kapitel 1).
 Raum: F2-Esszimmer (master cdf5ee95) + Wanduhr rechts neben dem Fenster (neu festzulegen im Startbild).
+
+## Rohschnitt v2 (Nutzer-Korrektur, folge-03neu/UNLOOPD_Folge03_Rohschnitt_v2.mp4, 11,5 s, 0 Credits)
+Abgang gestrichen. Witz = direkter Schnitt vom erhobenen rechten Zeigefinger am Tisch zum selben Finger im Bett (gleiche Bildposition).
+0–2,0 Mutter sitzt, Oma isst Pommes, Glitch von hinten mit Pommes: „Grandma goes to bed at eight.“ (Helena, ab „Grandma“ geschnitten)
+2,0–4,2 dieselbe Einstellung, Mutter nimmt Glitchs Frage auf: „Mandatory… for who?“ (Knox, Glitch von hinten = keine Lippen nötig); Oma knuspert
+4,2–6,0 Mutter hebt rechten Zeigefinger: „It's in the script.“ · 6,0–6,45 Uhr 7:59 · 6,45–7,2 Uhr 8:00 + Gong
+7,2–11,5 Schlafzimmer: Mutter angezogen im Bett, Finger oben, Augen wandern zur Tür; Knuspern aus dem Esszimmer; HUD BEDTIME: COMPLETE (MOM) ab 9,0 s.
+Keine Oma-Dialogzeile am Ende. Storyboards lokal gezeichnet (sb_*.png).
