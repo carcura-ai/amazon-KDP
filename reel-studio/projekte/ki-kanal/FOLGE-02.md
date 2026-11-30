@@ -42,7 +42,7 @@ Hinweis: Die erwähnte Bildschirmaufnahme von unemployed_corp liegt mir nicht vo
 | 27–30 | **Nah Oma**, halten | Oma kauend, entspannt: | OMA: „Didn't go.“ – Stille, Lampe summt → Loop zum Gabelheben |
 
 **Pointe gehört Oma.** Loop: Ende mit erstarrter Familie, Anfang mit „How was work?“ – Omas Erwachen bleibt (Umriss sichtbar).
-POV-Text: *pov: your family's dinner script* · HUD: `DAY 2` · `QUEST: Answer „productive“ 0/1` → nach „Didn't go.“ `QUEST: DECLINED`,
+Kein POV-Text (ab v5 entfernt) · HUD: `DAY 2` · `QUEST: Answer „productive“ 0/1` → nach „Didn't go.“ `QUEST: DECLINED`,
 ab Omas Satz `PARTY: 2`.
 Beschreibung: `day 2. grandma said something that wasn't in the script. 👵` / `what's YOUR family's dinner question? 👇` · Angepinnt: `she's been "productive" for 40 years. she's retired. 💀`
 
@@ -60,3 +60,8 @@ Schnitt: Clip1 0–7,4 · Insert A 1,6–4,0 · Clip1 10,04–11,3 · **Oma-Blic
 (Mutter, Pommes, „Didn't go“) · **Oma Schlussblick** zu Glitch, Ende auf ihr. HUD: PARTY: 2 ab 19,1 s (nach Entscheidung).
 Neue Jobs: 275cc3b5 (Blick), 348225ac (Fangen), a5fee0af (Ende) = 54 Credits. Ton −14,8 LUFS, Whisper ok, QC ok.
 Ungeprüft: Lippensynchronität nur stichprobenartig; nicht real abgehört.
+
+## Fassung 5 (folge-02v3/UNLOOPD_Folge02_v5.mp4, 31,8 s)
+POV-Box entfernt. Oma-Lippen: „I'm retired“ wortweise auf Original-Mundbewegung (I'm 18,98 s, retired 19,44 s), „Didn't go“
+(didn't 28,95 s, go 29,35 s); Untertitel angepasst; PARTY: 2 ab 20,0 s (nach dem Satz). Mund an Einzelbildern geprüft (zu vor
+Einsatz, offen bei „I'm“/„retired“, rund bei „go“). Ton −14,9 LUFS. Nicht real abgehört.

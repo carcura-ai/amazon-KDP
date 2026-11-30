@@ -12,7 +12,7 @@ Belege: Herstellerdaten (keine Fachstudien, Zahlen widersprüchlich) + eigene Me
 | Zeit | Was passiert |
 |---|---|
 | 0–1 s | Mitten in der Handlung, ungewöhnliches Bild + Konflikt im Bild. Kein Intro, kein Logo. |
-| 1–3 s | „pov: …“-Text oben nennt die Spannung (Druck aus dem System). |
+| 1–3 s | Erster Dialog + Handlung machen die Situation klar (kein POV-Text). |
 | alle 2–3 s | Neuer Reiz: Schnitt, Zoom, neuer Satz, HUD-Änderung. |
 | ~50–60 % | Steigerung oder Wendung (Druck wird absurd). |
 | letzte 15–20 % | Pointe von Glitch – erst hier, damit man bis zum Ende bleibt. |

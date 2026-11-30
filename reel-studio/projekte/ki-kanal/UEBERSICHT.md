@@ -31,7 +31,7 @@ Ein KI-animierter Comedy-Kanal über **Glitch**, einen NPC in einer Videospielwe
 - Running Gags: DECLINE-Menü, „It's in the script“, NPC-Chor, „Chill out, boss man. It's just the loop.“
 
 ## 5. Aufbau jeder Folge (ca. 30 s)
-0–1 s mitten in der Handlung · 1–3 s „pov: …“-Text · alle 2–3 s neuer Reiz · ab der Hälfte Steigerung ·
+0–1 s mitten in der Handlung · 1–3 s erster Dialog (kein POV-Text) · alle 2–3 s neuer Reiz · ab der Hälfte Steigerung ·
 letzte 15–20 % Pointe · Ende geht in den Anfang über (Wiederholung). HUD oben: Tag + Quest.
 
 ## 6. Produktion

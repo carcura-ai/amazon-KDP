@@ -32,3 +32,7 @@ Problem Folge 2 v1: jeder Clip erfand Raum, Figuren, Shirt neu; Totalen verfäls
    Kein blinder Retry – Fehlerursache benennen und gezielt ändern. Ohne freigegebenen Creditrahmen: erst alle Schnittkorrekturen,
    dann EINE gesammelte Entscheidungsvorlage (Jobs, Zweck, Kosten). Kurz berichten: Änderungen, Entscheidung, Credits.
 6. **Abnahme:** Kontaktbögen + Übergänge in Bewegung; einmal stumm (Regel/Bruch/Reaktion), einmal mit Ton; Ungeprüftes benennen.
+
+## Einblendungen (Nutzer, 30.11.2026)
+**Keine POV-Texte, keine POV-Box, keine Ersatzüberschrift** – in keiner Folge. Erlaubt bleiben nur Spiel-HUD (Tag, Quest, Party) und Dialoguntertitel.
+**Lippensynchron:** TTS-Zeilen wortweise an den Sprecheinsatz der Original-Seedance-Stimme (demucs-Vocals, Pegelhüllkurve) legen; Mund vor/bei erstem Laut prüfen.

@@ -55,3 +55,7 @@ Regel: NPCs klingen flach, Erwachte und Glitch klingen echt.
 ## Hinweis Folge 3
 FOLGE-03.md (Koffer/„pack light“/„I left the piano“) beruht auf der verworfenen F2-Fassung → vor Weiterarbeit an F2 v3 anpassen
 (Oma kennt nun „Didn't go“ statt „pack light“; Mutter hat das Erwachen gesehen). Clips F3 (09a765a4, 923a95f3) ggf. unbrauchbar.
+
+## Einblendungen (Nutzer, 30.11.2026)
+**Keine POV-Texte, keine POV-Box, keine Ersatzüberschrift** – in keiner Folge. Erlaubt bleiben nur Spiel-HUD (Tag, Quest, Party) und Dialoguntertitel.
+**Lippensynchron:** TTS-Zeilen wortweise an den Sprecheinsatz der Original-Seedance-Stimme (demucs-Vocals, Pegelhüllkurve) legen; Mund vor/bei erstem Laut prüfen.

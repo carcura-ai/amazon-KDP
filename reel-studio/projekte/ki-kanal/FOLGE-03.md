@@ -8,7 +8,7 @@
    Glitch nimmt zum ersten Mal die Brille ab: Er nimmt das ernst.
 
 ## Markierungen
-- **Erster verständlicher Konflikt (0–3 s):** Bild = Oma mit Koffer, Mutter in T-Pose vor der Tür. POV-Text: *pov: grandma tries to
+- **Erster verständlicher Konflikt (0–3 s):** Bild = Oma mit Koffer, Mutter in T-Pose vor der Tür; kein POV-Text.
   leave the house after 8 p.m.* (Ausgangslage, verrät die Pointe nicht).
 - **Sichtbarste Glitch-Reaktion:** Alle warten auf ihn – er bewegt die Hände nicht aus den Taschen, neigt nur den Kopf zu Oma und zeigt
   mit dem Kinn zur Tür. Zweite: am Ende schiebt er die Brille hoch (erstes Mal Augen sichtbar).

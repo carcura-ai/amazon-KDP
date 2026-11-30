@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,VT323,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,7,3,2,60,60,420,1
+Style: Hook,VT323,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,1,0,3,18,0,8,70,70,300,1
+Style: HUD,VT323,64,&H0000FF66,&H0000FF66,&H00000000,&H96000000,0,0,0,0,100,100,1,0,3,10,0,7,50,50,140,1
+Style: HUDRed,VT323,64,&H004040FF,&H004040FF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,3,10,0,7,50,50,140,1
+Style: Stamp,VT323,150,&H004040FF,&H004040FF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,4,-8,1,6,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:01.93,Sub,,0,0,0,,HOW WAS WORK?
+Dialogue: 1,0:00:02.10,0:00:02.89,Sub,,0,0,0,,PRODUCTIVE.
+Dialogue: 1,0:00:03.50,0:00:04.44,Sub,,0,0,0,,PRODUCTIVE.
+Dialogue: 1,0:00:04.50,0:00:05.70,Sub,,0,0,0,,PRODUCTIVE.
+Dialogue: 1,0:00:06.20,0:00:08.13,Sub,,0,0,0,,HOW WAS WORK?
+Dialogue: 1,0:00:08.60,0:00:09.63,Sub,,0,0,0,,DIDN'T GO.
+Dialogue: 1,0:00:11.20,0:00:12.60,Sub,,0,0,0,,HOW WAS WORK?
+Dialogue: 1,0:00:12.60,0:00:13.39,Sub,,0,0,0,,PRODUCTIVE.
+Dialogue: 1,0:00:13.40,0:00:14.34,Sub,,0,0,0,,PRODUCTIVE.
+Dialogue: 1,0:00:14.80,0:00:15.89,Sub,,0,0,0,,...PRODUCTIVE!
+Dialogue: 1,0:00:18.98,0:00:20.20,Sub,,0,0,0,,I'M RETIRED.
+Dialogue: 1,0:00:25.17,0:00:27.10,Sub,,0,0,0,,HOW WAS WORK?
+Dialogue: 1,0:00:28.95,0:00:29.90,Sub,,0,0,0,,DIDN'T GO.
+Dialogue: 2,0:00:00.00,0:00:08.60,HUD,,0,0,0,,DAY 2\NQUEST: ANSWER "PRODUCTIVE" 0/1
+Dialogue: 2,0:00:08.60,0:00:20.00,HUDRed,,0,0,0,,DAY 2\NQUEST: DECLINED
+Dialogue: 2,0:00:20.00,0:00:32.03,HUDRed,,0,0,0,,DAY 2\NQUEST: DECLINED\NPARTY: 2

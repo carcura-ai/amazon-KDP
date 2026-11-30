@@ -1,7 +1,7 @@
 # UNLOOPD – Regie-Regeln (vom Nutzer am 30.11.2026 als IMMER gültig festgelegt)
 
-1. **Erzählen:** Glitch ist Freiheit gewohnt, andere entdecken sie gerade. Jede Folge allein verständlich (Bild + POV-Text in 3 s:
-   wo, was wird erwartet, wo liegt Spannung – POV nennt Ausgangslage, nicht Pointe). Drei Sätze vorab: Will · Entscheidung · Veränderung.
+1. **Erzählen:** Glitch ist Freiheit gewohnt, andere entdecken sie gerade. Jede Folge allein verständlich: Handlung, Kulisse und erster Dialog zeigen in 3 s, wo wir sind, was
+   erwartet wird und wo die Spannung liegt. **Keine POV-Texte, keine POV-Box, keine Ersatzüberschrift** (Nutzer, 30.11.2026). Drei Sätze vorab: Will · Entscheidung · Veränderung.
    ~6 Folgen = Kapitel (intern). Figuren wissen nur, was sie erlebt haben.
 2. **Spielbar statt Adjektiv:** pro Moment: wer bemerkt zuerst, was tut er gerade, wie ändert die Info die Handlung. Mehrere Figuren
    erleben denselben Moment verschieden (einer erwartet Antwort, einer isst weiter, einer beobachtet heimlich). Nach der Entscheidung
