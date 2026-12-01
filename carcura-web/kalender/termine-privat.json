@@ -42,5 +42,13 @@
   "ende": "2027-01-03",
   "alarm": false,
   "titel": "Urlaub"
+ },
+ {
+  "uid": "privat-friseur-20261204",
+  "start": "2026-12-04T14:00",
+  "minuten": 30,
+  "erinnern_min": 60,
+  "titel": "Privat: Friseur",
+  "text": "Friseurtermin um 14:00 Uhr."
  }
 ]
