@@ -1,0 +1,45 @@
+[
+ {
+  "id": "D1",
+  "figur": "dad",
+  "text": "You slept out here again?",
+  "datei": "D1.wav",
+  "dauer": 1.667
+ },
+ {
+  "id": "G1",
+  "figur": "glitch",
+  "text": "Morning to you too.",
+  "datei": "G1.wav",
+  "dauer": 1.219
+ },
+ {
+  "id": "D2",
+  "figur": "dad",
+  "text": "Your room's still there, kid.",
+  "datei": "D2.wav",
+  "dauer": 1.655
+ },
+ {
+  "id": "G2",
+  "figur": "glitch",
+  "text": "Does it still come with career advice?",
+  "datei": "G2.wav",
+  "dauer": 1.999
+ },
+ {
+  "id": "D3",
+  "figur": "dad",
+  "text": "Your uncle IS hiring.",
+  "tts": "Your uncle is hiring.",
+  "datei": "D3.wav",
+  "dauer": 1.51
+ },
+ {
+  "id": "G3",
+  "figur": "glitch",
+  "text": "Coffee's great, Dad.",
+  "datei": "G3.wav",
+  "dauer": 1.312
+ }
+]

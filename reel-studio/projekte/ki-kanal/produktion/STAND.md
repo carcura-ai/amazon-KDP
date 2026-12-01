@@ -23,7 +23,7 @@ Fremd-Skills aus dem Handbuch (EL4CTEO, Keyframe Coach) **nicht** installiert: e
 ## Stand Folge 1 „The Spare Key“
 - [x] Dialog, Lippen, Szene, Schauspiel, Kameras, Ton, Musik, Untertitel – im Container erzeugt
 - [x] Produktionstest Dad legt Schlüssel ab (S2) → in Film übernommen
-- [x] Finale MP4 im Container gerendert (Cycles, 720×1280 → 1080×1920 hochskaliert) → `../folge-01-spare-key/`
+- [x] Finale MP4 im Container gerendert (Cycles, 720×1280 → 1080×1920 hochskaliert) → `../folge-01-spare-key/` (+ Projekt, Prüfbericht, Upload-Texte)
 - [ ] **Erste offene Aufgabe am Laptop:** `setup\windows_einrichten.ps1` ausführen, dann `produziere.ps1 -Engine EEVEE -Proz 100 -Samples 32`
       für die native 1080×1920-Fassung mit Grafikkarte. Danach Prüfbericht (`../folge-01-spare-key/PRUEFBERICHT.md`) für die neue Fassung ergänzen.
 - [ ] Vorhandenes Lounge-Stück `UNLOOPD_The_Spare_Key_Lounge.mp3` aus Alexanders Bestand nach `../bestand/` legen (sonst bleibt das lokale Stück).
@@ -32,4 +32,6 @@ Fremd-Skills aus dem Handbuch (EL4CTEO, Keyframe Coach) **nicht** installiert: e
 - Offene Heckklappe ≥ 120° öffnen, sonst steckt der Kopf der sitzenden Figur darin.
 - Kopfdrehung nur über Blick-Empty (Damped Track), nie über lokale Kopfrotation – sonst kippt der Kopf, wenn sich der Rumpf bewegt.
 - Reichweite prüft `backe_ik` (Warnliste in `out/f01/plan.json`); Reste < 6 cm korrigiert es selbst. Ablegen auf Kniehöhe: in die Knie gehen statt vorbeugen (Köpfe kollidieren sonst).
+- Bei Übergaben/Schieben Kopfabstand prüfen: lieber Hüfte seitlich versetzen und Partner zurücktreten lassen als tief vorbeugen.
+- Untertitel über Bildinhalt (Shirt-Druck) → Zeile in `untertitel_oben` (plan) eintragen.
 - Kontrolle vor dem Vollrender: `--engine WORKBENCH --proz 30` (2 min) → Kontaktbogen alle 0,5 s.
