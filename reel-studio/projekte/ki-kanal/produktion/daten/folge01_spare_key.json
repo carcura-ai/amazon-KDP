@@ -1,0 +1,18 @@
+{
+  "titel": "The Spare Key",
+  "fps": 24,
+  "aufloesung": [1080, 1920],
+  "shirt": "weiss_unloopd",
+  "besetzung": {
+    "glitch": {"engine": "kokoro", "voice": "am_michael", "speed": 0.95},
+    "dad":    {"engine": "kokoro", "voice": "am_onyx",   "speed": 0.92}
+  },
+  "zeilen": [
+    {"id": "D1", "figur": "dad",    "text": "You slept out here again?"},
+    {"id": "G1", "figur": "glitch", "text": "Morning to you too."},
+    {"id": "D2", "figur": "dad",    "text": "Your room's still there, kid."},
+    {"id": "G2", "figur": "glitch", "text": "Does it still come with career advice?"},
+    {"id": "D3", "figur": "dad",    "text": "Your uncle IS hiring.", "tts": "Your uncle is hiring."},
+    {"id": "G3", "figur": "glitch", "text": "Coffee's great, Dad."}
+  ]
+}

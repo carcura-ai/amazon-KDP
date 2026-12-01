@@ -72,3 +72,8 @@ reel-studio/projekte/ki-kanal/**/*.png
 !reel-studio/projekte/ki-kanal/**/master.png
 !reel-studio/projekte/ki-kanal/**/glitch_nah.png
 reel-studio/projekte/ki-kanal/**/*.ass.bak
+# UNLOOPD Blender-Produktion: Zwischenstaende neu erzeugbar, Lieferordner wird versioniert
+reel-studio/projekte/ki-kanal/produktion/out/
+!reel-studio/projekte/ki-kanal/folge-01-spare-key/*.mp4
+!reel-studio/projekte/ki-kanal/folge-01-spare-key/**/*.wav
+!reel-studio/projekte/ki-kanal/folge-01-spare-key/**/*.png
