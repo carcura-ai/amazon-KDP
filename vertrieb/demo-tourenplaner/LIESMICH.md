@@ -1,7 +1,9 @@
 # Demo-Tourenplaner (VELUSJET-Demobus)
 
-Interaktive Deutschlandkarte: Interessenten per PLZ eintragen, die Seite bündelt sie zu
-Tourvorschlägen und bewertet jede Tour nach **Fahrzeit je Demo** (Ziel ≤ 1:30 h).
+Interaktive Deutschlandkarte: Kunden-ID + PLZ + Dringlichkeit („Will Demo“ / „Backup – eilt nicht“)
++ Notiz eintragen. Die Seite bündelt die Kunden zu Tourvorschlägen und bewertet jede Tour nach
+**Fahrzeit je Demo** (Ziel ≤ 1:30 h). Nach dem Besuch: „Besucht – entfernen“.
+Datensparsam: keine Namen, Adressen oder Telefonnummern – die stehen im Kundenprogramm unter der ID.
 
 - `index.html` – die Seite (Leaflet 1.9.4 von cdnjs, Grundkarte ohne Kachel-Server)
 - `geo.json` – Grundkarte: Nachbarländer, Bundesländer, Autobahnen, Flüsse, Seen, Städte
@@ -9,7 +11,7 @@ Tourvorschlägen und bewertet jede Tour nach **Fahrzeit je Demo** (Ziel ≤ 1:30
 - `build_data.py` – erzeugt beide Dateien neu
 
 Veröffentlicht als privates Claude-Artifact mit gemeinsamer Datenbank
-(`kontakte/<id>`, `einstellungen/plan`). Ohne Claude läuft die Seite lokal im Browser
+(`kunden/id_<Kunden-ID>`: kid, plz, ort, bl, lat, lon, art, notiz, erstellt; `einstellungen/plan`). Ohne Claude läuft die Seite lokal im Browser
 und speichert nur auf dem Gerät.
 
 ## Annahmen
