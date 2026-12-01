@@ -5,7 +5,7 @@ Interaktive Deutschlandkarte: Kunden-ID + PLZ + Dringlichkeit („Will Demo“ /
 **Fahrzeit je Demo** (Ziel ≤ 1:30 h). Nach dem Besuch: „Besucht – entfernen“.
 Datensparsam: keine Namen, Adressen oder Telefonnummern – die stehen im Kundenprogramm unter der ID.
 
-- `index.html` – die Seite (Leaflet 1.9.4 von cdnjs, Grundkarte ohne Kachel-Server)
+- `index.html` – Quelle der Seite (Leaflet 1.9.4 von cdnjs, Grundkarte ohne Kachel-Server, keine Google Fonts)
 - `geo.json` – Grundkarte: Nachbarländer, Bundesländer, Autobahnen, Flüsse, Seen, Städte
 - `plz.csv` – `plz;lat;lon;bundesland;ort1|ort2` (10.815 PLZ)
 - `build_data.py` – erzeugt beide Dateien neu
@@ -16,26 +16,25 @@ Datensparsam: keine Namen, Adressen oder Telefonnummern – die stehen im Kunden
 Doppelklick → läuft im Browser, auch offline. Die Liste liegt im Browser des Geräts;
 „Liste als Datei sichern“ / „Liste aus Datei laden“ zum Sichern und Weitergeben.
 
-## Website und gemeinsame Liste
+## Auf dem Carcura-Server (gemeinsame Liste)
 
-- **Website:** GitHub Pages aus dem Zweig `gh-pages` (nur die drei Dateien dieses Ordners + `.nojekyll`):
-  https://carcura-ai.github.io/amazon-KDP/ – einmalig aktivieren unter
-  GitHub → Repo → Settings → Pages → „Deploy from a branch“ → `gh-pages` / `(root)` → Save.
-- **Gemeinsame Liste:** Google-Tabelle + Apps Script (`google-apps-script.gs`). Die Seite fragt einmal
-  je Gerät nach der PIN. Ohne eingetragene `SHEET_URL` speichert die Seite nur auf dem Gerät.
-- Als Claude-Artifact geöffnet nutzt dieselbe Seite die Artifact-Datenbank (`kunden/id_<Kunden-ID>`).
+Adresse: **https://app.carcura.info/touren/** – PIN je Gerät einmal eingeben, alle sehen dieselbe Liste
+(Abgleich spätestens alle 30 Sekunden).
 
-### Google-Tabelle einrichten (einmalig, ca. 5 Minuten)
+- `server/server.mjs` – kleiner Node-Server ohne Zusatzpakete: liefert `server/index.html` aus und speichert
+  die Liste in `/opt/touren-daten/liste/kunden.json`. Zugriff nur mit PIN, 10 Fehlversuche je IP → 15 Min. Sperre.
+- `server/docker-compose.yml` – Container `touren` im Netz des Managers (`deploy_default`).
+- `server/touren-einrichten.sh` – einrichten/aktualisieren, trägt `handle_path /touren/*` im gemeinsamen
+  Caddy (`carcura-assistent/deploy/gemeinsam/Caddyfile`) ein und lädt Caddy neu.
 
-1. Neue Google-Tabelle anlegen, z. B. „Demo-Tourenplaner“.
-2. Erweiterungen → Apps Script → Inhalt von `google-apps-script.gs` einfügen.
-3. In Zeile `const PIN = 'HIER-EURE-PIN';` eine eigene PIN eintragen (mind. 8 Zeichen) → Speichern.
-4. Bereitstellen → Neue Bereitstellung → Typ „Web-App“ → Ausführen als „Ich“ → Zugriff „Jeder“ →
-   Bereitstellen → Zugriff erlauben → Web-App-URL (endet auf `/exec`) kopieren.
-5. URL in `index.html` bei `const SHEET_URL='';` eintragen und auf `gh-pages` veröffentlichen.
+Einrichten oder aktualisieren (auf dem Server als root, eine Zeile):
 
-Spätere Änderungen am Skript: Bereitstellen → Bereitstellungen verwalten → Bearbeiten → Version „Neu“
-(sonst bleibt die alte Version aktiv und die URL ändert sich nicht).
+```bash
+curl -fsSL https://raw.githubusercontent.com/carcura-ai/amazon-KDP/claude/modest-curie-5ms2t7/vertrieb/demo-tourenplaner/server/touren-einrichten.sh -o /root/touren-einrichten.sh && bash /root/touren-einrichten.sh
+```
+
+PIN ändern: `/opt/touren-daten/pin.env` bearbeiten, Skript erneut ausführen.
+Nach jeder Änderung an `index.html`: `python3 build_single.py <leaflet.min.js>` baut beide Einzeldateien neu.
 
 ## Annahmen
 

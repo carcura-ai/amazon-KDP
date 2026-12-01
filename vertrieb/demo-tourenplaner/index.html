@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo-Tourenplaner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Werkzeug eines Disponenten – sachlich, knapp, Befund zuerst.
    IDEA: Straßenatlas mit dem Tourenplan der Fahrdienstleitung darübergelegt.
@@ -371,7 +369,7 @@ function render(){
  $('#mlegend').innerHTML=`<p><b>Voll</b> = will Demo · <b>gestrichelt</b> = Backup. Farbe = Tour.<br>Rosa Haus = Basis. Genaue Fahrzeit: Knopf „Route“.</p><div class="row">${T.slice(0,12).map((t,i)=>`<span><span class="dot" style="--c:${t.col}"></span>Tour ${i+1}</span>`).join('')}</div>`;
  renderTours();renderTable();
  $('#empty').hidden=K.length>0;
- $('#add').hidden=!canWrite||!$('#pinform').hidden;document.querySelectorAll('.l-only').forEach(e=>e.hidden=!!db||!!SHEET_URL);document.querySelectorAll('.w-only').forEach(b=>b.hidden=!canWrite);
+ $('#add').hidden=!canWrite||!$('#pinform').hidden;document.querySelectorAll('.l-only').forEach(e=>e.hidden=!!db||!!API_URL);document.querySelectorAll('.w-only').forEach(b=>b.hidden=!canWrite);
 }
 function renderTours(){
  if(!T.length){$('#tours').innerHTML='<p class="none">Sobald Kunden eingetragen sind, erscheinen hier die Tourvorschläge.</p>';return}
@@ -395,8 +393,8 @@ function renderTable(){
  $('#tbempty').hidden=rows.length>0;
 }
 
-/* Speicher: Google-Tabelle (Website), Claude-Datenbank (Artifact) oder nur dieses Gerät */
-const SHEET_URL=''; // Web-App-URL des Google-Skripts (endet auf /exec), siehe LIESMICH.md
+/* Speicher: eigener Server (API_URL), Claude-Datenbank (Artifact) oder nur dieses Gerät */
+const API_URL=''; // auf dem Server: 'api' (setzt build_single.py)
 const local={read(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}},write(o){try{localStorage.setItem(LS,JSON.stringify({...local.read(),...o}))}catch{}}};
 const docId=kid=>'id_'+String(kid).replace(/[^A-Za-z0-9_.~:@+-]/g,'_').slice(0,150);
 let pin='',queue=Promise.resolve();
@@ -407,28 +405,28 @@ function fromSheet(j){
 }
 function api(action,extra={}){
  const run=async()=>{
-  const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({pin,action,...extra})});
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({pin,action,...extra})});
   const j=await r.json();
   if(!j.ok){const e=new Error(j.err);e.code=j.err;throw e}
   fromSheet(j);return j;
  };
  const p=queue.then(run,run);queue=p.catch(()=>{});return p;
 }
-const errText=e=>e.code==='pin'?'PIN falsch':e.code==='setup'?'Im Google-Skript ist noch keine PIN gesetzt':e.code==='invalid_argument'?'keine Bearbeitungsrechte':'keine Verbindung zur Tabelle';
+const errText=e=>e.code==='pin'?'PIN falsch':e.code==='gesperrt'?'Zu viele Fehlversuche – 15 Minuten warten':e.code==='invalid_argument'?'keine Bearbeitungsrechte':'keine Verbindung zum Server';
 async function saveK(k){
  const data={kid:k.kid,plz:k.plz,ort:k.ort,bl:k.bl,lat:k.lat,lon:k.lon,art:k.art,notiz:k.notiz,erstellt:k.erstellt};
  if(db){await db.collection('kunden').doc(k.id).set(data);return}
- if(SHEET_URL){await api('save',{item:{id:k.id,...data}});return}
+ if(API_URL){await api('save',{item:{id:k.id,...data}});return}
  K=K.filter(x=>x.id!==k.id);K.push({id:k.id,...data});local.write({K});render();
 }
 async function delK(id){
  if(db){await db.collection('kunden').doc(id).delete();return}
- if(SHEET_URL){await api('delete',{id});return}
+ if(API_URL){await api('delete',{id});return}
  K=K.filter(k=>k.id!==id);local.write({K});render();
 }
 async function saveS(){
  if(db){await db.doc('einstellungen/plan').set({...S});return}
- if(SHEET_URL){await api('settings',{settings:S});return}
+ if(API_URL){await api('settings',{settings:S});return}
  local.write({S});render();
 }
 function showPin(msg){
@@ -448,10 +446,10 @@ function startSheet(){
 async function initStore(){
  let cl=null;try{cl=typeof claude!=='undefined'&&claude.use?await claude.use('db'):null}catch{cl=null}
  if(cl)return initDb(cl);
- if(SHEET_URL){
+ if(API_URL){
   pin=local.read().pin||'';
   if(!pin)return showPin();
-  try{await api('list');startSheet()}catch(e){if(e.code==='pin'||e.code==='setup')showPin(errText(e)+'.');else note('Keine Verbindung zur Tabelle – später erneut laden.')}
+  try{await api('list');startSheet()}catch(e){if(e.code==='pin'||e.code==='gesperrt')showPin(errText(e)+'.');else note('Keine Verbindung zum Server – später erneut laden.')}
   return;
  }
  const lo=local.read();if(lo.K)K=lo.K;if(lo.S)S={...DEF,...lo.S};

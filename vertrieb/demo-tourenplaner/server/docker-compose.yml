@@ -1,0 +1,32 @@
+# Demo-Tourenplaner auf dem Carcura-Server: https://app.carcura.info/touren/
+# Läuft hinter dem gemeinsamen Caddy (carcura-assistent/deploy/gemeinsam) im Netz des Managers.
+# Einrichten/aktualisieren: touren-einrichten.sh
+name: touren
+
+services:
+  touren:
+    image: node:22-alpine
+    restart: unless-stopped
+    user: node
+    working_dir: /app
+    command: ["node", "/app/server.mjs"]
+    env_file: /opt/touren-daten/pin.env
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - ./:/app:ro
+      - /opt/touren-daten/liste:/data
+    read_only: true
+    networks:
+      manager:
+        aliases: [touren]
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  manager:
+    external: true
+    name: deploy_default
