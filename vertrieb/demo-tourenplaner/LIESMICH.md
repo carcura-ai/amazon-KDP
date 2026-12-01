@@ -10,6 +10,12 @@ Datensparsam: keine Namen, Adressen oder Telefonnummern – die stehen im Kunden
 - `plz.csv` – `plz;lat;lon;bundesland;ort1|ort2` (10.815 PLZ)
 - `build_data.py` – erzeugt beide Dateien neu
 
+## Einfachste Nutzung: eine Datei
+
+`Demo-Tourenplaner.html` (gebaut mit `build_single.py`) enthält Karte, PLZ-Liste und Leaflet.
+Doppelklick → läuft im Browser, auch offline. Die Liste liegt im Browser des Geräts;
+„Liste als Datei sichern“ / „Liste aus Datei laden“ zum Sichern und Weitergeben.
+
 ## Website und gemeinsame Liste
 
 - **Website:** GitHub Pages aus dem Zweig `gh-pages` (nur die drei Dateien dieses Ordners + `.nojekyll`):
