@@ -199,6 +199,7 @@ details.box summary{cursor:pointer;font-weight:600;font-size:18px;min-height:44p
   <div class="filters"><input type="search" id="q" placeholder="Suchen: Kunden-ID, PLZ, Ort, Notiz" aria-label="Suchen"></div>
   <table class="stack"><thead><tr><th>Kunden-ID</th><th>Dringlichkeit</th><th>PLZ und Ort</th><th>Notiz</th><th class="n">ab Basis</th><th>Tour</th><th></th></tr></thead><tbody id="tb"></tbody></table>
   <p class="none" id="tbempty" hidden>Keine Einträge.</p>
+  <div class="row2 l-only" hidden><button type="button" data-act="export">Liste als Datei sichern</button><label class="btn" for="imp" style="margin:0">Liste aus Datei laden</label><input type="file" id="imp" accept=".json,application/json" hidden><span class="hint" id="xinfo" style="margin:0">Die Liste liegt nur in diesem Browser. Ab und zu sichern; zum Weitergeben die Datei schicken.</span></div>
  </div>
 </section>
 
@@ -366,7 +367,7 @@ function render(){
  $('#mlegend').innerHTML=`<p><b>Voll</b> = will Demo · <b>gestrichelt</b> = Backup. Farbe = Tour.<br>Rosa Haus = Basis. Genaue Fahrzeit: Knopf „Route“.</p><div class="row">${T.slice(0,12).map((t,i)=>`<span><span class="dot" style="--c:${t.col}"></span>Tour ${i+1}</span>`).join('')}</div>`;
  renderTours();renderTable();
  $('#empty').hidden=K.length>0;
- $('#add').hidden=!canWrite||!$('#pinform').hidden;document.querySelectorAll('.w-only').forEach(b=>b.hidden=!canWrite);
+ $('#add').hidden=!canWrite||!$('#pinform').hidden;document.querySelectorAll('.l-only').forEach(e=>e.hidden=!!db||!!SHEET_URL);document.querySelectorAll('.w-only').forEach(b=>b.hidden=!canWrite);
 }
 function renderTours(){
  if(!T.length){$('#tours').innerHTML='<p class="none">Sobald Kunden eingetragen sind, erscheinen hier die Tourvorschläge.</p>';return}
@@ -450,7 +451,7 @@ async function initStore(){
   return;
  }
  const lo=local.read();if(lo.K)K=lo.K;if(lo.S)S={...DEF,...lo.S};
- note('Nur auf diesem Gerät gespeichert – noch keine gemeinsame Tabelle verbunden.');setBase();fillSettings();render();
+ note('');setBase();fillSettings();render();
 }
 async function initDb(cl){
  db=cl;K=[];
@@ -496,11 +497,29 @@ $('#add').addEventListener('submit',async ev=>{
  }catch(er){ainfo('Nicht gespeichert: '+errText(er),'err')}
 });
 
+/* Liste als Datei sichern und laden (Gerätemodus) */
+function exportList(){
+ const blob=new Blob([JSON.stringify({app:'demo-tourenplaner',v:1,K:K.map(({_t,...k})=>k),S},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`demo-kunden-${new Date().toISOString().slice(0,10)}.json`;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ $('#xinfo').textContent=`${K.length} Kunden gesichert – Datei liegt im Download-Ordner.`;
+}
+$('#imp').addEventListener('change',async ev=>{
+ const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());let n=0;
+  for(const r of (Array.isArray(j.K)?j.K:[])){const kid=String(r.kid??'').trim().slice(0,40),p=String(r.plz??'').trim(),e=look(p);if(!kid||!e)continue;
+   const id=docId(kid);K=K.filter(x=>x.id!==id);
+   K.push({id,kid,plz:p,ort:e[3].includes(r.ort)?r.ort:e[3][0],bl:e[2],lat:e[0],lon:e[1],art:r.art==='backup'?'backup':'demo',notiz:String(r.notiz??'').slice(0,500),erstellt:String(r.erstellt??'').slice(0,10)});n++}
+  local.write({K});render();$('#xinfo').textContent=`${n} Kunden aus der Datei übernommen.`}
+ catch{$('#xinfo').textContent='Datei konnte nicht gelesen werden.'}
+});
+
 /* Ereignisse */
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act,id=b.dataset.id;
- if(a==='del'){if(!b.dataset.c){b.dataset.c='1';b.textContent='Wirklich entfernen?';return}
+ if(a==='export')exportList();
+ else if(a==='del'){if(!b.dataset.c){b.dataset.c='1';b.textContent='Wirklich entfernen?';return}
   try{map.closePopup();await delK(id);if(editId===id)resetForm()}catch(er){b.textContent='Fehler: '+(er.code||er.message)}}
  else if(a==='edit'){const k=K.find(x=>x.id===id);if(k)startEdit(k)}
  else if(a==='show'){const i=+b.dataset.t;sel=sel===i?-1:i;render();if(sel>=0){const t=T[sel];map.fitBounds(L.latLngBounds([[B.lat,B.lon],...t.seq.map(p=>[p.lat,p.lon])]).pad(.15));$('#map').scrollIntoView({behavior:'smooth',block:'start'})}}
@@ -515,8 +534,8 @@ $('#q').addEventListener('input',renderTable);
 /* Start */
 fillSettings();drawRings();render();
 (async()=>{
- try{drawBase(JSON.parse(await fetchText('geo.json','Karte')))}catch{note('Grundkarte konnte nicht geladen werden.')}
- try{const txt=await fetchText('plz.csv','Postleitzahlen');PLZ=new Map();for(const l of txt.split('\n')){if(!l)continue;const f=l.split(';');PLZ.set(f[0],[+f[1],+f[2],f[3],f[4].split('|')])}}catch{note('PLZ-Verzeichnis konnte nicht geladen werden.')}
+ try{drawBase(window.EMBED_GEO||JSON.parse(await fetchText('geo.json','Karte')))}catch{note('Grundkarte konnte nicht geladen werden.')}
+ try{const txt=window.EMBED_PLZ||await fetchText('plz.csv','Postleitzahlen');PLZ=new Map();for(const l of txt.split('\n')){if(!l)continue;const f=l.split(';');PLZ.set(f[0],[+f[1],+f[2],f[3],f[4].split('|')])}}catch{note('PLZ-Verzeichnis konnte nicht geladen werden.')}
  note('');
  await initStore();
 })();
