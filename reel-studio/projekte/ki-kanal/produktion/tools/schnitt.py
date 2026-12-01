@@ -22,7 +22,8 @@ for i, (zid, t0) in enumerate(zeilen):
     z = plan["zeilen"][zid]
     ende = t0 + z["dauer"] + 0.45
     if i + 1 < len(zeilen): ende = min(ende, zeilen[i + 1][1] - 0.05)
-    ass.append(f"Dialogue: 0,{ts(max(0, t0 - 0.05))},{ts(ende)},Sub,,0,0,0,,{z['text']}")
+    oben = "{\\an8}" if zid in plan.get("untertitel_oben", []) else ""   # oben, wo unten Bildinhalt (Shirt-Druck) liegt
+    ass.append(f"Dialogue: 0,{ts(max(0, t0 - 0.05))},{ts(ende)},Sub,,0,0,{160 if oben else 0},,{oben}{z['text']}")
 ass_p = os.path.join(os.path.dirname(plan_p), "untertitel.ass")
 open(ass_p, "w", encoding="utf-8").write("\n".join(ass) + "\n")
 fps = plan["fps"]

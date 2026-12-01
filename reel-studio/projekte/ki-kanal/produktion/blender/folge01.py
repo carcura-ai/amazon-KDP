@@ -235,7 +235,9 @@ dad_hoehe(F(5.7), 0); dad_hoehe(F(6.5), -0.25); dad_hoehe(F(7.0), -0.25); dad_ho
 dad.rumpf(F(7.8), 6); dad.rumpf(F(15.1), 6); dad.rumpf(F(15.4), 3); dad.rumpf(F(16.2), 8, 0, 6)
 dad.rumpf(F(17.4), 16, 0, 8); dad.rumpf(F(20.4), 18, 0, 8); dad.rumpf(F(21.5), 6, 0, 2)
 dad.rumpf(F(22.95), 7, 0, 2); dad.rumpf(F(23.35), 28, 0, 10); dad.rumpf(F(23.6), 30, 0, 10); dad.rumpf(F(24.3), 6); dad.rumpf(F(ENDE), 4)
-dad_hoehe(F(21.5), 0); dad_hoehe(F(22.95), 0); dad_hoehe(F(23.35), -0.25); dad_hoehe(F(23.6), -0.26); dad_hoehe(F(24.3), 0); dad_hoehe(F(ENDE), 0)
+dad_hoehe(F(21.5), 0); dad.setze(F(21.95), pos=D_HIP - d_vor * 0.09); dad.setze(F(22.75), pos=D_HIP - d_vor * 0.09)
+dad.rumpf(F(21.95), 1, 0, 2); dad.rumpf(F(22.75), 1, 0, 2)   # Platz machen, waehrend Glitch den Schluessel schiebt
+dad.setze(F(23.05), pos=D_HIP - d_vor * 0.09); dad_hoehe(F(23.35), -0.25); dad_hoehe(F(23.6), -0.26); dad_hoehe(F(24.3), 0); dad_hoehe(F(ENDE), 0)
 # rechte Hand: Becher abstellen, ruhen, Schluessel aus Tasche, ablegen, spaeter aufnehmen
 becher_halten(dad, dr, becher_dad, f0, F(1.15), d_vor + d_rechts * 0.4, -1)
 for t in (1.8, 5.3):
@@ -299,7 +301,9 @@ hp, fing, fl = hand_becher(c, Vector((-0.3, -1, 0)), 1)
 glitch.ziel(gl, F(20.45), hp + Vector((0.10, 0.06, -0.06)), fing, fl)
 halte(becher_glitch, glitch.glied[gl]["ziel"], F(21.1), F(ENDE), griff_aus_welt(becher_glitch, F(21.1), hp, fing, fl))
 glitch.schau(F(20.5), UEBERGABE, 0.85); glitch.schau(F(21.5), SCHL_AB, 0.85)
-glitch.rumpf(F(21.9), 40, 4, -16); glitch.rumpf(F(22.9), 42, 4, -20); glitch.rumpf(F(23.5), 12, 0, -6)
+glitch.rumpf(F(21.9), 34, 4, -10); glitch.rumpf(F(22.9), 36, 4, -12);   # nicht in Dads Gesicht beugen
+glitch.setze(F(21.5), pos=G_HIP + Vector((0.015, 0, 0))); glitch.setze(F(22.0), pos=G_HIP + Vector((-0.08, 0.02, 0))); glitch.setze(F(22.9), pos=G_HIP + Vector((-0.08, 0.02, 0))); glitch.setze(F(23.2), pos=G_HIP)
+glitch.rumpf(F(23.2), 10, 0, -4); glitch.rumpf(F(23.6), 12, 0, -6)   # aufrichten, bevor Dad sich buckt
 GRIFF_FLACH = Matrix.Translation(Vector((0.075, 0.0, 0.028))) @ basis(Vector((-1, 0, -0.08)), Vector((0, 0, -1))).to_matrix().to_4x4()
 sc.frame_set(F(22.35))
 H0 = schluessel.matrix_world @ GRIFF_FLACH
@@ -397,7 +401,8 @@ try: sc.view_settings.look = "AgX - Medium High Contrast" if sc.view_settings.vi
 except Exception: pass
 
 plan = {"fps": unl.FPS, "ende": ENDE, "schnitte": SCHNITTE, "start": START, "zeilen": ZEILEN,
-        "ton": ton_ereignisse, "ik_warnungen": log[:40], "ik_warnungen_anzahl": len(log)}
+        "ton": ton_ereignisse, "ik_warnungen": log[:40], "ik_warnungen_anzahl": len(log),
+        "untertitel_oben": ["G2"]}   # S3-Nahaufnahme: unten laege der Text auf dem Shirt-Druck
 json.dump(plan, open(os.path.join(A.out, "plan.json"), "w"), indent=1)
 import re, collections
 _agg = collections.defaultdict(list)
