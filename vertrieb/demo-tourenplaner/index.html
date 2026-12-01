@@ -116,13 +116,14 @@ fieldset{border:0;margin:0;padding:0}
 .badge{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;background:var(--b);white-space:nowrap}
 .go{--b:var(--go)}.mid{--b:var(--mid)}.no{--b:var(--no)}.bk{--b:#64748b}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.nums b{display:block;font-size:19px;font-weight:600;white-space:nowrap}.nums span{font-size:13px;color:var(--mute);line-height:1.2;display:block}
-.meter{position:relative;height:8px;border-radius:4px;background:var(--soft)}
-.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--b)}
-.meter em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-.meter+small{font-size:13px;color:var(--mute)}
+.nums b{display:block;font-size:19px;font-weight:600;white-space:nowrap}.nums span{font-size:13px;color:var(--mute);line-height:1.2;display:block;overflow-wrap:anywhere}
+.days{display:grid;gap:6px}.day{display:grid;grid-template-columns:44px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.day b{color:var(--ink);text-align:right;white-space:nowrap}
+.bar{display:flex;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%}.bar .f{background:color-mix(in srgb,var(--mute) 55%,transparent)}.bar .d{background:var(--c)}
+.days small{font-size:13px;color:var(--mute)}
 .stops{margin:0;padding:0;list-style:none;font-size:14px;display:flex;flex-wrap:wrap;gap:6px}
-.stops li span{color:var(--mute);margin-left:3px}
+.stops li .pl{color:var(--mute);margin-left:3px}
 .tip{margin:0;font-size:15px;background:var(--soft);border-radius:10px;padding:10px 12px}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .none{color:var(--mute)}
@@ -188,7 +189,7 @@ details.box summary{cursor:pointer;font-weight:600;font-size:18px;min-height:44p
 <section class="band" id="touren">
  <div class="wrap">
   <h2>Tourvorschläge</h2>
-  <p class="sub">Kunden, die nah beieinander liegen, bilden eine Tour. Entscheidend ist die <b>Fahrzeit je Demo</b>: Ziel ≤ <b id="s-ziel">1:30 h</b>. Backup-Kunden fahren mit, wenn eine Tour ohnehin in die Gegend geht.</p>
+  <p class="sub">Gerechnet wird mit Hin- und Rückweg und <b id="s-demo-t">1:30 h</b> je Demo inklusive Auf- und Abbau. <b>Tagestour</b>: 1–2 Demos. <b>2-Tages-Tour</b> mit Übernachtung: 3–4 Demos, 2 nur bei sicheren Terminen. Backup-Kunden fahren mit, wenn sie kaum Umweg kosten.</p>
   <div class="tours" id="tours"></div>
  </div>
 </section>
@@ -214,10 +215,9 @@ details.box summary{cursor:pointer;font-weight:600;font-size:18px;min-height:44p
      <div><label for="s-v">Ø Tempo Bus, km/h</label><input id="s-v" type="number" min="50" max="130" step="5" required></div>
      <div><label for="s-demo">Demo inkl. Aufbau, h</label><input id="s-demo" type="number" min="0.5" max="6" step="0.25" required></div>
      <div><label for="s-tag">Arbeitstag, h</label><input id="s-tag" type="number" min="6" max="14" step="0.5" required></div>
-     <div><label for="s-linkin">Max. Abstand in einer Tour, Min.</label><input id="s-linkin" type="number" min="20" max="180" step="5" required></div>
-     <div><label for="s-zielin">Ziel Fahrzeit je Demo, h</label><input id="s-zielin" type="number" min="0.5" max="4" step="0.25" required></div>
+     <div><label for="s-maxn">Max. Demos pro Tour</label><input id="s-maxn" type="number" min="2" max="6" step="1" required></div>
     </div>
-    <p class="hint">Fahrzeit = Luftlinie × 1,3 ÷ Tempo + 15 Min. je Etappe. In weit entfernten Regionen darf der Abstand in einer Tour bis 30 % der Anfahrt betragen. Die genaue Zeit zeigt „Route in Google Maps“.</p>
+    <p class="hint">Fahrzeit = Luftlinie × 1,3 ÷ Tempo + 15 Min. je Etappe, immer mit Hin- und Rückweg. Eine Tour darf höchstens 2 Tage dauern, jeder Tag höchstens den Arbeitstag. Die genaue Zeit zeigt „Route in Google Maps“.</p>
     <div class="row2"><button type="submit" class="w-only">Speichern</button><span class="hint" id="sinfo" style="margin:0"></span></div>
    </form>
   </details>
@@ -232,7 +232,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TCOL=['#2563eb','#e11d48','#059669','#d97706','#7c3aed','#0891b2','#c026d3','#65a30d','#ea580c','#4338ca','#0d9488','#be123c'];
 const ART={demo:'Will Demo',backup:'Backup – eilt nicht'};
-const DEF={basis:'57482',v:90,demo:1.5,tag:10,link:60,ziel:1.5};
+const DEF={basis:'57482',v:90,demo:1.5,tag:10,maxn:4};
 let S={...DEF},K=[],PLZ=null,CITIES=[],B={lat:50.967,lon:7.867,ort:'Wenden'};
 let db=null,canWrite=true,T=[],sel=-1,editId=null;
 const LS='demoTourenplaner.v2';
@@ -248,54 +248,75 @@ const fH=h=>{const m=Math.round(h*60);return `${Math.floor(m/60)}:${String(m%60)
 const fKm=k=>`${Math.round(k).toLocaleString('de-DE')} km`;
 const fD=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('de-DE')};
 
-/* Touren bilden */
-function route(g){
- let rest=[...g],cur=B,seq=[];
- while(rest.length){let bi=0;rest.forEach((p,i)=>{if(hrs(cur,p)<hrs(cur,rest[bi]))bi=i});cur=rest.splice(bi,1)[0];seq.push(cur)}
- const cost=s=>{let c=0,p=B;for(const q of s){c+=hrs(p,q);p=q}return c+hrs(p,B)};
- let best=cost(seq),imp=true;
- while(imp){imp=false;for(let i=0;i<seq.length-1;i++)for(let j=i+1;j<seq.length;j++){const t=[...seq.slice(0,i),...seq.slice(i,j+1).reverse(),...seq.slice(j+1)];const c=cost(t);if(c<best-1e-9){best=c;seq=t;imp=true}}}
- let k=0,p=B;for(const q of seq){k+=rkm(p,q);p=q}k+=rkm(p,B);
- const n=seq.length,drive=best,tage=Math.max(1,Math.ceil((drive+n*S.demo)/S.tag));
- const far=Math.max(...seq.map(q=>hrs(B,q)));
- const c={lat:seq.reduce((a,q)=>a+q.lat,0)/n,lon:seq.reduce((a,q)=>a+q.lon,0)/n};
+/* Touren bilden: so planen wir wirklich
+   Tagestour = hin, 1–2 Demos (je Demo mit Auf- und Abbau S.demo Std.), zurück – alles an einem Arbeitstag.
+   2-Tages-Tour = eine Übernachtung unterwegs, typisch 3–4 Demos (2 nur bei sicheren/wichtigen Terminen).
+   Kunden werden zusammengelegt, wenn das Fahrzeit spart und die Tour in höchstens 2 Tage passt. */
+function plan(seq){
+ const L=[];let p=B;for(const q of seq){L.push(hrs(p,q));p=q}L.push(hrs(p,B));
+ const n=seq.length,drive=L.reduce((x,y)=>x+y,0),total=drive+n*S.demo;
+ let best=1/0,k0=0,a0=0;
+ for(let k=0;k<=n;k++){ // Tag 1 endet nach Demo k (Übernachtung dort); k=0: Anreise am Vorabend
+  let a=k===0?L[0]:0;for(let i=0;i<k;i++)a+=L[i]+S.demo;
+  const m=Math.max(a,total-a);if(m<best){best=m;k0=k;a0=a}}
+ const tage=total<=S.tag?1:best<=S.tag?2:Math.ceil(total/S.tag);
+ const days=tage===1?[{fahrt:drive,demo:n*S.demo}]:[{fahrt:a0-k0*S.demo,demo:k0*S.demo},{fahrt:total-a0-(n-k0)*S.demo,demo:(n-k0)*S.demo}];
+ let km=0;p=B;for(const q of seq){km+=rkm(p,q);p=q}km+=rkm(p,B);
  const bak=seq.filter(isBak).length;
- return {seq,n,bak,hot:n-bak,drive,km:k,tage,far,c,je:drive/n};
+ return {seq,n,bak,hot:n-bak,drive,total,tage,days,nacht:tage===2?k0:-1,km,far:Math.max(...seq.map(q=>hrs(B,q))),
+  c:{lat:seq.reduce((x,q)=>x+q.lat,0)/n,lon:seq.reduce((x,q)=>x+q.lon,0)/n},je:drive/n,key:seq.map(q=>q.id).sort().join(',')};
 }
-function split2(g){
- let a=g[0],b=g[0],m=-1;
- for(const p of g)for(const q of g){const d=km(p,q);if(d>m){m=d;a=p;b=q}}
- let A=[],Bc=[],ca={...a},cb={...b};
- for(let it=0;it<12;it++){A=[];Bc=[];for(const p of g)(km(p,ca)<=km(p,cb)?A:Bc).push(p);
-  if(!A.length||!Bc.length)break;
-  ca={lat:A.reduce((s,p)=>s+p.lat,0)/A.length,lon:A.reduce((s,p)=>s+p.lon,0)/A.length};
-  cb={lat:Bc.reduce((s,p)=>s+p.lat,0)/Bc.length,lon:Bc.reduce((s,p)=>s+p.lon,0)/Bc.length}}
- return A.length&&Bc.length?[A,Bc]:[g.slice(0,g.length>>1),g.slice(g.length>>1)];
+function perms(a){if(a.length<2)return[a];const out=[];a.forEach((x,i)=>{for(const r of perms([...a.slice(0,i),...a.slice(i+1)]))out.push([x,...r])});return out}
+function mk(stops){ // beste Reihenfolge: bis 5 Stopps alle Varianten, sonst nächster Nachbar + 2-opt
+ let seq;
+ if(stops.length<=5){let bd=1/0;for(const s of perms(stops)){let d=0,p=B;for(const q of s){d+=hrs(p,q);p=q}d+=hrs(p,B);if(d<bd){bd=d;seq=s}}}
+ else{let rest=[...stops],cur=B;seq=[];while(rest.length){let bi=0;rest.forEach((p,i)=>{if(hrs(cur,p)<hrs(cur,rest[bi]))bi=i});cur=rest.splice(bi,1)[0];seq.push(cur)}
+  const cost=s=>{let c=0,p=B;for(const q of s){c+=hrs(p,q);p=q}return c+hrs(p,B)};let bc=cost(seq),imp=true;
+  while(imp){imp=false;for(let i=0;i<seq.length-1;i++)for(let j=i+1;j<seq.length;j++){const t=[...seq.slice(0,i),...seq.slice(i,j+1).reverse(),...seq.slice(j+1)];const c=cost(t);if(c<bc-1e-9){bc=c;seq=t;imp=true}}}}
+ return plan(seq);
+}
+const NAH=1.5; // bis 1,5 h Anfahrt = Nahbereich: fährt man spontan, wird nicht mit weiten Touren vermischt
+const nah=r=>r.far<=NAH;
+function bundle(rs){ // Ersparnis-Verfahren: immer das Paar zusammenlegen, das am meisten Fahrzeit spart
+ const cache=new Map();
+ for(;;){let best=null;
+  for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const A=rs[i],C=rs[j];if(A.n+C.n>S.maxn||nah(A)!==nah(C))continue;
+   const key=A.key<C.key?A.key+'|'+C.key:C.key+'|'+A.key;let m=cache.get(key);if(!m){m=mk([...A.seq,...C.seq]);cache.set(key,m)}
+   if(m.tage>2)continue;
+   const save=A.drive+C.drive-m.drive,need=m.tage>Math.max(A.tage,C.tage)?1:0.25; // zwei Tagestouren → 2-Tages-Tour nur bei echtem Gewinn
+   if(save>=need&&(!best||save>best.save))best={i,j,m,save}}
+  if(!best)return rs;
+  rs=rs.filter((_,x)=>x!==best.i&&x!==best.j);rs.push(best.m)}
 }
 function buildTours(){
- const act=K.filter(k=>isFinite(k.lat));
- const par=act.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));
- const lim=(a,b)=>Math.max(S.link/60,0.3*Math.min(hrs(B,a),hrs(B,b)));
- for(let i=0;i<act.length;i++)for(let j=i+1;j<act.length;j++)if(hrs(act[i],act[j])<=lim(act[i],act[j]))par[f(i)]=f(j);
- const grp={};act.forEach((k,i)=>(grp[f(i)]??=[]).push(k));
- const q=Object.values(grp),out=[];
- while(q.length){const g=q.pop(),r=route(g);if(r.tage>2&&g.length>1)q.push(...split2(g));else out.push(r)}
- out.sort((x,y)=>(!x.hot)-(!y.hot)||hrs(B,x.c)-hrs(B,y.c));
+ const pts=K.filter(k=>isFinite(k.lat));
+ let tours=bundle(pts.filter(k=>!isBak(k)).map(k=>mk([k])));
+ const rest=[]; // Backup-Kunden mitnehmen, wo es kaum Umweg kostet und keinen Tag mehr braucht
+ for(const b of pts.filter(isBak)){let best=null;
+  tours.forEach((t,i)=>{if(t.n>=S.maxn||nah(t)!==(hrs(B,b)<=NAH))return;const c=mk([...t.seq,b]);const extra=c.drive-t.drive;if(c.tage<=t.tage&&extra<=1.5&&(!best||extra<best.extra))best={i,c,extra}});
+  if(best)tours[best.i]=best.c;else rest.push(b)}
+ tours=tours.concat(bundle(rest.map(k=>mk([k]))));
+ const ord={go:0,mid:1,no:2,bk:3};
+ tours.forEach(t=>{t.frei=Math.max(0,Math.min(S.maxn-t.n,Math.floor((Math.min(t.tage,2)*S.tag-t.total)/(S.demo+0.5))));t.rate=rate(t)});
+ tours.sort((x,y)=>ord[x.rate[0]]-ord[y.rate[0]]||hrs(B,x.c)-hrs(B,y.c));
  const used={};
- out.forEach((t,i)=>{t.col=TCOL[i%TCOL.length];
+ tours.forEach((t,i)=>{t.col=TCOL[i%TCOL.length];
   let best=null,bd=1e9;for(const c of CITIES){const d=km(t.c,{lat:c[1],lon:c[2]})*(c[3]===3?1.4:1);if(d<bd){bd=d;best=c[0]}}
-  let nm=bd<60&&best?`Raum ${best}`:`bei ${t.seq[0].ort||t.seq[0].plz}`;used[nm]=(used[nm]||0)+1;if(used[nm]>1)nm+=` (${used[nm]})`;t.name=nm;
-  t.rate=rate(t)});
- return out;
+  let nm=bd<60&&best?`Raum ${best}`:`bei ${t.seq[0].ort||t.seq[0].plz}`;used[nm]=(used[nm]||0)+1;if(used[nm]>1)nm+=` (${used[nm]})`;t.name=nm});
+ return tours;
 }
 function rate(t){
- if(!t.hot)return['bk','Nur Backup','Hier ist niemand, der jetzt eine Demo will. Mitnehmen, wenn eine Tour in die Nähe geht.'];
- const need=Math.max(1,Math.ceil(t.drive/S.ziel)-t.n);
- const art=t.tage===1?'Tagestour':t.tage===2?'2-Tages-Tour mit Übernachtung':`${t.tage}-Tages-Tour`;
- if(t.far<=1.5)return['go','Spontan machbar',t.n>1?`Nahbereich – als ${art} bündeln.`:'Nahbereich – auch einzeln als Halbtag vertretbar.'];
- if(t.je<=S.ziel)return['go','Lohnt sich',`Termine vereinbaren und als ${art} fahren.${t.bak?' Backup-Kunden anrufen und mitnehmen.':''}`];
- if(t.je<=S.ziel*1.6)return['mid','Fast so weit',`Mit ca. ${need} weiteren Kunden in der Region sinkt die Fahrzeit auf ≤ ${fH(S.ziel)} je Demo.`];
- return['no','Noch sammeln',`Noch nicht fahren: ca. ${need} weitere Kunden in der Region nötig. Vorher per Telefon oder Video klären, ob es ernst ist.`];
+ const platz=t.frei?` Platz für ${t.frei} weitere ${t.frei===1?'Demo':'Demos'}.`:'';
+ const nacht=t.nacht>0?` Übernachtung bei ${t.seq[t.nacht-1].ort||t.seq[t.nacht-1].plz}.`:t.nacht===0?' Anreise am Vorabend.':'';
+ if(!t.hot)return['bk','Nur Backup','Niemand hier will gerade eine Demo. Mitnehmen, wenn eine Tour in die Nähe geht.'];
+ if(t.tage>2)return['no','Zu weit',`Braucht ${t.tage} Tage – nur mit weiteren Terminen in der Region oder einer Messe.`];
+ if(t.tage===1){
+  if(t.n>=2)return['go','Lohnt sich',`Tagestour mit ${t.n} Demos.${platz}`];
+  if(nah(t))return['go','Spontan machbar',`Nahbereich – auch mit 1 Demo als Halbtag vertretbar.${platz}`];
+  return['mid','Fast so weit',`Tagestour mit nur 1 Demo. Mit einem zweiten Termin in der Nähe lohnt sie sich.${platz}`]}
+ if(t.n>=3)return['go','Lohnt sich',`2-Tages-Tour mit ${t.n} Demos.${nacht}${platz}`];
+ if(t.n===2)return['mid','Nur bei sicheren Terminen',`2 Tage für 2 Demos – fahren, wenn beide Termine wichtig oder sicher sind.${nacht}${platz}`];
+ return['no','Noch sammeln',`2 Tage für 1 Demo lohnen nicht – erst weitere Kunden in der Region sammeln.${platz}`];
 }
 
 /* Karte */
@@ -365,7 +386,7 @@ function render(){
  const reg=`${wait} ${wait===1?'Region':'Regionen'} noch sammeln`;
  $('#headline').textContent=!real.length?'Kunden-ID und PLZ eintragen – die Karte bündelt die Touren'
   :go?`${go} ${go===1?'Tour lohnt':'Touren lohnen'} sich jetzt${wait?`, ${reg}`:''}`:`Noch keine Tour lohnt sich – ${reg}`;
- $('#s-ziel').textContent=fH(S.ziel);
+ $('#s-demo-t').textContent=fH(S.demo);
  $('#mlegend').innerHTML=`<p><b>Voll</b> = will Demo · <b>gestrichelt</b> = Backup. Farbe = Tour.<br>Rosa Haus = Basis. Genaue Fahrzeit: Knopf „Route“.</p><div class="row">${T.slice(0,12).map((t,i)=>`<span><span class="dot" style="--c:${t.col}"></span>Tour ${i+1}</span>`).join('')}</div>`;
  renderTours();renderTable();
  $('#empty').hidden=K.length>0;
@@ -373,12 +394,12 @@ function render(){
 }
 function renderTours(){
  if(!T.length){$('#tours').innerHTML='<p class="none">Sobald Kunden eingetragen sind, erscheinen hier die Tourvorschläge.</p>';return}
- $('#tours').innerHTML=T.map((t,i)=>{const [c,lab,txt]=t.rate,w=Math.min(100,t.je/(S.ziel*2)*100);
+ $('#tours').innerHTML=T.map((t,i)=>{const [c,lab,txt]=t.rate,pc=h=>Math.min(100,h/S.tag*100).toFixed(1);
   return `<article class="tour${sel===i?' sel':''}" style="--c:${t.col}">
   <header><h3>Tour ${i+1} · ${esc(t.name)}<small>bis ${fH(t.far)} ab Basis · ${fKm(t.km)} gesamt</small></h3><span class="badge ${c}">${lab}</span></header>
-  <div class="nums"><div><b>${t.n}</b><span>${t.n===1?'Demo':'Demos'}${t.bak?`, davon ${t.bak} Backup`:''}</span></div><div><b>${fH(t.drive)}</b><span>Fahrzeit gesamt</span></div><div><b>${fH(t.je)}</b><span>Fahrzeit je Demo</span></div><div><b>${t.tage} ${t.tage===1?'Tag':'Tage'}</b><span>inkl. Demos</span></div></div>
-  <div class="${c}"><div class="meter"><i style="width:${w}%"></i><em style="left:50%"></em></div><small>Strich = Ziel ${fH(S.ziel)} je Demo</small></div>
-  <ol class="stops">${t.seq.map(k=>`<li>${chip(k)}<span>${esc(k.plz)} ${esc(k.ort||'')}</span></li>`).join('')}</ol>
+  <div class="nums"><div><b>${t.n}</b><span>${t.n===1?'Demo':'Demos'}${t.bak?`, davon ${t.bak} Backup`:''}</span></div><div><b>${t.tage} ${t.tage===1?'Tag':'Tage'}</b><span>${t.tage===2?'1 Nacht':t.tage===1?'ohne Nacht':'zu lang'}</span></div><div><b>${fH(t.drive)}</b><span>Fahrt gesamt</span></div><div><b>${fH(t.je)}</b><span>Fahrt je Demo</span></div></div>
+  <div class="days">${t.days.map((d,j)=>`<div class="day"><span>Tag ${j+1}</span><div class="bar"><i class="f" style="width:${pc(d.fahrt)}%"></i><i class="d" style="width:${pc(d.demo)}%"></i></div><b>${fH(d.fahrt+d.demo)}</b></div>`).join('')}<small>Grau = Fahrt, farbig = Demos. Voller Balken = Arbeitstag (${fH(S.tag).replace(':00','')}).</small></div>
+  <ol class="stops">${t.seq.map(k=>`<li>${chip(k)}<span class="pl">${esc(k.plz)} ${esc(k.ort||'')}</span></li>`).join('')}</ol>
   <p class="tip">${txt}${t.n>9?' Google Maps nimmt höchstens 9 Zwischenstopps.':''}</p>
   <div class="act"><button type="button" data-act="show" data-t="${i}">${sel===i?'Route ausblenden':'Auf Karte zeigen'}</button><a class="btn" href="${gmTour(t)}" target="_blank" rel="noopener">Route in Google Maps</a></div></article>`}).join('');
 }
@@ -470,7 +491,7 @@ async function initDb(cl){
 /* PLZ */
 const look=p=>PLZ&&PLZ.get(p);
 function setBase(){const e=look(S.basis);if(e)B={lat:e[0],lon:e[1],ort:e[3][0]};drawRings()}
-function fillSettings(){$('#s-basis').value=S.basis;$('#s-v').value=S.v;$('#s-demo').value=S.demo;$('#s-tag').value=S.tag;$('#s-linkin').value=S.link;$('#s-zielin').value=S.ziel}
+function fillSettings(){$('#s-basis').value=S.basis;$('#s-v').value=S.v;$('#s-demo').value=S.demo;$('#s-tag').value=S.tag;$('#s-maxn').value=S.maxn}
 const ainfo=(t,c='')=>{const e=$('#ainfo');e.textContent=t;e.className='ainfo '+c};
 const plzHint=()=>{const p=$('#a-plz').value.trim();
  if(!/^\d{5}$/.test(p))return ainfo('');if(!PLZ)return ainfo('PLZ-Verzeichnis lädt …');
@@ -529,7 +550,7 @@ document.addEventListener('click',async ev=>{
 });
 $('#sform').addEventListener('submit',async ev=>{ev.preventDefault();const p=$('#s-basis').value.trim();
  if(!look(p)){$('#sinfo').textContent='Start-PLZ nicht gefunden.';return}
- S={...S,basis:p,v:+$('#s-v').value,demo:+$('#s-demo').value,tag:+$('#s-tag').value,link:+$('#s-linkin').value,ziel:+$('#s-zielin').value};
+ S={...S,basis:p,v:+$('#s-v').value,demo:+$('#s-demo').value,tag:+$('#s-tag').value,maxn:+$('#s-maxn').value};
  setBase();try{await saveS();$('#sinfo').textContent='Gespeichert.'}catch(er){$('#sinfo').textContent='Nicht gespeichert: '+(er.code||er.message)}render()});
 $('#q').addEventListener('input',renderTable);
 

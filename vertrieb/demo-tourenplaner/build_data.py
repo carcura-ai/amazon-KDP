@@ -126,6 +126,9 @@ places = collections.defaultdict(list)
 for line in open(os.path.join(DL, "DE", "DE.txt"), encoding="utf-8"):
     f = line.rstrip("\n").split("\t")
     code, ort, land, lat, lon = f[1], f[2], f[4], float(f[9]), float(f[10])
+    w = ort.split(" ")
+    if len(w) % 2 == 0 and w[:len(w) // 2] == w[len(w) // 2:]:
+        ort = " ".join(w[:len(w) // 2])  # GeoNames-Doppelung „Goslar Goslar“ → „Goslar“
     e = [ort, round(lat, 3), round(lon, 3), land]
     if all(x[0] != ort for x in plz[code]):
         plz[code].append(e)

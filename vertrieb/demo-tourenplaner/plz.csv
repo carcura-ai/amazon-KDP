@@ -116,7 +116,7 @@
 01983;51.605;14.071;BB;Großräschen|Neu-Seeland
 01987;51.477;13.856;BB;Schwarzheide
 01990;51.390;13.752;BB;Großkmehlen|Frauendorf|Ortrand
-01993;51.528;13.905;BB;Schipkau Schipkau|Schipkau
+01993;51.510;13.898;BB;Schipkau
 01994;51.559;13.896;BB;Schipkau|Schipkau Annahütte, Karl-Marx-Siedlung|Schipkau Annahütte, Herrnnmühle|Schipkau Annahütte, Annahütte|Schipkau Annahütte|Schipkau Meuro|Schipkau Drochow|Schipkau Annahütte, Annahütte-Siedlung
 01996;51.455;14.025;BB;Hosena
 01998;51.546;13.912;BB;Schipkau Meuro|Schipkau|Schipkau Klettwitz
@@ -394,7 +394,7 @@
 06252;51.347;12.169;ST;Hunkemöller|Ludwig Görtz|C & A Mode GmbH u. Co.|Christ Juweliere und Uhrmacher|Douglas Holding AG|Heinrich Deichmann Schuhe GmbH u. Co. KG|Orsay Botiquen GmbH|UCI Multiplex GmbH|Klier GmbH|Höffner Möbelgeschäft|Apollo Optik GmbH
 06254;51.358;12.120;ST;Zöschen|Zweimen|Günthersdorf|Kötschlitz|Wallendorf|Horburg-Maßlau|Luppenau|Friedensdorf
 06255;51.365;11.785;ST;Schafstädt|Wünsch
-06258;51.400;11.999;ST;Schkopau Schkopau|Schkopau Korbetha|Schkopau
+06258;51.400;11.975;ST;Schkopau|Schkopau Korbetha
 06259;51.311;11.929;ST;Frankleben
 06268;51.337;11.621;ST;Obhausen|Weißenschirmbach|Schmon|Albersroda|Oechlitz|Grockstädt|Steigra|Langeneichstädt|Nemsdorf-Göhrendorf|Querfurt|Barnstädt|Vitzenburg|Ziegelroda|Leimbach
 06279;51.436;11.635;ST;Esperstedt|Alberstedt|Farnstädt|Schraplau
@@ -421,7 +421,7 @@
 06420;51.673;11.795;ST;Lebendorf|Domnitz|Rothenburg|Gerlebogk|Wiendorf|Golbitz|Edlau|Könnern|Zickeritz
 06425;51.704;11.665;ST;Beesenlaublingen|Belleben|Schackstedt|Strenznaundorf|Plötzkau|Alsleben (Saale)
 06429;51.843;11.782;ST;Neugattersleben|Nienburg (Saale)|Pobzig|Gerbitz|Wedlitz
-06449;51.790;11.458;ST;Aschersleben Klein Schierstedt|Aschersleben Winningen|Wilsleben|Giersleben|Aschersleben Aschersleben|Groß Schierstedt|Westdorf|Cochstedt|Aschersleben|Schadeleben|Schackenthal|Friedrichsaue|Neu Königsaue
+06449;51.793;11.458;ST;Aschersleben Klein Schierstedt|Aschersleben Winningen|Wilsleben|Giersleben|Aschersleben|Groß Schierstedt|Westdorf|Cochstedt|Schadeleben|Schackenthal|Friedrichsaue|Neu Königsaue
 06456;51.706;11.540;ST;Sandersleben|Mehringen|Freckleben|Drohndorf
 06458;51.858;11.264;ST;Hausneindorf|Hedersleben|Heteborn|Wedderstedt
 06463;51.735;11.322;ST;Reinstedt|Radisleben|Meisdorf|Ermsleben
@@ -447,7 +447,7 @@
 06577;51.274;11.220;TH;Etzleben|Hauteroda|Hemleben|Heldrungen|Oberheldrungen|Gorsleben
 06578;51.287;11.124;TH;Bilzingsleben|Oldisleben|Kannawurf
 06618;51.114;11.835;ST;Gieckau|Leislau|Wethau|Schönburg|Molau|Mertendorf|Prießnitz|Janisroda|Naumburg|Utenbach|Löbitz|Görschen|Casekirchen|Pödelist
-06628;51.124;11.683;ST;Taugwitz Taugwitz|Taugwitz|Taugwitz Spielberg|Bad Kösen|Möllern|Abtlöbnitz|Crölpa-Löbschütz
+06628;51.124;11.691;ST;Taugwitz|Taugwitz Spielberg|Bad Kösen|Möllern|Abtlöbnitz|Crölpa-Löbschütz
 06632;51.238;11.771;ST;Branderoda|Baumersroda|Zeuchfeld|Ebersroda|Gröst|Gleina|Schleberoda|Freyburg|Balgstädt|Größnitz
 06636;51.227;11.668;ST;Burgscheidungen|Hirschroda|Weischütz|Laucha|Golzen|Kirchscheidungen
 06638;51.271;11.658;ST;Karsdorf
@@ -476,7 +476,7 @@
 06785;51.803;12.433;ST;Schleesen|Kakau|Horstdorf|Brandhorst|Oranienbaum
 06786;51.832;12.441;ST;Vockerode|Wörlitz|Griesen|Riesigk|Gohrau|Rehsen
 06791;51.724;12.377;ST;Zschornewitz|Möhlau
-06792;51.627;12.253;ST;Sandersdorf Sandersdorf|Sandersdorf
+06792;51.633;12.267;ST;Sandersdorf
 06794;51.610;12.233;ST;Sandersdorf|Glebitzsch|Sandersdorf Ramsin|Sandersdorf Renneritz|Sandersdorf Zscherndorf
 06796;51.558;12.213;ST;Brehna
 06800;51.687;12.311;ST;Altjeßnitz|Jeßnitz
@@ -500,10 +500,10 @@
 06889;51.874;12.606;ST;Lutherstadt Wittenberg
 06895;51.932;12.762;ST;Rahnsdorf|Zahna|Leetza|Kropstädt|Bülzig|Boßdorf
 06896;51.937;12.608;ST;Schmilkendorf|Straach|Nudersdorf
-06901;51.780;12.695;ST;Ateritz|Kemberg Kemberg|Wartenburg|Schnellin|Dorna|Rackith|Kemberg|Globig-Bleddin
+06901;51.778;12.710;ST;Ateritz|Kemberg|Wartenburg|Schnellin|Dorna|Rackith|Globig-Bleddin
 06905;51.694;12.726;ST;Korgau|Meuro|Bad Schmiedeberg
 06909;51.724;12.792;ST;Trebitz|Priesitz|Pretzsch/Elbe
-06917;51.810;12.981;ST;Jessen (Elster) Grabo|Jessen (Elster) Ruhlsdorf|Jessen (Elster) Linda|Klöden|Jessen (Elster) Battin|Jessen (Elster) Kremitz|Jessen (Elster) Kleindröben|Jessen (Elster) Reicho|Jessen (Elster) Lüttchenseyda|Jessen (Elster) Schweinitz|Jessen (Elster)|Jessen (Elster) Rade|Jessen (Elster) Holzdorf|Jessen (Elster) Steinsdorf|Jessen (Elster) Großkorga|Jessen (Elster) Schöneicho|Jessen (Elster) Arnsdorf|Jessen (Elster) Schadewalde|Jessen (Elster) Lindwerder|Jessen (Elster) Mügeln|Jessen (Elster) Gerbisbach|Jessen (Elster) Mellnitz|Jessen (Elster) Morxdorf|Jessen (Elster) Gorsdorf-Hemsendorf|Jessen (Elster) Dixförda|Jessen (Elster) Klossa|Jessen (Elster) Buschkuhnsdorf|Jessen (Elster) Düßnitz|Jessen (Elster) Leipa|Jessen (Elster) Jessen (Elster)|Jessen (Elster) Mönchenhöfe|Jessen (Elster) Mark Zwuschen|Jessen (Elster) Kleinkorga|Jessen (Elster) Gentha|Jessen (Elster) Neuerstadt|Schützberg
+06917;51.811;12.981;ST;Jessen (Elster) Grabo|Jessen (Elster) Ruhlsdorf|Jessen (Elster) Linda|Klöden|Jessen (Elster) Battin|Jessen (Elster) Kremitz|Jessen (Elster) Kleindröben|Jessen (Elster) Reicho|Jessen (Elster) Lüttchenseyda|Jessen (Elster) Schweinitz|Jessen (Elster)|Jessen (Elster) Rade|Jessen (Elster) Holzdorf|Jessen (Elster) Steinsdorf|Jessen (Elster) Großkorga|Jessen (Elster) Schöneicho|Jessen (Elster) Arnsdorf|Jessen (Elster) Schadewalde|Jessen (Elster) Lindwerder|Jessen (Elster) Mügeln|Jessen (Elster) Gerbisbach|Jessen (Elster) Mellnitz|Jessen (Elster) Morxdorf|Jessen (Elster) Gorsdorf-Hemsendorf|Jessen (Elster) Dixförda|Jessen (Elster) Klossa|Jessen (Elster) Buschkuhnsdorf|Jessen (Elster) Düßnitz|Jessen (Elster) Leipa|Jessen (Elster) Mönchenhöfe|Jessen (Elster) Mark Zwuschen|Jessen (Elster) Kleinkorga|Jessen (Elster) Gentha|Jessen (Elster) Neuerstadt|Schützberg
 06918;51.875;12.885;ST;Jessen (Elster) Seyda|Zemnick|Mellnitz|Listerfehrda|Gentha|Naundorf bei Seyda|Morxdorf|Elster/Elbe|Gadegast
 06922;51.691;12.934;ST;Plossig|Axien|Prettin|Lebien|Labrun
 06925;51.726;13.028;ST;Groß Naundorf|Löben|Bethau|Annaburg|Purzien
@@ -597,9 +597,9 @@
 08107;50.613;12.514;SN;Hartmannsdorf bei Kirchberg|Kirchberg|Hirschfeld
 08112;50.675;12.515;SN;Wilkau-Haßlau
 08115;50.693;12.426;SN;Lichtentanne
-08118;50.666;12.671;SN;Hartenstein|Hartenstein Thierfeld|Hartenstein Zschocken|Hartenstein Hartenstein
+08118;50.669;12.670;SN;Hartenstein|Hartenstein Thierfeld|Hartenstein Zschocken
 08132;50.745;12.573;SN;Mülsen|Mülsen Thurm|Mülsen Stangendorf|Mülsen Mülsen Sankt Niclas|Mülsen Mülsen Sankt Micheln|Mülsen Wulm, Bertelsdorf|Mülsen Wulm, Wulm|Mülsen Ortmannsdorf, Ortmannsdorf|Mülsen Mülsen Sankt Jacob|Mülsen Ortmannsdorf, Neuschönburg|Mülsen Wulm|Mülsen Niedermülsen|Mülsen Ortmannsdorf|Mülsen Ortmannsdorf, Marienau
-08134;50.653;12.595;SN;Wildenfels Wiesenburg|Wildenfels Wildenfels|Wildenfels|Wildenfels Härtensdorf|Wildenfels Wiesen|Wildenfels Schönau|Langenweißbach Weißbach|Langenweißbach Langenbach|Langenweißbach|Langenweißbach Grünau
+08134;50.651;12.594;SN;Wildenfels Wiesenburg|Wildenfels|Wildenfels Härtensdorf|Wildenfels Wiesen|Wildenfels Schönau|Langenweißbach Weißbach|Langenweißbach Langenbach|Langenweißbach|Langenweißbach Grünau
 08141;50.698;12.556;SN;Reinsdorf
 08144;50.633;12.467;SN;Hirschfeld
 08147;50.567;12.508;SN;Crinitzberg
@@ -1233,16 +1233,16 @@
 15230;52.347;14.554;BB;Frankfurt (Oder)
 15232;52.324;14.533;BB;Frankfurt (Oder)
 15234;52.365;14.524;BB;Frankfurt (Oder)
-15236;52.357;14.405;BB;Jacobsdorf Petersdorf bei Briesen|Jacobsdorf Pillgram|Frankfurt (Oder)|Jacobsdorf Sieversdorf|Jacobsdorf Jacobsdorf|Jacobsdorf|Treplin
+15236;52.361;14.414;BB;Jacobsdorf Petersdorf bei Briesen|Jacobsdorf Pillgram|Frankfurt (Oder)|Jacobsdorf Sieversdorf|Jacobsdorf|Treplin
 15295;52.236;14.580;BB;Ziltendorf Ernst-Thälmann-Siedlung|Groß Lindow|Ziltendorf Aurith|Brieskow-Finkenheerd|Ziltendorf|Wiesenau|Groß Lindow Weißenspring|Groß Lindow Schlaubehammer
 15299;52.178;14.408;BB;Müllrose|Grunow-Dammendorf Grunow|Grunow-Dammendorf|Mixdorf|Dammendorf
 15306;52.507;14.365;BB;Lietzen|Werbig|Vierlinden Görlsdorf|Fichtenhöhe Niederjesar|Lindendorf Libbenichen|Vierlinden Neuentempel|Lindendorf|Lindendorf Neu Mahlisch|Lindendorf Dolgelin|Gusow-Platkow Gusow|Fichtenhöhe Alt Mahlisch|Vierlinden Alt Rosenthal|Gusow-Platkow|Gusow-Platkow Platkow|Fichtenhöhe|Lindendorf Sachsendorf|Falkenhagen|Vierlinden Worin|Seelow|Vierlinden Marxdorf|Vierlinden Diedersdorf|Vierlinden Friedersdorf|Vierlinden
-15320;52.638;14.247;BB;Neuhardenberg|Neutrebbin Alttrebbin|Sietzing|Neutrebbin Altbarnim|Neutrebbin|Neutrebbin Neutrebbin|Neuhardenberg Quappendorf|Neuhardenberg Wulkow bei Trebnitz|Neuhardenberg Altfriedland|Neuhardenberg Neuhardenberg
+15320;52.639;14.249;BB;Neuhardenberg|Neutrebbin Alttrebbin|Sietzing|Neutrebbin Altbarnim|Neutrebbin|Neuhardenberg Quappendorf|Neuhardenberg Wulkow bei Trebnitz|Neuhardenberg Altfriedland
 15324;52.683;14.356;BB;Letschin|Groß Neuendorf|Gieshof-Zelliner Loose|Kienitz|Kiehnwerder|Ortwig|Neubarnim
-15326;52.433;14.460;BB;Fichtenhöhe Carzig|Lebus Lebus|Zeschdorf Döbberin|Zeschdorf|Lebus Wulkow|Lebus Mallnow|Fichtenhöhe|Zeschdorf Alt Zeschdorf|Zeschdorf Petershagen|Lebus Schönfließ|Lebus|Podelzig
-15328;52.568;14.529;BB;Zechin Zechin|Zechin Friedrichsaue|Reitwein|Golzow|Zechin Buschdorf|Alt Tucheband|Zechin|Küstriner Vorland Küstrin-Kietz|Bleyen-Genschmar Genschmar|Bleyen-Genschmar|Küstriner Vorland Manschnow|Alt Tucheband Hathenow|Alt Tucheband Ratstock|Küstriner Vorland Gorgast|Bleyen-Genschmar Bleyen|Alt Tucheband Alt Tucheband|Küstriner Vorland
+15326;52.434;14.454;BB;Fichtenhöhe Carzig|Lebus|Zeschdorf Döbberin|Zeschdorf|Lebus Wulkow|Lebus Mallnow|Fichtenhöhe|Zeschdorf Alt Zeschdorf|Zeschdorf Petershagen|Lebus Schönfließ|Podelzig
+15328;52.567;14.535;BB;Zechin|Zechin Friedrichsaue|Reitwein|Golzow|Zechin Buschdorf|Alt Tucheband|Küstriner Vorland Küstrin-Kietz|Bleyen-Genschmar Genschmar|Bleyen-Genschmar|Küstriner Vorland Manschnow|Alt Tucheband Hathenow|Alt Tucheband Ratstock|Küstriner Vorland Gorgast|Bleyen-Genschmar Bleyen|Küstriner Vorland
 15344;52.579;13.887;BB;Strausberg
-15345;52.577;13.963;BB;Rehfelde Zinndorf|Rehfelde Werder|Zinndorf|Altlandsberg|Lichtenow|Prötzel|Werder|Petershagen-Eggersdorf|Rehfelde Rehfelde|Rehfelde|Garzau-Garzin Garzin|Prötzel Prötzel|Prötzel Prädikow|Oberbarnim Klosterdorf|Reichenow-Möglin Reichenow|Prötzel Sternebeck|Oberbarnim|Garzau-Garzin Garzau|Reichenow-Möglin Möglin|Reichenow-Möglin|Prötzel Harnekop|Garzau-Garzin
+15345;52.577;13.964;BB;Rehfelde Zinndorf|Rehfelde Werder|Zinndorf|Altlandsberg|Lichtenow|Prötzel|Werder|Petershagen-Eggersdorf|Rehfelde|Garzau-Garzin Garzin|Prötzel Prädikow|Oberbarnim Klosterdorf|Reichenow-Möglin Reichenow|Prötzel Sternebeck|Oberbarnim|Garzau-Garzin Garzau|Reichenow-Möglin Möglin|Reichenow-Möglin|Prötzel Harnekop|Garzau-Garzin
 15366;52.538;13.781;BB;Dahlwitz-Hoppegarten|Hönow|Münchehofe|Neuenhagen bei Berlin
 15370;52.513;13.767;BB;Petershagen-Eggersdorf|Fredersdorf-Vogelsdorf
 15372;52.500;14.133;BB;Müncheberg
@@ -1251,9 +1251,9 @@
 15378;52.495;13.852;BB;Herzfelde|Hennickendorf
 15515;52.362;14.065;BB;Landkreis Oder-Spree|Walter Krämer GmbH|Finanzamt|Amtsgericht Fürstenwalde, Spree
 15517;52.382;14.052;BB;Fürstenwalde/Spree|Fürstenwalde/Spree Trebus|Fürstenwalde/Spree Fürstenwalde
-15518;52.394;14.160;BB;Grünheide (Mark) Hangelsberg|Briesen (Mark) Briesen (Mark)|Grünheide (Mark)|Briesen (Mark)|Briesen (Mark) Biegen|Steinhöfel Neuendorf im Sande|Madlitz-Wilmersdorf|Langewahl|Madlitz-Wilmersdorf Wilmersdorf|Madlitz-Wilmersdorf Falkenberg|Madlitz-Wilmersdorf Alt Madlitz|Steinhöfel Heinersdorf|Steinhöfel Schönfelde|Falkenberg|Steinhöfel|Steinhöfel Steinhöfel|Berkenbrück|Rauen|Steinhöfel Jänickendorf|Steinhöfel Gölsdorf|Steinhöfel Buchholz|Steinhöfel Beerfelde|Steinhöfel Hasenfelde|Steinhöfel Arensdorf|Steinhöfel Tempelberg|Steinhöfel Demnitz
-15526;52.276;14.056;BB;Reichenwalde Reichenwalde|Bad Saarow|Reichenwalde|Reichenwalde Kolpin|Rietz-Neuendorf|Rietz-Neuendorf Alt Golm|Bad Saarow Petersdorf|Reichenwalde Dahmsdorf|Bad Saarow Bad Saarow|Bad Saarow Neu Golm
-15528;52.362;13.893;BB;Spreenhagen Markgrafpieske|Grünheide (Mark) Spreeau|Grünheide (Mark) Mönchwinkel|Spreenhagen Braunsdorf|Spreenhagen Hartmannsdorf|Spreenhagen|Spreenhagen Spreenhagen|Grünheide (Mark)
+15518;52.396;14.154;BB;Grünheide (Mark) Hangelsberg|Briesen (Mark)|Grünheide (Mark)|Briesen (Mark) Biegen|Steinhöfel Neuendorf im Sande|Madlitz-Wilmersdorf|Langewahl|Madlitz-Wilmersdorf Wilmersdorf|Madlitz-Wilmersdorf Falkenberg|Madlitz-Wilmersdorf Alt Madlitz|Steinhöfel Heinersdorf|Steinhöfel Schönfelde|Falkenberg|Steinhöfel|Berkenbrück|Rauen|Steinhöfel Jänickendorf|Steinhöfel Gölsdorf|Steinhöfel Buchholz|Steinhöfel Beerfelde|Steinhöfel Hasenfelde|Steinhöfel Arensdorf|Steinhöfel Tempelberg|Steinhöfel Demnitz
+15526;52.277;14.062;BB;Reichenwalde|Bad Saarow|Reichenwalde Kolpin|Rietz-Neuendorf|Rietz-Neuendorf Alt Golm|Bad Saarow Petersdorf|Reichenwalde Dahmsdorf|Bad Saarow Neu Golm
+15528;52.367;13.893;BB;Spreenhagen Markgrafpieske|Grünheide (Mark) Spreeau|Grünheide (Mark) Mönchwinkel|Spreenhagen Braunsdorf|Spreenhagen Hartmannsdorf|Spreenhagen|Grünheide (Mark)
 15537;52.419;13.828;BB;Gosen Neu Zittau|Erkner|Gosen|Grünheide (Mark) Kagel|Grünheide (Mark) Grünheide|Grünheide (Mark)|Grünheide (Mark) Kienbaum
 15559;52.486;13.825;BB;Dienstleistungszentrum der Cemex
 15562;52.471;13.774;BB;Rüdersdorf bei Berlin
@@ -1279,14 +1279,14 @@
 15834;52.291;13.419;BB;Rangsdorf
 15837;52.050;13.500;BB;Baruth/Mark
 15838;52.141;13.405;BB;Klausdorf|Sperenberg|Kummersdorf-Gut|Wünsdorf
-15848;52.152;14.220;BB;Friedland Karras|Beeskow Radinkendorf|Rietz-Neuendorf Groß Rietz|Ragow-Merz|Tauche Werder|Tauche Mittweide|Tauche Ranzig|Rietz-Neuendorf Görzig|Rietz-Neuendorf|Friedland Weichensdorf|Friedland Chossewitz|Friedland Niewisch|Friedland Günthersdorf|Rietz-Neuendorf Herzberg|Beeskow Schneeberg|Beeskow Oegeln|Friedland Reudnitz|Friedland Lindow|Friedland Friedland|Beeskow Bornow|Friedland Schadow|Rietz-Neuendorf Buckow|Friedland Groß Briesen|Rietz-Neuendorf Behrensdorf|Rietz-Neuendorf Pfaffendorf|Ragow-Merz Merz|Friedland Zeust|Rietz-Neuendorf Neubrück (Spree)|Beeskow Krügersdorf|Rietz-Neuendorf Wilmersdorf|Beeskow Neuendorf|Rietz-Neuendorf Ahrensdorf|Friedland Kummerow|Rietz-Neuendorf Birkholz|Tauche Lindenberg|Rietz-Neuendorf Drahendorf|Rietz-Neuendorf Sauen|Friedland Klein Muckrow|Tauche Kossenblatt|Tauche Stremmen|Tauche|Beeskow|Tauche Briescht|Speichrow|Plattkow|Tauche Falkenberg|Tauche Trebatsch|Tauche Giesensdorf|Tauche Tauche|Tauche Görsdorf bei Beeskow|Friedland|Friedland Leißnitz|Ragow-Merz Ragow|Beeskow Kohlsdorf|Friedland Pieskow
+15848;52.153;14.219;BB;Friedland Karras|Beeskow Radinkendorf|Rietz-Neuendorf Groß Rietz|Ragow-Merz|Tauche Werder|Tauche Mittweide|Tauche Ranzig|Rietz-Neuendorf Görzig|Rietz-Neuendorf|Friedland Weichensdorf|Friedland Chossewitz|Friedland Niewisch|Friedland Günthersdorf|Rietz-Neuendorf Herzberg|Beeskow Schneeberg|Beeskow Oegeln|Friedland Reudnitz|Friedland Lindow|Friedland|Beeskow Bornow|Friedland Schadow|Rietz-Neuendorf Buckow|Friedland Groß Briesen|Rietz-Neuendorf Behrensdorf|Rietz-Neuendorf Pfaffendorf|Ragow-Merz Merz|Friedland Zeust|Rietz-Neuendorf Neubrück (Spree)|Beeskow Krügersdorf|Rietz-Neuendorf Wilmersdorf|Beeskow Neuendorf|Rietz-Neuendorf Ahrensdorf|Friedland Kummerow|Rietz-Neuendorf Birkholz|Tauche Lindenberg|Rietz-Neuendorf Drahendorf|Rietz-Neuendorf Sauen|Friedland Klein Muckrow|Tauche Kossenblatt|Tauche Stremmen|Tauche|Beeskow|Tauche Briescht|Speichrow|Plattkow|Tauche Falkenberg|Tauche Trebatsch|Tauche Giesensdorf|Tauche Görsdorf bei Beeskow|Friedland Leißnitz|Ragow-Merz Ragow|Beeskow Kohlsdorf|Friedland Pieskow
 15859;52.227;13.895;BB;Philadelphia|Rieplos|Kehrigk|Storkow (Mark)|Kummersdorf|Storkow (Mark) Bugk|Storkow (Mark) Kummersdorf|Storkow (Mark) Alt Stahnsdorf|Storkow (Mark) Storkow|Storkow (Mark) Selchow|Storkow (Mark) Schwerin|Storkow (Mark) Wochowsee|Storkow (Mark) Groß Schauen|Storkow (Mark) Görsdorf bei Storkow|Storkow (Mark) Limsdorf|Storkow (Mark) Groß Eichholz
 15864;52.220;14.076;BB;Diensdorf-Radlow|Rietz-Neuendorf Glienicke|Rietz-Neuendorf|Wendisch Rietz
 15868;52.029;14.347;BB;Lieberose|Jamlitz|Doberburg|Leeskow|Ullersdorf|Friedland Groß Muckrow|Friedland
 15887;52.165;14.606;BB;Medent GmbH
 15888;52.162;14.628;BB;EKO - Stahl AG
 15890;52.161;14.560;BB;Eisenhüttenstadt|Schlaubetal Bremsdorf|Eisenhüttenstadt Diehlo|Eisenhüttenstadt Fürstenberg|Schlaubetal|Schlaubetal Fünfeichen|Vogelsang|Siehdichum Rießen|Eisenhüttenstadt Schönfließ|Schlaubetal Kieselwitz|Siehdichum|Siehdichum Schernsdorf|Siehdichum Pohlitz
-15898;52.063;14.639;BB;Lawitz|Neuzelle Streichwitz|Neuzelle Steinsdorf|Neuzelle Schwerzko|Neuzelle Henzendorf|Neuzelle Ossendorf|Neuzelle Bahro|Neuzelle Bomsdorf|Neuzelle|Neuzelle Treppeln|Neißemünde Breslack|Neißemünde|Neißemünde Ratzdorf|Neuzelle Möbiskruge|Neuzelle Kobbeln|Neißemünde Wellmitz|Neuzelle Göhlen|Neuzelle Neuzelle|Neißemünde Coschen
+15898;52.061;14.640;BB;Lawitz|Neuzelle Streichwitz|Neuzelle Steinsdorf|Neuzelle Schwerzko|Neuzelle Henzendorf|Neuzelle Ossendorf|Neuzelle Bahro|Neuzelle Bomsdorf|Neuzelle|Neuzelle Treppeln|Neißemünde Breslack|Neißemünde|Neißemünde Ratzdorf|Neuzelle Möbiskruge|Neuzelle Kobbeln|Neißemünde Wellmitz|Neuzelle Göhlen|Neißemünde Coschen
 15907;51.946;13.885;BB;Lübben (Spreewald)
 15910;52.058;13.921;BB;Dürrenhofe|Pretschen|Rietzneuendorf-Staakow|Schlepzig|Hohenbrück-Neu Schadow|Kuschkow|Wittmannsdorf-Bückchen|Schuhlen-Wiese|Krausnick-Groß Wasserburg|Gröditsch|Schönwald|Alt-Schadow|Unterspreewald
 15913;51.972;14.100;BB;Sacrow-Waldow|Lamsfeld-Groß Liebitz|Laasow|Wußwerk|Dollgen|Jessern|Klein Leine|Biebersdorf|Goyatz|Mochow|Alt Zauche|Glietz|Briesensee|Butzen|Byhlen|Straupitz|Byhleguhre|Caminchen|Groß Leine|Leibchel|Krugau|Groß Leuthen|Ressen-Zaue|Neu Zauche
@@ -1300,8 +1300,8 @@
 16244;52.886;13.735;BB;Altenhof|Finowfurt
 16247;52.982;13.801;BB;Friedrichswalde|Althüttendorf|Neugrimnitz|Ziethen|Joachimsthal
 16248;52.883;14.021;BB;Lunow-Stolzenhagen|Parsteinsee|Niederfinow|Liepe|Oderberg|Hohenfinow|Hohensaaten|Bölkendorf
-16259;52.765;14.042;BB;Neuenhagen|Bad Freienwalde|Altglietzen|Neulewin|Falkenberg|Schiffmühle|Falkenberg Kruge/Gersdorf, Neugersdorf|Höhenland Wölsickendorf-Wollenberg|Neulewin Güstebieser Loose|Heckelberg-Brunow Brunow|Neulewin Neulewin|Oderaue Wustrow|Beiersdorf-Freudenberg Freudenberg|Falkenberg Kruge/Gersdorf, Gersdorf|Falkenberg Dannenberg/Mark|Neulewin Neulietzegöricke|Beiersdorf-Freudenberg|Oderaue Wustrow, Neu-Wustrow|Oderaue Mädewitz|Hohenwutzen|Oderaue Mädewitz, Neumädewitz|Heckelberg-Brunow|Höhenland Wölsickendorf-Wollenberg, Wollenberg|Höhenland Wölsickendorf-Wollenberg, Wölsickendorf|Tiefensee|Bralitz|Falkenberg Kruge/Gersdorf|Oderaue Altreetz|Beiersdorf-Freudenberg Beiersdorf|Oderaue Neurüdnitz|Falkenberg Kruge/Gersdorf, Kruge|Oderaue|Oderaue Neureetz|Oderaue Wustrow, Wustrow|Höhenland Leuenberg|Oderaue Zäckericker Loose|Falkenberg Falkenberg/Mark|Höhenland|Oderaue Neuküstrinchen|Heckelberg-Brunow Heckelberg|Oderaue Mädewitz, Altmädewitz|Höhenland Steinbeck
-16269;52.691;14.139;BB;Bliesdorf|Bliesdorf Metzdorf|Bliesdorf Kunersdorf|Wriezen|Bliesdorf Bliesdorf|Wriezener Höhe
+16259;52.766;14.036;BB;Neuenhagen|Bad Freienwalde|Altglietzen|Neulewin|Falkenberg|Schiffmühle|Falkenberg Kruge/Gersdorf, Neugersdorf|Höhenland Wölsickendorf-Wollenberg|Neulewin Güstebieser Loose|Heckelberg-Brunow Brunow|Oderaue Wustrow|Beiersdorf-Freudenberg Freudenberg|Falkenberg Kruge/Gersdorf, Gersdorf|Falkenberg Dannenberg/Mark|Neulewin Neulietzegöricke|Beiersdorf-Freudenberg|Oderaue Wustrow, Neu-Wustrow|Oderaue Mädewitz|Hohenwutzen|Oderaue Mädewitz, Neumädewitz|Heckelberg-Brunow|Höhenland Wölsickendorf-Wollenberg, Wollenberg|Höhenland Wölsickendorf-Wollenberg, Wölsickendorf|Tiefensee|Bralitz|Falkenberg Kruge/Gersdorf|Oderaue Altreetz|Beiersdorf-Freudenberg Beiersdorf|Oderaue Neurüdnitz|Falkenberg Kruge/Gersdorf, Kruge|Oderaue|Oderaue Neureetz|Oderaue Wustrow, Wustrow|Höhenland Leuenberg|Oderaue Zäckericker Loose|Falkenberg Falkenberg/Mark|Höhenland|Oderaue Neuküstrinchen|Heckelberg-Brunow Heckelberg|Oderaue Mädewitz, Altmädewitz|Höhenland Steinbeck
+16269;52.690;14.137;BB;Bliesdorf|Bliesdorf Metzdorf|Bliesdorf Kunersdorf|Wriezen|Wriezener Höhe
 16278;53.049;14.005;BB;Angermünde|Mark Landin|Stolpe/Oder|Frauenhagen|Neukünkendorf|Wilmersdorf|Bruchhagen|Welsow|Steinhöfel|Görlsdorf|Kerkow|Mürow|Schöneberg|Schmiedeberg|Günterberg|Pinnow|Greiffenberg|Gellmersdorf|Crussow|Wolletz|Herzsprung|Biesenbrow|Schmargendorf
 16303;53.066;14.271;BB;Schwedt/Oder
 16306;53.176;14.206;BB;Woltersdorf|Biesendahlshof|Luckow-Petershagen|Zichow|Berkholz-Meyenburg|Friedrichsthal|Schönow|Casekow|Stendell|Vierraden|Groß Pinnow|Wartin|Passow|Blumberg|Hohenselchow
@@ -2470,9 +2470,9 @@
 26209;53.017;8.350;NI;Hatten
 26215;53.250;8.117;NI;Wiefelstede
 26219;53.000;7.950;NI;Bösel
-26316;53.384;8.119;NI;Varel Altjührden|Varel Rallenbüschen|Varel Büppel|Varel Winkelsheide|Varel Obenstrohe|Varel Streek|Varel Moorhausen|Varel Jeringhave|Varel Jethausen|Varel Borgstede|Varel Varel|Varel Grünenkamp|Varel Hohenberge|Varel Neuenwege|Varel Dangastermoor|Varel Seghorn|Varel Hohelucht|Varel Langendamm|Varel Rosenberg|Varel|Varel Neudorf|Varel Dangast
-26340;53.400;7.963;NI;Zetel Zetel|Zetel|Zetel Neuenburg
-26345;53.385;8.017;NI;Bockhorn Petersgroden|Bockhorn|Bockhorn Kranenkamp|Bockhorn Osterforde|Bockhorn Blauhand|Bockhorn Bockhorn|Bockhorn Adelheidsgroden|Bockhorn Bredehorn|Bockhorn Steinhausen|Bockhorn Goelriehenfeld|Bockhorn Jührdenerfeld|Bockhorn Moorwinkelsdamm|Bockhorn Bockhornerfeld|Bockhorn Grabstede|Bockhorn Ellenserdammersiel
+26316;53.383;8.118;NI;Varel Altjührden|Varel Rallenbüschen|Varel Büppel|Varel Winkelsheide|Varel Obenstrohe|Varel Streek|Varel Moorhausen|Varel Jeringhave|Varel Jethausen|Varel Borgstede|Varel|Varel Grünenkamp|Varel Hohenberge|Varel Neuenwege|Varel Dangastermoor|Varel Seghorn|Varel Hohelucht|Varel Langendamm|Varel Rosenberg|Varel Neudorf|Varel Dangast
+26340;53.392;7.953;NI;Zetel|Zetel Neuenburg
+26345;53.385;8.017;NI;Bockhorn Petersgroden|Bockhorn|Bockhorn Kranenkamp|Bockhorn Osterforde|Bockhorn Blauhand|Bockhorn Adelheidsgroden|Bockhorn Bredehorn|Bockhorn Steinhausen|Bockhorn Goelriehenfeld|Bockhorn Jührdenerfeld|Bockhorn Moorwinkelsdamm|Bockhorn Bockhornerfeld|Bockhorn Grabstede|Bockhorn Ellenserdammersiel
 26349;53.384;8.241;NI;Jade
 26379;53.529;8.129;NI;Logistikzentrum der Bundeswehr|Marinearsenal|Zentrum für Nachwuchsgewinnung|Berufsförderungsdienst|Bundesamt für Wehrtechnik und Beschaffung -S6-|Standortverwaltung Wilhelmshaven
 26380;53.521;8.119;NI;Stadt Wilhelmshaven - Der Oberstadtdirektor -|Unfallversicherung Bund und Bahn Abt. Künstlersozialkasse|Unfallversicherung Bund und Bahn
@@ -2482,25 +2482,25 @@
 26388;53.577;8.102;NI;Wilhelmshaven
 26389;53.524;8.087;NI;Wilhelmshaven
 26392;53.516;8.123;NI;Unfallversicherung Bund und Bahn
-26409;53.589;7.760;NI;Wittmund Leerhafe|Wittmund Buttforde|Wittmund Wittmund|Wittmund Carolinensiel|Wittmund Burhafe|Wittmund Berdum|Wittmund Asel|Wittmund Hovel|Wittmund Eggelingen|Wittmund Blersum|Wittmund Ardorf|Wittmund Uttel|Wittmund Funnix|Wittmund Willen|Wittmund
-26419;53.539;7.960;NI;Schortens Sillenstede|Schortens Middelsfähr|Schortens Accum|Schortens Oestringfelde|Schortens Schortens|Schortens Schoost|Schortens|Schortens Addernhausen|Schortens Ostiem|Schortens Roffhausen|Schortens Upjever|Schortens Grafschaft|Schortens Heidmühle
+26409;53.590;7.759;NI;Wittmund Leerhafe|Wittmund Buttforde|Wittmund|Wittmund Carolinensiel|Wittmund Burhafe|Wittmund Berdum|Wittmund Asel|Wittmund Hovel|Wittmund Eggelingen|Wittmund Blersum|Wittmund Ardorf|Wittmund Uttel|Wittmund Funnix|Wittmund Willen
+26419;53.540;7.961;NI;Schortens Sillenstede|Schortens Middelsfähr|Schortens Accum|Schortens Oestringfelde|Schortens|Schortens Schoost|Schortens Addernhausen|Schortens Ostiem|Schortens Roffhausen|Schortens Upjever|Schortens Grafschaft|Schortens Heidmühle
 26425;53.692;7.691;NI;NV-Versicherungen VVag
 26427;53.637;7.644;NI;Holtgast|Esens|Werdum|Dunum|Stedesdorf|Neuharlingersiel|Moorweg
 26434;53.651;7.946;NI;Wangerland Hohenkirchen|Wangerland Minsen|Wangerland Tettens|Wangerland Hooksiel|Wangerland|Wangerland Waddewarden
-26441;53.572;7.893;NI;Jever Jever|Jever
-26446;53.463;7.848;NI;Friedeburg Etzel|Friedeburg Bentstreek|Friedeburg Reepsholt|Friedeburg Wiesede|Friedeburg Marx|Friedeburg Wiesedermeer|Friedeburg Friedeburg|Friedeburg|Friedeburg Horsten|Friedeburg Hesel|Friedeburg Reepsholt, Abickhafe|Friedeburg Reepsholt, Dose|Friedeburg Reepsholt, Reepsholt|Friedeburg Reepsholt, Hoheesche
-26452;53.496;8.016;NI;Sande Dykhausen|Sande|Sande Cäciliengroden|Sande Neustadtgödens|Sande Sande|Sande Sanderbusch|Sande Mariensiel
+26441;53.570;7.889;NI;Jever
+26446;53.464;7.849;NI;Friedeburg Etzel|Friedeburg Bentstreek|Friedeburg Reepsholt|Friedeburg Wiesede|Friedeburg Marx|Friedeburg Wiesedermeer|Friedeburg|Friedeburg Horsten|Friedeburg Hesel|Friedeburg Reepsholt, Abickhafe|Friedeburg Reepsholt, Dose|Friedeburg Reepsholt, Reepsholt|Friedeburg Reepsholt, Hoheesche
+26452;53.498;8.014;NI;Sande Dykhausen|Sande|Sande Cäciliengroden|Sande Neustadtgödens|Sande Sanderbusch|Sande Mariensiel
 26465;53.750;7.483;NI;Langeoog
 26474;53.770;7.695;NI;Spiekeroog
 26486;53.790;7.899;NI;Wangerooge
 26487;53.575;7.533;NI;Neuschoo|Blomberg
 26489;53.607;7.516;NI;Ochtersum Ostochtersum|Ochtersum Westochtersum|Ochtersum
-26506;53.583;7.192;NI;Norden Norden|Norden Bargebur|Norden Ostermarsch|Norden Westermarsch II|Norden Tidofeld|Norden Norddeich|Norden Leybuchtpolder|Norden Süderneuland I|Norden|Norden Westermarsch I|Norden Neuwesteel|Norden Süderneuland II
+26506;53.582;7.191;NI;Norden|Norden Bargebur|Norden Ostermarsch|Norden Westermarsch II|Norden Tidofeld|Norden Norddeich|Norden Leybuchtpolder|Norden Süderneuland I|Norden Westermarsch I|Norden Neuwesteel|Norden Süderneuland II
 26524;53.604;7.288;NI;Hagermarsch|Lütetsburg|Berumbur|Halbemond|Hage
 26529;53.524;7.275;NI;Osteel|Wirdum|Marienhafe|Leezdorf|Rechtsupweg|Upgant-Schott
-26532;53.593;7.363;NI;Großheide Großheide|Großheide Berumerfehn|Großheide Menstede-Coldinne, Coldinne|Großheide Menstede-Coldinne|Großheide Menstede-Coldinne, Menstede|Großheide Arle|Großheide Westerende|Großheide
+26532;53.594;7.367;NI;Großheide|Großheide Berumerfehn|Großheide Menstede-Coldinne, Coldinne|Großheide Menstede-Coldinne|Großheide Menstede-Coldinne, Menstede|Großheide Arle|Großheide Westerende
 26548;53.708;7.158;NI;Norderney
-26553;53.655;7.430;NI;Dornum Nesse|Dornum Schwittersum|Dornum Westeraccum|Dornum Neßmersiel|Dornum Dornum|Dornum Dornumergrode|Dornum Westeraccumersiel|Dornum|Dornum Westerbur|Dornum Roggenstede|Dornum Dornumersiel|Dornum Westdorf
+26553;53.656;7.430;NI;Dornum Nesse|Dornum Schwittersum|Dornum Westeraccum|Dornum Neßmersiel|Dornum|Dornum Dornumergrode|Dornum Westeraccumersiel|Dornum Westerbur|Dornum Roggenstede|Dornum Dornumersiel|Dornum Westdorf
 26556;53.592;7.453;NI;Eversmeer|Nenndorf|Westerholt|Schweindorf|Utarp
 26571;53.678;6.996;NI;Juist
 26579;53.728;7.371;NI;Baltrum
@@ -2511,7 +2511,7 @@
 26624;53.475;7.352;NI;Südbrookmerland Theene|Südbrookmerland|Südbrookmerland Uthwerdum|Südbrookmerland Moordorf|Südbrookmerland Victorbur|Südbrookmerland Moorhusen|Südbrookmerland Wiegboldsbur|Südbrookmerland Münkeboe|Südbrookmerland Forlitz-Blaukirchen|Südbrookmerland Bedekaspel|Südbrookmerland Oldeborg
 26629;53.397;7.593;NI;Großefehn Wrisse|Großefehn Timmel|Großefehn Holtrop|Großefehn Ulbargen|Großefehn Akelsbarg|Großefehn Westgroßefehn|Großefehn Spetzerfehn|Großefehn Aurich-Oldendorf|Großefehn Ostgroßefehn|Großefehn Bagband|Großefehn Fiebing|Großefehn|Großefehn Mittegroßefehn|Großefehn Felde|Großefehn Strackholt
 26632;53.410;7.403;NI;Ihlow Ihlowerfehn|Ihlow Westerende-Holzloog|Ihlow Westerende-Kirchloog|Ihlow Ochtelbur|Ihlow Ludwigsdorf|Ihlow Riepsterhammrich|Ihlow Barstede|Ihlow Simonswolde|Ihlow Ostersander|Ihlow Riepe|Ihlow|Ihlow Bangstede
-26639;53.413;7.720;NI;Wiesmoor|Wiesmoor Marcardsmoor|Wiesmoor Voßbarg|Wiesmoor Zwischenbergen|Wiesmoor Wiesmoor|Wiesmoor Wiesederfehn
+26639;53.413;7.717;NI;Wiesmoor|Wiesmoor Marcardsmoor|Wiesmoor Voßbarg|Wiesmoor Zwischenbergen|Wiesmoor Wiesederfehn
 26653;53.255;7.929;NI;Steinhoff Service GmbH|Stadt Westerstede|Amtsgericht|Finanzamt Westerstede
 26655;53.257;7.927;NI;Westerstede
 26670;53.306;7.751;NI;Uplengen
@@ -2523,7 +2523,7 @@
 26725;53.353;7.218;NI;Emden
 26736;53.440;7.091;NI;Krummhörn Greetsiel|Krummhörn Pilsum|Krummhörn Manslagt|Krummhörn Canum|Krummhörn Campen|Krummhörn Upleward|Krummhörn Loquard|Krummhörn Woltzeten|Krummhörn Eilsum|Krummhörn Freepsum|Krummhörn Hamswehrum|Krummhörn|Krummhörn Pewsum|Krummhörn Uttum|Krummhörn Groothusen|Krummhörn Woquard|Krummhörn Jennelt|Krummhörn Visquard|Krummhörn Grimersum|Krummhörn Rysum
 26757;53.581;6.691;NI;Borkum
-26759;53.422;7.196;NI;Hinte|Hinte Canhusen|Hinte Cirkwehrum|Hinte Suurhusen|Hinte Groß Midlum|Hinte Osterhusen|Hinte Westerhusen|Hinte Hinte|Hinte Loppersum
+26759;53.422;7.196;NI;Hinte|Hinte Canhusen|Hinte Cirkwehrum|Hinte Suurhusen|Hinte Groß Midlum|Hinte Osterhusen|Hinte Westerhusen|Hinte Loppersum
 26786;53.232;7.458;NI;Agentur für Arbeit Leer
 26787;53.232;7.463;NI;Ostfriesen-Zeitung GmbH|Deutsche Telekom AG Niederlassung Leer|AOK Die Gesundheitskasse|Stadtverwaltung|Finanzamt|Oldenburgische Landesbank AG|J. Bünting Beteiligungs AG|Agentur für Arbeit Leer|Landkreis Leer
 26789;53.235;7.475;NI;Leer (Ostfriesland)
@@ -2776,19 +2776,19 @@
 29416;52.798;11.238;ST;Mechau|Chüden|Kuhfelde|Püggen|Salzwedel Stappenbeck|Vissum|Binde|Jeggeleben|Benkendorf|Siedenlangenbeck|Altensalzwedel|Riebau|Fleetmark|Kaulitz|Liesten|Rademin|Pretzier|Winterfeld|Beetzendorf Gischau|Klein Gartz|Steinitz|Valfitz|Bierstedt|Kerkau|Wieblitz-Eversdorf
 29439;52.968;11.154;NI;Lüchow
 29451;53.092;11.101;NI;Dannenberg (Elbe) Klein Heide|Dannenberg (Elbe) Splietau|Dannenberg (Elbe) Prisser|Dannenberg (Elbe) Dannenberg|Dannenberg (Elbe) Seybruch|Dannenberg (Elbe) Groß Heide|Dannenberg (Elbe) Seedorf|Dannenberg (Elbe) Prabstorf|Dannenberg (Elbe) Schmarsau|Dannenberg (Elbe) Tramm|Dannenberg (Elbe) Breese in der Marsch|Dannenberg (Elbe) Niestedt|Dannenberg (Elbe) Penkefitz|Dannenberg (Elbe) Pisselberg|Dannenberg (Elbe) Tripkau|Dannenberg (Elbe) Riskau|Dannenberg (Elbe) Sipnitz|Dannenberg (Elbe) Soven|Dannenberg (Elbe) Bückau|Dannenberg (Elbe) Lüggau|Dannenberg (Elbe) Streetz|Dannenberg (Elbe) Nebenstedt|Dannenberg (Elbe) Dambeck|Dannenberg (Elbe) Liepehöfen|Dannenberg (Elbe) Neu Tramm|Dannenberg (Elbe) Riekau|Dannenberg (Elbe) Predöhlsau|Dannenberg (Elbe) Gümse|Dannenberg (Elbe)|Schaafhausen
-29456;53.150;11.002;NI;Hitzacker Gut Hagen|Hitzacker|Hitzacker Wussegel|Hitzacker Posade|Hitzacker Leitstade|Hitzacker Seerau|Hitzacker Kähmen|Hitzacker Meudelfitz|Hitzacker Sarchem|Hitzacker Hitzacker|Hitzacker Wietzetze bei Hitzacker|Hitzacker Harlingen|Hitzacker Tießau|Hitzacker Tiesmesland|Hitzacker Meudelfitz, Eichengrund|Hitzacker Nienwedel|Hitzacker Bahrendorf|Hitzacker Pussade|Hitzacker Meudelfitz, Gut Meudelfitz|Hitzacker Grabau
-29459;52.951;10.942;NI;Clenze Seelwig|Clenze Bussau|Clenze Gistenbeck|Clenze Groß Sachau|Clenze Kassau|Clenze Quartzau|Clenze Vaddensen|Clenze Bösen|Clenze Gohlefanz|Clenze Beseland|Clenze Prießeck|Clenze Kussebode|Clenze Kloster|Clenze Meußließen|Clenze Braudel|Clenze Granstedt|Clenze Schlannau|Clenze Reddereitz|Clenze Mützen|Clenze Bausen|Clenze|Clenze Clenze|Clenze Dalitz|Clenze Guhreitzen|Clenze Korvin|Clenze Lefitz|Clenze Satkau
+29456;53.150;11.000;NI;Hitzacker Gut Hagen|Hitzacker|Hitzacker Wussegel|Hitzacker Posade|Hitzacker Leitstade|Hitzacker Seerau|Hitzacker Kähmen|Hitzacker Meudelfitz|Hitzacker Sarchem|Hitzacker Wietzetze bei Hitzacker|Hitzacker Harlingen|Hitzacker Tießau|Hitzacker Tiesmesland|Hitzacker Meudelfitz, Eichengrund|Hitzacker Nienwedel|Hitzacker Bahrendorf|Hitzacker Pussade|Hitzacker Meudelfitz, Gut Meudelfitz|Hitzacker Grabau
+29459;52.952;10.941;NI;Clenze Seelwig|Clenze Bussau|Clenze Gistenbeck|Clenze Groß Sachau|Clenze Kassau|Clenze Quartzau|Clenze Vaddensen|Clenze Bösen|Clenze Gohlefanz|Clenze Beseland|Clenze Prießeck|Clenze Kussebode|Clenze Kloster|Clenze Meußließen|Clenze Braudel|Clenze Granstedt|Clenze Schlannau|Clenze Reddereitz|Clenze Mützen|Clenze Bausen|Clenze|Clenze Dalitz|Clenze Guhreitzen|Clenze Korvin|Clenze Lefitz|Clenze Satkau
 29462;52.924;11.129;NI;Wustrow
-29465;52.884;10.871;NI;Schnega Solkau|Schnega Loitze|Schnega Grotenhof|Schnega Gielauer Mühle|Schnega Harper Mühle|Schnega Schnega/Bahnhof|Schnega Bahnhof Varbitz|Schnega Proitzer Mühle|Schnega Kreyenhagen|Schnega Oldendorfer Mühle|Schnega Proitze|Schnega|Schnega Billerbeck|Schnega Leisten|Schnega Gledeberg|Schnega Starrel|Schnega Winterweyhe|Schnega Külitz|Schnega Lütenthien|Schnega Warpke|Schnega Göhr|Schnega Gielau|Schnega Harpe|Schnega Oldendorf|Schnega Schnega|Schnega Thune|Schnega Schäpingen|Schnega Molden
+29465;52.884;10.871;NI;Schnega Solkau|Schnega Loitze|Schnega Grotenhof|Schnega Gielauer Mühle|Schnega Harper Mühle|Schnega Schnega/Bahnhof|Schnega Bahnhof Varbitz|Schnega Proitzer Mühle|Schnega Kreyenhagen|Schnega Oldendorfer Mühle|Schnega Proitze|Schnega|Schnega Billerbeck|Schnega Leisten|Schnega Gledeberg|Schnega Starrel|Schnega Winterweyhe|Schnega Külitz|Schnega Lütenthien|Schnega Warpke|Schnega Göhr|Schnega Gielau|Schnega Harpe|Schnega Oldendorf|Schnega Thune|Schnega Schäpingen|Schnega Molden
 29468;52.890;10.940;NI;Bergen (Dumme) Belau|Bergen (Dumme) Wöhningen|Bergen (Dumme) Bergen|Bergen (Dumme) Malsleben|Bergen (Dumme)|Bergen (Dumme) Nienbergen|Bergen (Dumme) Jiggel|Bergen (Dumme) Banzau|Bergen (Dumme) Brüchauer Mühle|Bergen (Dumme) Spithal
-29471;53.019;11.445;NI;Gartow Rucksmoor|Gartow Gartow|Gartow Quarnstedt|Gartow Laasche|Gartow Rondel|Gartow Nienwalde|Gartow Falkenmoor|Gartow
-29472;53.141;11.169;NI;Damnatz|Damnatz Landsatz|Damnatz Jasebeck|Damnatz Kamerun|Damnatz Barnitz|Damnatz Damnatz
-29473;53.127;10.931;NI;Göhrde|Göhrde Göhrde|Göhrde Metzingen|Göhrde Bredenbock|Göhrde Govelin|Göhrde Schmardau|Göhrde Nadlitz|Göhrde Zienitz|Göhrde Wedderin|Göhrde Plumbohm|Göhrde Schmessau|Göhrde Mailage|Göhrde Dübbekold|Göhrde Schnadlitz|Göhrde Tollendorf|Göhrde Sarenseck|Göhrde Kollase
-29475;53.048;11.367;NI;Gorleben Gorleben|Gorleben|Gorleben Meetschow
+29471;53.018;11.443;NI;Gartow Rucksmoor|Gartow|Gartow Quarnstedt|Gartow Laasche|Gartow Rondel|Gartow Nienwalde|Gartow Falkenmoor
+29472;53.143;11.168;NI;Damnatz|Damnatz Landsatz|Damnatz Jasebeck|Damnatz Kamerun|Damnatz Barnitz
+29473;53.126;10.934;NI;Göhrde|Göhrde Metzingen|Göhrde Bredenbock|Göhrde Govelin|Göhrde Schmardau|Göhrde Nadlitz|Göhrde Zienitz|Göhrde Wedderin|Göhrde Plumbohm|Göhrde Schmessau|Göhrde Mailage|Göhrde Dübbekold|Göhrde Schnadlitz|Göhrde Tollendorf|Göhrde Sarenseck|Göhrde Kollase
+29475;53.047;11.372;NI;Gorleben|Gorleben Meetschow
 29476;53.075;11.201;NI;Gusborn|Gusborn Quickborn|Gusborn Groß Gusborn|Gusborn Zadrau|Gusborn Klein Gusborn|Gusborn Siemen
 29478;53.059;11.435;NI;Höhbeck Pevestorf|Höhbeck Brünkendorf|Höhbeck Vietze|Höhbeck Restorf|Höhbeck|Höhbeck Schwedenschanze
-29479;53.043;11.050;NI;Jameln Platenlaase|Jameln Jameln|Jameln Volkfien|Jameln Breselenz|Jameln Wibbese|Jameln Langenhorst|Jameln Mehlfien|Jameln|Jameln Hoheluft|Jameln Jamelner Mühle|Jameln Breese im Bruche|Jameln Breustian|Jameln Teichlosen
-29481;53.084;10.998;NI;Karwitz Karwitz|Karwitz Gamehlen|Karwitz Pudripp|Karwitz Lenzen|Karwitz Dragahn|Karwitz|Karwitz Lebbien|Karwitz Pudripp/Bahnhof|Karwitz Thunpadel|Karwitz Nausen
+29479;53.042;11.048;NI;Jameln Platenlaase|Jameln|Jameln Volkfien|Jameln Breselenz|Jameln Wibbese|Jameln Langenhorst|Jameln Mehlfien|Jameln Hoheluft|Jameln Jamelner Mühle|Jameln Breese im Bruche|Jameln Breustian|Jameln Teichlosen
+29481;53.084;10.996;NI;Karwitz|Karwitz Gamehlen|Karwitz Pudripp|Karwitz Lenzen|Karwitz Dragahn|Karwitz Lebbien|Karwitz Pudripp/Bahnhof|Karwitz Thunpadel|Karwitz Nausen
 29482;53.010;11.035;NI;Küsten Krummasel|Küsten Sallahn|Küsten Tüschau|Küsten Tolstefanz|Küsten Karmitz|Küsten|Küsten Saggrian|Küsten Klein Witzeetze|Küsten Oldemühle
 29484;53.101;11.256;NI;Langendorf
 29485;52.917;11.333;NI;Lemgow
@@ -2798,7 +2798,7 @@
 29491;52.967;11.400;NI;Prezelle
 29493;53.037;11.565;NI;Schnackenburg
 29494;53.000;11.317;NI;Trebel
-29496;52.997;10.965;NI;Waddeweitz Groß Gaddau|Waddeweitz Wittfeitzen|Waddeweitz Bischof|Waddeweitz Waddeweitz|Waddeweitz Klein Gaddau|Waddeweitz Diahren|Waddeweitz Kukate|Waddeweitz Salderatzen|Waddeweitz Kröte|Waddeweitz Dommatzen|Waddeweitz Zebelin|Waddeweitz Dickfeitzen|Waddeweitz Schlanze|Waddeweitz Hohenvolkfien|Waddeweitz|Waddeweitz Marlin|Waddeweitz Gohlau|Waddeweitz Maddau|Waddeweitz Kiefen|Waddeweitz Sareitz|Waddeweitz Wittfeitzen, Klein Wittfeitzen|Waddeweitz Wittfeitzen, Groß Wittfeitzen
+29496;52.997;10.965;NI;Waddeweitz Groß Gaddau|Waddeweitz Wittfeitzen|Waddeweitz Bischof|Waddeweitz|Waddeweitz Klein Gaddau|Waddeweitz Diahren|Waddeweitz Kukate|Waddeweitz Salderatzen|Waddeweitz Kröte|Waddeweitz Dommatzen|Waddeweitz Zebelin|Waddeweitz Dickfeitzen|Waddeweitz Schlanze|Waddeweitz Hohenvolkfien|Waddeweitz Marlin|Waddeweitz Gohlau|Waddeweitz Maddau|Waddeweitz Kiefen|Waddeweitz Sareitz|Waddeweitz Wittfeitzen, Klein Wittfeitzen|Waddeweitz Wittfeitzen, Groß Wittfeitzen
 29497;52.950;11.217;NI;Woltersdorf
 29499;53.069;10.883;NI;Zernien
 29523;52.969;10.556;NI;Hansestadt Uelzen|Deutsche Post AG Zustellstützpunkt Uelzen|Agentur für Arbeit Uelzen Interner Dienstbetrieb Lüneburg|Nordzucker AG Werk Uelzen|Landkreis Uelzen|Justizvollzugsanstalt|Finanzamt Uelzen|Allgemeine Zeitung|Klinikum Uelzen GmbH|Deutsche Telekom AG Niederlassung Uelzen|Sparkasse Uelzen|Uelzena eG|Amtsgericht
@@ -3001,18 +3001,18 @@
 31533;52.493;9.461;NI;Amtsgericht Neustadt am Rübenberge|AOK Die Gesundheitskasse für Niedersachsen|KUBALD GMBH
 31535;52.505;9.459;NI;Neustadt am Rübenberge
 31536;52.510;9.308;NI;Schneeren|Mardorf
-31542;52.340;9.371;NI;Bad Nenndorf Riepen|Bad Nenndorf Bad Nenndorf|Bad Nenndorf Horsten|Bad Nenndorf Waltringhausen|Bad Nenndorf
+31542;52.341;9.369;NI;Bad Nenndorf Riepen|Bad Nenndorf|Bad Nenndorf Horsten|Bad Nenndorf Waltringhausen
 31547;52.454;9.207;NI;Rehburg-Loccum Rehburg|Rehburg-Loccum Münchehagen|Rehburg-Loccum|Rehburg-Loccum Bad Rehburg|Rehburg-Loccum Loccum|Rehburg-Loccum Winzlar
-31552;52.304;9.328;NI;Apelern Groß Hegesdorf|Apelern Soldorf|Rodenberg Rodenberg|Rodenberg Algesdorf|Apelern|Apelern Kleinhegesdorf|Apelern Lyhren|Apelern Apelern|Rodenberg|Apelern Reinsdorf
-31553;52.397;9.267;NI;Sachsenhagen Sachsenhagen|Auhagen Auhagen|Auhagen Düdinghausen|Sachsenhagen Nienbrügge|Sachsenhagen|Auhagen
+31552;52.305;9.323;NI;Apelern Groß Hegesdorf|Apelern Soldorf|Rodenberg|Rodenberg Algesdorf|Apelern|Apelern Kleinhegesdorf|Apelern Lyhren|Apelern Reinsdorf
+31553;52.396;9.261;NI;Sachsenhagen|Auhagen|Auhagen Düdinghausen|Sachsenhagen Nienbrügge
 31555;52.358;9.389;NI;Suthfeld Riehe|Suthfeld|Suthfeld Kreuzriehe|Suthfeld Helsinghausen
-31556;52.419;9.251;NI;Wölpinghausen Bergkirchen|Wölpinghausen Schmalenbruch-Windhorn|Wölpinghausen Wölpinghausen|Wölpinghausen Wiedenbrügge|Wölpinghausen
-31558;52.434;9.328;NI;Hagenburg Hagenburg|Hagenburg Altenhagen|Hagenburg
-31559;52.369;9.366;NI;Hohnhorst|Haste|Hohnhorst Ohndorf|Hohnhorst Hohnhorst|Hohnhorst Rehren A.R.
+31556;52.419;9.256;NI;Wölpinghausen Bergkirchen|Wölpinghausen Schmalenbruch-Windhorn|Wölpinghausen|Wölpinghausen Wiedenbrügge
+31558;52.434;9.329;NI;Hagenburg|Hagenburg Altenhagen
+31559;52.370;9.364;NI;Hohnhorst|Haste|Hohnhorst Ohndorf|Hohnhorst Rehren A.R.
 31577;52.640;9.204;NI;Landkreis Nienburg/Weser
-31582;52.652;9.238;NI;Nienburg (Weser) Langendamm|Nienburg (Weser) Holtorf|Nienburg (Weser) Nienburg (Weser)|Nienburg (Weser)|Nienburg (Weser) Erichshagen
-31592;52.511;9.038;NI;Stolzenau Hibben|Stolzenau|Stolzenau Diethe|Stolzenau Holzhausen|Stolzenau Frestorf|Stolzenau Müsleringen|Stolzenau Anemolter-Schinna, Anemolter|Stolzenau Anemolter-Schinna|Stolzenau Anemolter-Schinna, Schinna|Stolzenau Stolzenau|Stolzenau Nendorf
-31595;52.582;9.000;NI;Steyerberg Wellie|Steyerberg Düdinghausen|Steyerberg Deblinghausen|Steyerberg Steyerberg|Steyerberg Voigtei|Steyerberg
+31582;52.653;9.239;NI;Nienburg (Weser) Langendamm|Nienburg (Weser) Holtorf|Nienburg (Weser)|Nienburg (Weser) Erichshagen
+31592;52.511;9.039;NI;Stolzenau Hibben|Stolzenau|Stolzenau Diethe|Stolzenau Holzhausen|Stolzenau Frestorf|Stolzenau Müsleringen|Stolzenau Anemolter-Schinna, Anemolter|Stolzenau Anemolter-Schinna|Stolzenau Anemolter-Schinna, Schinna|Stolzenau Nendorf
+31595;52.585;8.995;NI;Steyerberg Wellie|Steyerberg Düdinghausen|Steyerberg Deblinghausen|Steyerberg|Steyerberg Voigtei
 31600;52.500;8.909;NI;Uchte
 31603;52.419;8.718;NI;Diepenau
 31604;52.450;8.967;NI;Raddestorf
@@ -3023,44 +3023,44 @@
 31618;52.604;9.097;NI;Liebenau
 31619;52.617;9.133;NI;Binnen
 31621;52.642;9.026;NI;Pennigsehl
-31622;52.721;9.286;NI;Heemsen Heemsen|Heemsen Anderten|Heemsen Gadesbünden|Heemsen Lichtenmoor|Heemsen
+31622;52.726;9.290;NI;Heemsen|Heemsen Anderten|Heemsen Gadesbünden|Heemsen Lichtenmoor
 31623;52.687;9.211;NI;Drakenburg
 31626;52.733;9.233;NI;Haßbergen
 31627;52.710;9.232;NI;Rohrsen
-31628;52.548;9.145;NI;Landesbergen|Landesbergen Brokeloh|Landesbergen Hahnenberg|Landesbergen Landesbergen|Landesbergen Heidhausen
-31629;52.591;9.146;NI;Estorf Estorf|Estorf|Estorf Leeseringen
+31628;52.544;9.150;NI;Landesbergen|Landesbergen Brokeloh|Landesbergen Hahnenberg|Landesbergen Heidhausen
+31629;52.593;9.148;NI;Estorf|Estorf Leeseringen
 31632;52.567;9.250;NI;Husum
 31633;52.500;9.117;NI;Leese
-31634;52.661;9.402;NI;Steimbke Wenden|Steimbke Lichtenhorst|Steimbke Steimbke|Steimbke|Steimbke Wendenborstel
+31634;52.663;9.404;NI;Steimbke Wenden|Steimbke Lichtenhorst|Steimbke|Steimbke Wendenborstel
 31636;52.593;9.303;NI;Linsburg
 31637;52.666;9.482;NI;Rodewald
 31638;52.641;9.340;NI;Stöckse
 31653;52.323;9.204;NI;AOK - Die Gesundheitskasse für Nieder- sachsen Regionaldirektion Stadthagen|Finanzamt Stadthagen|TIMME Fachhandelszentrum Timme GmbH|Möbel Heinrich GmbH & Co. Zentralverwaltung|Amtsgericht Stadthagen|Landkreis Schaumburg Hauptamt
-31655;52.315;9.217;NI;Stadthagen Habichhorst-Blyinghausen, Habichhorst|Stadthagen|Stadthagen Wendthagen-Ehlen|Stadthagen Hobbensen|Stadthagen Hörkamp-Langenbruch|Stadthagen Probsthagen|Stadthagen Krebshagen|Stadthagen Reinsen-Remeringhausen|Stadthagen Stadthagen|Stadthagen Habichhorst-Blyinghausen, Blyinghausen|Stadthagen Habichhorst-Blyinghausen|Stadthagen Obernwöhren|Stadthagen Enzen
+31655;52.314;9.219;NI;Stadthagen Habichhorst-Blyinghausen, Habichhorst|Stadthagen|Stadthagen Wendthagen-Ehlen|Stadthagen Hobbensen|Stadthagen Hörkamp-Langenbruch|Stadthagen Probsthagen|Stadthagen Krebshagen|Stadthagen Reinsen-Remeringhausen|Stadthagen Habichhorst-Blyinghausen, Blyinghausen|Stadthagen Habichhorst-Blyinghausen|Stadthagen Obernwöhren|Stadthagen Enzen
 31673;52.262;9.051;NI;Landgericht|SE Spezial-Electronic AG|Bernstein Senso-Plus GmbH|Stadt Bückeburg|Amtsgericht Bückeburg|Dieter Prange GmbH u. Co. riwi-Buchstaben KG|Neschen Coating GmbH|Volksbank in Schaumburg und Nienburg eG Interne Dienste|Staatsanwaltschaft
-31675;52.283;9.051;NI;Bückeburg Rusbend|Bückeburg Warber|Bückeburg Bückeburg|Bückeburg Müsingen|Bückeburg Bergdorf|Bückeburg|Bückeburg Meinsen|Bückeburg Cammer|Bückeburg Scheie|Bückeburg Achum|Bückeburg Evesen
+31675;52.285;9.051;NI;Bückeburg Rusbend|Bückeburg Warber|Bückeburg|Bückeburg Müsingen|Bückeburg Bergdorf|Bückeburg Meinsen|Bückeburg Cammer|Bückeburg Scheie|Bückeburg Achum|Bückeburg Evesen
 31681;52.279;9.147;NI;BKK 24
 31682;52.274;9.123;NI;ITT Bornemann GmbH|UniMould GmbH
-31683;52.266;9.122;NI;Obernkirchen Gelldorf|Obernkirchen|Obernkirchen Röhrkasten|Obernkirchen Krainhagen|Obernkirchen Obernkirchen|Obernkirchen Vehlen
-31688;52.290;9.167;NI;Nienstädt Liekwegen|Nienstädt Nienstädt|Nienstädt
-31691;52.304;9.109;NI;Helpsen Helpsen|Helpsen Südhorsten|Seggebruch Schierneichen-Deinsen|Helpsen Kirchhorsten|Helpsen|Seggebruch|Seggebruch Seggebruch|Seggebruch Tallensen-Echtorf
+31683;52.267;9.118;NI;Obernkirchen Gelldorf|Obernkirchen|Obernkirchen Röhrkasten|Obernkirchen Krainhagen|Obernkirchen Vehlen
+31688;52.289;9.169;NI;Nienstädt Liekwegen|Nienstädt
+31691;52.303;9.109;NI;Helpsen|Helpsen Südhorsten|Seggebruch Schierneichen-Deinsen|Helpsen Kirchhorsten|Seggebruch|Seggebruch Tallensen-Echtorf
 31693;52.326;9.110;NI;Hespe Hespe-Hiddensen|Hespe Levesen|Hespe Stemmen|Hespe
-31698;52.358;9.286;NI;Lindhorst Schöttlingen|Lindhorst|Lindhorst Lindhorst|Lindhorst Ottensen
+31698;52.358;9.287;NI;Lindhorst Schöttlingen|Lindhorst|Lindhorst Ottensen
 31699;52.350;9.317;NI;Beckedorf
-31700;52.332;9.282;NI;Heuerßen Kobbensen|Heuerßen|Heuerßen Heuerßen
-31702;52.353;9.252;NI;Lüdersfeld Lüdersfeld|Lüdersfeld|Lüdersfeld Vornhagen
+31700;52.334;9.284;NI;Heuerßen Kobbensen|Heuerßen
+31702;52.349;9.250;NI;Lüdersfeld|Lüdersfeld Vornhagen
 31707;52.237;9.097;NI;Heeßen|Bad Eilsen
 31708;52.255;9.101;NI;Ahnsen
 31710;52.227;9.128;NI;Buchholz
-31711;52.226;9.088;NI;Luhden Luhden|Luhden|Luhden Schermbeck
+31711;52.227;9.085;NI;Luhden|Luhden Schermbeck
 31712;52.352;9.148;NI;Niedernwöhren
-31714;52.360;9.214;NI;Lauenhagen Hülshagen|Lauenhagen Lauenhagen|Lauenhagen
-31715;52.340;9.138;NI;Meerbeck|Meerbeck Kuckshagen|Meerbeck Meerbeck|Meerbeck Volksdorf
+31714;52.363;9.218;NI;Lauenhagen Hülshagen|Lauenhagen
+31715;52.339;9.133;NI;Meerbeck|Meerbeck Kuckshagen|Meerbeck Volksdorf
 31717;52.350;9.183;NI;Nordsehl
 31718;52.385;9.188;NI;Pollhagen
 31719;52.384;9.120;NI;Wiedensahl
 31735;52.188;9.085;NI;Wesergold Getränkeindustrie GmbH & Co.KG|IKK classic|WERBEAGENTUR WESEMANN|Merkur Verlag Rinteln Hutkap GmbH & Co. KG
-31737;52.173;9.119;NI;Rinteln Uchtorf|Rinteln Steinbergen|Rinteln Westendorf|Rinteln|Rinteln Engern|Rinteln Friedrichswald|Rinteln Rinteln|Rinteln Strücken|Rinteln Todenmann|Rinteln Hohenrode|Rinteln Wennenkamp|Rinteln Goldbeck|Rinteln Kohlenstädt|Rinteln Möllenbeck|Rinteln Exten|Rinteln Schaumburg|Rinteln Ahe|Rinteln Deckbergen|Rinteln Volksen|Rinteln Krankenhagen
+31737;52.172;9.122;NI;Rinteln Uchtorf|Rinteln Steinbergen|Rinteln Westendorf|Rinteln|Rinteln Engern|Rinteln Friedrichswald|Rinteln Strücken|Rinteln Todenmann|Rinteln Hohenrode|Rinteln Wennenkamp|Rinteln Goldbeck|Rinteln Kohlenstädt|Rinteln Möllenbeck|Rinteln Exten|Rinteln Schaumburg|Rinteln Ahe|Rinteln Deckbergen|Rinteln Volksen|Rinteln Krankenhagen
 31749;52.240;9.234;NI;Auetal Bernsen|Auetal Kathrinhagen|Auetal Wiersen|Auetal Raden|Auetal Poggenhagen|Auetal Altenhagen|Auetal Borstel|Auetal Rolfshagen|Auetal Antendorf|Auetal Escher|Auetal Rehren A.O.|Auetal|Auetal Rannenberg|Auetal Westerwald|Auetal Schoholtensen|Auetal Hattendorf|Auetal Klein Holtensen
 31774;50.719;7.117;NW;Postbank eine Niederlassung der Deutsche Bank AG
 31778;52.107;9.395;NI;Deutsche Postbank Kreditservice Rate
@@ -3082,7 +3082,7 @@
 31855;52.050;9.259;NI;Aerzen
 31860;52.045;9.400;NI;Emmerthal
 31863;52.118;9.549;NI;Coppenbrügge
-31867;52.261;9.372;NI;Messenkamp Messenkamp|Lauenau Feggendorf|Messenkamp|Messenkamp Altenhagen II|Lauenau|Hülsede Meinsen|Hülsede Schmarrie|Pohle|Hülsede Hülsede|Lauenau Lauenau|Hülsede
+31867;52.262;9.373;NI;Messenkamp|Lauenau Feggendorf|Messenkamp Altenhagen II|Lauenau|Hülsede Meinsen|Hülsede Schmarrie|Pohle|Hülsede
 31868;51.947;9.407;NI;Ottenstein
 32042;52.122;8.675;NW;Agentur für Arbeit Herford
 32044;52.122;8.668;NW;Eckelmann FCS GmbH|Gustav Ernstmeier GmbH & Co. KG|Leineweber GmbH & Co.KG|Ahlers AG|Amtsgericht Herford|Agentur für Arbeit Herford|Herforder Brauerei GmbH|bugatti GmbH|Deutsche Post AG Zustellstützpunkt Herford
@@ -3438,7 +3438,7 @@
 35586;50.550;8.500;HE;Wetzlar
 35606;50.536;8.407;HE;Solms
 35614;50.592;8.463;HE;Aßlar
-35619;50.502;8.393;HE;Braunfels Braunfels|Braunfels Neukirchen|Braunfels|Braunfels Tiefenbach|Braunfels Philippstein|Braunfels Bonbaden|Braunfels Altenkirchen
+35619;50.500;8.394;HE;Braunfels|Braunfels Neukirchen|Braunfels Tiefenbach|Braunfels Philippstein|Braunfels Bonbaden|Braunfels Altenkirchen
 35625;50.521;8.576;HE;Hüttenberg
 35630;50.600;8.383;HE;Ehringshausen
 35633;50.583;8.567;HE;Lahnau
@@ -3797,10 +3797,10 @@
 38556;52.500;10.717;NI;Bokensdorf
 38557;52.469;10.680;NI;Osloß
 38559;52.552;10.523;NI;Wagenhoff
-38640;51.915;10.425;NI;Goslar Goslar|Goslar
-38642;51.911;10.459;NI;Goslar Oker|Goslar|Goslar Goslar
+38640;51.911;10.432;NI;Goslar
+38642;51.913;10.451;NI;Goslar Oker|Goslar
 38644;51.923;10.395;NI;Goslar|Goslar Jerstedt|Goslar Hahnenklee-Bockswiese|Goslar Hahndorf
-38667;51.898;10.558;NI;Bad Harzburg Bettingerode|Bad Harzburg Bad Harzburg|Bad Harzburg Harlingerode|Bad Harzburg Westerode|Bad Harzburg Bündheim/Schlewecke, Bündheim|Bad Harzburg Bündheim/Schlewecke|Bad Harzburg|Bad Harzburg Bündheim/Schlewecke, Schlewecke|Bad Harzburg Eckertal|Bad Harzburg Göttingerode
+38667;51.899;10.558;NI;Bad Harzburg Bettingerode|Bad Harzburg|Bad Harzburg Harlingerode|Bad Harzburg Westerode|Bad Harzburg Bündheim/Schlewecke, Bündheim|Bad Harzburg Bündheim/Schlewecke|Bad Harzburg Bündheim/Schlewecke, Schlewecke|Bad Harzburg Eckertal|Bad Harzburg Göttingerode
 38678;51.809;10.338;NI;Clausthal-Zellerfeld
 38685;51.924;10.387;NI;Langelsheim
 38690;51.952;10.564;NI;Vienenburg
@@ -3867,7 +3867,7 @@
 39171;52.017;11.550;ST;Sülzetal
 39175;52.142;11.757;ST;Biederitz|Gerwisch|Gübs|Wahlitz|Woltersdorf|Menz|Körbelitz|Königsborn
 39178;52.197;11.599;ST;E.ON Avacon AG
-39179;52.192;11.596;ST;Barleben|Barleben Ebendorf|Barleben Barleben
+39179;52.189;11.578;ST;Barleben|Barleben Ebendorf
 39217;52.018;11.724;ST;Schönebeck (Elbe)
 39218;52.018;11.724;ST;Schönebeck (Elbe)
 39221;51.968;11.710;ST;Welsleben|Großmühlingen|Kleinmühlingen|Eickendorf|Biere|Zens|Ranies|Eggersdorf
@@ -5548,7 +5548,7 @@
 57289;50.787;8.001;NW;Robert Thomas Metall- u. Elektrowerke GmbH & Co. KG|SSI Schäfer Fritz Schäfer GmbH|FISCHBACH Lüftungs- u. Klimatechnik GmbH|Volksbank in Südwestfalen eG|Zenith Maschinenfabrik
 57290;50.800;8.000;NW;Neunkirchen
 57299;50.751;8.079;NW;Burbach
-57319;51.039;8.416;NW;Bad Berleburg Stünzel|Bad Berleburg Berghausen|Bad Berleburg Raumland|Bad Berleburg Wemlighausen|Bad Berleburg Girkhausen|Bad Berleburg Diedenshausen|Bad Berleburg Wunderthausen|Bad Berleburg Schüllar|Bad Berleburg Arfeld|Bad Berleburg Rinthe|Bad Berleburg Wingeshausen|Bad Berleburg Hemschlar|Bad Berleburg Sassenhausen|Bad Berleburg Schwarzenau|Bad Berleburg Alertshausen|Bad Berleburg Richstein|Bad Berleburg Dotzlar|Bad Berleburg|Bad Berleburg Elsoff|Bad Berleburg Bad Berleburg|Bad Berleburg Weidenhausen|Bad Berleburg Aue|Bad Berleburg Beddelhausen
+57319;51.038;8.417;NW;Bad Berleburg Stünzel|Bad Berleburg Berghausen|Bad Berleburg Raumland|Bad Berleburg Wemlighausen|Bad Berleburg Girkhausen|Bad Berleburg Diedenshausen|Bad Berleburg Wunderthausen|Bad Berleburg Schüllar|Bad Berleburg Arfeld|Bad Berleburg Rinthe|Bad Berleburg Wingeshausen|Bad Berleburg Hemschlar|Bad Berleburg Sassenhausen|Bad Berleburg Schwarzenau|Bad Berleburg Alertshausen|Bad Berleburg Richstein|Bad Berleburg Dotzlar|Bad Berleburg|Bad Berleburg Elsoff|Bad Berleburg Weidenhausen|Bad Berleburg Aue|Bad Berleburg Beddelhausen
 57334;50.941;8.330;NW;Bad Laasphe
 57339;50.989;8.253;NW;Erndtebrück
 57368;51.117;8.067;NW;Lennestadt
@@ -9839,7 +9839,7 @@
 92526;49.458;12.417;BY;Oberviechtach
 92530;49.532;12.136;BY;Conrad Electronic SE
 92533;49.539;12.161;BY;Wernberg-Köblitz
-92536;49.499;12.206;BY;Pfreimd Pfreimd|Iffelsdorf|Pfreimd|Pfreimd Hohentreswitz|Pfreimd Weihern|Pfreimd Pamsendorf|Pfreimd Untersteinbach
+92536;49.500;12.211;BY;Pfreimd|Iffelsdorf|Pfreimd Hohentreswitz|Pfreimd Weihern|Pfreimd Pamsendorf|Pfreimd Untersteinbach
 92539;49.510;12.548;BY;Schönsee
 92540;49.406;12.281;BY;Altendorf
 92542;49.417;12.417;BY;Dieterskirchen

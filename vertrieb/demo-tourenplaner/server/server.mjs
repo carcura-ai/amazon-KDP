@@ -30,7 +30,7 @@ const num = (v, lo, hi, d) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v 
 const cleanSettings = s => ({
   basis: /^\d{5}$/.test(String(s?.basis)) ? String(s.basis) : '57482',
   v: num(s?.v, 50, 130, 90), demo: num(s?.demo, 0.5, 6, 1.5), tag: num(s?.tag, 6, 14, 10),
-  link: num(s?.link, 20, 180, 60), ziel: num(s?.ziel, 0.5, 4, 1.5),
+  maxn: Math.round(num(s?.maxn, 2, 6, 4)),
 });
 const pinOk = p => {
   const a = crypto.createHash('sha256').update(String(p ?? '')).digest();
