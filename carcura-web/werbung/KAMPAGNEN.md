@@ -3,7 +3,7 @@
 | Kampagne / Anzeige | ID | Ziel | Budget | Status (26.11.2026) |
 |---|---|---|---|---|
 | Keramik, Anzeigengruppe | 52569171540007 | Chat (Messenger) | 5 €/Tag gesamt | **pausiert 26.11.** (ersetzt durch Keramik-Formular) |
-| Keramik waschset (Black Week) | 52569171539607 | Chat | – | läuft, Pause am 01.12. 08:00 geplant |
+| Keramik waschset (Black Week) | 52569171539607 | Chat | – | pausiert 01.12. |
 | Keramik Erklärvideo BMW M2 | 52570166271407 | Chat | – | läuft bis 31.12. |
 | **Anfragen-Formular 35 km bis 20.12.** | Kampagne 52570635936607, Gruppe 52570635994407 | Leads (Sofort-Formular, hohe Absicht) | 7 €/Tag | **aktiv seit 26.11.2026** (Freigabe Nutzer), Prüfung 04.12. 09:00 |
 | Formular · Innen & außen · BMW 340i | 52570636686807 | | | aktiv |
@@ -13,7 +13,7 @@
 
 | **Keramik Formular** (Gruppe in Formular-Kampagne) | 52570680200007 | Leads, bis 31.12. | 5 €/Tag | **aktiv seit 26.11.** (OK Nutzer) |
 | Keramik Formular · Erklärvideo M2 schwarz | 52570680775207 | | | aktiv bis 31.12. |
-| Keramik Formular · Waschset-Reel | 52570680778607 | | | aktiv, Pause 01.12. 08:00 geplant („Black Week“ im Video) |
+| Keramik Formular · Waschset-Reel | 52570680778607 | | | pausiert 01.12. („Black Week“ im Video) |
 
 Keramik-Formular: 2377165203033618 (Auto, Vorname, Telefon; Abschlussseite öffnet WhatsApp wa.me/491706669516).
 Formular: 981696971359791 „Carcura Anfrage kurz“ (hohe Absicht), Fragen: Woran Interesse, Auto (Marke/Modell), Vorname, Telefon.
@@ -24,3 +24,5 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - 26.11.2026: Begrüßung beider Keramik-Anzeigen auf „ab 700 €“ umgestellt, Antippfragen mit automatischen Antworten
   (Preis, Inhalt, Dezember-Termine). Grund: viele Antipp-Gespräche ohne Antwort, Preis vorab filtert.
 - Mini-Reel „50.000 km“ lässt sich nicht als Anzeige nutzen (Meta: „Video not visible“, vermutlich Musik).
+
+- 01.12.2026: Beide Black-Week-Anzeigen pausiert. Stand 24.11.–30.11.: 52,93 € Ausgaben, 6 Formular-Leads (Keramik-M2 4 Leads für 16,60 €, BMW 340i 2 Leads für 22,64 €). M2-Schaum (allgemein) bekommt von Meta kaum Ausspielung (1 €).
