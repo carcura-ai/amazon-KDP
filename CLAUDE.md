@@ -59,7 +59,7 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
 
 ## Carcura – Werbeanzeigen (Meta, Google) (vom Nutzer festgelegt, 24.11.2026)
 
-- **Standort immer: 35 km Umkreis um die Halle in Walterschen** (50.685111, 7.561778),
+- **Standort: 45 km Umkreis um die Halle in Walterschen** (50.685111, 7.561778; am 01.12.2026 vom Nutzer von 35 auf 45 km erweitert),
   Einstellung „Personen, die dort wohnen“, automatische Standorterweiterung aus.
   Nie ganz Deutschland oder ein ganzes Bundesland. Grund: Kunden kamen schon
   aus Siegburg, Olpe und Düsseldorf.

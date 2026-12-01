@@ -19,13 +19,13 @@ Fehlt etwas: sinnvoll annehmen (5 €/Tag, 14 Tage, letzter passender Post) und 
 5. **Nachlesen** und dem Nutzer melden, was live ist. Nach 3–4 Tagen Ergebnis prüfen.
 
 ## Feste Regeln (siehe CLAUDE.md „Werbeanzeigen“)
-- Standort: 35 km um 50.685111, 7.561778, Wohnort, Standorterweiterung aus. Nie ganz Deutschland.
+- Standort: 45 km um 50.685111, 7.561778 (seit 01.12.2026), Wohnort, Standorterweiterung aus. Nie ganz Deutschland.
 - Ziel nur: **Instant-Formular (Leads)** oder **Chat (WhatsApp/Messenger) mit Begrüßung und Antippfragen**.
   Nie: Profilbesuche, Interaktionen, Videoaufrufe, Reichweite – die liefern keine Anfragen.
 - Button: „Nachricht senden“, „WhatsApp-Nachricht“ oder „Angebot anfordern“, nie „Jetzt buchen“ ohne Buchungsseite.
 - Text: Ort, Leistung, echter Ab-Preis aus CARCURA-DATA.json, Frist, Handlungsaufforderung. Kein Festpreisversprechen,
   Kleinunternehmer-Endpreis, Waschset-Wert nicht nennen, KI-Bilder kennzeichnen.
-- Platzierungen: Feeds + Instagram Stories. Reels/Marketplace nur als Test.
+- Platzierungen: seit 01.12.2026 nur Instagram Feed + Stories (Facebook-Leads antworteten nicht). Reels/Marketplace nur als Test.
 - **Keine Motive aus der Anfangszeit der Halle** (Beiträge vor ca. September 2026, z. B. Audi A6, Mercedes E 300, Cupra, Fiat). Neuere Videos bevorzugen; der Nutzer wählt gern selbst nach Aufrufen (z. B. schwarzer M2).
 - Reels mit Musik aus der Instagram-Bibliothek lassen sich nicht als Anzeige laden (Meta-Fehler 222, z. B. M2 G87 vom 07.10., Mini vom 05.06.). Dann Originalvideo ohne Musik vom Nutzer anfordern.
 - Keramik-Anzeigen laufen als Formular (Auto, Vorname, Telefon) mit WhatsApp-Link auf der Abschlussseite (Formular 2377165203033618).
