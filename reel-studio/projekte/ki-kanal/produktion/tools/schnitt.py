@@ -26,7 +26,7 @@ for i, (zid, t0) in enumerate(zeilen):
 ass_p = os.path.join(os.path.dirname(plan_p), "untertitel.ass")
 open(ass_p, "w", encoding="utf-8").write("\n".join(ass) + "\n")
 fps = plan["fps"]
-vf = f"subtitles='{ass_p}':fontsdir='{FONTS}',format=yuv420p"
+vf = f"scale=1080:1920:flags=lanczos,subtitles='{ass_p}':fontsdir='{FONTS}',format=yuv420p"
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", os.path.join(frames, "%04d.png"),
                 "-i", mix, "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-r", str(fps),
                 "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", ziel], check=True)
