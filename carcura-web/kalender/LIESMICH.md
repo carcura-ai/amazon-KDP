@@ -4,7 +4,7 @@
 → Rank-Math-Weiterleitung **ID 4** (302) auf die aktuelle Datei in der Mediathek.
 Aktuelle Datei: Medien-ID **1901**, https://carcura.info/wp-content/uploads/2026/11/cal-1d9dad6f1b082a1f.ics
 
-**Privat-Kalender** (blau): https://carcura.info/kalender-a0bc309d2176a0e6.ics → Weiterleitung **ID 5**, Medien-ID **1904** (…/2026/12/cal-a0bc309d2176a0e6.ics), Quelle `termine-privat.json`, bauen mit `python3 build_ics.py privat`, hochladen als `cal-a0bc309d2176a0e6.ics`.
+**Privat-Kalender** (blau): https://carcura.info/kalender-a0bc309d2176a0e6.ics → Weiterleitung **ID 5**, Medien-ID **1905** (…/2026/12/cal-a0bc309d2176a0e6-1.ics), Quelle `termine-privat.json`, bauen mit `python3 build_ics.py privat`, hochladen als `cal-a0bc309d2176a0e6.ics`.
 
 Der Nutzer hat beide Adressen in Apple Kalender (iPhone) abonniert. Neue Termine erscheinen ohne sein Zutun.
 
