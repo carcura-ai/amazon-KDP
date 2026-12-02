@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Carcura_WordPress__wp_upload_media",
+      "mcp__Carcura_WordPress__wp_rest_write",
+      "mcp__Carcura_WordPress__wp_rm_get_redirect",
+      "mcp__Carcura_WordPress__wp_rm_update_redirect",
+      "mcp__Carcura_WordPress__wp_delete_media",
+      "mcp__claude-code-remote__send_later",
+      "PushNotification",
+      "Bash(python3 build_ics.py*)",
+      "Bash(curl -sL https://carcura.info/*)",
+      "Bash(base64 *)",
+      "Bash(sha256sum *)",
+      "Bash(git add carcura-web/kalender*)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
+  }
+}
