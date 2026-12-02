@@ -45,5 +45,59 @@
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – Wohnmobil fertig, Übergabe",
   "text": "Auftrag Nr. 003: Wohnmobil fertig, Übergabe an den Kunden. Zahlung 850 € (voraussichtlich). Uhrzeit angenommen."
+ },
+ {
+  "uid": "carcura-claude-meta-20261204",
+  "start": "2026-12-04T09:00",
+  "minuten": 30,
+  "alarm": false,
+  "titel": "Carcura: Meta-Werbung auswerten (Claude)",
+  "text": "Claude wertet die Instagram-Werbung aus und pausiert Anzeigen über 25 € ohne Anfrage. Du bekommst einen kurzen Bericht."
+ },
+ {
+  "uid": "carcura-claude-suchanfragen-mo",
+  "start": "2026-12-07T10:15",
+  "minuten": 15,
+  "alarm": false,
+  "titel": "Carcura: Google-Suchanfragen prüfen (Claude)",
+  "text": "Claude prüft die Google-Suchanfragen der Woche, schließt Unpassendes aus und schickt dir 3–5 Zeilen Bericht.",
+  "rrule": "FREQ=WEEKLY;BYDAY=MO;UNTIL=20271227T225959Z",
+  "exdate": [
+   "2026-12-21T10:15",
+   "2026-12-28T10:15"
+  ]
+ },
+ {
+  "uid": "carcura-claude-websitecheck-3w",
+  "start": "2026-12-07T09:45",
+  "minuten": 30,
+  "alarm": false,
+  "titel": "Carcura: Website-Check (Claude)",
+  "text": "Alle 3 Wochen: Claude prüft carcura.info – Seiten, Bilder, Preise, Google-Bewertungen, Formulare, WhatsApp, Tempo am Handy – und schickt dir das Ergebnis.",
+  "rrule": "FREQ=WEEKLY;INTERVAL=3;BYDAY=MO;UNTIL=20271227T225959Z"
+ },
+ {
+  "uid": "carcura-werbung-ende-20261215",
+  "start": "2026-12-15T23:30",
+  "minuten": 15,
+  "alarm": false,
+  "titel": "Carcura: Werbung endet – Weihnachtspause (Claude)",
+  "text": "Instagram-Werbung endet, Claude pausiert Google und schickt dir die Dezember-Abrechnung (Ziel ca. 200 €)."
+ },
+ {
+  "uid": "carcura-neujahrswerbung-20261228",
+  "start": "2026-12-28T11:00",
+  "minuten": 60,
+  "erinnern_min": 0,
+  "titel": "Carcura: Neujahrs-Werbung ansehen und freigeben",
+  "text": "Claude schickt Entwurf, Motive und Januar-Budget. Bitte ansehen und freigeben. Vorher Vorher/Nachher-Videos von versalzenen Autos schicken."
+ },
+ {
+  "uid": "carcura-werbung-start-20270102",
+  "start": "2027-01-02T08:30",
+  "minuten": 30,
+  "erinnern_min": 0,
+  "titel": "Carcura: Werbung neu starten – Freigabe geben",
+  "text": "Claude zeigt dir die Vorschau der neuen Werbung. Erst nach deinem OK geht sie live."
  }
 ]

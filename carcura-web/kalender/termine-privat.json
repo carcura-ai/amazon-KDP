@@ -42,5 +42,37 @@
   "ende": "2027-01-03",
   "alarm": false,
   "titel": "Urlaub"
+ },
+ {
+  "uid": "privat-friseur-20261204",
+  "start": "2026-12-04T14:00",
+  "minuten": 30,
+  "erinnern_min": 60,
+  "titel": "Privat: Friseur",
+  "text": "Friseurtermin um 14:00 Uhr."
+ },
+ {
+  "uid": "privat-daimen-20261203-18",
+  "start": "2026-12-03T18:00",
+  "minuten": 30,
+  "erinnern_min": 15,
+  "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
+  "text": "Hohe Priorität: DAIMEN Memecoin, 18:00 Uhr."
+ },
+ {
+  "uid": "privat-daimen-20261203-20",
+  "start": "2026-12-03T20:00",
+  "minuten": 30,
+  "erinnern_min": 15,
+  "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
+  "text": "Hohe Priorität: DAIMEN Memecoin, 20:00 Uhr."
+ },
+ {
+  "uid": "privat-daimen-20261203-22",
+  "start": "2026-12-03T22:00",
+  "minuten": 30,
+  "erinnern_min": 15,
+  "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
+  "text": "Hohe Priorität: DAIMEN Memecoin, 22:00 Uhr."
  }
 ]
