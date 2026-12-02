@@ -32,3 +32,19 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - Die Fahrschule (Fuhrpark-Kunde, Auftrag 002) hat viele Carcura-Visitenkarten bekommen.
 - Jeder Fahrschüler, der den Führerschein besteht, bekommt eine Karte: **20 % auf jede Dienstleistung** als Geschenk zum Führerschein.
 - Bei Anfragen fragen: „Woher kennst du uns?“ und im Auftragsbuch „Führerschein-Rabatt“ notieren, damit messbar ist, was die Aktion bringt.
+
+## Dezember-Plan (vom Nutzer am 02.12.2026 festgelegt): ca. 200 € gesamt, Werbung nur bis 15.12., Neustart 02.01.
+- Meta Formular allgemein (52570635994407): 7 → **3 €/Tag**, Ende **15.12. 23:59**. Nur Instagram, 45 km.
+- Meta Keramik-Formular (52570680200007): **5 €/Tag** (beste Anzeige, 4,15 €/Anfrage), Ende **15.12. 23:59**.
+- Google „Walterschen Test Okt26“ (24368404785): 3 €/Tag · „Innenraum & Politur“ (24490421919): 2 €/Tag.
+  Umkreis am 02.12. von 25 auf **45 km** erweitert (Regel). Enddatum in Google steht auf 22.12. → Pause am 15.12. 23:30 per geplanter Aufgabe (trig_017FhMTJfbve2ZMwNZzBmHhY).
+- Rechnung: bis 02.12. ca. 30 € ausgegeben + Meta 8 €/Tag × 13 + Google 5 €/Tag × 13 ≈ 200 €.
+- Neustart 02.01.2027: geplante Aufgabe trig_01YAW8yHu9WnnpB1ikJanmDB bereitet alles vor, Aktivierung erst nach OK des Nutzers.
+- Suchanfragen: 373 Begriffe (15.10.–02.12.) geprüft, 45 € / 52 Klicks, davon nur ca. 6 € unpassend
+  (Lackierer, Beulendoktor, Produktmarken). 38 Ausschluss-Wörter (Phrase) zu beiden Kampagnen hinzugefügt
+  (Waschanlage, Werkstatt, Lackieren, Folierung, Marken wie Modesta/Gyeon/Menzerna, Selbermachen …).
+  Wöchentliche Prüfung montags 10:17 (trig_01TiZoudX8wNxppVyBGvdDex).
+- Messung: Website feuert cc_anfrage, cc_anruf, cc_whatsapp (geprüft im Quelltext), in Google Ads als primäre Conversions
+  angelegt. 0 Conversions seit Relaunch → vermutlich Cookie-Einwilligung (Consent Mode, Daten nur mit Zustimmung).
+  GA4-Schlüsselereignisse prüfen, sobald NotFair wieder geht (Kontingent bis 15.12. aufgebraucht).
+  YouTube-Conversions stehen fälschlich als primär drin → bei nächster Gelegenheit entfernen.
