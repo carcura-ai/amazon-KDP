@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:carcura-meta-check-20261127@carcura.info
-DTSTAMP:20261126T074525Z
+DTSTAMP:20261202T100724Z
 DTSTART;TZID=Europe/Berlin:20261127T090000
 DTEND;TZID=Europe/Berlin:20261127T091500
 SUMMARY:Carcura: Meta-Anzeigen prüfen
@@ -42,7 +42,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-meta-blackweek-20261201@carcura.info
-DTSTAMP:20261126T074525Z
+DTSTAMP:20261202T100724Z
 DTSTART;TZID=Europe/Berlin:20261201T080000
 DTEND;TZID=Europe/Berlin:20261201T081500
 SUMMARY:Carcura: Black-Week-Keramikanzeige pausiert – Zahlen ansehen
@@ -57,7 +57,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-001-20261201@carcura.info
-DTSTAMP:20261126T074525Z
+DTSTAMP:20261202T100724Z
 DTSTART;TZID=Europe/Berlin:20261201T173000
 DTEND;TZID=Europe/Berlin:20261201T200000
 SUMMARY:Carcura: Auftrag – Motorwäsche (80 €)
@@ -71,7 +71,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-003-annahme-20261202@carcura.info
-DTSTAMP:20261126T074525Z
+DTSTAMP:20261202T100724Z
 DTSTART;TZID=Europe/Berlin:20261202T180000
 DTEND;TZID=Europe/Berlin:20261202T190000
 SUMMARY:Carcura: Auftrag – Wohnmobil\, Keramikversiegelung (850 €) –
@@ -88,7 +88,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-003-halle-20261202@carcura.info
-DTSTAMP:20261126T074525Z
+DTSTAMP:20261202T100724Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261204
 TRANSP:TRANSPARENT
@@ -98,7 +98,7 @@ DESCRIPTION:Auftrag Nr. 003: Wohnmobil steht Mi–Do in der Halle für die
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-003-rueckgabe-20261203@carcura.info
-DTSTAMP:20261126T074525Z
+DTSTAMP:20261202T100724Z
 DTSTART;TZID=Europe/Berlin:20261203T180000
 DTEND;TZID=Europe/Berlin:20261203T190000
 SUMMARY:Carcura: Auftrag – Wohnmobil fertig\, Übergabe
@@ -108,6 +108,76 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Carcura: Auftrag – Wohnmobil fertig\, Übergabe
 TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-claude-meta-20261204@carcura.info
+DTSTAMP:20261202T100724Z
+DTSTART;TZID=Europe/Berlin:20261204T090000
+DTEND;TZID=Europe/Berlin:20261204T093000
+SUMMARY:Carcura: Meta-Werbung auswerten (Claude)
+DESCRIPTION:Claude wertet die Instagram-Werbung aus und pausiert Anzeigen 
+ über 25 € ohne Anfrage. Du bekommst einen kurzen Bericht.
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-claude-suchanfragen-mo@carcura.info
+DTSTAMP:20261202T100724Z
+DTSTART;TZID=Europe/Berlin:20261207T101500
+DTEND;TZID=Europe/Berlin:20261207T103000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20271227T225959Z
+EXDATE;TZID=Europe/Berlin:20261221T101500
+EXDATE;TZID=Europe/Berlin:20261228T101500
+SUMMARY:Carcura: Google-Suchanfragen prüfen (Claude)
+DESCRIPTION:Claude prüft die Google-Suchanfragen der Woche\, schließt Un
+ passendes aus und schickt dir 3–5 Zeilen Bericht.
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-claude-websitecheck-3w@carcura.info
+DTSTAMP:20261202T100724Z
+DTSTART;TZID=Europe/Berlin:20261207T094500
+DTEND;TZID=Europe/Berlin:20261207T101500
+RRULE:FREQ=WEEKLY;INTERVAL=3;BYDAY=MO;UNTIL=20271227T225959Z
+SUMMARY:Carcura: Website-Check (Claude)
+DESCRIPTION:Alle 3 Wochen: Claude prüft carcura.info – Seiten\, Bilder\
+ , Preise\, Google-Bewertungen\, Formulare\, WhatsApp\, Tempo am Handy –
+  und schickt dir das Ergebnis.
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-werbung-ende-20261215@carcura.info
+DTSTAMP:20261202T100724Z
+DTSTART;TZID=Europe/Berlin:20261215T233000
+DTEND;TZID=Europe/Berlin:20261215T234500
+SUMMARY:Carcura: Werbung endet – Weihnachtspause (Claude)
+DESCRIPTION:Instagram-Werbung endet\, Claude pausiert Google und schickt d
+ ir die Dezember-Abrechnung (Ziel ca. 200 €).
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-neujahrswerbung-20261228@carcura.info
+DTSTAMP:20261202T100724Z
+DTSTART;TZID=Europe/Berlin:20261228T110000
+DTEND;TZID=Europe/Berlin:20261228T120000
+SUMMARY:Carcura: Neujahrs-Werbung ansehen und freigeben
+DESCRIPTION:Claude schickt Entwurf\, Motive und Januar-Budget. Bitte anseh
+ en und freigeben. Vorher Vorher/Nachher-Videos von versalzenen Autos schi
+ cken.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carcura: Neujahrs-Werbung ansehen und freigeben
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-werbung-start-20270102@carcura.info
+DTSTAMP:20261202T100724Z
+DTSTART;TZID=Europe/Berlin:20270102T083000
+DTEND;TZID=Europe/Berlin:20270102T090000
+SUMMARY:Carcura: Werbung neu starten – Freigabe geben
+DESCRIPTION:Claude zeigt dir die Vorschau der neuen Werbung. Erst nach dei
+ nem OK geht sie live.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carcura: Werbung neu starten – Freigabe geben
+TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
 END:VCALENDAR
