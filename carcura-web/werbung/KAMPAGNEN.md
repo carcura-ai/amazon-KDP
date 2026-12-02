@@ -27,3 +27,8 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 
 - 01.12.2026: Beide Black-Week-Anzeigen pausiert. Stand 24.11.–30.11.: 52,93 € Ausgaben, 6 Formular-Leads (Keramik-M2 4 Leads für 16,60 €, BMW 340i 2 Leads für 22,64 €). M2-Schaum (allgemein) bekommt von Meta kaum Ausspielung (1 €).
 - 01.12.2026: Auf Wunsch des Nutzers beide Formular-Anzeigengruppen nur noch auf Instagram (Feed + Stories) und Umkreis 45 km. Grund: Facebook-Leads (5 von 6, 4,85 €/Lead) antworteten nicht. Bisher Instagram: 16,63 € für 1 Lead.
+
+## Offline: Kooperation Fahrschule (seit 01.12.2026)
+- Die Fahrschule (Fuhrpark-Kunde, Auftrag 002) hat viele Carcura-Visitenkarten bekommen.
+- Jeder Fahrschüler, der den Führerschein besteht, bekommt eine Karte: **20 % auf jede Dienstleistung** als Geschenk zum Führerschein.
+- Bei Anfragen fragen: „Woher kennst du uns?“ und im Auftragsbuch „Führerschein-Rabatt“ notieren, damit messbar ist, was die Aktion bringt.
