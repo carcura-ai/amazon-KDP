@@ -295,7 +295,8 @@ function buildTours(){
  let tours=bundle(pts.filter(k=>!isBak(k)).map(k=>mk([k])));
  const rest=[]; // Backup-Kunden mitnehmen, wo es kaum Umweg kostet und keinen Tag mehr braucht
  for(const b of pts.filter(isBak)){let best=null;
-  tours.forEach((t,i)=>{if(t.n>=S.maxn||nah(t)!==(hrs(B,b)<=NAH))return;const c=mk([...t.seq,b]);const extra=c.drive-t.drive;if(c.tage<=t.tage&&extra<=1.5&&(!best||extra<best.extra))best={i,c,extra}});
+  b._voll=false;
+  tours.forEach((t,i)=>{if(nah(t)!==(hrs(B,b)<=NAH))return;if(t.n>=S.maxn){if(t.seq.some(q=>hrs(q,b)<=1))b._voll=true;return}const c=mk([...t.seq,b]);const extra=c.drive-t.drive;if(c.tage<=t.tage&&extra<=1.5&&(!best||extra<best.extra))best={i,c,extra}});
   if(best)tours[best.i]=best.c;else rest.push(b)}
  tours=tours.concat(bundle(rest.map(k=>mk([k]))));
  const ord={go:0,mid:1,no:2,bk:3};
@@ -310,7 +311,7 @@ function buildTours(){
 function rate(t){
  const platz=t.frei?` Platz für ${t.frei} weitere ${t.frei===1?'Demo':'Demos'}.`:'';
  const nacht=t.nacht>0?` Übernachtung bei ${t.seq[t.nacht-1].ort||t.seq[t.nacht-1].plz}.`:t.nacht===0?' Anreise am Vorabend.':'';
- if(!t.hot)return['bk','Nur Backup','Niemand hier will gerade eine Demo. Mitnehmen, wenn eine Tour in die Nähe geht.'];
+ if(!t.hot)return['bk','Nur Backup',t.seq.some(k=>k._voll)?`Die Tour in der Nähe ist mit ${S.maxn} Demos voll. Als Ersatz einplanen, falls dort ein Termin ausfällt.`:'Niemand hier will gerade eine Demo. Mitnehmen, wenn eine Tour in die Nähe geht.'];
  if(t.tage>2)return['no','Zu weit',`Braucht ${t.tage} Tage – nur mit weiteren Terminen in der Region oder einer Messe.`];
  if(t.tage===1){
   if(t.n>=2)return['go','Lohnt sich',`Tagestour mit ${t.n} Demos.${platz}`];
@@ -378,8 +379,11 @@ function render(){
  T=buildTours();
  K.forEach(k=>{k._t=-1});T.forEach((t,i)=>t.seq.forEach(k=>{k._t=i}));
  pins.clearLayers();
- for(const k of K){if(!isFinite(k.lat))continue;
-  L.marker([k.lat,k.lon],{zIndexOffset:isBak(k)?0:500,icon:L.divIcon({className:`pin${sel>=0&&k._t===sel?' hl':''}`,iconSize:[0,0],html:chip(k)}),title:`Kunde ${k.kid}`}).bindPopup(()=>popup(k)).addTo(pins)}
+ const same={}; // gleiche PLZ = gleicher Punkt: Kunden-IDs untereinander stapeln, damit alle sichtbar sind
+ for(const k of K)if(isFinite(k.lat))(same[k.lat+','+k.lon]??=[]).push(k);
+ for(const g of Object.values(same)){g.sort((a,b)=>isBak(a)-isBak(b)||String(a.kid).localeCompare(String(b.kid),'de',{numeric:true}));
+  g.forEach((k,i)=>{const dy=-i*26; // erster Kunde genau auf dem Ort, weitere darüber
+   L.marker([k.lat,k.lon],{zIndexOffset:isBak(k)?0:500,icon:L.divIcon({className:`pin${sel>=0&&k._t===sel?' hl':''}`,iconSize:[0,0],popupAnchor:[0,dy-12],html:`<div style="position:absolute;left:0;top:${dy}px">${chip(k)}</div>`}),title:`Kunde ${k.kid}`}).bindPopup(()=>popup(k)).addTo(pins)})}
  routeL.clearLayers();
  if(sel>=0&&T[sel]){const t=T[sel];L.polyline([[B.lat,B.lon],...t.seq.map(p=>[p.lat,p.lon]),[B.lat,B.lon]],{renderer:svg,className:'m-route',color:t.col,interactive:false}).addTo(routeL)}
  const real=T.filter(t=>t.hot),dr=real.reduce((s,t)=>s+t.drive,0),n=real.reduce((s,t)=>s+t.n,0),go=real.filter(t=>t.rate[0]==='go').length,wait=real.length-go;
