@@ -52,27 +52,27 @@
   "text": "Friseurtermin um 14:00 Uhr."
  },
  {
-  "uid": "privat-daimen-20261203-18",
-  "start": "2026-12-03T18:00",
+  "uid": "privat-daimen-20261204-1500",
+  "start": "2026-12-04T15:00",
   "minuten": 30,
   "erinnern_min": 15,
   "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
-  "text": "Hohe Priorität: DAIMEN Memecoin, 18:00 Uhr."
+  "text": "Hohe Priorität: DAIMEN Memecoin, 15:00 Uhr. Countdown endet um 18:00 Uhr."
  },
  {
-  "uid": "privat-daimen-20261203-20",
-  "start": "2026-12-03T20:00",
+  "uid": "privat-daimen-20261204-1600",
+  "start": "2026-12-04T16:00",
   "minuten": 30,
   "erinnern_min": 15,
   "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
-  "text": "Hohe Priorität: DAIMEN Memecoin, 20:00 Uhr."
+  "text": "Hohe Priorität: DAIMEN Memecoin, 16:00 Uhr. Countdown endet um 18:00 Uhr."
  },
  {
-  "uid": "privat-daimen-20261203-22",
-  "start": "2026-12-03T22:00",
-  "minuten": 30,
-  "erinnern_min": 15,
+  "uid": "privat-daimen-20261204-1745",
+  "start": "2026-12-04T17:45",
+  "minuten": 15,
+  "erinnern_min": 0,
   "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
-  "text": "Hohe Priorität: DAIMEN Memecoin, 22:00 Uhr."
+  "text": "Hohe Priorität: DAIMEN Memecoin, 17:45 Uhr. Countdown endet um 18:00 Uhr."
  }
 ]
