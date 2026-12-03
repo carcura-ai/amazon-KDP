@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Carcura – Checkliste Fahrzeug</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.3pt/1.3 "Helvetica Neue", Arial, sans-serif; color: #111; }
+  .head { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #111; padding-bottom: 5px; margin-bottom: 6px; }
+  .head h1 { font-size: 17pt; letter-spacing: .5px; }
+  .head h1 span { font-weight: 400; color: #555; font-size: 11pt; margin-left: 6px; }
+  .head img { height: 34px; }
+  .fields { display: grid; grid-template-columns: 2.2fr 1.4fr 1fr 1fr; gap: 6px 12px; margin-bottom: 7px; }
+  .f { font-size: 9pt; font-weight: 700; white-space: nowrap; display: flex; align-items: flex-end; }
+  .f i { flex: 1; border-bottom: 1.5px solid #111; height: 16px; margin-left: 4px; }
+  .f.big { grid-column: 1 / -1; font-size: 11pt; }
+  .f.big i { height: 22px; }
+  .cols { column-count: 2; column-gap: 10px; }
+  .cols .sec { margin-bottom: 8px; display: inline-block; width: 100%; }
+  .sec { border: 1.5px solid #111; border-radius: 5px; padding: 4px 6px 4px; break-inside: avoid; }
+  .sec h2 { font-size: 10.4pt; text-transform: uppercase; letter-spacing: .6px; background: #111; color: #fff; margin: -4px -6px 4px; padding: 3px 6px; border-radius: 3px 3px 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sec h2 small { font-weight: 400; text-transform: none; letter-spacing: 0; color: #ccc; }
+  ul { list-style: none; }
+  li { display: block; position: relative; padding: 2px 0 2px 18px; border-bottom: 1px dotted #bbb; }
+  li:last-child { border-bottom: 0; }
+  li::before { content: ""; position: absolute; left: 0; top: 3px; width: 11.5px; height: 11.5px; border: 1.5px solid #111; border-radius: 2px; }
+  li b { font-weight: 700; }
+  li em { font-style: normal; color: #666; }
+  .opt { color: #555; }
+  .scheiben { border: 2.5px solid #c0141b; }
+  .scheiben h2 { background: #c0141b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .scheiben li::before { border-color: #c0141b; }
+  .note { margin-top: 4px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .note .f i { height: 18px; }
+  .foot { margin-top: 5px; font-size: 7.4pt; color: #555; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>CHECKLISTE FAHRZEUG <span>Carcura · nichts vergessen</span></h1>
+  <img src="../../carcura-assistent/website-bilder/carcura-logo-600.webp" alt="Carcura">
+</div>
+
+<div class="fields">
+  <div class="f big">Leistung:<i></i></div>
+  <div class="f">Fahrzeug:<i></i></div>
+  <div class="f">Datum:<i></i></div>
+  <div class="f">Wer:<i></i></div>
+  <div class="f">Fertig bis:<i></i></div>
+</div>
+
+<div class="cols">
+
+  <div class="sec">
+    <h2>1 · Annahme</h2>
+    <ul>
+      <li>Rundgang mit Kunde, Wünsche &amp; Preis bestätigt</li>
+      <li>Vorschäden angesehen &amp; <b>Fotos vorher</b> (4 Seiten + innen)</li>
+      <li>Persönliche Sachen in Kiste, Wertsachen dem Kunden zurück</li>
+      <li>Schlüssel beschriftet, Kilometer/Warnleuchten notiert</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>2 · Innenraum</h2>
+    <ul>
+      <li>Fußmatten raus, Sitze ganz vor &amp; zurück</li>
+      <li><b>Ausgesaugt</b>: Ecken, Kanten, Fugen, <b>unter den Sitzen</b>, Sitzschienen</li>
+      <li><b>Handschuhfach</b>, Türfächer, Mittelkonsole, Getränkehalter</li>
+      <li><b>Cockpit</b> &amp; Armaturen, Lüftungsdüsen (Pinsel)</li>
+      <li>Lenkrad, Schalthebel, Tasten, Display <em>(Displaytuch)</em></li>
+      <li><b>Sitze gereinigt</b> (Stoff / Leder)</li>
+      <li>Türverkleidungen, Türgriffe innen, Türgummis</li>
+      <li><b>Sonnenblenden</b> + Make-up-Spiegel, Dachhimmel</li>
+      <li>Gurte &amp; Gurtschlösser</li>
+      <li>Pedale &amp; Fußraum</li>
+      <li><b>Kofferraum</b>, Abdeckung, Reserverad-Mulde</li>
+      <li>Fußmatten gereinigt &amp; trocken</li>
+      <li>Kunststoffpflege innen (matt, nicht schmierig)</li>
+      <li class="opt">Polster- / Sitzreinigung nass <em>(falls gebucht)</em></li>
+      <li class="opt">Tierhaare · Ozon / Geruch <em>(falls gebucht)</em></li>
+      <li class="opt">Leder gepflegt <em>(falls gebucht)</em></li>
+    </ul>
+  </div>
+
+  <div class="sec scheiben">
+    <h2>3 · Scheiben – wird oft vergessen!</h2>
+    <ul>
+      <li><b>Frontscheibe innen</b> (bis in die Ecken unten)</li>
+      <li><b>Frontscheibe außen</b></li>
+      <li>Seitenscheiben innen + außen – <b>runterfahren, Oberkante!</b></li>
+      <li><b>Heckscheibe</b> innen + außen</li>
+      <li>Außenspiegel, Innenspiegel, Kamera</li>
+      <li>Scheinwerfer &amp; Rückleuchten</li>
+      <li>Wischerblätter abgewischt</li>
+      <li>Schlieren-Kontrolle gegen das Licht</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>4 · Außen</h2>
+    <ul>
+      <li>Vorwäsche / Schaum, Insekten &amp; Vogelkot eingeweicht</li>
+      <li><b>Handwäsche</b> (2-Eimer)</li>
+      <li>Schwierige Stellen mit <b>Pinsel</b>: Embleme, Grill, Fugen, Spiegel</li>
+      <li><b>Felgen</b> innen + außen, Radschrauben, Reifen</li>
+      <li><b>Radhausschalen</b></li>
+      <li><b>Einstiege</b>, Türrahmen, Türfalze, Scharniere</li>
+      <li><b>Tankdeckel</b> innen + außen</li>
+      <li>Falze Motorhaube &amp; Kofferraum, Wasserablauf</li>
+      <li>Auspuffblenden</li>
+      <li>Trocknen – <b>Spiegel, Griffe, Leisten nachtrocknen</b> (läuft nach!)</li>
+      <li>Kunststoff außen &amp; Reifen gepflegt</li>
+      <li class="opt">Teer / Flugrost / Kneten <em>(falls nötig)</em></li>
+      <li class="opt">Motorraum <em>(falls gebucht)</em></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>5 · Lack, Politur &amp; Keramik <small>(falls gebucht)</small></h2>
+    <ul>
+      <li>Geknetet, Lack glatt</li>
+      <li>Gummis, Kunststoff &amp; Embleme abgeklebt</li>
+      <li>Poliert: <b>1-stufig ☐ · 2-stufig ☐</b> – Kontrolle mit Lampe</li>
+      <li><b>Entfettet</b> (Panel Wipe / IPA) – ganzes Auto</li>
+      <li>Keramik aufgetragen, <b>Hochpunkte</b> kontrolliert (Licht!)</li>
+      <li class="opt">Felgen / Scheiben / Kunststoff versiegelt <em>(falls gebucht)</em></li>
+      <li>Klebeband vollständig entfernt, keine Polierreste in Fugen</li>
+      <li>Kunde: Pflegehinweise &amp; Aushärtezeit erklärt</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>6 · Endkontrolle &amp; Übergabe</h2>
+    <ul>
+      <li>Runde ums Auto <b>mit Lampe</b>, innen &amp; außen</li>
+      <li>Fußmatten drin, Sitze &amp; Spiegel wie vorher</li>
+      <li>Kein Tuch, Pinsel oder Werkzeug im Auto</li>
+      <li>Persönliche Sachen zurück ins Auto</li>
+      <li><b>Fotos / Video nachher</b> (für Instagram)</li>
+      <li>Übergabe mit Kunde, Pflegetipps</li>
+      <li><b>Bezahlt</b>? Partner Bescheid + Lexware</li>
+      <li>Visitenkarte + um <b>Google-Bewertung</b> bitten</li>
+      <li>Nächster Termin / Pflege-Erinnerung angeboten</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="note">
+  <div class="f">Besonderheiten / Schäden / Extras:<i></i></div>
+  <div class="f"><i style="margin-left:0"></i></div>
+  <div class="f"><i style="margin-left:0"></i></div>
+  <div class="f"><i style="margin-left:0"></i></div>
+</div>
+
+<div class="foot">
+  <span>Mit Folienstift abhaken · nach dem Auto feucht abwischen</span>
+  <span>Carcura GbR · Hauptstr. 7 · 57632 Walterschen</span>
+</div>
+
+</body>
+</html>
