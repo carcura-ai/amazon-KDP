@@ -1,0 +1,25 @@
+{
+ "blocks": {},
+ "broll": {
+  "B1": {
+   "src": "projekte/politur-glanz/b_politur.mp4",
+   "duration": 8.6,
+   "fps": 30.0,
+   "scenes": []
+  }
+ },
+ "files": {
+  "b_politur.mov": {
+   "duration": 8.6,
+   "width": 2160,
+   "height": 3840,
+   "fps": 30.0,
+   "video": true,
+   "audio": true,
+   "hdr": false,
+   "kind": "broll",
+   "scenes": [],
+   "lufs": -55.6
+  }
+ }
+}
