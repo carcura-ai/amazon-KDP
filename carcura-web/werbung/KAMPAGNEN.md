@@ -48,3 +48,4 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   angelegt. 0 Conversions seit Relaunch → vermutlich Cookie-Einwilligung (Consent Mode, Daten nur mit Zustimmung).
   GA4-Schlüsselereignisse prüfen, sobald NotFair wieder geht (Kontingent bis 15.12. aufgebraucht).
   YouTube-Conversions stehen fälschlich als primär drin → bei nächster Gelegenheit entfernen.
+- 03.12.2026: Anzeige BMW 340i (52570636686807) auf Wunsch des Nutzers pausiert. In der Anzeigengruppe allgemein läuft nur noch M2 Schaum (3 €/Tag).
