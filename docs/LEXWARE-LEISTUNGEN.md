@@ -148,3 +148,7 @@ Beschreibung: Abholung und Rückbringung des Fahrzeugs, berechnet ab dem 11. Kil
 **CC-999 · Sonderleistung nach Vereinbarung** *(variabel)*
 Einheit: Pauschale · VK netto: 0,00 € (auf der Rechnung eintragen)
 Beschreibung: [Leistung hier beschreiben – z. B. Fahrzeug, Umfang, Besonderheiten]
+
+---
+**Stand Lexware (03.12.2026):** Alle 32 Leistungen CC-101 bis CC-999 sind per API in Lexware als Artikel (Typ Leistung, 0 % USt) angelegt.
+Für Rechnungen und Angebote immer diese Artikelnummern verwenden. Neue Leistungen erst hier ergänzen, dann in Lexware anlegen.
