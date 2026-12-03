@@ -67,8 +67,8 @@
   }
  ],
  "music": {
-  "src": "musik/brain_dance.mp3",
-  "from": 2.5,
+  "src": "musik/red_eyed_beast.mp3",
+  "from": 94.1,
   "vol": 0.55
  },
  "ende_halten": true,

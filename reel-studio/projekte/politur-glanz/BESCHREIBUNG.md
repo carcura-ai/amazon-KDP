@@ -10,7 +10,7 @@ Politur ab 349 € – inkl. Handwäsche & Kneten.
 📍 Carcura · Walterschen (Westerwald) · Hol- & Bringservice auf Wunsch
 📲 Schreib uns per WhatsApp oder über carcura.info – schick gern ein Foto, wir sagen dir ehrlich, was geht.
 #politur #autopolitur #fahrzeugaufbereitung #westerwald #altenkirchen
-Musik: „Brain Dance“ Kevin MacLeod (incompetech.com), CC BY 4.0
+Musik: „Red Eyed Beast“ by SkyeJordan (ccmixter.org), CC BY 3.0
 
 Angepinnter Kommentar: „Termin? Schreib uns ‚GLANZ‘ per WhatsApp: 0170 6669516 ✨“
 

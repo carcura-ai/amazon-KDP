@@ -49,3 +49,9 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   GA4-Schlüsselereignisse prüfen, sobald NotFair wieder geht (Kontingent bis 15.12. aufgebraucht).
   YouTube-Conversions stehen fälschlich als primär drin → bei nächster Gelegenheit entfernen.
 - 03.12.2026: Anzeige BMW 340i (52570636686807) auf Wunsch des Nutzers pausiert. In der Anzeigengruppe allgemein läuft nur noch M2 Schaum (3 €/Tag).
+- 03.12.2026: Auf Wunsch des Nutzers nur noch 2 Anzeigen (Instagram, Formular, 45 km, bis 15.12.):
+  · Allgemein (52570635994407, 3 €/Tag): **neu „Formular | Politur | Glanz-Video Phonk“ (52572551593607)**, Video 1835917937450219,
+    Musik „Red Eyed Beast“ by SkyeJordan (ccMixter, CC BY 3.0, Nennung im Anzeigentext), Formular 981696971359791, Politur ab 349 €.
+  · Keramik (52570680200007, 5 €/Tag): M2-Erklärvideo (52570680775207) bleibt.
+  · Gelöscht: M2 Schaum, BMW 340i, Audi A6, Mercedes E300, Waschset-Reel, alte Waschset-Chat-Anzeige.
+  · Erwartete Dezember-Ausgaben: Meta ca. 128 € (24 € bis 02.12. + 8 €/Tag × 13) + Google ca. 75 € = ca. 200 €.
