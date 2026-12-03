@@ -1,32 +1,134 @@
 {
  "fps": 30,
  "richtung": "ausgewogen",
- "auto": {"transitions": false, "zoom": false, "sfx": false},
- "look": {"grade": "contrast(1.06) saturate(1.08)", "vignette": 0.3, "grain": 0},
- "brand": {"fontHead": "Anton", "fontBody": "Satoshi"},
- "captions": {"y": 0.7, "maxWords": 3, "maxChars": 18},
+ "auto": {
+  "transitions": false,
+  "zoom": false,
+  "sfx": false
+ },
+ "look": {
+  "grade": "contrast(1.06) saturate(1.08)",
+  "vignette": 0.3,
+  "grain": 0
+ },
+ "brand": {
+  "fontHead": "Anton",
+  "fontBody": "Satoshi"
+ },
+ "captions": {
+  "y": 0.7,
+  "maxWords": 3,
+  "maxChars": 18
+ },
  "timeline": [
-  {"b": [{"id": "B1", "from": 0.0, "dur": 2.6}], "zoom": [1.0, 1.07], "tin": "none"},
-  {"b": [{"id": "B1", "from": 2.6, "rate": 0.6, "dur": 3.3}], "zoom": [1.07, 1.0], "tin": "zoom"},
-  {"b": [{"id": "B1", "from": 4.6, "rate": 0.72, "dur": 5.5}], "zoom": [1.0, 1.1], "tin": "zoom"}
+  {
+   "b": [
+    {
+     "id": "B1",
+     "from": 0.0,
+     "dur": 2.6
+    }
+   ],
+   "zoom": [
+    1.0,
+    1.07
+   ],
+   "tin": "none"
+  },
+  {
+   "b": [
+    {
+     "id": "B1",
+     "from": 2.6,
+     "rate": 0.6,
+     "dur": 3.3
+    }
+   ],
+   "zoom": [
+    1.07,
+    1.0
+   ],
+   "tin": "zoom"
+  },
+  {
+   "b": [
+    {
+     "id": "B1",
+     "from": 4.6,
+     "rate": 0.72,
+     "dur": 5.5
+    }
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "tin": "zoom"
+  }
  ],
- "music": {"src": "musik/brain_dance.mp3", "from": 2.5, "vol": 0.55},
+ "music": {
+  "src": "musik/brain_dance.mp3",
+  "from": 2.5,
+  "vol": 0.55
+ },
  "ende_halten": true,
  "overlays": [
-  {"type": "hook", "from": 0, "to": 2.55, "line1": "DEIN AUTO SOLL", "line2": "AUCH WIEDER SO GLÄNZEN?", "y": 0.2, "sfx": false},
-  {"type": "callout", "from": "t:seg2+0.35", "to": "t:seg2.e-0.1", "x": 0.86, "y": 0.4, "lx": 0.07, "ly": 0.2, "text": "SPIEGELGLANZ", "sub": "nach unserer Politur", "sfx": false},
-  {"type": "glint", "from": "t:seg2+1.5", "to": "t:seg2+2.5", "sfx": false},
-  {"type": "step", "from": "t:seg3", "to": "t:seg3+2.0", "kicker": "PROFESSIONELLE", "text": "MASCHINEN-\nPOLITUR", "fx": "glanz", "size": 112, "y": 0.12, "sfx": false},
-  {"type": "lichtbalken", "from": "t:seg3+2.1", "to": "t:end", "over": "GLANZ WIE NEU", "kicker": "POLITUR", "pre": "AB", "price": "349 €",
-   "sub": "inkl. Handwäsche & Kneten", "cta": "TERMIN PER WHATSAPP", "site": "carcura.info · Walterschen", "y": 0.17, "sfx": false}
+  {
+   "type": "hook",
+   "from": 0,
+   "to": 2.55,
+   "line1": "DEIN AUTO SOLL AUCH",
+   "line2": "SO GLÄNZEN?",
+   "y": 0.2,
+   "sfx": false
+  },
+  {
+   "type": "glint",
+   "from": "t:seg2+1.5",
+   "to": "t:seg2+2.5",
+   "sfx": false
+  },
+  {
+   "type": "step",
+   "from": "t:seg3",
+   "to": "t:seg3+2.0",
+   "kicker": "PROFESSIONELLE",
+   "text": "MASCHINEN-\nPOLITUR",
+   "fx": "glanz",
+   "size": 112,
+   "y": 0.12,
+   "sfx": false
+  },
+  {
+   "type": "lichtbalken",
+   "from": "t:seg3+2.1",
+   "to": "t:end",
+   "over": "GLANZ WIE NEU",
+   "kicker": "POLITUR",
+   "pre": "AB",
+   "price": "349 €",
+   "sub": "inkl. Handwäsche & Kneten",
+   "cta": "TERMIN PER WHATSAPP",
+   "site": "carcura.info · Walterschen",
+   "y": 0.17,
+   "sfx": false
+  }
  ],
  "sfx": [
-  {"at": 0.1, "name": "shimmer", "vol": 0.22},
-  {"at": "t:seg2+0.35", "name": "pop", "vol": 0.2},
-  {"at": "t:seg2+1.5", "name": "shimmer", "vol": 0.25},
-  {"at": "t:seg3", "name": "whoosh", "vol": 0.3},
-  {"at": "t:seg3+2.15", "name": "whoosh", "vol": 0.3},
-  {"at": "t:seg3+2.7", "name": "impact", "vol": 0.25},
-  {"at": "t:seg3+3.5", "name": "ding", "vol": 0.22}
+  {
+   "at": 0.1,
+   "name": "shimmer",
+   "vol": 0.22
+  },
+  {
+   "at": "t:seg3+2.15",
+   "name": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "at": "t:seg3+3.5",
+   "name": "ding",
+   "vol": 0.22
+  }
  ]
 }

@@ -1,6 +1,6 @@
 # Reel/Anzeige „Dein Auto soll auch wieder so glänzen?“ – Politur
 
-Videos: `export/politur-glanz_final.mp4` (mit Musik) · Fassung ohne Musik für Meta-Anzeigen mit Meta-Sound-Collection.
+Videos: `export/politur-glanz_final.mp4` (mit Musik) · `export/politur-glanz_ohne_musik.mp4` (nur Effekte, für Meta-Anzeigen mit Meta-Sound-Collection).
 Format 1080×1920, ca. 11 s. Preis laut Website: Politur 1-stufig ab 349 € (Endpreis, Kleinunternehmer), inkl. Handwäsche & Kneten.
 
 ## Instagram-Beitrag (organisch)
