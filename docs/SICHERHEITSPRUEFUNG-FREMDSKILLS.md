@@ -472,3 +472,16 @@ Behalten, weil in CLAUDE.md genannt oder Carcura-/KDP-Kern: godmode, l99, ooda, 
 - **Funktionale Mängel:** Das Skript erzeugt nur eine Kugel und simuliert den LLM-Aufruf („en vrai, appeler l'API“). Feste Pfade eines fremden Rechners (`/home/celluloid/...`). Das Beispiel `model_generator.py` ruft `add_cylinder(..., rotation_angle=...)` auf, das es nicht gibt, und bricht ab. Im Shell-Skript wird die Eingabe ungeprüft per `sed` in ein Python-Skript eingesetzt (Eingaben mit `|` oder `"""` brechen oder verändern den Code).
 - **Zweck:** STL-Dateien für den 3D-Druck (Trimesh). Carcura braucht Web-3D (three.js) und Video (Blender, motion-design).
 - **Entscheidung:** **Nicht installiert.** Kein Nutzen für Carcura/KDP, funktional unfertig. Prüfordner: `/home/user/dvcrn/` (außerhalb des Projekts).
+
+## Graphify (Graphify-Labs, PyPI `graphifyy` 0.9.126) – 04.12.2026
+
+- **Anlass:** Instagram-Reel (dannybuildsai), das Graphify als Mittel gegen hohen Token-Verbrauch in Claude Code vorstellt („bis zu 70 % weniger Tokens“).
+- **Quelle:** PyPI `graphifyy`, Repository laut PyPI `github.com/Graphify-Labs/graphify`. Paket nur heruntergeladen (`pip download --no-deps`) und in einen Prüfordner im Scratchpad entpackt, **nicht installiert**.
+- skill-security-auditor: **FAIL (24 CRITICAL, 62 HIGH)**. Befunde geprüft: **Fehlalarme, nichts Bösartiges gefunden.**
+  - CRED-HARVEST (17): liest API-Schlüssel optionaler LLM-Anbieter (Gemini, OpenAI, DeepSeek, Anthropic, Bedrock) und von Datenbanken (Neo4j, FalkorDB) aus Umgebungsvariablen, nur wenn diese Backends gewählt werden.
+  - PRIV-ESC (3): „sudo“ steht nur in der Kommandozeilen-Erkennung des Hooks (Befehls-Präfixe überspringen), es wird nichts mit sudo ausgeführt.
+  - NET-EXFIL (2): `socket.create_connection` in `security.py` ist ein SSRF-Schutz für URL-Abrufe.
+  - Externe Adressen: LLM-APIs (optional), arXiv, Twitter-Embed, d3/jsdelivr für die HTML-Ansicht, `app.graphify.com` nur als Werbelink in Ausgaben. Telemetrie standardmäßig aus (`querylog.py`).
+- **Eingriffe bei Installation:** `graphify claude install` schreibt einen Abschnitt in `CLAUDE.md` und einen **PreToolUse-Hook** in `.claude/settings.json`, der vor jedem Glob/Grep läuft. Bei Dokumenten (Markdown, PDF, Bilder) braucht der Aufbau des Graphen LLM-Aufrufe, das kostet einmalig Tokens. Code wird lokal per Tree-sitter ausgewertet (kostenlos).
+- **Nutzen für dieses Projekt:** gering. Die Aussage im Reel stimmt so nicht: Claude Code liest beim Start nur CLAUDE.md und Dateien nach Bedarf, nicht die ganze Codebasis. Dieses Repo besteht überwiegend aus Markdown/HTML und wenig Code.
+- **Stand:** Installation vom Auto-Modus-Klassifikator blockiert (Eingriff in Hooks/Aufsicht). Wartet auf ausdrückliche Freigabe des Nutzers.
