@@ -8,6 +8,7 @@
 | **Anfragen-Formular 35 km bis 20.12.** | Kampagne 52570635936607, Gruppe 52570635994407 | Leads (Sofort-Formular, hohe Absicht) | 7 €/Tag | **aktiv seit 26.11.2026** (Freigabe Nutzer), Prüfung 04.12. 09:00 |
 | Formular · Innen & außen · BMW 340i | 52570636686807 | | | aktiv |
 | Formular · Allgemein · BMW M2 schwarz Schaum (Original ohne Ton, Meta-Video 1148615624483490) | 52570682157807 | | | aktiv seit 26.11. |
+| Formular · Politur · Glanz-Video Phonk | 52572551593607 | | | aktiv (Stand 04.12.: 4,06 €, 0 Leads) |
 | Formular · Innen & außen · Audi A6 | 52570636782607 | | | pausiert 26.11. (alte Halle im Bild) |
 | Formular · Leasingrückgabe · Mercedes E 300 | 52570636829007 | | | pausiert 26.11. (alte Halle im Bild) |
 
@@ -27,6 +28,11 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 
 - 01.12.2026: Beide Black-Week-Anzeigen pausiert. Stand 24.11.–30.11.: 52,93 € Ausgaben, 6 Formular-Leads (Keramik-M2 4 Leads für 16,60 €, BMW 340i 2 Leads für 22,64 €). M2-Schaum (allgemein) bekommt von Meta kaum Ausspielung (1 €).
 - 01.12.2026: Auf Wunsch des Nutzers beide Formular-Anzeigengruppen nur noch auf Instagram (Feed + Stories) und Umkreis 45 km. Grund: Facebook-Leads (5 von 6, 4,85 €/Lead) antworteten nicht. Bisher Instagram: 16,63 € für 1 Lead.
+
+- 04.12.2026 (geplante Prüfung, Claude): Seit 26.11. laut Windsor 52,72 € und 6 Leads (8,79 €/Lead). Keramik M2: 24,36 € / 4 Leads (6,09 €).
+  BMW 340i: 22,64 € / 2 (11,32 €). Politur Phonk: 4,06 € / 0. M2-Schaum: 1,00 € / 0. Abbruchregel (über 25 € und 0 Leads) trifft keine Anzeige, also nichts pausiert.
+  Seit der Umstellung auf Instagram (01.12.) 0 Leads: 03.12. 7,14 €, 04.12. bis morgens 4,68 €. Für 30.11.–02.12. liefert Windsor keine Tageszeilen.
+  Die Summen passen nicht ganz zum Stand vom 01.12. → Zahlen im Werbeanzeigenmanager gegenprüfen. Nächster Blick: 08.12.: noch 0 Leads auf Instagram → zurück auf Facebook + Instagram (Nutzer entscheidet).
 
 ## Offline: Kooperation Fahrschule (seit 01.12.2026)
 - Die Fahrschule (Fuhrpark-Kunde, Auftrag 002) hat viele Carcura-Visitenkarten bekommen.
