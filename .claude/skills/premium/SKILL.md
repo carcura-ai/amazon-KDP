@@ -1,6 +1,6 @@
 ---
 name: premium
-description: Apple-inspired premium aesthetic with precise spacing, modern typography, and a refined, polished visual language.
+description: "Designstil: Apple-ähnlich, präzise Abstände, moderne Typografie."
 license: MIT
 metadata:
   author: typeui.sh

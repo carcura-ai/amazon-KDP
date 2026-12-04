@@ -1,6 +1,6 @@
 ---
 name: blender-3d
-description: Baut 3D-Animationen mit Blender per Python-Skript – Objekte werden selbst konstruiert (keine gekauften Modelle), mit Material, Licht, Kamera und Render – und bereitet sie fuer Websites (Scroll-Animation, Video-Schleife, Standbild) und Reels auf. Arbeitet nach einem Perfektionismus-Protokoll mit Form-, Look-, Bewegungs- und Kritikerdurchgang. Nutzen bei 3D, 3D-Animation, Blender, Explosionsansicht, Produktanimation, Auto-Animation, Waesche-/Keramik-Animation, Scroll-Animation, „Website beleben“, Hero-Animation, 3D fuer carcura.info oder Webdesign-Kunden.
+description: "3D-Animationen mit Blender per Python (selbst gebaute Objekte) für Websites und Reels. Bei 3D, Blender, Produkt-/Auto-Animation, Scroll- oder Hero-Animation, „Website beleben“."
 ---
 
 # Blender-3D (Website- und Reel-Animationen)

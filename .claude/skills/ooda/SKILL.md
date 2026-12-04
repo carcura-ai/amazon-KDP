@@ -1,6 +1,6 @@
 ---
 name: ooda
-description: OODA-Entscheidungsmodell (Observe, Orient, Decide, Act) für Probleme mit mehreren Optionen, Unsicherheit oder Zeitdruck – liefert Lagebild, bewertete Optionen, eine klare Entscheidung und einen Aktionsplan mit Messpunkten und Abbruchkriterium. Nutzen bei /ooda, bei „was soll ich tun", Priorisierung mehrerer Projekte, Verzettelung, Go/No-Go-Entscheidungen, Krisen (Umsatzeinbruch, Kundenbeschwerde, Ausfall), Fehlersuche in Produktion oder wenn der Nutzer einen klaren Plan statt Theorie will.
+description: "OODA-Entscheidung: Lagebild, bewertete Optionen, klare Entscheidung, Aktionsplan mit Abbruchkriterium. Bei /ooda, „was soll ich tun“, Priorisierung, Verzettelung, Krise, Fehlersuche in Produktion."
 ---
 
 # OODA – Entscheidung und Plan

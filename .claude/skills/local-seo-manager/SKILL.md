@@ -1,6 +1,6 @@
 ---
 name: "local-seo-manager"
-description: "Manage local SEO for service-area businesses — appliance repair, HVAC, plumbing, cleaning, and any business that serves customers at their location. Use when the user wants to: audit Google Business Profile, generate neighborhood service area pages, check NAP consistency across directories, create LocalBusiness schema, or write review responses. Triggers: 'local SEO', 'Google Business Profile', 'GBP', 'service area page', 'NAP consistency', 'local citations', 'LocalBusiness schema', 'review responses', 'Google Maps ranking'. Deutsche Auslöser: lokale SEO, Google-Unternehmensprofil, Google-Maps-Ranking, Bewertungen beantworten, Branchenverzeichnisse, Stadtteil- oder Ortsseiten. Website-Bau und technische SEO: agency-website-builder."
+description: "Lokale SEO: Google-Unternehmensprofil, Ortsseiten, NAP-Konsistenz, LocalBusiness-Schema, Bewertungen beantworten, Google-Maps-Ranking."
 license: MIT
 metadata:
   version: 1.0.0

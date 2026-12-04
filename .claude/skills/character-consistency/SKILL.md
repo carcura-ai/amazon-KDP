@@ -1,6 +1,6 @@
 ---
 name: character-consistency
-description: Legt pro Hauptfigur eine Character Bible mit Farbcodes, Proportionen, Ansichten und Prüfmatrix an und hält Figuren über alle Seiten und Bände einer Kinderbuchreihe optisch identisch. Nutzen bei wiederkehrenden Figuren, Figurenkonsistenz, Referenzblättern, Stilvorgaben für Illustrationen, KI-Bildgenerierung von Figuren oder wenn eine Figur zwischen Seiten unterschiedlich aussieht.
+description: "Character Bible je Figur (Farben, Proportionen, Ansichten, Prüfmatrix), damit Kinderbuchfiguren über Seiten und Bände gleich aussehen."
 ---
 
 # Character Consistency

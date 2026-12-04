@@ -1,6 +1,6 @@
 ---
 name: l99
-description: Expertenniveau – beantwortet eine Frage so, wie es der beste Fachberater für genau dieses Thema täte – Annahmen offenlegen, Zahlen mit Rechenweg und Bandbreite, stärkstes Gegenargument, Folgeeffekte, nicht offensichtliches Praxiswissen, klare Empfehlung mit Konfidenz. Nutzen bei /l99, bei strategischen, finanziellen, rechtlichen, steuerlichen oder technischen Fragen mit Tragweite, bei Kalkulationen, Angeboten, Preisstrategie, Geschäftsmodellen, Architektur- und Sicherheitsentscheidungen oder wenn der Nutzer „wie ein Profi", „Expertenniveau" oder „tiefgehend" verlangt.
+description: "Expertenniveau: Annahmen, Zahlen mit Rechenweg und Bandbreite, Gegenargument, Folgeeffekte, Empfehlung mit Konfidenz. Bei /l99, Strategie, Kalkulation, Preis, Recht, Steuer, Architektur, Sicherheit."
 ---
 
 # L99 – Expertenniveau

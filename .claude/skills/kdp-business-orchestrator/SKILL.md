@@ -1,6 +1,6 @@
 ---
 name: kdp-business-orchestrator
-description: Master-Skill, der das gesamte deutschsprachige Amazon-KDP-Kinderbuchgeschäft von der Trendrecherche über Validierung, Buchentwicklung, Figurenkonsistenz, Produktion, Qualitätsprüfung und Listing bis zur Verkaufsauswertung steuert. Nutzen, wenn der Nutzer ein neues Buch oder eine neue Reihe von Anfang bis Ende entwickeln will, den Gesamtstatus wissen möchte, nicht weiß welcher Schritt als Nächstes kommt, oder /kdp-business-orchestrator aufruft. Überspringt keine Stufe und blockiert alle Aktionen mit Geld-, Konto- oder Veröffentlichungsbezug.
+description: "Steuert das KDP-Kinderbuchgeschäft von Trend bis Verkaufsauswertung, überspringt keine Stufe, blockiert Geld-/Konto-/Veröffentlichungsaktionen. Bei neuem Buch, Gesamtstatus, „was kommt als Nächstes“."
 ---
 
 # KDP Business Orchestrator

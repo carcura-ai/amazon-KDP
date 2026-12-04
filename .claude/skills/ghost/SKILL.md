@@ -1,6 +1,6 @@
 ---
 name: ghost
-description: Natürlicher Schreibstil – schreibt oder überarbeitet Texte so, dass sie wie von einem erfahrenen Menschen in der Stimme des Nutzers klingen – konkret, rhythmisch, ohne KI-typische Floskeln und Muster. Nutzen bei /ghost und automatisch bei allen kundensichtbaren Texten – Website, Landingpage, E-Mail, WhatsApp, Angebot, Social-Media-Caption, Reel-Skript, Anzeige, Antwort auf Google-Bewertungen, Buchbeschreibung. Nicht zum Verschleiern von KI-Nutzung, wo eine Angabe Pflicht ist.
+description: "Natürlicher Schreibstil ohne KI-Floskeln, in der Stimme des Nutzers. Bei /ghost und allen kundensichtbaren Texten (Website, Mail, WhatsApp, Caption, Anzeige, Listing). Nicht zum Verschleiern von KI, wo Angabe Pflicht ist."
 ---
 
 # Ghost – natürlicher Schreibstil

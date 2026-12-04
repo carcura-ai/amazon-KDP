@@ -1,6 +1,6 @@
 ---
 name: refined
-description: Carefully curated, modern minimal style with elegant serif typography and understated, sophisticated palettes.
+description: "Designstil: modern-minimal, elegante Serifenschrift, zurückhaltende Farben."
 license: MIT
 metadata:
   author: typeui.sh

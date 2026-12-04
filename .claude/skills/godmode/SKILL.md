@@ -1,6 +1,6 @@
 ---
 name: godmode
-description: Direktmodus – maximal dichte, vollständige und ungeschönte Antwort ohne Einleitung, Floskeln oder Wiederholungen. Nutzen bei /godmode, wenn der Nutzer „direkt", „ohne Gerede", „auf den Punkt" oder „alles, was ich wissen muss" verlangt, sowie als Grundform für Faktenfragen, schnelle Entscheidungen, Statusabfragen und die Kommunikation beim Programmieren. Kombinierbar mit l99, ooda und ghost.
+description: "Direktmodus: Antwort zuerst, dicht, ehrlich, ohne Floskeln. Grundform für Fakten, Status, schnelle Entscheidungen und Programmieren. Bei /godmode, „direkt“, „auf den Punkt“."
 ---
 
 # Godmode – Direktmodus

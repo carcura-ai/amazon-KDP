@@ -1,6 +1,6 @@
 ---
 name: dramatic
-description: High-contrast, theatrical design with bold layouts, immersive visuals, and unconventional compositions that command attention.
+description: "Designstil: kontrastreich, theatralisch, mutige Layouts."
 license: MIT
 metadata:
   author: typeui.sh

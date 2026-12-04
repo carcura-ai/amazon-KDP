@@ -1,6 +1,6 @@
 ---
 name: kdp-listing-launch
-description: Erstellt nach bestandener Qualitätsprüfung das komplette KDP-Listing mit Titelvarianten, ehrlicher Beschreibung, sieben Keywordfeldern, Kategorien, Preis- und Margenrechnung, Startplan für organische Sichtbarkeit und einem Messplan. Nutzen für Buchbeschreibung, Titel, Untertitel, Keywords, Kategorien, Preisfindung, Buchstart, Launchplan oder Amazon-Ads-Vorschläge. Aktiviert kein Werbebudget und veröffentlicht nichts.
+description: "KDP-Listing nach bestandener Prüfung: Titel, Beschreibung, 7 Keywords, Kategorien, Preis/Marge, Startplan. Aktiviert kein Budget, veröffentlicht nichts."
 ---
 
 # KDP Listing & Launch

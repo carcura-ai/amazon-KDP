@@ -1,6 +1,6 @@
 ---
 name: kinderbuch-entwickler
-description: Entwickelt aus einer validierten Idee ein vollständiges deutschsprachiges Kinderbuchkonzept mit Zielalter, Figuren, Seitenplan je Doppelseite, kindgerechtem Text, Illustration Briefs und einem Reihenkonzept über mindestens drei Bände. Nutzen für Kinderbücher, Lernbücher, Beschäftigungsbücher, Rätselbücher, Arbeitsbücher, Vorlesegeschichten, Buchreihen, Seitenpläne oder Illustrationsbriefings. Setzt eine Freigabe STARTEN des Validators voraus.
+description: "Kinderbuchkonzept aus validierter Idee: Zielalter, Figuren, Seitenplan, Text, Illustrationsbriefs, Reihe über 3 Bände. Setzt STARTEN des Validators voraus."
 ---
 
 # Kinderbuch-Entwickler

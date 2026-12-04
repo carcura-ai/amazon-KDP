@@ -1,6 +1,6 @@
 ---
 name: b2b-akquise
-description: Partner-Akquise für Carcura – recherchiert Werkstätten, Autohändler, Karosserie- und Lackbetriebe, Reifenhändler, Autovermieter und Fuhrparks im Umkreis von Walterschen, findet Ansprechpartner und ein belegbares Problem, erstellt eine Anrufliste mit persönlichem Gesprächsleitfaden und verschickt nach dokumentierter Zustimmung eine personalisierte HTML-Mail im Carcura-Design über das Mail-Relay. Nutzen bei „Akquise“, „Betriebe raussuchen“, „Werkstätten/Autohändler anschreiben“, „Partner-Mails“, „Zustimmung: …“.
+description: "Partner-Akquise für Carcura: Werkstätten, Autohändler, Lackierer, Fuhrparks im Umkreis finden, Anrufliste mit Leitfaden, nach Zustimmung HTML-Mail übers Relay. Bei „Akquise“, „Betriebe raussuchen“, „Partner-Mails“, „Zustimmung: …“."
 ---
 
 # B2B-Akquise für Carcura

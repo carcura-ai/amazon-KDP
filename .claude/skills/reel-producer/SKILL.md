@@ -1,6 +1,6 @@
 ---
 name: reel-producer
-description: Produziert aus Rohvideos und Sprachaufnahmen hochwertige Instagram-Reels, TikToks und YouTube Shorts fuer Carcura (Schnitt, Voiceover, Untertitel, Effekte, 3D-Sticker, Sounddesign) und liefert zu jedem Video Upload-Beschreibungen und einen konkreten Werbeplan (Meta, TikTok, WhatsApp-CTA, Leads). Nutzen bei Reel, Video schneiden, Rohmaterial, Voiceover, Untertitel, Social-Media-Video, TikTok, Werbeanzeige fuer ein Video, Boost, Referenz-Reel analysieren.
+description: "Carcura-Reels, TikToks, Shorts aus Rohvideo und Sprache (Schnitt, Untertitel, Effekte, Sound) plus Beschreibung und Werbeplan. Bei Reel, Video schneiden, Voiceover, Referenz-Reel analysieren."
 ---
 
 # Reel-Producer

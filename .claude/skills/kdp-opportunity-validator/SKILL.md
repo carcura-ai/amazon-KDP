@@ -1,6 +1,6 @@
 ---
 name: kdp-opportunity-validator
-description: Bewertet eine konkrete KDP-Buchidee datenbasiert mit 0 bis 100 Punkten und entscheidet STARTEN, WEITER PRÜFEN oder ABLEHNEN. Nutzen, wenn der Nutzer eine Buchidee, Nische oder Kategorie prüfen, validieren, bewerten oder mit dem Wettbewerb vergleichen will, oder bevor eine Produktion startet. Erzwingt mindestens zehn geprüfte Wettbewerbstitel und eine Mindestpunktzahl von 70 für die Produktionsfreigabe. Ersetzt externe Category-Research-Tools.
+description: "Bewertet eine KDP-Buchidee mit 0–100 Punkten (≥10 Wettbewerber, Freigabe ab 70): STARTEN, WEITER PRÜFEN oder ABLEHNEN."
 ---
 
 # KDP Opportunity Validator

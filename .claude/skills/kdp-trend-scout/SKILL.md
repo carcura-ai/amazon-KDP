@@ -1,6 +1,6 @@
 ---
 name: kdp-trend-scout
-description: Findet und belegt neue Themen, Suchbegriffe und saisonale Chancen für deutschsprachige Amazon-KDP-Kinderbücher, Lernbücher, Beschäftigungs- und Rätselbücher. Nutzen, wenn der Nutzer nach Buchideen, Nischen, Trends, Suchbegriffen, Marktchancen, Saisonthemen oder einem wöchentlichen KDP-Trendbericht fragt, oder /kdp-weekly-scan aufruft. Erzeugt einen datierten Trendbericht mit maximal zehn belegten Chancen plus CSV.
+description: "Findet belegte Themen, Suchbegriffe und Saisonchancen für deutsche KDP-Kinder-, Lern- und Rätselbücher; Trendbericht mit max. 10 Chancen plus CSV."
 ---
 
 # KDP Trend Scout (amazon.de)

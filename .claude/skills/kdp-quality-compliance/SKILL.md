@@ -1,6 +1,6 @@
 ---
 name: kdp-quality-compliance
-description: Prüft ein fertiges Buch vor der Veröffentlichung auf Sprache, Satz, Druckdatei, Metadaten, Rechte, Kundenqualität und die KDP-Regeln zu KI-generierten Inhalten. Nutzen vor jeder KDP-Veröffentlichung, bei Qualitätsprüfung, Compliance-Check, Druckdatenprüfung, Urheberrechtsprüfung oder der Frage, ob KI-Nutzung gegenüber Amazon angegeben werden muss. Vergibt READY FOR HUMAN APPROVAL nur bei vollständig bestandener Prüfung und veröffentlicht niemals selbst.
+description: "Prüft ein fertiges Buch vor Veröffentlichung (Sprache, Satz, Druckdatei, Metadaten, Rechte, KI-Angabe). Vergibt nur READY FOR HUMAN APPROVAL, veröffentlicht nie."
 ---
 
 # KDP Quality & Compliance

@@ -1,6 +1,6 @@
 ---
 name: meta-werbung
-description: Schaltet, prüft und korrigiert Carcura-Werbeanzeigen auf Facebook und Instagram (Meta) über Windsor.ai – mit festen Regeln (35 km um Walterschen, Chat- oder Formular-Ziel, Freigabe vor Geldausgabe). Nutzen bei /meta-werbung, „Werbung schalten“, „Anzeige für …“, „Post bewerben“, „Kampagne prüfen“, „wie läuft die Werbung“.
+description: "Carcura-Anzeigen auf Facebook/Instagram über Windsor.ai schalten, prüfen, korrigieren (45 km um Walterschen, Chat- oder Formular-Ziel, Freigabe vor Geldausgabe). Bei /meta-werbung, „Werbung schalten“, „Kampagne prüfen“."
 ---
 
 # Meta-Werbung für Carcura
