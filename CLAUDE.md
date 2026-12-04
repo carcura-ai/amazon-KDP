@@ -27,6 +27,17 @@ und kombiniert sie, wenn sinnvoll. Der Nutzer kann einen Modus mit `/name` erzwi
 - Die Modi ändern nie die Regeln dieses Projekts: keine erfundenen Zahlen,
   harte Tore im KDP-Prozess, KI-Angabepflicht gegenüber KDP, Freigaben beim Menschen.
 
+## Effizienz (vom Nutzer festgelegt, 04.12.2026) – sparen nie an der Prüfung
+
+- **Antwortlänge nach Bedarf:** Faktenfrage = 1–5 Zeilen, keine Wiederholung der Frage, kein Rückblick auf Erledigtes.
+  Abschlussstruktur nur bei echten Entscheidungen, nicht bei Rückfragen oder Listen.
+- **Werkzeuge statt Rohdaten:** `tools/lexware.py` (Rechnungen, Ausgaben, Upload) und `tools/kontoauszug.py`
+  (Bank-PDF: Eingänge, Suche, Empfänger, Saldo-Abgleich) nutzen. Nie mehr als ~40 Zeilen Rohausgabe ins Gespräch holen:
+  filtern (`grep`, `head`, `jq`) oder zusammenfassen. Neue wiederkehrende Auswertungen als kleines Skript in `tools/` ablegen.
+- **Dateien gezielt lesen:** erst `grep`/Ausschnitt, ganze Dateien nur wenn nötig. Bereits Gelesenes nicht erneut lesen.
+- **Unabhängige Schritte parallel**, keine Zwischenmeldungen ohne neuen Inhalt.
+- Kürzer darf nie heißen: weniger geprüft. Zahlen, Live-Änderungen und Abgleiche werden weiter vollständig geprüft.
+
 ## Programmierregeln (karpathy-guidelines)
 
 Gilt bei jedem Code, jeder Website-Änderung und jedem Review:
