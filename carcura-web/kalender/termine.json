@@ -99,5 +99,13 @@
   "erinnern_min": 0,
   "titel": "Carcura: Werbung neu starten – Freigabe geben",
   "text": "Claude zeigt dir die Vorschau der neuen Werbung. Erst nach deinem OK geht sie live."
+ },
+ {
+  "uid": "carcura-auftrag-004-20261209",
+  "start": "2026-12-09T18:00",
+  "minuten": 180,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – VW Tiguan, Innen- und Außenreinigung",
+  "text": "Kunde bringt das Auto gegen 18 Uhr. 145 €. Details im Auftragsbuch (Nr. 004)."
  }
 ]
