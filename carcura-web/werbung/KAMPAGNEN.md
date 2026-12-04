@@ -54,6 +54,8 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   angelegt. 0 Conversions seit Relaunch → vermutlich Cookie-Einwilligung (Consent Mode, Daten nur mit Zustimmung).
   GA4-Schlüsselereignisse prüfen, sobald NotFair wieder geht (Kontingent bis 15.12. aufgebraucht).
   YouTube-Conversions stehen fälschlich als primär drin → bei nächster Gelegenheit entfernen.
+- 04.12.2026: Messung live geprüft (Werbebrief „First Rank 365“ behauptete das Gegenteil). Klick auf tel: feuert nach Zustimmung cc_anruf an
+  AW-18306339433 und GA4 G-GVKYYLLGMN (Key Event). Ads zählt seit 15.10.: cc_anfrage 1, cc_whatsapp 1, Lead 1. Nichts zu ändern.
 - 03.12.2026: Anzeige BMW 340i (52570636686807) auf Wunsch des Nutzers pausiert. In der Anzeigengruppe allgemein läuft nur noch M2 Schaum (3 €/Tag).
 - 03.12.2026: Auf Wunsch des Nutzers nur noch 2 Anzeigen (Instagram, Formular, 45 km, bis 15.12.):
   · Allgemein (52570635994407, 3 €/Tag): **neu „Formular | Politur | Glanz-Video Phonk“ (52572551593607)**, Video 1835917937450219,
