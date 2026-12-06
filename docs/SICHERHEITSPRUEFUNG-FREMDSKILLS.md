@@ -33,6 +33,7 @@ eine Warnung vor dem Umgehen von Einreichungslimits.
 | alirezarezvani/claude-skills | `27cfcd0` (2026-10-21) | MIT | **Teilweise installiert** (6 von 398 Skills) |
 | bergside/awesome-design-skills | `f631a09` (2026-06-28) | MIT | **Teilweise installiert** (3 von 67 Stilvorlagen) |
 | Design-Runde: impeccable, ui-ux-pro-max, emilkowalski, wshobson, vercel-labs | siehe Abschnitt 9 | MIT / Apache 2.0 | **Teilweise installiert** (6 Skills) |
+| Runde agentpaul.de (12 Skills, skills.sh) | siehe Abschnitt „Runde agentpaul.de“ | MIT / Apache 2.0 | **8 installiert, 5 abgelehnt** (06.12.2026) |
 
 ---
 
@@ -485,3 +486,31 @@ Behalten, weil in CLAUDE.md genannt oder Carcura-/KDP-Kern: godmode, l99, ooda, 
 - **Eingriffe bei Installation:** `graphify claude install` schreibt einen Abschnitt in `CLAUDE.md` und einen **PreToolUse-Hook** in `.claude/settings.json`, der vor jedem Glob/Grep läuft. Bei Dokumenten (Markdown, PDF, Bilder) braucht der Aufbau des Graphen LLM-Aufrufe, das kostet einmalig Tokens. Code wird lokal per Tree-sitter ausgewertet (kostenlos).
 - **Nutzen für dieses Projekt:** gering. Die Aussage im Reel stimmt so nicht: Claude Code liest beim Start nur CLAUDE.md und Dateien nach Bedarf, nicht die ganze Codebasis. Dieses Repo besteht überwiegend aus Markdown/HTML und wenig Code.
 - **Stand:** Installation vom Auto-Modus-Klassifikator blockiert (Eingriff in Hooks/Aufsicht). Wartet auf ausdrückliche Freigabe des Nutzers.
+
+## Runde agentpaul.de (12 Skills aus einem Instagram-Reel, Stand skills.sh 01.12.2026) – 06.12.2026
+
+Vorgehen: Herkunft über die skills.sh-Suche bestimmt (Quelle mit den meisten Installationen; Spiegel-Repos erkannt).
+Jedes Repo per `git clone --depth 1` in einen leeren Prüfordner im Scratchpad, Commit festgehalten. Kein `npx skills add`,
+kein Installationsskript ausgeführt. skill-security-auditor auf jeden Skill, danach SKILL.md und alle Skripte gelesen;
+Referenzdateien (Markdown) auf Netzwerkbefehle, Schlüssel, Hooks, MCP und Anweisungen durchsucht und die Treffer gelesen.
+Bei den abgelehnten Skills wurden Aufbau, Netzwerkziele, Setup und Auditor-Treffer gelesen, nicht jede Zeile.
+
+| Skill | Quelle (Commit) | Auditor-Ergebnis | Entscheidung | Grund |
+|---|---|---|---|---|
+| Grill Me | mattpocock/skills `f72828b19631` | PASS | **installiert** | Nur Anweisungstext, ruft `grilling` auf; Interview-Modus ergänzt `challenge` (Pre-Mortem), doppelt ihn nicht. |
+| grilling (Abhängigkeit) | mattpocock/skills `f72828b19631` | PASS | **installiert** | Benötigt von Grill Me; reiner Text, keine Skripte. |
+| Agent Browser | vercel-labs/agent-browser `f5457eab66a1` | PASS (Stub) | **abgelehnt** | Der Skill ist nur ein Platzhalter: Die eigentlichen Anweisungen lädt er zur Laufzeit aus einer global installierten Binärdatei (`npm i -g` + postinstall lädt Rust-Binary von GitHub, `agent-browser install` lädt Chrome). Verlangt Vorrang vor allen eingebauten Werkzeugen. Doppelt Playwright/Chromium (vorinstalliert) und die Browser-Skills. |
+| Find Skills | vercel-labs/skills `71e158fd4abf` | PASS | **installiert, umgeschrieben** | Original installiert per `npx skills add -g -y` ohne Prüfung. Neu: nur lesende Suche über die skills.sh-API, Installation nur über den Prüfablauf. |
+| Anti-UI Slop | uizze/uizze `63e3b0903250` (Kopie in github/awesome-copilot `43a11657b19a`) | PASS | **abgelehnt** | Laut NOTICE/MODIFICATIONS eine umbenannte Bearbeitung von Impeccable 4.6.0; installiert ist Impeccable 4.7.0. Doppelt, dazu Werbung für ein kostenpflichtiges MCP. |
+| Web Design Guidelines | vercel-labs/agent-skills `5a37a6329fba` | PASS | **installiert, angepasst** | Aktuelle Fassung bringt die Regeln schon lokal mit (`references/command.md`, SHA-256 geprüft, 191 Zeilen gelesen, kein Nachladen). Update-Anleitung durch Projektregel ersetzt, Abschnitt Deutschland ergänzt. Ergänzt Impeccable um eine Code-Checkliste mit datei:zeile. |
+| Canvas Design | anthropics/skills `c82f95bc9d46` | PASS | **installiert** | Neue Fähigkeit (Plakat, Flyer, Aushang als PNG/PDF), kein vorhandener Skill deckt das ab. 54 OFL-Schriften mit fontTools als gültig geprüft. 5,6 MB. |
+| SEO Audit | coreyhaines31/marketingskills `7f27586ad939` | PASS | **abgelehnt** | Doppelt: technische SEO und Audits deckt `agency-website-builder` ab (synchronisierter Skill), lokale SEO `local-seo-manager`, Daten kommen aus der Search Console (NotFair). |
+| AI SEO | coreyhaines31/marketingskills `7f27586ad939` | FAIL (1 kritisch) | **installiert, angepasst** | Einziger Treffer PROMPT-EXFIL in `references/format-volatility.md:61` ist ein Fehlalarm (Satz „Correction: LinkedIn's guide doesn't say …“ über Statistik). Keine Skripte. `npx is-agentic` nur als Hinweis im Text, im Abschnitt Deutschland verboten. Der Autor nennt eigene Werkzeuge/Partner (offengelegt). Abschnitt Deutschland ergänzt. |
+| Video Lens | kar2phi/video-lens `d89286fb2d7d` | FAIL (2 kritisch, 15 hoch) | **abgelehnt** | Kritische Treffer sind Fehlalarme (Wort „sudo“ in einem Hinweistext). Gründe der Ablehnung: Bericht wird über einen localhost-Server im Browser gezeigt, das ist aus der Cloud-Sitzung nicht erreichbar; „Teilen“ lädt Berichte zu video-lens.org hoch; tägliche Update-Abfrage; Whisper-Ersatz nur Apple Silicon; YouTube-Transkripte deckt `reel-producer` (`referenz.py`) ab. |
+| Video Use | browser-use/video-use `43cfc5668335` | FAIL (2 kritisch, 3 hoch) | **abgelehnt** | Kein Schadcode: Treffer sind das Lesen des eigenen ELEVENLABS_API_KEY und der Upload zur Transkription. Abgelehnt, weil `reel-producer` dasselbe kann (Schnitt, Untertitel, Overlays, lokale Transkription mit faster-whisper ohne Schlüssel) und weil Video Use Tonspuren an ElevenLabs (USA) schickt. Kein ElevenLabs-Schlüssel nötig. |
+| Content Strategy | coreyhaines31/marketingskills `7f27586ad939` | PASS | **installiert, angepasst** | Kein vorhandener Skill für Themenplanung. Abschnitt Deutschland (UWG, KUG, Double-Opt-in, TDDDG) ergänzt. |
+| Pricing | coreyhaines31/marketingskills `7f27586ad939` | PASS | **installiert, angepasst** | Ergänzt l99/business-investment-advisor um Paket- und Preisseitenwissen. SaaS-lastig. Abschnitt Deutschland (PAngV, Kleinunternehmer, § 11 PAngV, UWG, BGB-Abo-Regeln) ergänzt. |
+
+Herkunft je Skill: `.claude/skills/<name>/HERKUNFT.md`. Evals-Ordner und `agents/openai.yaml` wurden nicht übernommen.
+Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
+
