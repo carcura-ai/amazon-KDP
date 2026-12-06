@@ -63,3 +63,5 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   · Keramik (52570680200007, 5 €/Tag): M2-Erklärvideo (52570680775207) bleibt.
   · Gelöscht: M2 Schaum, BMW 340i, Audi A6, Mercedes E300, Waschset-Reel, alte Waschset-Chat-Anzeige.
   · Erwartete Dezember-Ausgaben: Meta ca. 128 € (24 € bis 02.12. + 8 €/Tag × 13) + Google ca. 75 € = ca. 200 €.
+- 06.12.2026: Laut Nutzer 10 Formular-Leads in einer Woche (Meta, Stand 06.12.), alle angerufen. Im Meta-Lead-Center stehen 3 noch auf
+  „Nicht kontaktiert“ (Status nachziehen). Nachhalten: Wie viele werden Kunde, Umsatz je Lead? Auswertung zur Entscheidung am 08.12.
