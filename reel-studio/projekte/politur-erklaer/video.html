@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Carcura – Politur erklärt</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#09090A}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Carcura-Erklärvideo „Spinnennetz im Lack und einstufige Politur“, 9:16.
+   Zeiten kommen aus woerter.json (ein Eintrag je Skriptwort). Wichtige Inhalte zwischen y 270 und y 1530, rechts 140 px frei.
+   Querschnitt bewusst nicht maßstabsgetreu (Hinweis im Bild). */
+const W = 1080, H = 1920, GELB = '#E8F320', INK = '#09090A', GRAU = '#AEB2B9', ROT = '#FF5A4E', UV = '#A98BFF';
+const c = document.getElementById('c'), x = c.getContext('2d');
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const p = (t, a, b) => b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a));
+const eo = v => 1 - Math.pow(1 - v, 3), eio = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+const lerp = (a, b, v) => a + (b - a) * v;
+const sicht = (t, a, b, ein = .3, aus = .3) => Math.min(p(t, a, a + ein), 1 - p(t, b - aus, b));
+function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; let r = Math.imul(s ^ s >>> 15, 1 | s); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+const LOGO = new Image(); LOGO.src = '../../brand/logo_weiss.png';
+
+// ---------- Zeiten ----------
+let WORTE = [], S = [], DAUER = 60, ROH = [];
+const norm = w => w.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
+function zeitenSetzen(d) {
+  WORTE = d.woerter; DAUER = d.dauer + 1.6;
+  S = []; let i = 0;
+  for (const n of d.satzWoerter) { S.push({ a: WORTE[i][1], e: WORTE[i + n - 1][2], i0: i, i1: i + n }); i += n; }
+  for (let k = 0; k < S.length; k++) S[k].n = k + 1 < S.length ? S[k + 1].a : DAUER;
+  ROH = document.querySelector('#skript').textContent.split(/\s+/).filter(w => norm(w));
+  const ERSATZ = { vierzig: '40', 'fünfzig': '50', 'hundert.': '100.', dreihundertneunundvierzig: '349', 'Euro,': '€,' };
+  ROH = ROH.map((w, k) => ERSATZ[w] || (w === 'ein' && ROH[k + 1] === 'bis' ? '1' : w === 'drei' && ROH[k - 1] === 'bis' ? '3' : w));
+}
+// Zeit des ersten Worts, das mit stamm beginnt, innerhalb von Satz k
+const wort = (k, stamm, nr = 1) => { let z = 0; for (let i = S[k].i0; i < S[k].i1; i++) if (WORTE[i][0].startsWith(stamm) && ++z === nr) return WORTE[i][1]; return S[k].a; };
+
+// ---------- Grundbausteine ----------
+function hintergrund() {
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#141518'); g.addColorStop(1, INK);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+}
+function text(s, X, Y, o = {}) {
+  const { size = 60, w = 800, col = '#fff', a = 1, ls = -1, align = 'center', rise = 0 } = o; if (a <= 0) return;
+  x.save(); x.globalAlpha = cl(a); x.font = `${w} ${size}px Poppins`; x.letterSpacing = ls + 'px';
+  x.textAlign = align; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(s, X, Y + (1 - eo(cl(a))) * rise); x.restore();
+}
+function pille(s, X, Y, a, o = {}) {                       // Schild mit Rand, wie „UV-SCHUTZ“
+  const { col = GELB, fill = 'rgba(9,9,10,.82)', size = 34, voll = false } = o; if (a <= 0) return;
+  x.save(); x.globalAlpha = cl(a); x.font = `700 ${size}px Poppins`; x.letterSpacing = '3px';
+  const b = x.measureText(s).width + size * 1.4, h = size * 1.75, yy = Y + (1 - eo(cl(a))) * 18;
+  x.beginPath(); x.roundRect(X - b / 2, yy - h / 2, b, h, h / 2); x.fillStyle = voll ? col : fill; x.fill();
+  x.lineWidth = 3; x.strokeStyle = col; x.stroke();
+  x.fillStyle = voll ? INK : col; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, X + 1.5, yy + 2); x.restore();
+}
+function logoKlein(a) {
+  if (!LOGO.complete || a <= 0) return;
+  x.save(); x.globalAlpha = .8 * a; const w = 150; x.drawImage(LOGO, 44, 52, w, w * LOGO.height / LOGO.width); x.restore();
+}
+function hinweis(a) { text('Vereinfachte Darstellung, nicht maßstabsgetreu', 540, 1585, { size: 24, w: 500, col: GRAU, a: a * .7, ls: 1 }); }
+
+// ---------- Bühne 1: Lackfläche mit Taschenlampe ----------
+const RS = rng(7), KRINGEL = Array.from({ length: 230 }, () => ({ r: 14 + Math.pow(RS(), .8) * 330, s: RS() * 6.3, l: .25 + RS() * 1.1, a: .15 + RS() * .55, w: .8 + RS() * 1.6 }));
+function flaeche(t, o = {}) {
+  const { zoom = 1, spinne = 1, spiegel = 0, geteilt = 0 } = o;
+  const sx = 520 + Math.sin(t * .55) * 70, sy = 880 + Math.cos(t * .4) * 50;   // Lichtfleck wandert langsam
+  x.save(); x.translate(sx, sy); x.scale(zoom, zoom); x.translate(-sx, -sy);
+  hintergrund();
+  // Tür als dunkle, glänzende Fläche
+  const g = x.createLinearGradient(0, 300, 0, 1500); g.addColorStop(0, '#22242A'); g.addColorStop(.5, '#16171B'); g.addColorStop(1, '#0D0E10');
+  x.fillStyle = g; x.beginPath(); x.roundRect(70, 330, 940, 1180, 70); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.07)'; x.lineWidth = 3; x.beginPath(); x.moveTo(90, 620); x.bezierCurveTo(400, 600, 700, 600, 990, 640); x.stroke();
+  x.beginPath(); x.moveTo(90, 1230); x.bezierCurveTo(400, 1250, 700, 1250, 990, 1220); x.stroke();
+  // Lichtkegel vom Handy
+  const lx = 862, ly = 372;
+  const kg = x.createLinearGradient(lx, ly, sx, sy); kg.addColorStop(0, 'rgba(255,255,240,.32)'); kg.addColorStop(1, 'rgba(255,255,240,.04)');
+  x.fillStyle = kg; x.beginPath(); x.moveTo(lx, ly); x.lineTo(sx - 120, sy + 40); x.lineTo(sx + 70, sy + 90); x.closePath(); x.fill();
+  // Kringel um den Lichtfleck (links: Spinnennetz, rechts bei geteilt: Spiegel)
+  const kringel = (alpha) => {
+    for (const k of KRINGEL) {
+      const fall = Math.exp(-Math.pow(k.r / 260, 2)); x.globalAlpha = alpha * k.a * fall;
+      x.strokeStyle = '#E9ECF2'; x.lineWidth = k.w; x.beginPath(); x.arc(sx, sy, k.r, k.s + t * .05, k.s + k.l + t * .05); x.stroke();
+    }
+    x.globalAlpha = 1;
+  };
+  if (geteilt > 0) {
+    const tx = 540;
+    x.save(); x.beginPath(); x.rect(0, 0, tx, H); x.clip(); kringel(spinne); x.restore();
+    x.save(); x.beginPath(); x.rect(tx, 0, W - tx, H); x.clip();
+    const sp = x.createLinearGradient(tx, 0, W, 0); sp.addColorStop(0, 'rgba(255,255,255,.05)'); sp.addColorStop(1, 'rgba(255,255,255,.0)');
+    x.fillStyle = sp; x.fillRect(tx, 330, W - tx, 1180); x.restore();
+  } else kringel(spinne * (1 - spiegel));
+  // Lichtfleck
+  const r = spiegel > .5 || geteilt ? 70 : 110;
+  const lg = x.createRadialGradient(sx, sy, 0, sx, sy, r); lg.addColorStop(0, 'rgba(255,255,250,1)'); lg.addColorStop(.25, 'rgba(255,255,240,.75)'); lg.addColorStop(1, 'rgba(255,255,240,0)');
+  x.fillStyle = lg; x.beginPath(); x.arc(sx, sy, r, 0, Math.PI * 2); x.fill();
+  // Handy mit Lampe
+  x.save(); x.translate(lx, ly + 90); x.rotate(.18);
+  x.fillStyle = '#050506'; x.strokeStyle = '#3A3D44'; x.lineWidth = 5; x.beginPath(); x.roundRect(-55, -110, 110, 220, 24); x.fill(); x.stroke();
+  x.restore();
+  const hl = x.createRadialGradient(lx, ly, 0, lx, ly, 40); hl.addColorStop(0, '#fff'); hl.addColorStop(.3, 'rgba(255,255,230,.8)'); hl.addColorStop(1, 'rgba(255,255,230,0)');
+  x.fillStyle = hl; x.beginPath(); x.arc(lx, ly, 40, 0, Math.PI * 2); x.fill();
+  if (geteilt > 0) { x.fillStyle = GELB; x.globalAlpha = geteilt; x.fillRect(538, 330, 5, 1180); x.globalAlpha = 1; }
+  x.restore();
+  return { sx, sy };
+}
+
+// ---------- Bühne 2: Querschnitt durch den Lack ----------
+const KT = 760, LAGEN = { farb: 150, grund: 110 };
+const RK = rng(21), KRATZER = Array.from({ length: 24 }, (_, i) => ({ x: 20 + i * 45 + (RK() - .5) * 18, d: 12 + RK() * 20, w: 16 + RK() * 14, st: i % 3 }));
+const ABTRAG = 26;
+function oberflaeche(X, z) {                              // y der Klarlack-Oberkante an Stelle X
+  let y = z.top, tief = 0;
+  for (const k of KRATZER) { const s = z.kr[k.st]; if (s <= 0) continue; tief = Math.max(tief, s * k.d * Math.max(0, 1 - Math.abs(X - k.x) / k.w)); }
+  if (X < z.polX) return z.top + ABTRAG * z.polTief;
+  y += tief;
+  if (z.tief > 0) y = Math.max(y, z.top + z.tief * (z.kd + 70) * Math.max(0, 1 - Math.abs(X - 600) / 46));
+  return y;
+}
+const RM = rng(5), FLOCKEN = Array.from({ length: 140 }, () => ({ x: RM() * W, y: RM(), a: .2 + RM() * .7 }));
+const RB = rng(11), RILLEN = Array.from({ length: 90 }, () => ({ y: RB(), a: .04 + RB() * .1 }));
+function schnitt(t, z) {
+  hintergrund();
+  const kd = z.kd, b = z.bau;                              // b: Aufbaufortschritt je Lage 0..1
+  const hB = 1920 - (KT + kd + LAGEN.farb + LAGEN.grund);
+  const topBlech = 1920 - hB * eo(b.blech), topGrund = topBlech - LAGEN.grund * eo(b.grund), topFarb = topGrund - LAGEN.farb * eo(b.farb);
+  const topKlar = topFarb - kd * eo(b.klar);
+  z.top = topKlar;
+  // Blech: gebürstetes Metall
+  if (b.blech > 0) {
+    const g = x.createLinearGradient(0, topBlech, 0, H); g.addColorStop(0, '#C4C7CD'); g.addColorStop(1, '#7E8187');
+    x.fillStyle = g; x.fillRect(0, topBlech, W, H - topBlech);
+    for (const r of RILLEN) { x.fillStyle = `rgba(255,255,255,${r.a})`; x.fillRect(0, topBlech + r.y * (H - topBlech), W, 2); }
+  }
+  if (b.grund > 0) { x.fillStyle = '#6A6D73'; x.fillRect(0, topGrund, W, topBlech - topGrund); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, topGrund, W, 2); }
+  if (b.farb > 0) {
+    const g = x.createLinearGradient(0, topFarb, 0, topGrund); g.addColorStop(0, '#2A2D34'); g.addColorStop(1, '#1A1C21');
+    x.fillStyle = g; x.fillRect(0, topFarb, W, topGrund - topFarb);
+    for (const f of FLOCKEN) { x.globalAlpha = f.a * (.6 + .4 * Math.sin(t * 2 + f.x)); x.fillStyle = '#DDE3EE'; x.fillRect(f.x, topFarb + 6 + f.y * (topGrund - topFarb - 12), 2.4, 2.4); }
+    x.globalAlpha = 1;
+  }
+  // Klarlack mit Oberfläche
+  if (b.klar > 0) {
+    x.beginPath(); x.moveTo(0, topFarb);
+    for (let X = 0; X <= W; X += 3) x.lineTo(X, Math.min(oberflaeche(X, z), topFarb + 200));
+    x.lineTo(W, topFarb); x.closePath();
+    const g = x.createLinearGradient(0, topKlar, 0, topFarb); g.addColorStop(0, 'rgba(150,168,190,.62)'); g.addColorStop(.25, 'rgba(110,126,148,.5)'); g.addColorStop(1, 'rgba(80,92,110,.42)');
+    x.fillStyle = g; x.fill();
+    // tiefer Kratzer bis in den Farblack: rote Spitze
+    if (z.tief > 0) {
+      x.save(); x.beginPath(); x.rect(0, topFarb, W, LAGEN.farb); x.clip();
+      x.beginPath(); x.moveTo(546, topFarb - 2); x.lineTo(600, topKlar + z.tief * (kd + 70)); x.lineTo(654, topFarb - 2); x.closePath();
+      x.fillStyle = '#141518'; x.fill(); x.strokeStyle = ROT; x.lineWidth = 4; x.globalAlpha = z.tiefRot; x.stroke(); x.restore();
+      x.save(); x.beginPath(); x.moveTo(0, 0); x.lineTo(W, 0); x.lineTo(W, topFarb); x.lineTo(0, topFarb); x.clip();
+      x.beginPath(); for (let X = 540; X <= 660; X += 3) x.lineTo(X, oberflaeche(X, z)); x.lineTo(660, 0); x.lineTo(540, 0); x.closePath();
+      x.fillStyle = '#141518'; x.fill(); x.restore();
+    }
+    // Oberkante hell
+    x.beginPath(); for (let X = 0; X <= W; X += 3) { const y = oberflaeche(X, z); X ? x.lineTo(X, y) : x.moveTo(X, y); }
+    x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = 2.5; x.stroke();
+    // abgetragene Schicht zeigen
+    if (z.band > 0 && z.polX > 0) {
+      x.save(); x.globalAlpha = z.band; x.fillStyle = 'rgba(232,243,32,.22)'; x.fillRect(0, z.top, Math.min(W, z.polX), ABTRAG * z.polTief);
+      x.setLineDash([10, 8]); x.strokeStyle = GELB; x.lineWidth = 3; x.beginPath(); x.moveTo(0, z.top); x.lineTo(Math.min(W, z.polX), z.top); x.stroke(); x.restore();
+    }
+  }
+  // Beschriftung links
+  const lab = (s, y, a, an) => { if (a <= 0) return; x.save(); x.globalAlpha = cl(a); x.font = '600 26px Poppins'; x.letterSpacing = '5px'; x.textBaseline = 'middle'; x.fillStyle = an ? GELB : 'rgba(255,255,255,.72)'; x.fillText(s, 56, y); x.restore(); };
+  lab('KLARLACK', topKlar + kd / 2 + 8, b.klar, z.hell === 'klar');
+  lab('FARBLACK', topFarb + LAGEN.farb / 2, b.farb, z.hell === 'farb');
+  lab('GRUNDIERUNG', topGrund + LAGEN.grund / 2, b.grund, false);
+  lab('BLECH', topBlech + 60, b.blech, false);
+  return { topKlar, topFarb, topGrund, topBlech };
+}
+function klammer(X, y0, y1, s, a, col = GELB) {             // Maß an der rechten Seite
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = cl(a); x.strokeStyle = col; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(X - 14, y0); x.lineTo(X + 14, y0); x.moveTo(X, y0); x.lineTo(X, y1); x.moveTo(X - 14, y1); x.lineTo(X + 14, y1); x.stroke();
+  x.font = '800 40px Poppins'; x.fillStyle = col; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(s, X - 28, (y0 + y1) / 2); x.restore();
+}
+function strahl(x0, y0, x1, y1, v, col, w = 4, a = 1) {   // Linie, die sich bis v (0..1) aufbaut
+  if (v <= 0 || a <= 0) return;
+  x.save(); x.globalAlpha = a; x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(x0, y0); x.lineTo(lerp(x0, x1, v), lerp(y0, y1, v)); x.stroke(); x.restore();
+}
+function werkzeug(art, X, y, a) {                          // Waschbürste, Schwamm, Tuch
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.translate(X, y); x.scale(1.35, 1.35);
+  if (art === 0) {
+    x.fillStyle = '#3A3D44'; x.beginPath(); x.arc(0, -120, 110, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = '#8C9099'; x.lineWidth = 5;
+    for (let k = 0; k < 28; k++) { const w = k / 28 * Math.PI * 2 + X * .02; x.beginPath(); x.moveTo(Math.cos(w) * 60, -120 + Math.sin(w) * 60); x.lineTo(Math.cos(w) * 118, -120 + Math.sin(w) * 118); x.stroke(); }
+  } else if (art === 1) {
+    x.fillStyle = '#C9B98A'; x.beginPath(); x.roundRect(-110, -95, 220, 95, 26); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < 14; k++) { x.beginPath(); x.arc(-90 + (k * 37) % 180, -75 + (k * 23) % 60, 5, 0, 7); x.fill(); }
+  } else {
+    x.fillStyle = '#5B6270'; x.beginPath(); x.moveTo(-130, 0);
+    for (let k = 0; k <= 8; k++) x.lineTo(-130 + k * 32.5, -70 - Math.sin(k * 1.3 + X * .03) * 14); x.lineTo(130, 0); x.closePath(); x.fill();
+  }
+  x.fillStyle = 'rgba(160,120,80,.9)'; for (let k = 0; k < 6; k++) { x.beginPath(); x.arc(-80 + k * 32, 4, 5, 0, 7); x.fill(); }   // Schmutzkörner
+  x.restore();
+}
+function maschine(X, y, a, t) {
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.translate(X + Math.sin(t * 40) * 3, y);
+  x.fillStyle = '#2B2E35'; x.beginPath(); x.roundRect(-90, -360, 180, 240, 30); x.fill();
+  x.fillStyle = '#3A3E46'; x.beginPath(); x.roundRect(-170, -140, 340, 70, 26); x.fill();
+  x.fillStyle = GELB; x.beginPath(); x.roundRect(-160, -74, 320, 72, 20); x.fill();
+  x.fillStyle = 'rgba(9,9,10,.25)'; for (let k = 0; k < 30; k++) { x.beginPath(); x.arc(-140 + (k * 41) % 280, -60 + (k * 17) % 50, 4, 0, 7); x.fill(); }
+  x.fillStyle = '#fff'; for (let k = 0; k < 16; k++) { x.beginPath(); x.arc(-150 + k * 20 + Math.sin(t * 30 + k) * 4, 2, 3.5, 0, 7); x.fill(); }   // Schleifkörner
+  x.restore();
+}
+function finger(X, y, a) {
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.translate(X, y); x.rotate(-.62);
+  const g = x.createLinearGradient(0, -60, 0, 60); g.addColorStop(0, '#F2C9A5'); g.addColorStop(1, '#D9A37E');
+  x.fillStyle = g; x.beginPath(); x.roundRect(0, -62, 900, 124, 62); x.fill();
+  x.fillStyle = '#FBE6D6'; x.beginPath(); x.roundRect(14, -48, 130, 96, 40); x.fill();
+  x.restore();
+}
+function schloss(X, y, a) {
+  if (a <= 0) return; x.save(); x.globalAlpha = a; x.strokeStyle = GELB; x.lineWidth = 6; x.fillStyle = GELB;
+  x.beginPath(); x.arc(X, y - 18, 16, Math.PI, 0); x.stroke(); x.beginPath(); x.roundRect(X - 24, y - 18, 48, 40, 8); x.fill();
+  x.fillStyle = INK; x.beginPath(); x.arc(X, y, 6, 0, 7); x.fill(); x.restore();
+}
+
+// ---------- Bühne 3: Abschluss ----------
+function abschluss(t, t0) {
+  hintergrund();
+  const sp = (k, d = .08) => eo(p(t, t0 + k * d, t0 + k * d + .5));
+  if (LOGO.complete) { const w = 420, h = w * LOGO.height / LOGO.width; x.save(); x.globalAlpha = sp(0); x.drawImage(LOGO, 540 - w / 2, 330 + (1 - sp(0)) * 20, w, h); x.restore(); }
+  text('Einstufige Politur.', 540, 600, { size: 76, w: 700, a: sp(2), rise: 20, ls: -2 });
+  text('bei Carcura in Walterschen', 540, 675, { size: 38, w: 500, col: GRAU, a: sp(3), rise: 20, ls: 0 });
+  const zeilen = ['Handwäsche und Kneten inklusive', 'Nimmt nur ca. 1–3 µm Klarlack ab', 'Ehrliches Angebot vorab nach Fotos'];
+  zeilen.forEach((s, k) => {
+    const a = sp(4 + k * 2), y = 800 + k * 92;
+    x.save(); x.globalAlpha = a; x.fillStyle = 'rgba(255,255,255,.06)'; x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 2;
+    x.beginPath(); x.roundRect(170, y - 36, 740, 72, 18); x.fill(); x.stroke();
+    x.font = '500 33px Poppins'; x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(s, 205, y + 2);
+    x.strokeStyle = GELB; x.lineWidth = 6; x.lineCap = 'round'; x.lineJoin = 'round'; const v = eo(p(t, t0 + .5 + k * .16, t0 + .8 + k * .16));
+    x.beginPath(); x.moveTo(855, y); x.lineTo(855 + 10 * Math.min(1, v * 2), y + 10 * Math.min(1, v * 2)); if (v > .5) x.lineTo(865 + 20 * (v - .5) * 2, y + 10 - 24 * (v - .5) * 2); x.stroke(); x.restore();
+  });
+  text('ab 349 €', 540, 1130, { size: 110, w: 800, col: GELB, a: sp(10), rise: 24, ls: -3 });
+  const ba = sp(12);
+  if (ba > 0) {
+    x.save(); x.globalAlpha = ba; x.fillStyle = GELB; x.beginPath(); x.roundRect(250, 1225, 580, 96, 48); x.fill();
+    x.font = '700 38px Poppins'; x.fillStyle = INK; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Fotos per WhatsApp', 540, 1275);
+    const sw = ((t - t0 - 1.2) * 300) % 1400 - 200;           // Lichtstreifen über den Knopf
+    x.save(); x.beginPath(); x.roundRect(250, 1225, 580, 96, 48); x.clip(); const lg = x.createLinearGradient(250 + sw - 80, 0, 250 + sw + 80, 0);
+    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.5)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = lg; x.fillRect(250, 1225, 580, 96); x.restore();
+    x.restore();
+  }
+  text('carcura.info', 540, 1370, { size: 34, w: 500, col: GRAU, a: sp(13), ls: 1 });
+}
+
+// ---------- Untertitel: Wort für Wort ----------
+function untertitel(t) {
+  if (!WORTE.length) return;
+  let i = WORTE.findIndex(w => w[1] > t) - 1; if (i < -1) i = WORTE.length - 1; if (i < 0) return;
+  const k = S.findIndex(s => i >= s.i0 && i < s.i1), s = S[k];
+  const gruppe = s.i0 + Math.floor((i - s.i0) / 3) * 3, teil = WORTE.slice(gruppe, Math.min(gruppe + 3, s.i1));
+  const ende = teil[teil.length - 1][2]; if (t > ende + .5) return;
+  const anzeige = teil.map((w, q) => (ROH[gruppe + q] || w[0]).replace(/[.,:?]$/, ''));
+  x.save(); x.font = '800 66px Poppins'; x.letterSpacing = '-1px'; x.textBaseline = 'middle';
+  const breiten = anzeige.map(z => x.measureText(z).width), luecke = 20, ges = breiten.reduce((a, b) => a + b, 0) + luecke * (anzeige.length - 1);
+  const sc0 = ges > 900 ? 900 / ges : 1; let X = 540 - ges * sc0 / 2;
+  anzeige.forEach((z, q) => {
+    const wi = gruppe + q, aktiv = wi === i, ein = eo(p(t, WORTE[wi][1] - .06, WORTE[wi][1] + .12));
+    if (wi > i) { X += (breiten[q] + luecke) * sc0; return; }
+    x.save(); x.translate(X + breiten[q] * sc0 / 2, 1455 + (1 - ein) * 14); x.scale(sc0, sc0); x.globalAlpha = .35 + .65 * ein;
+    x.lineWidth = 13; x.strokeStyle = 'rgba(0,0,0,.88)'; x.lineJoin = 'round'; x.textAlign = 'center';
+    x.strokeText(z, 0, 0); x.fillStyle = aktiv ? GELB : '#fff'; x.fillText(z, 0, 0); x.restore();
+    X += (breiten[q] + luecke) * sc0;
+  });
+  x.restore();
+}
+
+// ---------- Übergang: Kreis wächst aus einem Punkt (Formverwandlung) ----------
+function kreisUebergang(t, t0, cx, cy, alt, neu) {
+  const v = p(t, t0, t0 + .7);
+  if (v <= 0) return alt();
+  if (v >= 1) return neu();
+  alt();
+  const r = eio(v) * 2300;
+  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
+  x.fillStyle = INK; x.fillRect(0, 0, W, H);
+  x.translate(540, 960); const s = lerp(.93, 1, eo(v)); x.scale(s, s); x.translate(-540, -960); neu(); x.restore();
+  x.save(); x.globalAlpha = 1 - v; x.strokeStyle = GELB; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke(); x.restore();
+}
+
+// ---------- Zustand des Querschnitts zur Zeit t ----------
+function zustand(t) {
+  const s = S, aufbau = k => p(t, wort(2, k) - .15, wort(2, k) + .45);
+  const z = { kd: 170, bau: { blech: aufbau('blech'), grund: aufbau('grundierung'), farb: aufbau('farblack'), klar: aufbau('klarlack') },
+    kr: [0, 0, 0], polX: -999, polTief: 1, band: 0, tief: 0, tiefRot: 0, hell: '' };
+  const w5 = [wort(5, 'waschanlage'), wort(5, 'falsche'), wort(5, 'dreckige')];
+  z.kr = w5.map(w => eo(p(t, w + .1, w + .9)));
+  if (t > s[3].a && t < s[5].a) z.hell = 'klar';
+  if (t > s[8].a && t < s[9].a) z.hell = t > wort(8, 'farbe') ? 'farb' : 'klar';
+  if (t >= s[9].a) z.polX = lerp(-150, W + 220, eio(p(t, s[9].a + .2, s[9].e + .2)));
+  z.band = sicht(t, wort(10, 'eine'), s[11].a + .3, .4, .4);
+  z.kd = lerp(170, 105, eio(p(t, s[11].a + .2, wort(11, 'übrig') + .3)));
+  if (t > s[12].a - .1) { z.kd = lerp(105, 170, eo(p(t, s[12].a - .1, s[12].a + .4))); z.polX = -999; z.kr = [0, 0, 0]; z.tief = eo(p(t, s[12].a, s[12].a + .6)); z.tiefRot = p(t, wort(12, 'klarlack') - .1, wort(12, 'klarlack') + .3); }
+  return z;
+}
+
+// ---------- Ein Bild ----------
+function render(t) {
+  const s = S;
+  const panel = (o = {}) => flaeche(t, o);
+  const SPOT = { x: 520 + Math.sin(t * .55) * 70, y: 880 + Math.cos(t * .4) * 50 };
+  const quer = () => {
+    const z = zustand(t), L = schnitt(t, z);
+    // Szene 3: Maß und Papiervergleich
+    const a4 = sicht(t, s[3].a - .1, s[4].a + .1, .4, .4);
+    if (a4 > 0) {
+      klammer(990, L.topKlar, L.topFarb, '≈ 40–50 µm', a4 * p(t, wort(3, 'vierzig') - .2, wort(3, 'vierzig') + .2));
+      const hk = 160 * eo(p(t, wort(3, 'fünfzig') - .1, wort(3, 'fünfzig') + .5)), hp = 320 * eo(p(t, wort(3, 'hundert') - .1, wort(3, 'hundert') + .5));
+      x.save(); x.globalAlpha = a4;
+      x.fillStyle = 'rgba(205,215,228,.45)'; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.roundRect(390, 680 - hk, 110, hk, 6); x.fill(); x.stroke();
+      x.fillStyle = '#F4F1E8'; x.beginPath(); x.roundRect(580, 680 - hp, 110, hp, 6); x.fill(); x.restore();
+      text('Klarlack', 445, 712 - (hk ? 0 : 0), { size: 28, w: 600, col: GRAU, a: a4 * p(t, wort(3, 'fünfzig'), wort(3, 'fünfzig') + .3), ls: 0 });
+      text('Papier', 635, 712, { size: 28, w: 600, col: GRAU, a: a4 * p(t, wort(3, 'papier') - .2, wort(3, 'papier') + .2), ls: 0 });
+      text('50 µm', 445, 650 - hk, { size: 38, w: 800, col: GELB, a: a4 * (hk > 5), ls: -1 });
+      text('100 µm', 635, 650 - hp, { size: 38, w: 800, col: '#fff', a: a4 * (hp > 5), ls: -1 });
+    }
+    // Szene 4: Glanz (Spiegelung) und UV-Schutz
+    const a5 = sicht(t, s[4].a - .1, s[5].a + .1, .3, .4);
+    if (a5 > 0) {
+      const tg = wort(4, 'glanz') - .3, tu = wort(4, 'sonne') - .5;
+      for (let k = 0; k < 5; k++) {
+        const x0 = 60 + k * 90, xm = 340 + k * 90, v1 = eo(p(t, tg + k * .05, tg + .45 + k * .05)), v2 = eo(p(t, tg + .4 + k * .05, tg + .85 + k * .05));
+        strahl(x0, 330, xm, L.topKlar, v1, '#FFF7C2', 4, a5 * .9); strahl(xm, L.topKlar, xm + 280, 330, v2, '#FFF7C2', 4, a5 * .9);
+      }
+      for (let k = 0; k < 3; k++) {
+        const x1 = 640 + k * 120, v = eo(p(t, tu + k * .08, tu + .5 + k * .08));
+        strahl(x1 + 230, 300, x1, L.topKlar + 60, v, UV, 5, a5);
+        if (v >= 1) { x.save(); x.globalAlpha = a5 * (.6 + .4 * Math.sin(t * 8 + k)); x.fillStyle = UV; x.beginPath(); x.arc(x1, L.topKlar + 60, 10, 0, 7); x.fill(); x.restore(); }
+      }
+      pille('UV-SCHUTZ', 800, 640, a5 * p(t, tu + .4, tu + .8), { col: UV });
+      pille('GLANZ', 300, 640, a5 * p(t, tg + .6, tg + 1), { col: '#FFF7C2' });
+    }
+    // Szene 5: Waschanlage, Schwämme, Tücher ritzen
+    const a6 = sicht(t, s[5].a - .1, s[6].a + .1, .3, .3);
+    if (a6 > 0) {
+      ['waschanlage', 'falsche', 'dreckige'].forEach((st, k) => {
+        const w = wort(5, st), v = p(t, w - .1, w + 1.0);
+        if (v > 0 && v < 1) werkzeug(k, lerp(-160, W + 160, eio(v)), L.topKlar + 2, a6);
+        pille(['WASCHANLAGE', 'FALSCHE SCHWÄMME', 'DRECKIGE TÜCHER'][k], 540, 340 + k * 95, a6 * p(t, w - .1, w + .25), { col: '#fff' });
+      });
+    }
+    // Szene 6: Licht wird gestreut
+    const a7 = sicht(t, s[6].a - .1, s[7].a + .15, .3, .1);
+    if (a7 > 0) {
+      const tl = s[6].a, RR = rng(4);
+      for (let k = 0; k < 9; k++) {
+        const xm = 120 + k * 105, v1 = eo(p(t, tl + k * .04, tl + .5 + k * .04)), v2 = eo(p(t, wort(6, 'gestreut') - .6 + k * .03, wort(6, 'gestreut') + k * .03));
+        const ang = -Math.PI / 2 + (RR() - .5) * 2.6, ln = 220 + RR() * 220;
+        strahl(xm - 170, 330, xm, L.topKlar + 14, v1, '#FFF7C2', 3.5, a7 * .85);
+        strahl(xm, L.topKlar + 14, xm + Math.cos(ang) * ln, L.topKlar + 14 + Math.sin(ang) * ln, v2, '#FFF7C2', 3.5, a7 * .85);
+      }
+      pille('LICHT WIRD GESTREUT', 540, 330, a7 * p(t, wort(6, 'gestreut') - .2, wort(6, 'gestreut') + .2));
+    }
+    // Szene 8: Farbe sicher, Polierzone
+    const a9 = sicht(t, s[8].a, s[9].a + .1, .3, .4);
+    if (a9 > 0) {
+      const tf = wort(8, 'farbe');
+      schloss(880, L.topFarb + LAGEN.farb / 2, a9 * p(t, tf - .1, tf + .3));
+      text('SICHER', 790, L.topFarb + LAGEN.farb / 2 + 2, { size: 34, w: 800, col: GELB, a: a9 * p(t, tf, tf + .3), ls: 3, align: 'right' });
+      const tk = wort(8, 'klarlack'), ak = a9 * p(t, tk - .1, tk + .3);
+      if (ak > 0) { x.save(); x.globalAlpha = ak; x.setLineDash([12, 10]); x.strokeStyle = GELB; x.lineWidth = 3; x.strokeRect(14, L.topKlar - 6, W - 28, L.topFarb - L.topKlar + 4); x.restore(); }
+      pille('NUR IM KLARLACK', 540, 380, ak);
+    }
+    // Szene 9: Polieren
+    const a10 = sicht(t, s[9].a - .1, s[10].a + .2, .3, .4);
+    if (a10 > 0) {
+      const z2 = zustand(t);
+      maschine(z2.polX - 20, L.topKlar, a10 * (z2.polX < W + 180), t);
+      pille('SCHLEIFKÖRNER', 540, 380, a10 * p(t, wort(9, 'schleifkörner') - .1, wort(9, 'schleifkörner') + .3));
+      pille('WIEDER GLATT', 540, 480, a10 * p(t, wort(9, 'glatt') - .2, wort(9, 'glatt') + .2), { voll: true });
+    }
+    // Szene 10: 1–3 µm
+    const a11 = sicht(t, s[10].a - .1, s[11].a + .1, .3, .4);
+    pille('EINSTUFIGE POLITUR', 540, 380, a11);
+    text('− 1 bis 3 µm', 540, 500, { size: 72, w: 800, col: GELB, a: a11 * p(t, wort(10, 'ein') - .2, wort(10, 'ein') + .3), rise: 20, ls: -2 });
+    // Szene 11: ältere Autos
+    const a12 = sicht(t, s[11].a - .1, s[12].a + .1, .3, .4);
+    if (a12 > 0) {
+      pille('ÄLTERE AUTOS', 540, 380, a12, { col: '#fff' });
+      klammer(990, L.topKlar, L.topFarb, 'weniger Reserve', a12 * p(t, wort(11, 'weniger') - .1, wort(11, 'weniger') + .3));
+      pille('VORSICHTIG POLIEREN', 540, 480, a12 * p(t, wort(11, 'vorsichtig') - .2, wort(11, 'vorsichtig') + .2), { voll: true });
+    }
+    // Szene 12: Fingernagel-Test
+    const a13 = sicht(t, s[12].a - .1, s[13].a + .1, .3, .1);
+    if (a13 > 0) {
+      const tn = wort(12, 'fingernagel'), th = wort(12, 'hängen');
+      const v = eio(p(t, tn - .3, th)), ruck = Math.sin(p(t, th, th + .3) * Math.PI * 3) * 6 * (1 - p(t, th, th + .3));
+      const fx = lerp(1000, 612, v) + ruck, fy = lerp(L.topKlar - 160, L.topKlar + 30, v);
+      finger(fx, fy - 62, a13 * p(t, tn - .4, tn));
+      text('HÄNGT FEST!', 300, 560, { size: 64, w: 900, col: ROT, a: a13 * p(t, th, th + .2), ls: 1 });
+      text('DURCH DEN KLARLACK', 300, 645, { size: 40, w: 800, col: ROT, a: a13 * p(t, wort(12, 'klarlack'), wort(12, 'klarlack') + .3), ls: 2 });
+      pille('ZU TIEF FÜR POLITUR', 540, 380, a13 * p(t, wort(12, 'polieren') - .2, wort(12, 'polieren') + .2), { col: ROT });
+    }
+    hinweis(p(t, s[2].a, s[2].a + .5));
+  };
+  const ende = () => abschluss(t, s[14].a - .15);
+  // Ablauf der Bühnen mit Kreis-Übergängen
+  if (t < s[2].a - .3) {
+    panel({ zoom: lerp(1, 1.6, eio(p(t, s[1].a, s[2].a))) });
+    titelSzene1(t);
+  } else if (t < s[7].a - .3) kreisUebergang(t, s[2].a - .3, SPOT.x, SPOT.y, () => panel({ zoom: 1.6 }), quer);
+  else if (t < s[8].a - .3) kreisUebergang(t, s[7].a - .3, 540, 760, quer, () => { panel({}); text('Das ist dein', 540, 300, { size: 58, w: 700, a: 1, ls: -1 }); text('Spinnennetz.', 540, 380, { size: 84, w: 900, col: GELB, ls: -2 }); });
+  else if (t < s[13].a - .3) kreisUebergang(t, s[8].a - .3, SPOT.x, SPOT.y, () => { panel({}); text('Das ist dein', 540, 300, { size: 58, w: 700, ls: -1 }); text('Spinnennetz.', 540, 380, { size: 84, w: 900, col: GELB, ls: -2 }); }, quer);
+  else if (t < s[14].a - .3) kreisUebergang(t, s[13].a - .3, 600, 760, quer, () => {
+    panel({ geteilt: 1 });
+    pille('SPINNENNETZ', 300, 1240, p(t, wort(13, 'spinnennetz') - .2, wort(13, 'spinnennetz') + .2), { col: '#fff' });
+    pille('SPIEGEL', 790, 1240, p(t, wort(13, 'spiegel') - .2, wort(13, 'spiegel') + .2), { voll: true });
+    text('Taschenlampe raus.', 540, 300, { size: 64, w: 800, a: p(t, s[13].a - .1, s[13].a + .3), ls: -2 });
+  });
+  else kreisUebergang(t, s[14].a - .3, 540, 900, () => panel({ geteilt: 1 }), ende);
+  if (t < s[14].a - .3) logoKlein(1);
+  untertitel(t);
+}
+function titelSzene1(t) {
+  const s = S, a = 1 - p(t, s[1].a + .2, s[1].a + .6);
+  text('Taschenlampen-Test:', 540, 300, { size: 58, w: 700, a: a * p(t, .05, .45), rise: 16, ls: -1 });
+  text('Siehst du ein', 540, 380, { size: 70, w: 800, a: a * p(t, wort(0, 'siehst') - .1, wort(0, 'siehst') + .3), rise: 16, ls: -2 });
+  text('Spinnennetz?', 540, 470, { size: 92, w: 900, col: GELB, a: a * p(t, wort(0, 'spinnennetz') - .15, wort(0, 'spinnennetz') + .25), rise: 16, ls: -2 });
+  pille('KRATZER', 540, 340, sicht(t, wort(1, 'kratzer') - .2, s[2].a, .3, .3));
+}
+window.render = render; window.starte = d => { zeitenSetzen(d); window.DAUER = DAUER; };
+Promise.all(['500', '600', '700', '800', '900'].map(w => document.fonts.load(`${w} 40px Poppins`)).concat(new Promise(r => { if (LOGO.complete) r(); else { LOGO.onload = r; LOGO.onerror = r; } })))
+  .then(() => { window.schriftOk = document.fonts.check('900 40px Poppins'); window.bereit = true; });
+</script>
+<script type="text/plain" id="skript"></script>
+</body>
+</html>
