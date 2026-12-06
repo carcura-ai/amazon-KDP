@@ -1,5 +1,5 @@
 """Sprecher „Kumpel“ (Qwen3-TTS Base, Klon der eigenen entworfenen Stimme), Satz für Satz.
-1) <qwen-venv>/bin/python stimme.py erzeugen [fassungen=3]   → kandidaten/<zeile>_<n>.wav
+1) <qwen-venv>/bin/python stimme.py erzeugen [fassungen=3] [zeilen]→ kandidaten/<zeile>_<n>.wav
 2) <qwen-venv>/bin/python stimme.py waehlen                  → stimme.wav + woerter.json (genau ein Eintrag je Skriptwort)"""
 import difflib, json, re, subprocess, sys
 from pathlib import Path
@@ -33,13 +33,14 @@ if sys.argv[1] == "erzeugen":
     import soundfile as sf, torch
     from qwen_tts import Qwen3TTSModel
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+    nur = {int(v) for v in sys.argv[3].split(",")} if len(sys.argv) > 3 else None   # nur diese Zeilen (Index ab 0)
     torch.set_num_threads(4); KAND.mkdir(exist_ok=True)
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
     p = m.create_voice_clone_prompt(ref_audio=str(REF), ref_text=REF.with_suffix(".txt").read_text(encoding="utf-8").strip())
     for k in range(n):
         for i, z in enumerate(ZEILEN):
             ziel = KAND / f"{i:02d}_{k}.wav"
-            if ziel.exists():
+            if ziel.exists() or (nur and i not in nur):
                 continue
             torch.manual_seed(100 * k + i)
             w, sr = m.generate_voice_clone(text=z, language="German", voice_clone_prompt=p)
