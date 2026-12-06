@@ -13,6 +13,8 @@ Text, Grafik, Musik und Ton sind selbst gemacht, nichts aus dem Vorbild übernom
 Der Qwen-venv liegt im Scratchpad (torch CPU + torchaudio CPU von download.pytorch.org, `qwen-tts==0.1.1`, `faster-whisper`, `scipy`).
 Referenzstimme: `../keramik-story/ausgabe/stimmproben/ref_kumpel.wav` (aus `probe-kumpel.m4a` umgewandelt).
 
+Stand 06.12.: Video 79,7 s, -14,5 LUFS. Zeile 7 („dein Spinnennetz“) und 14 („Carcura“) wurden nachgesprochen (`stimme.py erzeugen 5 7,14`) und von Hand gewählt (07_2, 14_3); verworfene Fassungen liegen in `kandidaten/aussortiert/`.
+
 ## Inhalt und Belege
 
 - Klarlack „etwa 40 bis 50 Mikrometer“, Papier „ungefähr 100“: übliche Richtwerte für Serienlack und Druckerpapier, deshalb mit „etwa“.
