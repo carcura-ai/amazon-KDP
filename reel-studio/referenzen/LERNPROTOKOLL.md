@@ -119,3 +119,9 @@ Gezeigt/gesagt: Claude als „Regisseur“ verteilt Form, Material, Licht, Kamer
 Pixel-Maskottchen, Serien-Zaehler „Tag 15/30“, Kommentar-CTA „3D“ fuer ein Skill-Paket.
 Umgesetzt: eigener Skill `blender-3d` + `3d-studio/` (Explosionsansicht Lackschichten fuer /keramikversiegelung/).
 Fuers Format: Serien-Zaehler „Tag x/30“ + Halbzeit-Moment als Community-Anker.
+
+## 06.12.2026 · Instagram DgKzoOGo7C6 (Webdesign-Agentur, „97 quiet exits“)
+- 86 s, eine durchgehende Animation ohne Schnitt, 140 Wörter/min, −14,4 LUFS.
+- Hook mit Zahl und Bild: „100 Leute landen auf der Website. 3 kaufen. 97 gehen.“ Danach 4 nummerierte „Lecks“ mit je Problem → Zahl → Lösung.
+- Gerüst übertragbar auf Carcura: „100 Autos kommen rein – 4 Stellen, an denen Lack kaputtgeht“ (nummerierte Lecks, je eine Zahl, Lösung).
+- CTA als Kennwort per DM („WORK“) → Kommentar-/DM-Auslöser, passt zu Chat-Anzeigen.
