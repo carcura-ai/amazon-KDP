@@ -52,27 +52,71 @@
   "text": "Friseurtermin um 14:00 Uhr."
  },
  {
-  "uid": "privat-daimen-20261203-18",
-  "start": "2026-12-03T18:00",
+  "uid": "privat-daimen-20261204-1500",
+  "start": "2026-12-04T15:00",
   "minuten": 30,
   "erinnern_min": 15,
   "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
-  "text": "Hohe Priorität: DAIMEN Memecoin, 18:00 Uhr."
+  "text": "Hohe Priorität: DAIMEN Memecoin, 15:00 Uhr. Countdown endet um 18:00 Uhr."
  },
  {
-  "uid": "privat-daimen-20261203-20",
-  "start": "2026-12-03T20:00",
+  "uid": "privat-daimen-20261204-1600",
+  "start": "2026-12-04T16:00",
   "minuten": 30,
   "erinnern_min": 15,
   "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
-  "text": "Hohe Priorität: DAIMEN Memecoin, 20:00 Uhr."
+  "text": "Hohe Priorität: DAIMEN Memecoin, 16:00 Uhr. Countdown endet um 18:00 Uhr."
  },
  {
-  "uid": "privat-daimen-20261203-22",
-  "start": "2026-12-03T22:00",
-  "minuten": 30,
-  "erinnern_min": 15,
+  "uid": "privat-daimen-20261204-1745",
+  "start": "2026-12-04T17:45",
+  "minuten": 15,
+  "erinnern_min": 0,
   "titel": "Privat: DAIMEN Memecoin (WICHTIG)",
-  "text": "Hohe Priorität: DAIMEN Memecoin, 22:00 Uhr."
+  "text": "Hohe Priorität: DAIMEN Memecoin, 17:45 Uhr. Countdown endet um 18:00 Uhr."
+ },
+ {
+  "uid": "privat-steuer-werte-2027",
+  "start": "2027-01-11T18:00",
+  "minuten": 60,
+  "alarm": false,
+  "titel": "Privat: Steuerwerte 2027 prüfen (Claude)",
+  "text": "Claude prüft, ob die Pauschalen 2027 beschlossen sind, und aktualisiert das Steuerbuch."
+ },
+ {
+  "uid": "privat-steuer-monatsabschluss-2027",
+  "start": "2027-01-31T18:00",
+  "minuten": 60,
+  "rrule": "FREQ=MONTHLY;BYMONTHDAY=-1;UNTIL=20271231T235959Z",
+  "titel": "Privat: Steuerbuch Monatsabschluss",
+  "text": "Claude um die Monatsübersicht bitten, Urlaub oder Krankheit melden, fehlende Belege nachreichen."
+ },
+ {
+  "uid": "privat-steuer-2026-start",
+  "start": "2027-03-01T18:00",
+  "minuten": 60,
+  "titel": "Privat: Steuererklärung 2026 starten",
+  "text": "Lohnsteuerbescheinigung 2026 prüfen und die Erklärung 2026 mit Claude vorbereiten. Frist 31.07.2027."
+ },
+ {
+  "uid": "privat-steuer-2026-frist",
+  "start": "2027-07-01T18:00",
+  "minuten": 60,
+  "titel": "Privat: Steuererklärung 2026 – Frist 31.07.",
+  "text": "Erklärung 2026 bis 31.07.2027 abgeben, falls noch offen."
+ },
+ {
+  "uid": "privat-steuer-vorziehen-2027",
+  "start": "2027-12-01T18:00",
+  "minuten": 60,
+  "titel": "Privat: Steuer – Ausgaben vorziehen?",
+  "text": "Mit Claude prüfen, ob Arbeitsmittel, Spenden oder Fortbildung noch in 2027 sinnvoll sind."
+ },
+ {
+  "uid": "privat-steuer-2027-start",
+  "start": "2028-01-14T18:00",
+  "minuten": 60,
+  "titel": "Privat: Steuererklärung 2027 vorbereiten",
+  "text": "Lohnsteuerbescheinigung 2027 anfordern, Jahreszusammenfassung aus dem Steuerbuch holen. Frist 31.07.2028."
  }
 ]

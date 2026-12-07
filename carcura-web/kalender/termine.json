@@ -23,28 +23,28 @@
  },
  {
   "uid": "carcura-auftrag-003-annahme-20261202",
-  "start": "2026-12-02T18:00",
+  "start": "2026-12-05T18:00",
   "minuten": 60,
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – Wohnmobil, Keramikversiegelung (850 €) – Annahme",
-  "text": "Auftrag Nr. 003: Wohnmobil kommt in die Halle, Keramikversiegelung, voraussichtlich 850 €. Bleibt bis Donnerstag. Uhrzeit angenommen, Details im Auftragsbuch."
+  "text": "Auftrag Nr. 003: Wohnmobil kam am Samstag in die Halle, Keramikversiegelung, 850 €. Bleibt bis Dienstag. Details im Auftragsbuch."
  },
  {
   "uid": "carcura-auftrag-003-halle-20261202",
   "ganztag": true,
-  "start": "2026-12-02",
-  "ende": "2026-12-03",
+  "start": "2026-12-05",
+  "ende": "2026-12-08",
   "alarm": false,
   "titel": "Carcura: Wohnmobil in der Halle (Keramik)",
-  "text": "Auftrag Nr. 003: Wohnmobil steht Mi–Do in der Halle für die Keramikversiegelung."
+  "text": "Auftrag Nr. 003: Wohnmobil steht Sa–Di in der Halle für die Keramikversiegelung."
  },
  {
   "uid": "carcura-auftrag-003-rueckgabe-20261203",
-  "start": "2026-12-03T18:00",
+  "start": "2026-12-08T18:00",
   "minuten": 60,
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – Wohnmobil fertig, Übergabe",
-  "text": "Auftrag Nr. 003: Wohnmobil fertig, Übergabe an den Kunden. Zahlung 850 € (voraussichtlich). Uhrzeit angenommen."
+  "text": "Auftrag Nr. 003: Wohnmobil fertig, Übergabe an den Kunden. Zahlung 850 €. Uhrzeit angenommen."
  },
  {
   "uid": "carcura-claude-meta-20261204",
@@ -99,5 +99,21 @@
   "erinnern_min": 0,
   "titel": "Carcura: Werbung neu starten – Freigabe geben",
   "text": "Claude zeigt dir die Vorschau der neuen Werbung. Erst nach deinem OK geht sie live."
+ },
+ {
+  "uid": "carcura-auftrag-004-20261209",
+  "start": "2026-12-09T18:00",
+  "minuten": 180,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – VW Tiguan, Innen- und Außenreinigung",
+  "text": "Kunde bringt das Auto gegen 18 Uhr. 145 €. Details im Auftragsbuch (Nr. 004)."
+ },
+ {
+  "uid": "carcura-auftrag-005-20261210",
+  "start": "2026-12-10T09:00",
+  "minuten": 4860,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – Tesla Model Y, Keramikversiegelung",
+  "text": "Auto kommt Do 9 Uhr, bleibt bis So (Abholung 18 Uhr angenommen). 700 €. Anzahlung empfohlen. Details im Auftragsbuch (Nr. 005)."
  }
 ]
