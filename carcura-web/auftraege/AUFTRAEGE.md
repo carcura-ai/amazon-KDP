@@ -14,6 +14,6 @@ Preis = vereinbarter Endpreis (Kleinunternehmer, keine USt). Direkte Kosten (Spr
 |---|---|---|---|---|---|---|---|---|---|---|
 | 001 | Di 01.12.2026, 17:30–20:00 | ? | ? | Motorwäsche | 80 € | ? | ? | geplant | ? | Kunde, Fahrzeug, Abholung noch nachtragen |
 | 002 | ? (Rechnung 25.11.2026) | Fahrschule | Skoda Octavia, 2× Opel Mokka | innen + außen + Politur einstufig, je 200 € | 600 € | ? | ? | erledigt | ? | Rechnung als Entwurf: carcura-web/rechnungen/ – Name, Anschrift, Leistungsdatum, Rechnungsnummer offen |
-| 003 | Mi 02.12.2026 bis Do 03.12.2026 (Uhrzeit offen, Kalender 18:00 angenommen) | ? | Wohnmobil | Keramikversiegelung | 850 € (voraussichtlich) | ? | ? | geplant | ? | Bleibt Mi–Do in der Halle. Anzahlung bei Auftrag dieser Größe empfohlen |
+| 003 | Sa 05.12.2026 bis Di 08.12.2026 (Übergabe 18:00 angenommen; ursprünglich für 02.–03.12. geplant) | ? | Wohnmobil | Keramikversiegelung | 850 € | ? | ? | geplant | ? | Vom Nutzer am 07.12. nachgetragen. Bei Übergabe kassieren, Vorname und Quelle nachtragen |
 | 004 | Mi 09.12.2026, ca. 18:00 (Dauer 3 Std. angenommen) | ? | VW Tiguan | Innen- und Außenreinigung | 145 € | nein, Kunde bringt das Auto (angenommen) | ? | geplant | ? | Vorname und Quelle nachtragen |
 | 005 | Do 10.12.2026, 09:00 bis So 13.12.2026 (Abholung 18:00 angenommen) | ? | Tesla Model Y | Keramikversiegelung | 700 € | ? | ? | geplant | ? | Anzahlung empfohlen (z. B. 200 €). Vorname und Quelle nachtragen |
