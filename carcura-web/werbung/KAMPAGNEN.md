@@ -65,3 +65,9 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   · Erwartete Dezember-Ausgaben: Meta ca. 128 € (24 € bis 02.12. + 8 €/Tag × 13) + Google ca. 75 € = ca. 200 €.
 - 06.12.2026: Laut Nutzer 10 Formular-Leads in einer Woche (Meta, Stand 06.12.), alle angerufen. Im Meta-Lead-Center stehen 3 noch auf
   „Nicht kontaktiert“ (Status nachziehen). Nachhalten: Wie viele werden Kunde, Umsatz je Lead? Auswertung zur Entscheidung am 08.12.
+- 07.12.2026 Suchanfragen-Prüfung (30.11.–06.12.): Google 11,35 € / 11 Klicks / 0 Conversions, 151 Begriffe.
+  Gute Begriffe mit Klick: autoaufbereitung hachenburg (2), autoaufbereitung in der nähe (2), keramikbeschichtung auto,
+  wohnmobil keramikversiegelung kosten, auto innenreinigung in der nähe, autoinnenreinigung in der nähe.
+  Unpassend bezahlt nur ca. 2,40 € (trockeneisstrahlen, felgen hochglanzverdichten, auto wasche). 40 Phrase-Ausschlüsse je Kampagne
+  ergänzt (Werkstatt, Folierung/PPF, Waschanlage/-straße, Carwash-Ketten, ATU, Autoteile, Lackierer, Sandstrahlen, Trockeneis,
+  Marken artdeshine/wax o lux/goeckel). „autowäsche“ bewusst nicht ausgeschlossen (Handwäsche-Angebot, bisher nur Impressionen).
