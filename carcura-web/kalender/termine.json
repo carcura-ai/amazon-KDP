@@ -107,5 +107,13 @@
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – VW Tiguan, Innen- und Außenreinigung",
   "text": "Kunde bringt das Auto gegen 18 Uhr. 145 €. Details im Auftragsbuch (Nr. 004)."
+ },
+ {
+  "uid": "carcura-auftrag-005-20261210",
+  "start": "2026-12-10T09:00",
+  "minuten": 4860,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – Tesla Model Y, Keramikversiegelung",
+  "text": "Auto kommt Do 9 Uhr, bleibt bis So (Abholung 18 Uhr angenommen). 700 €. Anzahlung empfohlen. Details im Auftragsbuch (Nr. 005)."
  }
 ]
