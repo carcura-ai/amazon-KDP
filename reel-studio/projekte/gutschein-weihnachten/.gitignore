@@ -2,3 +2,5 @@ musik/*.mp3
 ausgabe/
 *.mp4
 frames/
+review/
+*.wav

@@ -13,22 +13,22 @@
 // Ein Objekt traegt den ganzen Film: die Gutschein-Karte. Band -> Karte -> Bildfenster -> Preiskarte -> Teamfoto -> CTA-Button.
 
 // ---------- Alle Zeiten an einer Stelle ----------
-const B = {
+const B = {          // auf das Beat-Raster von "December Nights" gelegt (Musik ab 29,45 s: Schlag alle 0,65 s, Einsatz bei 1,50 s)
   band: 0.05,        // gelbes Band zieht durchs Bild
   hookOut: 1.55,     // Hook-Text geht
-  cardOpen: 1.45,    // Band oeffnet sich zur Karte
+  cardOpen: 1.45,    // Band oeffnet sich zur Karte (Musik-Einsatz)
   cardOpenEnd: 2.25,
   glanzIn: 2.15,     // "Schenk Glanz."
-  sheen: 3.0,        // Lichtstreif ueber die Karte
-  squash: 3.95,      // Ansetzen vor dem Wachsen
-  grow: 4.1, growEnd: 4.85,   // Karte wird zum Bildfenster
-  img: [4.1, 5.0, 5.85, 6.7], // Aussen, Innen, Politur, Keramik
-  shrink: 7.55, shrinkEnd: 8.25,  // Bild schrumpft zur Preiskarte
-  rows: 8.05,        // Preiszeilen
-  wasch: 9.35,       // Waschset-Zeile
-  team: 10.95, teamEnd: 11.6,
-  btn: 12.75, btnEnd: 13.4,   // Foto schrumpft zum Button
-  logo: 13.05, last: 13.35, btnText: 13.45, btnSheen: 13.95,
+  sheen: 3.43,       // Lichtstreif ueber die Karte
+  squash: 3.93,      // Ansetzen vor dem Wachsen
+  grow: 4.08, growEnd: 4.83,  // Karte wird zum Bildfenster
+  img: [4.08, 5.05, 6.03, 7.0], // Aussen, Innen, Politur, Keramik
+  shrink: 7.65, shrinkEnd: 8.35,  // Bild schrumpft zur Preiskarte
+  rows: 8.3,         // Preiszeilen
+  wasch: 9.6,        // Waschset-Zeile
+  team: 10.905, teamEnd: 11.55,
+  btn: 12.855, btnEnd: 13.5,  // Foto schrumpft zum Button
+  logo: 12.98, last: 13.5, btnText: 13.55, btnSheen: 13.83,
   END: 14.6,
 };
 window.EVENTS = [
@@ -197,7 +197,7 @@ function priceRows(t, x, y, a) {
     ctx.textAlign = 'right'; ctx.font = '500 30px Satoshi'; ctx.fillStyle = GREY;
     ctx.font = '600 54px Clash'; ctx.letterSpacing = '-1px'; const pw = ctx.measureText(p + ' €').width;
     ctx.fillStyle = OFF; ctx.fillText(p + ' €', x + PW - 56, ry);
-    ctx.font = '500 28px Satoshi'; ctx.letterSpacing = '0.5px'; ctx.fillStyle = GREY; ctx.fillText('ab', x + PW - 56 - pw - 14, ry);
+    ctx.font = '500 31px Satoshi'; ctx.letterSpacing = '0.5px'; ctx.fillStyle = GREY; ctx.fillText('ab', x + PW - 56 - pw - 14, ry);
     if (i < PRICES.length - 1) { ctx.filter = 'none'; ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x + 56, ry + 34, PW - 112, 1.5); }
   });
   // Waschset-Aktion am Keramik-Gutschein
@@ -278,8 +278,10 @@ function render(t) {
     // Abdunkeln zur Preiskarte
     if (kS > 0) { ctx.fillStyle = `rgba(13,13,15,${0.86 * outCubic(prog(t, B.shrink, B.shrinkEnd - 0.1))})`; ctx.fillRect(fx0, fy0, fw, fh); }
     ctx.restore();
-    // Kopfverlauf fuer Lesbarkeit der Labels
-    const sA = prog(t, B.growEnd - 0.4, B.growEnd) * (1 - prog(t, B.shrink, B.shrink + 0.3));
+  }
+  // Kopfverlauf + Labels unabhaengig vom Bildblock (Label "Aussen." erscheint schon waehrend die Karte waechst)
+  if (t >= B.grow && t < B.shrinkEnd) {
+    const sA = prog(t, B.grow + 0.2, B.growEnd) * (1 - prog(t, B.shrink, B.shrink + 0.3));
     if (sA > 0) topScrim(sA);
     SHOTS.forEach((s, i) => { const t0 = B.img[i] + (i === 0 ? 0.45 : 0.18), t1 = i < 3 ? B.img[i + 1] - 0.08 : B.shrink - 0.12;
       words(t, t0, t1, [{ text: s.label, y: 540, size: 124 }], { shadow: true }); });
@@ -295,7 +297,7 @@ function render(t) {
     ctx.save(); rr(x, y, w, h, r); ctx.clip();
     cover(IMG.keramik, x, y, w, h, 1.07, SHOTS[3].fx, SHOTS[3].fy);
     ctx.fillStyle = 'rgba(13,13,15,0.86)'; ctx.fillRect(x, y, w, h);
-    const kImg = sine(prog(t, B.team + 0.05, B.team + 0.45));
+    const kImg = sine(prog(t, B.team, B.team + 0.28));
     if (kImg > 0) { ctx.globalAlpha = kImg; cover(IMG.team, x, y, w, h, lerp(1.12, 1.0, kT), 0.5, 0.36); ctx.globalAlpha = 1; }
     ctx.restore();
     ctx.save(); rr(x + 0.5, y + 0.5, w - 1, h - 1, r); ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
@@ -318,7 +320,7 @@ function render(t) {
     ctx.restore();
     if (kB < 1) { ctx.save(); rr(x + 0.5, y + 0.5, w - 1, h - 1, r); ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); }
     sheen(x, y, w, h, r, prog(t, B.btnSheen, B.btnSheen + 0.8), 0.55);
-    words(t, B.team + 0.25, B.btn - 0.12, [{ text: 'Von Alex & Richy.', y: 330, size: 80 }, { text: 'Aus Walterschen, Westerwald.', y: 410, size: 40, font: 'Satoshi', weight: 500, track: 0.01, color: GREY, color2: GREY, delay: 0.35 }]);
+    words(t, B.team + 0.25, B.btn - 0.12, [{ text: 'Von Alex & Richy.', y: 372, size: 80 }, { text: 'Aus Walterschen, Westerwald.', y: 446, size: 40, font: 'Satoshi', weight: 500, track: 0.01, color: GREY, color2: GREY, delay: 0.35 }]);
     // Endkarte
     if (t >= B.logo - 0.05) {
       const kL = outQuint(prog(t, B.logo, B.logo + 0.6)), lw = 520, lh = lw * IMG.logo.height / IMG.logo.width;
