@@ -86,3 +86,9 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   ca. 96 € / 10 Leads (9,60 €/Lead): Keramik M2-Erklärvideo 51,10 € / 7, BMW 340i 22,64 € / 2, Politur Glanz-Video 19,20 € / 1.
   Laut Alex haben 50 % der Leads auf Anruf/Nachricht geantwortet → ca. 19 € je echtem Gespräch.
   Nachfolger: Weihnachts-Gutschein-Anzeige (reel-studio/projekte/gutschein-weihnachten), Start erst nach Freigabe.
+- 08.12.2026 **Weihnachts-Gutschein angelegt (alles pausiert), Budget 5 €/Tag von Alex freigegeben:**
+  Kampagne „Carcura | Gutschein Weihnachten | Formular | 45 km | 09.-23.12.“ **52573734892407** (Leads) ·
+  Gruppe **52573734908607** (5 €/Tag, 09.12. 00:00 – 23.12. 23:59, nur Instagram Feed + Stories, 45 km, Wohnort, 18–65, Advantage-Zielgruppe aus) ·
+  Formular **4276778919119727** „Carcura Gutschein Weihnachten 26“ (höhere Absicht; Pflichtauswahl Leistung/Wunschbetrag, Vorname, Telefon;
+  Abschluss öffnet WhatsApp). Optionale Frage „Bis wann?“ weggelassen (Meta: Zusatzfragen sind Pflicht).
+  Anzeige folgt, sobald das Video fertig ist (reel-studio/projekte/gutschein-weihnachten). Plan: WERBEPLAN.md. Aktivierung nach zweitem OK.
