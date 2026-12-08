@@ -71,3 +71,11 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   Unpassend bezahlt nur ca. 2,40 € (trockeneisstrahlen, felgen hochglanzverdichten, auto wasche). 40 Phrase-Ausschlüsse je Kampagne
   ergänzt (Werkstatt, Folierung/PPF, Waschanlage/-straße, Carwash-Ketten, ATU, Autoteile, Lackierer, Sandstrahlen, Trockeneis,
   Marken artdeshine/wax o lux/goeckel). „autowäsche“ bewusst nicht ausgeschlossen (Handwäsche-Angebot, bisher nur Impressionen).
+- 08.12.2026 Neue Google-Suchkampagne **„Carcura | Suche | Leistungen | Walterschen 45km | Dez26“ (24615401728)** angelegt, **pausiert**
+  (Skill `google-werbung`). Nur Google-Suche (Suchpartner/Display aus), 45 km um die Halle, Standortoption „Präsenz“, Sprache de/en,
+  „Klicks maximieren“, 5 €/Tag. 5 Anzeigengruppen je Leistung mit eigener Zielseite: Innenreinigung (ab 90 €), Komplettaufbereitung
+  (ab 145 €), Politur (ab 349 €), Keramik (ab 700 €), Wohnmobil (ab 245 €); je 1 RSA mit 15 Überschriften/4 Beschreibungen,
+  UTM `leistungen_dez26`. 50 Phrase-Ausschlüsse (40 vom 07.12. + Jobs, gebraucht, kaufen, Anleitung). Assets: Anruf 0170 6669516,
+  5 Sitelinks (Anfragen, Leistungen, Gutschein, Tierhaare, Leasingrückgabe), 6 Zusatzinfos, Snippet „Leistungen“.
+  Offen bis Start (Freigabe nötig): Keywords aktiv schalten (55 Begriffe je Phrase+Exact), Anzeigen/Gruppen/Kampagne aktivieren,
+  CPC-Obergrenze 1,50 €. Beim Start die beiden alten Kampagnen pausieren (gleiche Begriffe) → Gesamtbudget bleibt 5 €/Tag.
