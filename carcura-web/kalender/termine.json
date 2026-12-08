@@ -147,5 +147,13 @@
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – Geländewagen, Innen- und Außenreinigung (wird gebracht)",
   "text": "Kunde bringt den Geländewagen ca. 12 Uhr. Innen + außen, 200 €. Dauer 4 Std. angenommen. Details im Auftragsbuch (Nr. 008)."
+ },
+ {
+  "uid": "carcura-auftrag-009-20261228",
+  "start": "2026-12-28T18:00",
+  "minuten": 60,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – Mazda CX-60, Keramikversiegelung",
+  "text": "Keramik für 350 € (Sonderpreis, Liste ab 700 €). Uhrzeit und Abholung noch offen, Eintrag 18 Uhr als Platzhalter. Details im Auftragsbuch (Nr. 009)."
  }
 ]
