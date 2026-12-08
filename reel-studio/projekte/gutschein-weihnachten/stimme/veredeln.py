@@ -10,7 +10,7 @@ h = rng.standard_normal(n) * np.exp(-t / 0.07); h[0] = 0; h /= np.abs(h).sum() /
 h = np.convolve(h, np.ones(8) / 8, "same"); h[0] += 1.0          # Direktschall + kleiner, dunkler Raum
 sf.write(ir, h.astype(np.float32), SR)
 k = 2 ** (st / 12)
-af = (f"[0]aresample={SR},rubberband=pitch={k:.4f}:formant=preserved:pitchq=quality,"
+af = (f"[0]aresample={SR},apad=pad_dur=0.6,rubberband=pitch={k:.4f}:formant=preserved:pitchq=quality,"
       "highpass=f=70,equalizer=f=140:t=q:w=0.9:g=2.2,equalizer=f=3200:t=q:w=1.4:g=-1.8,equalizer=f=9000:t=q:w=1:g=1.0,"
       "deesser=i=0.35,acompressor=threshold=-22dB:ratio=2.8:attack=8:release=120:makeup=2[v];"
       "[v][1]afir=dry=10:wet=10[r];"
