@@ -82,3 +82,7 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - 08.12.2026 **Start nach Freigabe von Alex:** Kampagne 24615401728 live (55 Keywords Phrase+Exact aktiv, 5 Anzeigen, 5 Gruppen,
   CPC-Obergrenze 1,50 €, 5 €/Tag). Alte Kampagnen 24368404785 und 24490421919 pausiert → Google gesamt weiter 5 €/Tag.
   Geplante Aufgaben umgestellt: Pause 15.12. 23:30 und Neustart 02.01. betreffen jetzt 24615401728.
+- 08.12.2026 **Meta-Kampagne „Carcura | Anfragen-Formular“ (52570635936607) auf Wunsch von Alex pausiert.** Bilanz 26.11.–08.12. (Windsor):
+  ca. 96 € / 10 Leads (9,60 €/Lead): Keramik M2-Erklärvideo 51,10 € / 7, BMW 340i 22,64 € / 2, Politur Glanz-Video 19,20 € / 1.
+  Laut Alex haben 50 % der Leads auf Anruf/Nachricht geantwortet → ca. 19 € je echtem Gespräch.
+  Nachfolger: Weihnachts-Gutschein-Anzeige (reel-studio/projekte/gutschein-weihnachten), Start erst nach Freigabe.
