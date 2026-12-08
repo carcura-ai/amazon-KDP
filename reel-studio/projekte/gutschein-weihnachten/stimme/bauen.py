@@ -9,16 +9,17 @@ P = Path(__file__).resolve().parent.parent; S = P / "stimme"
 ALT = dict(band=0.05, hookOut=1.55, cardOpen=1.45, cardOpenEnd=2.25, glanzIn=2.15, sheen=3.43, squash=3.93, grow=4.08, growEnd=4.83,
            img=[4.08, 5.05, 6.03, 7.0], shrink=7.65, shrinkEnd=8.35, rows=8.3, wasch=9.6, team=10.905, teamEnd=11.55,
            btn=12.855, btnEnd=13.5, logo=12.98, last=13.5, btnText=13.55, btnSheen=13.83, END=14.6)
+TEMPO = 1.08   # Stimme 8 % schneller (atempo, Tonhöhe bleibt)
 ANKER = [0, 1.45, 4.08, 7.65, 10.905, 12.855, 14.6]
 def zeit():
-    plan = json.loads((S / "zeitplan.json").read_text()); d = [p["dauer"] for p in plan]
+    plan = json.loads((S / "zeitplan.json").read_text()); d = [p["dauer"] / TEMPO for p in plan]
     # neue Szenenlängen: nie kürzer als bisher, aber lang genug für die Sätze
     L = [max(1.45, 0.12 + d[0] + 0.12),
-         max(2.63, 0.70 + d[1] + 0.25 + d[2] + 0.45),
-         max(3.57, 0.15 + d[3] + 0.45),
-         max(3.255, 0.55 + d[4] + 0.6),
-         max(1.95, 0.30 + d[5] + 0.35),
-         max(1.745, 0.45 + d[6] + 0.25 + d[7] + 0.9)]
+         max(2.63, 0.55 + d[1] + 0.15 + d[2] + 0.3),
+         max(3.57, 0.10 + d[3] + 0.3),
+         max(3.255, 0.40 + d[4] + 0.4),
+         max(1.95, 0.20 + d[5] + 0.25),
+         max(1.745, 0.35 + d[6] + 0.15 + d[7] + 0.75)]
     neu = [0]
     for l in L: neu.append(neu[-1] + l)
     def m(t):
@@ -27,11 +28,11 @@ def zeit():
         return neu[6]
     B = {k: ([round(m(x), 3) for x in v] if isinstance(v, list) else round(m(v), 3)) for k, v in ALT.items()}
     B["END"] = round(neu[6], 3)
-    platz = [0.12, neu[1] + 0.70, None, neu[2] + 0.15, neu[3] + 0.55, neu[4] + 0.30, neu[5] + 0.45, None]
-    platz[2] = platz[1] + d[1] + 0.25; platz[7] = platz[6] + d[6] + 0.25
+    platz = [0.12, neu[1] + 0.55, None, neu[2] + 0.10, neu[3] + 0.40, neu[4] + 0.20, neu[5] + 0.35, None]
+    platz[2] = platz[1] + d[1] + 0.15; platz[7] = platz[6] + d[6] + 0.15
     B["glanzIn"] = round(platz[1] - 0.05, 3); B["hookOut"] = round(max(B["hookOut"], platz[0] + d[0] + 0.1), 3)
     # Bildwechsel genau auf die gesprochenen Wörter (innen, Politur, Keramik)
-    w3 = [(re.sub(r"[^a-zäöü]", "", w.lower()), s) for w, s, e in plan[3]["woerter"]]
+    w3 = [(re.sub(r"[^a-zäöü]", "", w.lower()), s / TEMPO) for w, s, e in plan[3]["woerter"]]
     for i, ziel in [(1, "innen"), (2, "politur"), (3, "keramik")]:
         hit = [s for w, s in w3 if w.startswith(ziel[:5])]
         if hit: B["img"][i] = round(platz[3] + hit[0] - 0.06, 3)
@@ -48,7 +49,7 @@ def ton():
     # 1) Stimme an ihre Plätze
     ins, flt = [], []
     for i, t in enumerate(pl["saetze"]):
-        ins += ["-i", str(S / f"s_{i}.wav")]; ms = int(t * 1000); flt.append(f"[{i}]adelay={ms}|{ms},apad=whole_dur={ende}[v{i}]")
+        ins += ["-i", str(S / f"s_{i}.wav")]; ms = int(t * 1000); flt.append(f"[{i}]atempo={TEMPO},adelay={ms}|{ms},apad=whole_dur={ende}[v{i}]")
     n = len(pl["saetze"])
     sh("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(flt) + ";" + "".join(f"[v{i}]" for i in range(n)) +
        f"amix=inputs={n}:normalize=0,atrim=0:{ende},aresample=48000,pan=stereo|c0=c0|c1=c0,loudnorm=I=-15:TP=-2[o]", "-map", "[o]", str(S / "stimme.wav"))
@@ -60,7 +61,7 @@ def ton():
     sh("python3", str(P / "scripts/mix.py"), str(S / "cues.json"), str(S / "sfx.wav"), "--lib", str(P / "sounds"), "--events", str(S / "events.json"), "--len", str(ende))
     # 3) Musik leise darunter (ab 29,45 s wie bisher), am Ende ausblenden; dann alles auf -14 LUFS
     sh("ffmpeg", "-v", "error", "-y", "-ss", "29.45", "-t", str(ende), "-i", str(P / "musik/december_nights.mp3"),
-       "-af", f"aresample=48000,loudnorm=I=-33:TP=-10,afade=t=in:d=0.3,afade=t=out:st={ende - 1.2}:d=1.2", "-ac", "2", str(S / "musik_leise.wav"))
+       "-af", f"aresample=48000,loudnorm=I=-33:TP=-9,afade=t=in:d=0.3,afade=t=out:st={ende - 1.2}:d=1.2", "-ac", "2", str(S / "musik_leise.wav"))
     sh("ffmpeg", "-v", "error", "-y", "-i", str(S / "stimme.wav"), "-i", str(S / "musik_leise.wav"), "-i", str(S / "sfx.wav"), "-filter_complex",
        f"[0][1][2]amix=inputs=3:normalize=0,atrim=0:{ende},loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[o]", "-map", "[o]", str(S / "ton.wav"))
     print("ton.wav fertig")

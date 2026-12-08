@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Carcura – Gutschein Weihnachten (9:16)</title>
+<style>
+  @font-face { font-family: Clash; src: url("fonts/ClashDisplay-Semibold.woff2"); font-weight: 600; }
+  @font-face { font-family: Clash; src: url("fonts/ClashDisplay-Medium.woff2"); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url("fonts/Satoshi-Medium.woff2"); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url("fonts/Satoshi-Bold.woff2"); font-weight: 700; }
+  html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center}
+  canvas{height:100vh;aspect-ratio:9/16;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script>
+// Carcura Gutschein-Weihnachten, 1080x1920, 2D-Canvas. Seitenvertrag (motion-design): renderAt(t), TOTAL, ready, EVENTS, ?t=, ?scale=.
+// Ein Objekt traegt den ganzen Film: die Gutschein-Karte. Band -> Karte -> Bildfenster -> Preiskarte -> Teamfoto -> CTA-Button.
+
+// ---------- Alle Zeiten an einer Stelle ----------
+const B = {"band": 0.05, "hookOut": 1.587, "cardOpen": 1.45, "cardOpenEnd": 2.546, "glanzIn": 1.95, "sheen": 4.163, "squash": 4.848, "grow": 5.054, "growEnd": 6.131, "img": [5.054, 6.649, 7.983, 9.871], "shrink": 10.182, "shrinkEnd": 11.061, "rows": 10.999, "wasch": 12.631, "team": 14.269, "teamEnd": 15.115, "btn": 16.827, "btnEnd": 18.943, "logo": 17.237, "last": 17.127, "btnText": 20.394, "btnSheen": 20.744, "END": 22.553};  // angepasst an die Stimme (stimme/bauen.py)
+window.EVENTS = [
+  { name: 'band', t: B.band }, { name: 'cardOpen', t: B.cardOpen }, { name: 'sheen', t: B.sheen },
+  { name: 'grow', t: B.grow }, { name: 'cut', t: B.img[1] }, { name: 'cut', t: B.img[2] }, { name: 'cut', t: B.img[3] },
+  { name: 'shrink', t: B.shrink }, { name: 'rows', t: B.rows }, { name: 'team', t: B.team }, { name: 'btn', t: B.btn },
+  { name: 'btnSheen', t: B.btnSheen },
+];
+
+const W = 1080, H = 1920, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
+const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const ctx = cv.getContext('2d');
+const YEL = '#E8F320', BG = '#09090A', GREY = '#AEB2B9', OFF = '#F3EEE6', CARD = '#141416';
+const clamp01 = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, b) => clamp01((t - a) / (b - a));
+const outExpo = k => (k = clamp01(k)) >= 1 ? 1 : 1 - Math.pow(2, -10 * k), outQuint = k => 1 - Math.pow(1 - clamp01(k), 5);
+const outCubic = k => 1 - Math.pow(1 - clamp01(k), 3), inCubic = k => Math.pow(clamp01(k), 3), sine = k => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(k));
+const inOutCubic = k => { k = clamp01(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+// ---------- Bilder ----------
+const SRC = { aussen: 'img/carcura-schwarzer-lack-spiegelung-hd.webp', innen: 'img/carcura-innenreinigung-cockpit-hd.webp',
+  politur: 'img/carcura-politur-schwarzer-lack-hd.webp', keramik: 'img/carcura-keramik-abperleffekt-hd.webp',
+  team: 'img/carcura-team-alexander-richy.webp', logo: 'img/logo_weiss_bbox.png' };
+const IMG = {};
+const loadImgs = Promise.all(Object.entries(SRC).map(([k, s]) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.src = s; })));
+
+// Bild "cover" in ein Rechteck, mit Zoom und Fokuspunkt (fx, fy in 0..1 des Bildes)
+function cover(img, x, y, w, h, zoom = 1, fx = 0.5, fy = 0.5) {
+  const s = Math.max(w / img.width, h / img.height) * zoom, dw = img.width * s, dh = img.height * s;
+  let dx = x + w / 2 - fx * dw, dy = y + h / 2 - fy * dh;
+  dx = Math.min(x, Math.max(x + w - dw, dx)); dy = Math.min(y, Math.max(y + h - dh, dy));
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); }
+
+// ---------- Text: Wort fuer Wort, unscharf -> scharf mit kleinem Anstieg ----------
+// lines: [{text, y, size, font, color, accent}] ; tin: Start, tout: Abgang (oder null)
+const jit = rng(7); const JIT = Array.from({ length: 64 }, () => 0.85 + 0.3 * jit());
+function words(t, tin, tout, lines, opt = {}) {
+  if (t < tin - 0.01) return;
+  const stag = opt.stagger || 0.075, dIn = opt.dIn || 0.5, dOut = 0.24; let wi = 0;
+  ctx.save(); ctx.textBaseline = 'alphabetic';
+  for (const L of lines) {
+    ctx.font = `${L.weight || 600} ${L.size}px ${L.font || 'Clash'}`;
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = (L.track ?? -0.025) * L.size + 'px';
+    const ws = L.text.split(' '), sp = ctx.measureText(' ').width + L.size * 0.12, widths = ws.map(w => ctx.measureText(w).width);
+    const total = widths.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
+    let x = (L.x ?? W / 2) - (L.align === 'left' ? 0 : total / 2);
+    ws.forEach((w, i) => {
+      const d = (tin + (L.delay || 0)) + wi * stag * JIT[wi % 64];
+      const kIn = outQuint(prog(t, d, d + dIn));
+      const kOut = tout == null ? 0 : inCubic(prog(t, tout + i * 0.03, tout + i * 0.03 + dOut));
+      const a = kIn * (1 - kOut);
+      if (a > 0.003) {
+        const blur = (1 - kIn) * 14 + kOut * 12, dy = (1 - kIn) * 26 - kOut * 22;
+        ctx.globalAlpha = a; ctx.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
+        const isAcc = L.accent && (L.accent === true || L.accent.includes(i));
+        if (isAcc) ctx.fillStyle = YEL;
+        else { // obere Haelfte voll, untere leicht ins Grau (Politur der Schrift)
+          const g = ctx.createLinearGradient(0, L.y - L.size * 0.72, 0, L.y + 4);
+          g.addColorStop(0, L.color || OFF); g.addColorStop(0.5, L.color || OFF); g.addColorStop(1, L.color2 || '#C9C4BC'); ctx.fillStyle = g;
+        }
+        if (opt.shadow) { ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 30; }
+        ctx.fillText(w, x, L.y + dy);
+        ctx.shadowBlur = 0;
+      }
+      x += widths[i] + sp; wi++;
+    });
+  }
+  ctx.restore(); ctx.filter = 'none'; ctx.globalAlpha = 1;
+}
+
+// ---------- Hintergrund: ein Licht, ruhige Lichtpunkte, Korn ----------
+const pr = rng(11), PARTS = Array.from({ length: 34 }, () => ({ x: pr() * W, y: pr() * H, r: 3 + pr() * 13, v: 18 + pr() * 34, a: 0.05 + pr() * 0.13, ph: pr() * 6.28, yel: pr() < 0.25, z: pr() }));
+function background() {
+  ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(250, 360, 0, 250, 360, 1500); // ein warmes Licht von oben links
+  g.addColorStop(0, 'rgba(255,236,205,0.16)'); g.addColorStop(0.45, 'rgba(255,236,205,0.04)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function particles(t, alpha = 1) {
+  if (alpha <= 0) return;
+  for (const p of PARTS) {
+    const y = ((p.y + t * p.v) % (H + 60)) - 30, x = p.x + Math.sin(t * 0.6 + p.ph) * 14;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * (p.z < 0.3 ? 2.6 : 1.4));
+    const c = p.yel ? '232,243,32' : '255,240,220';
+    g.addColorStop(0, `rgba(${c},${p.a * alpha})`); g.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * (p.z < 0.3 ? 2.6 : 1.4), 0, 6.283); ctx.fill();
+  }
+}
+let NOISE = []; function makeNoise() {
+  for (let n = 0; n < 4; n++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'), d = g.createImageData(540, 960);
+    const r = rng(100 + n); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); NOISE.push(c); }
+}
+function finish(t) {
+  const v = ctx.createRadialGradient(W / 2, H * 0.44, H * 0.3, W / 2, H * 0.44, H * 0.78);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.045; ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(NOISE[Math.floor(t * 30) % 4], 0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+}
+
+// ---------- Gutschein-Karte ----------
+const CW = 760, CH = 480, CY = 880;
+function cardFace(x, y, w, h, r, open, detail, tilt, bandA = 1) {
+  // Koerper
+  ctx.save(); rr(x, y, w, h, r); ctx.clip();
+  const g = ctx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#1E1E21'); g.addColorStop(0.55, CARD); g.addColorStop(1, '#0D0D0F');
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  // Licht von oben links auf der Karte, wandert mit der Drehung
+  const lg = ctx.createRadialGradient(x + w * (0.15 - tilt * 0.6), y, 0, x + w * 0.2, y, w * 0.9);
+  lg.addColorStop(0, 'rgba(255,240,215,0.14)'); lg.addColorStop(1, 'rgba(255,240,215,0)'); ctx.fillStyle = lg; ctx.fillRect(x, y, w, h);
+  // Baender: horizontal (aus dem Hook-Band) und vertikal (waechst mit der Oeffnung)
+  const bh = 56, by = y + h / 2 - bh / 2, vx = x + w * 0.74 - bh / 2;
+  ctx.globalAlpha = bandA; ctx.fillStyle = YEL; ctx.fillRect(x, by, w, bh);
+  const vh = h * open; ctx.fillRect(vx, y + h / 2 - vh / 2, bh, vh); ctx.globalAlpha = 1;
+  // feiner Schatten des Bandes
+  ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(x, by + bh - 6, w, 6);
+  if (detail > 0.001) {
+    ctx.globalAlpha = detail;
+    const lw = 250, lh = lw * IMG.logo.height / IMG.logo.width; ctx.drawImage(IMG.logo, x + 46, y + 44, lw, lh);
+    ctx.font = '600 70px Clash'; ctx.letterSpacing = '-1.8px'; ctx.fillStyle = OFF; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Gutschein', x + 46, y + h - 92);
+    ctx.font = '500 30px Satoshi'; ctx.letterSpacing = '0.5px'; ctx.fillStyle = GREY; ctx.fillText('für jede Leistung', x + 48, y + h - 46);
+    ctx.letterSpacing = '0px';
+    // Schleife: zwei flache Schlaufen aus Band, ohne Kitsch
+    const kx = vx + bh / 2, ky = y + h / 2;
+    ctx.fillStyle = '#D4DE1A';
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(kx, ky); ctx.bezierCurveTo(kx + s * 40, ky - 92, kx + s * 118, ky - 62, kx + s * 94, ky - 8); ctx.bezierCurveTo(kx + s * 80, ky + 14, kx + s * 40, ky + 8, kx, ky); ctx.fill(); }
+    ctx.fillStyle = YEL; rr(kx - 20, ky - 22, 40, 44, 10); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  ctx.save(); rr(x + 0.5, y + 0.5, w - 1, h - 1, r); ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+}
+function sheen(x, y, w, h, r, k, a = 0.32) { // diagonaler Lichtstreif, k 0..1
+  if (k <= 0 || k >= 1) return;
+  ctx.save(); rr(x, y, w, h, r); ctx.clip(); ctx.globalCompositeOperation = 'screen';
+  const cx = lerp(x - w * 0.6, x + w * 1.6, k);
+  const g = ctx.createLinearGradient(cx - 160, y, cx + 160, y + h * 0.35);
+  g.addColorStop(0, 'rgba(255,250,235,0)'); g.addColorStop(0.5, `rgba(255,250,235,${a})`); g.addColorStop(1, 'rgba(255,250,235,0)');
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.restore();
+}
+
+// ---------- Bildfenster (Schuss 3) ----------
+const SHOTS = [
+  { k: 'aussen', label: 'Außen.', fx: 0.45, fy: 0.45 },
+  { k: 'innen', label: 'Innen.', fx: 0.55, fy: 0.5 },
+  { k: 'politur', label: 'Politur.', fx: 0.5, fy: 0.42 },
+  { k: 'keramik', label: 'Keramik.', fx: 0.62, fy: 0.55 },
+];
+function topScrim(a) {
+  const g = ctx.createLinearGradient(0, 0, 0, 960); g.addColorStop(0, `rgba(9,9,10,${0.9 * a})`); g.addColorStop(0.5, `rgba(9,9,10,${0.78 * a})`); g.addColorStop(1, 'rgba(9,9,10,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 960);
+}
+
+// ---------- Preiskarte ----------
+const PRICES = [['Scheinwerfer', '69'], ['Innenraum', '90'], ['Innen & Außen', '145'], ['Politur', '349'], ['Keramik', '700']];
+const PW = 800, PH = 640, PY = 870;
+function priceRows(t, x, y, a) {
+  ctx.save(); ctx.textBaseline = 'alphabetic';
+  PRICES.forEach(([name, p], i) => {
+    const d = B.rows + i * 0.16, k = outQuint(prog(t, d, d + 0.5)) * a; if (k <= 0.003) return;
+    const ry = y + 118 + i * 100 + (1 - k) * 20;
+    ctx.globalAlpha = k; ctx.filter = k < 0.97 ? `blur(${((1 - k) * 10).toFixed(1)}px)` : 'none';
+    ctx.font = '500 40px Satoshi'; ctx.letterSpacing = '0px'; ctx.fillStyle = OFF; ctx.textAlign = 'left'; ctx.fillText(name, x + 56, ry);
+    ctx.textAlign = 'right'; ctx.font = '500 30px Satoshi'; ctx.fillStyle = GREY;
+    ctx.font = '600 54px Clash'; ctx.letterSpacing = '-1px'; const pw = ctx.measureText(p + ' €').width;
+    ctx.fillStyle = OFF; ctx.fillText(p + ' €', x + PW - 56, ry);
+    ctx.font = '500 31px Satoshi'; ctx.letterSpacing = '0.5px'; ctx.fillStyle = GREY; ctx.fillText('ab', x + PW - 56 - pw - 14, ry);
+    if (i < PRICES.length - 1) { ctx.filter = 'none'; ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x + 56, ry + 34, PW - 112, 1.5); }
+  });
+  // Waschset-Aktion am Keramik-Gutschein
+  const kw = outQuint(prog(t, B.wasch, B.wasch + 0.5)) * a;
+  if (kw > 0.003) {
+    const ry = y + 118 + 4 * 100 + 62 + (1 - kw) * 16; ctx.globalAlpha = kw; ctx.filter = kw < 0.97 ? `blur(${((1 - kw) * 10).toFixed(1)}px)` : 'none';
+    ctx.textAlign = 'left'; ctx.font = '700 32px Satoshi'; ctx.letterSpacing = '0.2px'; ctx.fillStyle = YEL;
+    ctx.fillText('+ Waschset gratis bis 31.12.', x + 56, ry);
+  }
+  ctx.restore(); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.letterSpacing = '0px'; ctx.textAlign = 'left';
+}
+
+// ---------- Teamfoto / Button ----------
+const TW = 780, TH = 700, TY = 860;
+const BW = 760, BH = 132, BY = 1062;
+
+// ---------- Render ----------
+function render(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  background();
+  const pAlpha = 1 - 0.75 * (prog(t, B.grow, B.grow + 0.4) - prog(t, B.shrink, B.shrinkEnd)); // Lichtpunkte ueber Fotos leiser
+  particles(t, pAlpha);
+
+  // ===== Schuss 1 + 2: Band -> Karte =====
+  if (t < B.growEnd + 0.05) {
+    const kBand = outExpo(prog(t, B.band, B.band + 0.75));
+    const kOpen = inOutCubic(prog(t, B.cardOpen, B.cardOpenEnd));
+    const sq = 1 - 0.04 * sine(prog(t, B.squash, B.grow)) ;            // Ansetzen
+    const kG = outExpo(prog(t, B.grow, B.growEnd));
+    let w = lerp(1080 * kBand + 0.001, CW, kOpen), h = lerp(56, CH, kOpen), cy = CY;
+    // Hook: Band laeuft von links rein (volle Breite), x verschoben
+    let x = W / 2 - w / 2; if (kOpen === 0) x = -1080 + 1080 * kBand + (1080 - w) / 2 * 0; // von links
+    if (kOpen === 0) { x = 0; w = 1080 * kBand; }
+    // langsame Drehung, kommt bei B.grow flach an (nur eine Richtung)
+    const tilt = -0.17 * (1 - outCubic(prog(t, B.cardOpen, B.grow)));
+    // Wachsen zum Vollbild
+    const gw = lerp(w * sq, W + 4, kG), gh = lerp(h * sq, H + 4, kG), gcy = lerp(cy, H / 2, kG), gr = lerp(28, 0, kG);
+    const gx = kOpen === 0 ? x : W / 2 - gw / 2, gy = gcy - gh / 2;
+    ctx.save();
+    if (kG === 0 && kOpen > 0) { // Perspektive light: X stauchen + leicht scheren
+      ctx.translate(W / 2, cy); ctx.transform(Math.cos(tilt), Math.sin(tilt) * 0.22, 0, 1, 0, 0); ctx.scale(1 + 0.035 * sine(prog(t, B.cardOpenEnd, B.grow)), 1 + 0.035 * sine(prog(t, B.cardOpenEnd, B.grow))); ctx.translate(-W / 2, -cy);
+    }
+    // weicher Schatten unter der Karte
+    if (kOpen > 0 && kG < 1) { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 34; rr(gx, gy, gw, gh, gr); ctx.fillStyle = '#0B0B0C'; ctx.globalAlpha = 1 - kG; ctx.fill(); ctx.restore(); }
+    if (kOpen === 0) { ctx.fillStyle = YEL; ctx.fillRect(gx, cy - 28, gw, 56); ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(gx, cy + 22, gw, 6); }
+    else {
+      const detail = outCubic(prog(t, B.cardOpenEnd - 0.25, B.cardOpenEnd + 0.35)) * (1 - prog(t, B.squash, B.grow + 0.08));
+      cardFace(gx, gy, gw, gh, gr, kOpen, detail, tilt, 1 - prog(t, B.grow, B.grow + 0.2));
+      sheen(gx, gy, gw, gh, gr, prog(t, B.sheen, B.sheen + 0.9));
+      // Bild flutet die wachsende Karte
+      const kImg = sine(prog(t, B.grow + 0.04, B.grow + 0.42));
+      if (kImg > 0) { ctx.save(); rr(gx, gy, gw, gh, gr); ctx.clip(); ctx.globalAlpha = kImg;
+        cover(IMG.aussen, gx, gy, gw, gh, lerp(1.25, 1.0, outCubic(prog(t, B.grow, B.img[1]))) , SHOTS[0].fx, SHOTS[0].fy); ctx.restore(); }
+    }
+    ctx.restore();
+    // Texte
+    words(t, 0.08, B.hookOut, [{ text: 'Noch kein Geschenk', y: 520, size: 96 }, { text: 'für ihn?', y: 628, size: 96, accent: [1] }], { stagger: 0.07, dIn: 0.42 });
+    words(t, B.glanzIn, B.squash - 0.1, [{ text: 'Schenk Glanz.', y: 520, size: 112, accent: [1] }]);
+  }
+
+  // ===== Schuss 3: Bildfenster =====
+  if (t >= B.growEnd - 0.05 && t < B.shrinkEnd + 0.05) {
+    const kS = outExpo(prog(t, B.shrink, B.shrinkEnd));
+    const fw = lerp(W + 4, PW, kS), fh = lerp(H + 4, PH, kS), fcy = lerp(H / 2, PY, kS), fr = lerp(0, 30, kS), fx0 = W / 2 - fw / 2, fy0 = fcy - fh / 2;
+    if (kS > 0) { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 70 * kS; ctx.shadowOffsetY = 34 * kS; rr(fx0, fy0, fw, fh, fr); ctx.fillStyle = '#0B0B0C'; ctx.fill(); ctx.restore(); }
+    ctx.save(); rr(fx0, fy0, fw, fh, fr); ctx.clip();
+    SHOTS.forEach((s, i) => {
+      const t0 = B.img[i]; if (t < t0) return;
+      const tEnd = i < 3 ? B.img[i + 1] + 0.6 : B.END; if (t > tEnd) return;
+      const push = lerp(1.0, 1.07, prog(t, t0, (B.img[i + 1] || B.shrinkEnd) + 0.6)); // langsamer Push, eine Richtung
+      if (i === 0) { cover(IMG[s.k], fx0, fy0, fw, fh, lerp(1.25, 1.0, outCubic(prog(t, B.grow, B.img[1]))) * (1 + 0.04 * prog(t, B.growEnd, B.img[1] + 0.6)), s.fx, s.fy); return; }
+      // Formverwandlung: Kreis waechst aus der Mitte zum Vollbild, Bild setzt bei 112 % an und kommt auf 100 %
+      const k = outExpo(prog(t, t0, t0 + 0.6)), R = Math.hypot(W, H) / 2 + 10;
+      const ww = lerp(0, W * 1.25, k), hh = lerp(0, H * 1.25, k), rad = lerp(ww / 2, 0, outCubic(prog(t, t0 + 0.05, t0 + 0.55)));
+      ctx.save(); rr(W / 2 - ww / 2, H * 0.47 - hh / 2, ww, hh, rad); ctx.clip();
+      cover(IMG[s.k], fx0, fy0, fw, fh, lerp(1.12, 1.0, k) * push, s.fx, s.fy); ctx.restore();
+    });
+    // Abdunkeln zur Preiskarte
+    if (kS > 0) { ctx.fillStyle = `rgba(13,13,15,${0.86 * outCubic(prog(t, B.shrink, B.shrinkEnd - 0.1))})`; ctx.fillRect(fx0, fy0, fw, fh); }
+    ctx.restore();
+  }
+  // Kopfverlauf + Labels unabhaengig vom Bildblock (Label "Aussen." erscheint schon waehrend die Karte waechst)
+  if (t >= B.grow && t < B.shrinkEnd) {
+    const sA = prog(t, B.grow + 0.2, B.growEnd) * (1 - prog(t, B.shrink, B.shrink + 0.3));
+    if (sA > 0) topScrim(sA);
+    SHOTS.forEach((s, i) => { const t0 = B.img[i] + (i === 0 ? 0.45 : 0.18), t1 = i < 3 ? B.img[i + 1] - 0.08 : B.shrink - 0.12;
+      words(t, t0, t1, [{ text: s.label, y: 540, size: 124 }], { shadow: true }); });
+  }
+
+  // ===== Schuss 4: Preiskarte =====
+  if (t >= B.shrinkEnd - 0.05 && t < B.teamEnd + 0.05) {
+    const kT = outExpo(prog(t, B.team, B.teamEnd));
+    const w = lerp(PW, TW, kT), h = lerp(PH, TH, kT), cy = lerp(PY, TY, kT), x = W / 2 - w / 2, y = cy - h / 2, r = 30;
+    const drift = 1 + 0.02 * prog(t, B.shrinkEnd, B.team); // ruhige Annaeherung
+    ctx.save(); ctx.translate(W / 2, cy); ctx.scale(drift, drift); ctx.translate(-W / 2, -cy);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 34; rr(x, y, w, h, r); ctx.fillStyle = '#0B0B0C'; ctx.fill(); ctx.restore();
+    ctx.save(); rr(x, y, w, h, r); ctx.clip();
+    cover(IMG.keramik, x, y, w, h, 1.07, SHOTS[3].fx, SHOTS[3].fy);
+    ctx.fillStyle = 'rgba(13,13,15,0.86)'; ctx.fillRect(x, y, w, h);
+    const kImg = sine(prog(t, B.team, B.team + 0.28));
+    if (kImg > 0) { ctx.globalAlpha = kImg; cover(IMG.team, x, y, w, h, lerp(1.12, 1.0, kT), 0.5, 0.36); ctx.globalAlpha = 1; }
+    ctx.restore();
+    ctx.save(); rr(x + 0.5, y + 0.5, w - 1, h - 1, r); ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+    priceRows(t, x, y, 1 - prog(t, B.team - 0.15, B.team + 0.1));
+    ctx.restore();
+    words(t, B.shrink + 0.25, B.team - 0.1, [{ text: 'Jede Leistung.', y: 400, size: 84 }, { text: 'Oder Wunschbetrag.', y: 494, size: 84, accent: [1], delay: 0.9 }]);
+  }
+
+  // ===== Schuss 5: Team -> Button =====
+  if (t >= B.teamEnd - 0.05) {
+    const kB = outExpo(prog(t, B.btn, B.btnEnd));
+    const sq = 1 - 0.03 * sine(prog(t, B.btn - 0.15, B.btn));
+    const drift = 1 + 0.025 * prog(t, B.teamEnd, B.btn);
+    const w = lerp(TW * sq * drift, BW, kB), h = lerp(TH * sq * drift, BH, kB), cy = lerp(TY, BY + BH / 2, kB), r = lerp(30, BH / 2, kB), x = W / 2 - w / 2, y = cy - h / 2;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 70 * (1 - kB) + 30; ctx.shadowOffsetY = 34 * (1 - kB) + 10; rr(x, y, w, h, r); ctx.fillStyle = '#0B0B0C'; ctx.fill(); ctx.restore();
+    ctx.save(); rr(x, y, w, h, r); ctx.clip();
+    cover(IMG.team, x, y, w, h, 1.0 + 0.03 * prog(t, B.teamEnd, B.btn) , 0.5, 0.36);
+    const kY = outCubic(prog(t, B.btn + 0.05, B.btn + 0.45)); // Gelb flutet die schrumpfende Form
+    if (kY > 0) { ctx.globalAlpha = kY; ctx.fillStyle = YEL; ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1; }
+    ctx.restore();
+    if (kB < 1) { ctx.save(); rr(x + 0.5, y + 0.5, w - 1, h - 1, r); ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); }
+    sheen(x, y, w, h, r, prog(t, B.btnSheen, B.btnSheen + 0.8), 0.55);
+    words(t, B.team + 0.25, B.btn - 0.12, [{ text: 'Von Alex & Richy.', y: 372, size: 80 }, { text: 'Aus Walterschen, Westerwald.', y: 446, size: 40, font: 'Satoshi', weight: 500, track: 0.01, color: GREY, color2: GREY, delay: 0.35 }]);
+    // Endkarte
+    if (t >= B.logo - 0.05) {
+      const kL = outQuint(prog(t, B.logo, B.logo + 0.6)), lw = 520, lh = lw * IMG.logo.height / IMG.logo.width;
+      ctx.save(); ctx.globalAlpha = kL; ctx.filter = kL < 0.97 ? `blur(${((1 - kL) * 14).toFixed(1)}px)` : 'none';
+      ctx.drawImage(IMG.logo, W / 2 - lw / 2, 610 - lh / 2 + (1 - kL) * 26, lw, lh); ctx.restore(); ctx.filter = 'none';
+      words(t, B.last, null, [{ text: 'Auch last minute:', y: 850, size: 46, font: 'Satoshi', weight: 700, track: 0, color: OFF }, { text: 'als PDF per WhatsApp.', y: 912, size: 46, font: 'Satoshi', weight: 500, track: 0, color: GREY, color2: GREY, delay: 0.15 }], { stagger: 0.06 });
+      const kT = outQuint(prog(t, B.btnText, B.btnText + 0.5));
+      if (kT > 0) { ctx.save(); ctx.globalAlpha = kT; ctx.filter = kT < 0.97 ? `blur(${((1 - kT) * 8).toFixed(1)}px)` : 'none';
+        ctx.font = '600 50px Clash'; ctx.letterSpacing = '-0.6px'; ctx.fillStyle = BG; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('Jetzt Gutschein anfragen', W / 2, BY + BH / 2 + 3 + (1 - kT) * 14); ctx.restore(); ctx.filter = 'none'; ctx.letterSpacing = '0px'; }
+    }
+  }
+  finish(t);
+}
+
+window.TOTAL = B.END; window.renderAt = t => render(t);
+window.ready = Promise.all([loadImgs, document.fonts.load('600 80px Clash'), document.fonts.load('500 40px Satoshi'), document.fonts.load('700 40px Satoshi'), document.fonts.load('500 40px Clash')])
+  .then(() => { makeNoise(); if (q.has('t')) render(parseFloat(q.get('t'))); else (function tick(n) { render((n / 1000) % B.END); requestAnimationFrame(tick); })(0); return true; });
+</script></body></html>
