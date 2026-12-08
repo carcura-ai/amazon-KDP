@@ -79,3 +79,6 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   5 Sitelinks (Anfragen, Leistungen, Gutschein, Tierhaare, Leasingrückgabe), 6 Zusatzinfos, Snippet „Leistungen“.
   Offen bis Start (Freigabe nötig): Keywords aktiv schalten (55 Begriffe je Phrase+Exact), Anzeigen/Gruppen/Kampagne aktivieren,
   CPC-Obergrenze 1,50 €. Beim Start die beiden alten Kampagnen pausieren (gleiche Begriffe) → Gesamtbudget bleibt 5 €/Tag.
+- 08.12.2026 **Start nach Freigabe von Alex:** Kampagne 24615401728 live (55 Keywords Phrase+Exact aktiv, 5 Anzeigen, 5 Gruppen,
+  CPC-Obergrenze 1,50 €, 5 €/Tag). Alte Kampagnen 24368404785 und 24490421919 pausiert → Google gesamt weiter 5 €/Tag.
+  Geplante Aufgaben umgestellt: Pause 15.12. 23:30 und Neustart 02.01. betreffen jetzt 24615401728.
