@@ -131,5 +131,13 @@
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – Fahrzeug vom Autohändler, Innen- und Außenreinigung (wird gebracht)",
   "text": "Händler bringt das Auto Fr 18 Uhr. Innen + außen, 150 €. Dauer 3 Std. angenommen. Details im Auftragsbuch (Nr. 006)."
+ },
+ {
+  "uid": "carcura-auftrag-007-20261218",
+  "start": "2026-12-18T09:00",
+  "minuten": 360,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – 2 Fahrzeuge im Steinbruch (vor Ort)",
+  "text": "Einsatz im Steinbruch, 2 Fahrzeuge. Dauer 6 Std. angenommen. Leistung und Preis noch offen. Details im Auftragsbuch (Nr. 007)."
  }
 ]
