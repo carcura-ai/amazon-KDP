@@ -123,5 +123,13 @@
   "erinnern_min": 0,
   "titel": "Carcura: Interessent Porsche 911 Politur anrufen",
   "text": "Nachfragen, ob er noch Interesse an der Politur hat. Name und Nummer im Handy unter „Porsche 911 Politur“."
+ },
+ {
+  "uid": "carcura-auftrag-006-20261211",
+  "start": "2026-12-11T18:00",
+  "minuten": 180,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – Fahrzeug vom Autohändler, Innen- und Außenreinigung (wird gebracht)",
+  "text": "Händler bringt das Auto Fr 18 Uhr. Innen + außen, 150 €. Dauer 3 Std. angenommen. Details im Auftragsbuch (Nr. 006)."
  }
 ]
