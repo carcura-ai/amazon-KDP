@@ -115,5 +115,13 @@
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – Tesla Model Y, Keramikversiegelung",
   "text": "Auto kommt Do 9 Uhr, bleibt bis So (Abholung 18 Uhr angenommen). 700 €. Anzahlung empfohlen. Details im Auftragsbuch (Nr. 005)."
+ },
+ {
+  "uid": "carcura-nachfass-porsche911-20270226",
+  "start": "2027-02-26T18:00",
+  "minuten": 60,
+  "erinnern_min": 0,
+  "titel": "Carcura: Interessent Porsche 911 Politur anrufen",
+  "text": "Nachfragen, ob er noch Interesse an der Politur hat. Name und Nummer im Handy unter „Porsche 911 Politur“."
  }
 ]
