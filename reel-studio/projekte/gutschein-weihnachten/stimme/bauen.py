@@ -36,7 +36,9 @@ def zeit():
     for i, ziel in [(1, "innen"), (2, "politur"), (3, "keramik")]:
         hit = [s for w, s in w3 if w.startswith(ziel[:5])]
         if hit: B["img"][i] = round(platz[3] + hit[0] - 0.06, 3)
-    B["last"] = round(platz[6] - 0.05, 3); B["btnText"] = round(platz[7] - 0.05, 3); B["btnSheen"] = round(platz[7] + 0.3, 3)
+    # Button-Verwandlung im Originaltempo, Text sofort auf dem fertigen Button (sonst steht die gelbe Pille leer)
+    B["btnEnd"] = round(B["btn"] + 0.645, 3); B["logo"] = round(B["btn"] + 0.125, 3)
+    B["last"] = round(max(platz[6] - 0.05, B["btnEnd"]), 3); B["btnText"] = round(B["btnEnd"] + 0.05, 3); B["btnSheen"] = round(platz[7] + 0.3, 3)
     html = (P / "animation" / "index.html").read_text()
     a = html.index("const B = {"); e = html.index("};", a) + 2
     neu_b = "const B = " + json.dumps(B) + ";  // angepasst an die Stimme (stimme/bauen.py)"
