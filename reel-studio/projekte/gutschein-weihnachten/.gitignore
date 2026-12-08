@@ -4,3 +4,5 @@ ausgabe/
 frames/
 review/
 *.wav
+stimme/proben/
+stimme/*.wav
