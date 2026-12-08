@@ -139,5 +139,13 @@
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – 2 Fahrzeuge im Steinbruch (vor Ort)",
   "text": "Einsatz im Steinbruch, 2 Fahrzeuge. Dauer 6 Std. angenommen. Leistung und Preis noch offen. Details im Auftragsbuch (Nr. 007)."
+ },
+ {
+  "uid": "carcura-auftrag-008-20261212",
+  "start": "2026-12-12T12:00",
+  "minuten": 240,
+  "erinnern_min": 60,
+  "titel": "Carcura: Auftrag – Geländewagen, Innen- und Außenreinigung (wird gebracht)",
+  "text": "Kunde bringt den Geländewagen ca. 12 Uhr. Innen + außen, 200 €. Dauer 4 Std. angenommen. Details im Auftragsbuch (Nr. 008)."
  }
 ]
