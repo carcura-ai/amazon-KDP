@@ -24,7 +24,7 @@ def erzeugen(n):
     for k in range(n):
         for i, (sprech, _) in enumerate(SAETZE):
             z = KAND / f"{i}_{k}.wav"
-            if z.exists(): continue
+            if z.exists() or (os.environ.get("NUR") and str(i) not in os.environ["NUR"].split(",")): continue
             torch.manual_seed(100 * k + 7 * i + 3)
             w, sr = m.generate_voice_clone(text=sprech, language="German", voice_clone_prompt=p)
             sf.write(str(z), w[0], sr); print("Satz", i, "Fassung", k, round(len(w[0]) / sr, 2), "s", flush=True)
@@ -45,7 +45,11 @@ def waehlen():
             sicher = float(np.mean([p for *_, p in erk])) if erk else 0
             dauer = len(a) / 16000
             print(i, f.name, f"genau {gut:.3f} sicher {sicher:.3f} {dauer:.2f}s |", " ".join(w for w, *_ in erk), flush=True)
-            score = gut + 0.3 * sicher
+            import librosa  # Tonhöhe: zu hohe, aufgeregte Fassungen abwerten (Nutzer: natürlich, nicht schrill)
+            f0, vo, _ = librosa.pyin(a, fmin=60, fmax=400, sr=16000); f0 = f0[vo]
+            med, p90 = (np.percentile(f0, [50, 90]) if len(f0) else (0, 0))
+            score = gut + 0.3 * sicher - 0.01 * max(0, med - 165) - 0.005 * max(0, p90 - 260)
+            print("   Tonhöhe", round(med), round(p90), "Wertung", round(score, 3), flush=True)
             if best is None or score > best[0]: best = (score, f, erk, gut, sicher)
         _, f, erk, gut, sicher = best
         out = H / f"s_{i}.wav"
