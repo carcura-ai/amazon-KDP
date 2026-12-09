@@ -162,7 +162,7 @@
   "minuten": 15,
   "alarm": false,
   "titel": "Carcura: Gutschein-Werbung gestartet (Claude)",
-  "text": "Instagram-Anzeige Weihnachts-Gutschein läuft, 5 € pro Tag bis 23.12. Anfragen kommen per Formular und WhatsApp."
+  "text": "Instagram-Anzeige Weihnachts-Gutschein läuft, 5 € pro Tag bis 23.12. 17 Uhr. Anfragen beantwortet unter der Woche Richy."
  },
  {
   "uid": "carcura-gutschein-pruefung-20261212",
@@ -174,10 +174,10 @@
  },
  {
   "uid": "carcura-gutschein-ende-20261223",
-  "start": "2026-12-23T23:45",
-  "minuten": 15,
-  "alarm": false,
-  "titel": "Carcura: Gutschein-Werbung endet (Claude)",
-  "text": "Instagram-Anzeige Weihnachts-Gutschein endet automatisch um 23:59."
+  "start": "2026-12-23T17:00",
+  "minuten": 60,
+  "titel": "Carcura: Gutschein-Annahmeschluss 18 Uhr",
+  "text": "Werbung endet um 17 Uhr. Alle offenen Gutschein-Anfragen bis 18 Uhr beantworten und PDFs verschicken.",
+  "erinnern_min": 0
  }
 ]
