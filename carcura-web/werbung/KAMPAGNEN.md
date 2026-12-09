@@ -92,3 +92,12 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   Formular **4276778919119727** „Carcura Gutschein Weihnachten 26“ (höhere Absicht; Pflichtauswahl Leistung/Wunschbetrag, Vorname, Telefon;
   Abschluss öffnet WhatsApp). Optionale Frage „Bis wann?“ weggelassen (Meta: Zusatzfragen sind Pflicht).
   Anzeige folgt, sobald das Video fertig ist (reel-studio/projekte/gutschein-weihnachten). Plan: WERBEPLAN.md. Aktivierung nach zweitem OK.
+- 09.12.2026 ca. 19:50 **Gutschein-Kampagne live nach Freigabe von Alex** („Instagram Werbung schalten, optimal, damit Leute anfragen und Gutschein kaufen“):
+  Video (21 s, Stimme 3 fröhlich, Musik CC BY) als Meta-Video **1671837824402162** (Quelle carcura.info Medien-ID 1976, Vorschaubild 1977).
+  Anzeige **52574065274607** „Gutschein Weihnachten | Video 21s Stimme | Text C“: Primärtext C + „Sprecherstimme KI-generiert“ + Musik-Nennung,
+  Überschrift „Gutschein als PDF per WhatsApp, ab 69 €“, Button „Angebot anfordern“ (GET_QUOTE) → Formular 4276778919119727.
+  Anzeige, Gruppe 52573734908607 und Kampagne 52573734892407 aktiv, 5 €/Tag, Ende 23.12. 23:59 (automatisch). Max. ca. 75 €.
+  Prüfung 12.12. 18 Uhr (send_later + Abo-Kalender). Meta-Prüfung der Anzeige kann einige Stunden dauern.
+- 09.12.2026 **Erster Google-Kunde:** Auftrag 004 VW Tiguan 145 € bezahlt, Kunde sagt „Kfz-Aufbereitung in der Nähe“ gegoogelt (gebucht 04.12.).
+  Google Ads hatte am 03.12. 1 Klick auf „autoaufbereitung in der nähe“ (0,13 €) und am 04.12. 1 Klick auf „auto innenreinigung in der nähe“ (0,10 €)
+  → bezahlter Klick wahrscheinlich, Maps nicht ausgeschlossen. Google-Ausgaben 30.11.–09.12. ca. 15 € gegenüber 145 € Umsatz.

@@ -155,5 +155,29 @@
   "erinnern_min": 60,
   "titel": "Carcura: Auftrag – Mazda CX-60, Keramikversiegelung",
   "text": "Keramik für 350 € (Sonderpreis, Liste ab 700 €). Uhrzeit und Abholung noch offen, Eintrag 18 Uhr als Platzhalter. Details im Auftragsbuch (Nr. 009)."
+ },
+ {
+  "uid": "carcura-gutschein-start-20261209",
+  "start": "2026-12-09T19:00",
+  "minuten": 15,
+  "alarm": false,
+  "titel": "Carcura: Gutschein-Werbung gestartet (Claude)",
+  "text": "Instagram-Anzeige Weihnachts-Gutschein läuft, 5 € pro Tag bis 23.12. Anfragen kommen per Formular und WhatsApp."
+ },
+ {
+  "uid": "carcura-gutschein-pruefung-20261212",
+  "start": "2026-12-12T18:00",
+  "minuten": 60,
+  "alarm": false,
+  "titel": "Carcura: Gutschein-Werbung prüfen (Claude)",
+  "text": "Claude prüft Ausgaben und Anfragen nach 3 Tagen und schlägt bei Bedarf Änderungen vor."
+ },
+ {
+  "uid": "carcura-gutschein-ende-20261223",
+  "start": "2026-12-23T23:45",
+  "minuten": 15,
+  "alarm": false,
+  "titel": "Carcura: Gutschein-Werbung endet (Claude)",
+  "text": "Instagram-Anzeige Weihnachts-Gutschein endet automatisch um 23:59."
  }
 ]
