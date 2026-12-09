@@ -2,9 +2,9 @@
 (eigene KI-Stimme, kein Klon einer echten Person). Jeder Satz mehrfach, die deutlichste Fassung gewinnt.
 1) <qwen-venv>/bin/python stimme.py erzeugen [fassungen]   2) python3 stimme.py waehlen
 """
-import difflib, json, re, subprocess, sys
+import difflib, json, os, re, subprocess, sys
 from pathlib import Path
-H = Path(__file__).resolve().parent; KAND = H / "kand"; sys.path.insert(0, str(H)); from text import SAETZE
+H = Path(__file__).resolve().parent; REF = os.environ.get("REF", "premium"); KAND = H / ("kand" if REF == "premium" else f"kand_{REF}"); sys.path.insert(0, str(H)); from text import SAETZE
 def norm(w): return re.sub(r"[^a-zäöüß0-9]", "", w.lower())
 GLEICH = {"carcura": "karkura", "kakura": "karkura", "karkora": "karkura", "richy": "richi", "ritschi": "richi", "richie": "richi",
           "lastminute": "last minute", "neunundsechzig": "69", "pdf": "pdf", "pede": "pdf"}
@@ -20,7 +20,7 @@ def erzeugen(n):
     from qwen_tts import Qwen3TTSModel
     torch.set_num_threads(4); KAND.mkdir(exist_ok=True)
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
-    p = m.create_voice_clone_prompt(ref_audio=str(H / "ref_premium.wav"), ref_text=(H / "ref_premium.txt").read_text().strip())
+    p = m.create_voice_clone_prompt(ref_audio=str(H / f"ref_{REF}.wav"), ref_text=(H / f"ref_{REF}.txt").read_text().strip())
     for k in range(n):
         for i, (sprech, _) in enumerate(SAETZE):
             z = KAND / f"{i}_{k}.wav"
