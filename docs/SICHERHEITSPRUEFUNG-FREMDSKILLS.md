@@ -515,3 +515,17 @@ Bei den abgelehnten Skills wurden Aufbau, Netzwerkziele, Setup und Auditor-Treff
 Herkunft je Skill: `.claude/skills/<name>/HERKUNFT.md`. Evals-Ordner und `agents/openai.yaml` wurden nicht übernommen.
 Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 
+
+## bradautomates/claude-video (Plugin „watch“) – geprüft 10.12.2026, NICHT installiert
+
+- Quelle: github.com/bradautomates/claude-video, Commit 03ceb42 (25.09.2026), MIT-Lizenz, 1,1 MB.
+- Zweck: Video (URL oder Datei) „ansehen“: yt-dlp-Download, Einzelbilder per ffmpeg, Untertitel/Transkript; optional Google Gemini sieht das ganze Video.
+- Auditor: FAIL (3 kritisch, 11 hoch). Manuell geprüft:
+  - Kritisch „Privilege Escalation“ (setup.py:104, Test): nur Hinweistext „sudo apt install ffmpeg“, kein sudo-Aufruf → Fehlalarm.
+  - Kritisch „Credential Harvest“ (config.py:114): liest nur den eigenen GEMINI_API_KEY (Umgebung, ~/.config/watch/.env, ./.env) → kein Abgriff, aber: Schlüssel liegt im Klartext in einer Datei.
+  - Hoch: versteckte Dateien = Repo-Metadaten; rmtree nur im eigenen Arbeits-/venv-Ordner.
+- Netzwerk: nur generativelanguage.googleapis.com (Gemini), optional api.groq.com / api.openai.com (Cloud-Whisper), Installer astral.sh (uv), download.pytorch.org.
+- SessionStart-Hook: ruft nur `setup.py --check` auf, gibt einen Hinweis aus.
+- Bewertung: kein Schadcode gefunden. Gegen Projektregeln: (1) Gemini-Modus speichert API-Schlüssel in Datei, (2) setup lädt und startet ein Installationsskript (uv) bzw. installiert ~1,5 GB WhisperX.
+  Videos/Audio gehen im Gemini- bzw. Cloud-Modus an Google/OpenAI/Groq.
+- Entscheidung: nicht installiert, Nutzen schon durch reel-studio/pipeline/referenz.py + sichten.py abgedeckt. Falls doch gewünscht: nur Engine „local“, ohne Schlüssel, nach Freigabe von Alex.
