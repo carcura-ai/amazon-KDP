@@ -15,6 +15,7 @@ Bei Preisaenderungen auf der Website diese Datei aktualisieren (oder Claude neu 
 | E-Mail | carcura@web.de |
 | Website | https://carcura.info |
 | Instagram / TikTok | @_carcura_ / @_carcura_ |
+| LinkedIn | https://de.linkedin.com/company/carcura-gbr (Carcura GbR, 13 Follower, Stand 10.12.2026) |
 | Einzugsgebiet (laut Website) | Altenkirchen, Weyerbusch, Flammersfeld, Asbach, Hachenburg, Neuwied, Eitorf, Hennef u. a. |
 | Umsatzsteuer | **Kleinunternehmer nach § 19 UStG** → Preise sind Endpreise, **nie „inkl. MwSt.“ schreiben** |
 
