@@ -41,3 +41,8 @@ Vergleich: Februar und März 2027 gegen Ø Sep–Nov (110 Aufrufe, 0,7 Anrufe, 1
 - Domain Rating 0, 18 Backlinks von 5 Domains: werkenntdenbesten.de (Profil mit 72 Bewertungen), coparking.ch, gartentop.de (ortsfinder), passiro.com, host.io – außer werkenntdenbesten alles automatische Verzeichnisse ohne Wert.
 - Schluss: Plett gewinnt nicht über Backlinks, sondern über Bewertungen. Carcura: 20 Google-Bewertungen, Ø 4,8 (Windsor 10.12.).
 - To-do: Carcura auf werkenntdenbesten.de anlegen bzw. übernehmen (Portal sammelt Bewertungen aus mehreren Quellen).
+
+## Wettbewerb: Oberbergische Fahrzeugpflege (Ahrefs-Gratischeck von Alex, 10.12.2026)
+
+- 820 Backlinks von 402 Domains, trotzdem Domain Rating 0, nur 12 % dofollow. Gezeigte Quellen ausschließlich Spam-Netz (*.shop-Seiten wie anchorlivo, brinto, trueranklab, fastlifesite: „PBN“, „Buy Backlinks Online Cheap“).
+- Vermutlich nicht selbst gekauft (solche Netze nennen fremde Domains als Köder). Wert für Google: null. Genau das liefern die „Backlink-Pakete“ aus der Social-Media-Werbung.
