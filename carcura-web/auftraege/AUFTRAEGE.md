@@ -7,6 +7,8 @@ Jeder Auftrag steht zusätzlich im Abo-Kalender (`../kalender/termine.json`), do
 und Fotos bleiben in WhatsApp oder im CRM, nicht in diesem Repository.
 
 Status: geplant · erledigt · bezahlt · abgesagt
+Zahlungsart beim Status nennen: Karte (Flatpay, seit 12/2026) · bar (nur wenn Alex „Kunde hat bar gegeben, wir zahlen es ein“ meldet) · Rechnung/Überweisung.
+Flatpay zahlt abzüglich Gebühr aufs Konto aus: Umsatz brutto buchen, Gebühr als Ausgabe (Lexware).
 Quelle: bei jedem Kunden fragen „Woher kennst du uns?“ – Instagram-Werbung · Google-Werbung · Google Maps · Instagram/TikTok (ohne Werbung) · Empfehlung · Stammkunde · Führerschein-Karte · Sonstiges.
 Preis = vereinbarter Endpreis (Kleinunternehmer, keine USt). Direkte Kosten (Sprit, Material) als Schätzung, falls bekannt.
 
@@ -15,8 +17,8 @@ Preis = vereinbarter Endpreis (Kleinunternehmer, keine USt). Direkte Kosten (Spr
 | 001 | Di 01.12.2026, 17:30–20:00 | ? | ? | Motorwäsche | 80 € | ? | ? | geplant | ? | Kunde, Fahrzeug, Abholung noch nachtragen |
 | 002 | ? (Rechnung 25.11.2026) | Fahrschule | Skoda Octavia, 2× Opel Mokka | innen + außen + Politur einstufig, je 200 € | 600 € | ? | ? | erledigt | ? | Rechnung als Entwurf: carcura-web/rechnungen/ – Name, Anschrift, Leistungsdatum, Rechnungsnummer offen |
 | 003 | Sa 05.12.2026 bis Di 08.12.2026 (Übergabe 18:00 angenommen; ursprünglich für 02.–03.12. geplant) | ? | Wohnmobil | Keramikversiegelung | 850 € | ? | ? | geplant | ? | Vom Nutzer am 07.12. nachgetragen. Bei Übergabe kassieren, Vorname und Quelle nachtragen |
-| 004 | Mi 09.12.2026, ca. 18:00 (Dauer 3 Std. angenommen) | ? | VW Tiguan | Innen- und Außenreinigung | 145 € | nein, Kunde bringt das Auto (angenommen) | ? | bezahlt (09.12.) | Google („Kfz-Aufbereitung in der Nähe“; wahrscheinlich Google-Werbung, Klicks 03./04.12.) | Vorname nachtragen |
-| 005 | Do 10.12.2026, 09:00 bis So 13.12.2026 (Abholung 18:00 angenommen) | ? | Tesla Model Y | Keramikversiegelung | 700 € | ? | ? | geplant | ? | Anzahlung empfohlen (z. B. 200 €). Vorname und Quelle nachtragen |
+| 004 | Mi 09.12.2026, ca. 18:00 (Dauer 3 Std. angenommen) | ? | VW Tiguan | Innen- und Außenreinigung | 145 € | nein, Kunde bringt das Auto (angenommen) | ? | bezahlt (09.12., Karte/Flatpay) | Google („Kfz-Aufbereitung in der Nähe“; wahrscheinlich Google-Werbung, Klicks 03./04.12.) | Vorname nachtragen |
+| 005 | Do 10.12.2026, 09:00 bis So 13.12.2026 (Abholung 18:00 angenommen) | ? | Tesla Model Y | Keramikversiegelung | 700 € | ? | ? | in Arbeit, voll bezahlt vorab (10.12., 700 €, Karte/Flatpay) | ? | Vorname und Quelle nachtragen |
 | 006 | Fr 11.12.2026, 18:00 (Dauer 3 Std. angenommen) | Autohändler (Keksel) | ? | Innen- und Außenreinigung | 150 € | nein, Händler bringt das Auto | ? | geplant | ? | Händlerkunde: nach Abgabe fragen, ob regelmäßig Fahrzeuge anfallen (Händlerpreis, Rechnung mit Leistungsdatum). Fahrzeug und Quelle nachtragen |
 | 007 | Fr 18.12.2026, 09:00 (Dauer 6 Std. angenommen) | Steinbruch (Firmenkunde) | 2 Fahrzeuge | ? | ? | nein, Einsatz vor Ort im Steinbruch (angenommen) | Sprit | geplant | ? | Leistung, Preis und Fahrzeugtypen nachtragen. Vor Ort: Strom und Wasser klären, Steinstaub = viel Vorwäsche einplanen. Firmenkunde: Rechnung mit Leistungsdatum, Folgeaufträge anbieten |
 | 008 | Sa 12.12.2026, ca. 12:00 (Dauer 4 Std. angenommen) | ? | Geländewagen | Innen- und Außenreinigung | 200 € | nein, Kunde bringt das Auto | ? | geplant | ? | Vorname, Modell und Quelle nachtragen. Bei Übergabe mit Karte oder Rechnung kassieren |

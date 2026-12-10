@@ -104,3 +104,9 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
   (ohne Namen, Telefon, Kennzeichen; Hinweis 60 Min. vorher) **und** ins Auftragsbuch
   `carcura-web/auftraege/AUFTRAEGE.md`. Fehlt etwas (Preis, Dauer), sinnvoll annehmen und kennzeichnen.
   Bei Fragen zu Auslastung, Umsatz oder „was steht an“ zuerst das Auftragsbuch lesen.
+
+## Zahlungen und Bargeld (vom Nutzer festgelegt, 10.12.2026)
+
+- Kartenzahlung läuft über **Flatpay**. Bezahlte Aufträge im Auftragsbuch mit Zahlungsart markieren (Karte/Flatpay, bar, Rechnung).
+- **Bargeld, das Alex meldet, ist privat** → ohne Rückfrage in `privat/bargeld-privat.md` eintragen (in .gitignore, nie committen).
+  Ausnahme: „Kunde hat bar gegeben, wir zahlen es ein“ → Geschäftseinnahme, ins Auftragsbuch.
