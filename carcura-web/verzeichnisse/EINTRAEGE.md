@@ -24,3 +24,14 @@ Soll-Daten überall gleich (Name wie bei Google): **Carcura · Hauptstr. 7 · 57
 | kennstdueinen.de | offen | Bewertungsportal, kostenlose Registrierung |
 | carwashscout.com | offen | Kategorie Detailing-Studio, Eintrag über Kontakt |
 | work5.de, dienstleistungen24.de | weglassen | Auftragsportale, oft Kosten pro Anfrage |
+
+## Ausgangswert Google-Profil (vor den Einträgen, Windsor 10.12.2026)
+
+| Monat | Aufrufe | Anrufe | Website-Klicks | Routen |
+|---|---|---|---|---|
+| 09/2026 | 115 | 0 | 11 | 30 |
+| 10/2026 | 100 | 1 | 30 | 79 |
+| 11/2026 | 114 | 1 | 11 | 76 |
+| 12/2026 (1.–9.) | 46 | 2 | 4 | 20 |
+
+Vergleich: Februar und März 2027 gegen Ø Sep–Nov (110 Aufrufe, 0,7 Anrufe, 17 Klicks, 62 Routen). Termin 10.03.2027 (Claude).

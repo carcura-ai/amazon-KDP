@@ -187,5 +187,13 @@
   "alarm": false,
   "titel": "Carcura: Verzeichnis-Einträge prüfen (Claude)",
   "text": "Claude prüft, ob Gelbe Seiten, Das Örtliche und Das Telefonbuch den Eintrag freigeschaltet haben."
+ },
+ {
+  "uid": "carcura-verzeichnisse-wirkung-20270310",
+  "start": "2027-03-10T18:00",
+  "minuten": 60,
+  "alarm": false,
+  "titel": "Carcura: Wirkung der Verzeichnis-Einträge messen (Claude)",
+  "text": "Claude vergleicht Google-Profil-Zahlen Feb/März mit dem Ausgangswert aus carcura-web/verzeichnisse/EINTRAEGE.md."
  }
 ]
