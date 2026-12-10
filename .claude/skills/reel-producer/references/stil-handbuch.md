@@ -83,3 +83,9 @@ Platzierung: neben dem Gesicht, nie darueber; Groesse 220–320 px; erscheint ex
 - Gold-B-Roll fuer Hooks: Scheinwerfer gehen an, Wasser perlt ab (Zeitlupe `rate` 0.5 aus 60 fps), Spiegelung beim Polieren.
 - Kennzeichen tauchen oft auf – Clips/Zeitpunkte so waehlen, dass keine Kennzeichen sichtbar sind, sonst `blur`.
 - Alte Exporte waren uebersteuert (+0,7 dBFS): immer ueber render.sh exportieren.
+
+### Referenz DgxDNYlhImM (TaskGlaze, SEO-Erklärreel, 10.12.2026)
+- 60 s, 25 Schnitte (Ø 2,3 s), 171 Wörter/Min, −14 LUFS. Gezeichnete Stadt als **eine durchgehende Metapher** (Links = Schilder, Google/KI = Stadtführer) trägt das ganze Video.
+- Hook als doppelte Schmerzfrage in Großschrift („Nicht auf Seite 1? Nie in ChatGPT?“), danach **eine Zahl als Karte** (0,63 %) mit Quelle klein darunter.
+- Ablauf als nummerierte Schrittkarten (Step 1–4) mit echtem Bildschirm, gleiche Kartenform jedes Mal.
+- CTA: **„Kommentiere AI“** → Kommentar-Stichwort als Lead-Magnet. Für Carcura übertragbar: „Kommentiere KERAMIK – wir schicken dir die Preisliste“ (nur mit Antwort-Automatik oder schnellem Nachfassen).
