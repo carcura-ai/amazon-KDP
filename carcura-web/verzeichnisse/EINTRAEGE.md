@@ -46,3 +46,10 @@ Vergleich: Februar und März 2027 gegen Ø Sep–Nov (110 Aufrufe, 0,7 Anrufe, 1
 
 - 820 Backlinks von 402 Domains, trotzdem Domain Rating 0, nur 12 % dofollow. Gezeigte Quellen ausschließlich Spam-Netz (*.shop-Seiten wie anchorlivo, brinto, trueranklab, fastlifesite: „PBN“, „Buy Backlinks Online Cheap“).
 - Vermutlich nicht selbst gekauft (solche Netze nennen fremde Domains als Köder). Wert für Google: null. Genau das liefern die „Backlink-Pakete“ aus der Social-Media-Werbung.
+
+## Eigenes Profil carcura.info (Ahrefs-Gratischeck von Alex, 10.12.2026)
+
+- 522 Backlinks von 493 Domains, Domain Rating 0, 11 % dofollow. Fast alles dasselbe Spam-Netz wie bei der Konkurrenz (*.shop, *.xyz, „SEOExpress“-Fake-Bewertungen mit „carcura.info“ als Köder) – nicht von Carcura bestellt, von Google ignoriert.
+- Echte Links: by-josephine.de (luminée, Webdesign-Referenz, DR 11) und fahrzeugaufbereitung-in-meiner-naehe.de/walterschen/carcura-1qa7nf/ (Verzeichnis, verlinkt /leistungen/).
+- Kein Disavow nötig (Google-Empfehlung: nur bei manueller Maßnahme oder selbst gekauften Links). Einmal prüfen: Search Console → „Sicherheit und manuelle Maßnahmen“.
+- To-do: Eintrag auf fahrzeugaufbereitung-in-meiner-naehe.de übernehmen/prüfen (Daten, Öffnungszeiten, Bilder).
