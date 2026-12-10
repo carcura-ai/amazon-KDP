@@ -35,3 +35,10 @@ hier als Regel eingetragen (mit Datum) und gilt ab dann fuer jedes Video. Vor je
 ## Arbeitsweise
 15. Wenig Credits: Kontaktbogen statt Einzelbilder, hoechstens zwei Regie-Runden, Wissen aus `references/` statt neuer Recherche. (20.10.2026)
 16. Ehrlich bleiben: nichts als erledigt melden, was nicht gemessen/gesehen wurde; was ich nicht hoeren kann, bewertet der Nutzer. (20.10.2026)
+
+## Regel „2 + 2 statt 4“ (Nutzer am 10.12.2026, nach Referenz DgfBP-qBLPc, Andrew Stanton)
+- Nie das Ergebnis behaupten („wir arbeiten gründlich“, „Liebe zum Detail“, „Premium-Qualität“) – das kann jeder sagen.
+- Stattdessen zwei überprüfbare Hinweise geben, der Zuschauer rechnet die 4 selbst aus:
+  „Der Tesla stand vier Tage in der Halle. Am ersten Tag hat ihn keiner poliert – nur mit der Lampe abgesucht.“
+- Pro Video mindestens ein 2+2-Satz im Sprechtext oder als Texttafel; Hinweise müssen wahr sein (Auftragsbuch, Fotos, Zeiten).
+- Bild zeigt den Hinweis (Lampe am Lack, Griffmulde vorher/nachher), Text sagt nicht dazu, was man denken soll.

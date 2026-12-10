@@ -95,3 +95,8 @@ Platzierung: neben dem Gesicht, nie darueber; Groesse 220–320 px; erscheint ex
 - Fester Rahmen auf jedem Bild: Kicker oben links („3/5 · MOVE 3“) + große Zahl, ein Untertitelwort in Akzentfarbe, Fortschrittsleiste mit Fähnchen je Schritt unten. Zuschauer weiß immer, wo er ist → Durchhalten bis Schritt 5.
 - Spannungsbogen: „Schritt 5 macht fast niemand“ im Hook, Einlösung erst am Ende. 202 Wörter/Min, −14 LUFS.
 - CTA: „Kommentiere DANGER“ + „Speichern und Schritt 1 heute machen“ (Speichern-Aufruf als zweites, leichtes Ziel).
+
+### Referenz DgfBP-qBLPc (jonas.socials, „2 + 2“-Regel, 10.12.2026)
+- 79 s ohne Schnitt, Sprecher frontal, 202 Wörter/Min, −14 LUFS. Hook mit Autorität aus fremdem Feld („Der Regisseur von Findet Nemo hat eine Regel …“).
+- Aufbau: Regel → Bedeutung → Beispiel aus fremder Branche (Physio: „erster Termin 60 Min., 40 davon nur Fragen“) → Aufgabe für den Zuschauer. CTA „Kommentiere STORY“.
+- Für Carcura als Schreibregel übernommen (siehe regie-regeln.md „2 + 2 statt 4“).
