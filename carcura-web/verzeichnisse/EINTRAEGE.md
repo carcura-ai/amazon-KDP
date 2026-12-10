@@ -11,4 +11,16 @@ Soll-Daten überall gleich (Name wie bei Google): **Carcura · Hauptstr. 7 · 57
 | Bing Places | vorhanden, veröffentlicht (Alex, 10.12.; meine Websuche war ein Fehlalarm). Daten wie Google, Ort klein „walterschen“ | Ort auf „Walterschen“ |
 | Apple Karten | vorhanden (Alex, 10.12.) | Daten mit Google abgleichen |
 | Das Örtliche, Das Telefonbuch, Yelp | nicht prüfbar (Seiten sperren automatische Abrufe), in Suchmaschinen kein Treffer | Alex prüft per Handy, sonst eintragen |
-| meinestadt.de, GoLocal | kein Treffer | eintragen |
+| GoLocal | vorhanden (Alex, 10.12.) | – |
+| meinestadt.de | kein Treffer, keine kostenlose Eintragung | weglassen |
+
+## Branchen-Verzeichnisse (Fahrzeugaufbereitung), Stand 10.12.2026
+
+| Verzeichnis | Status | Hinweis |
+|---|---|---|
+| aufbereiter.org | offen | kostenloses Paket (Profil + Anfragen), Bedingungen vor Anmeldung prüfen |
+| waschwerkstatt.de/fahrzeugaufbereiter-verzeichnis | offen | kostenlos, Eintrag über Kontaktformular |
+| autoaufbereitung.net | offen | kostenlos, Formular, Einträge werden geprüft |
+| kennstdueinen.de | offen | Bewertungsportal, kostenlose Registrierung |
+| carwashscout.com | offen | Kategorie Detailing-Studio, Eintrag über Kontakt |
+| work5.de, dienstleistungen24.de | weglassen | Auftragsportale, oft Kosten pro Anfrage |
