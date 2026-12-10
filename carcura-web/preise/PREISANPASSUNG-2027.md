@@ -129,3 +129,30 @@ Vor Kauf von Hebebühne/Trockeneisgerät: Investitionsrechnung mit echten Angebo
 Keramik-Abo (keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle 1×/Jahr) 120 / 140 € · Keramik-Abo + Innen 230 / 260 €.
 Bedingungen (Vorschlag): Start mit Aufbereitung zum Einzelpreis, Mindestlaufzeit 3 Monate, danach monatlich kündbar,
 Termin bis 24 Std. vorher verschiebbar. €/h Mittel (gepflegtes Auto): 61 / 50 / 53 / 60 / 49.
+
+## v4 – Werbekosten eingerechnet (10.12.2026)
+
+**Ist-Werbekosten (Windsor):** Okt 172 € · Nov 160 € · Dez bis 09.12. 105 € (≈ 360 € hochgerechnet). Bisher nicht in den 1.040 € Fixkosten.
+**Annahme Saison 2027:** 300 €/Monat Werbung (10 €/Tag). Händler, Abos und Zusätze tragen keine Werbekosten (kommen ohne Anzeige).
+
+Monatsbeispiel (13 Aufträge, Preise v3): ohne Werbung 39 €/h nach allen Kosten · mit 170 € 37 €/h · mit 300 € 35,5 €/h · mit 450 € 33,7 €/h.
+Ausgleich von 300 € braucht +7 % auf Privat-Einzelpreise (450 € → +11 %).
+
+| Leistung | v3 Mittel / Groß | **v4 Mittel / Groß** |
+|---|---|---|
+| Außen komplett | 120 / 140 | **130 / 150** |
+| Innen komplett | 170 / 200 | **180 / 220** |
+| Innen + Außen komplett | 250 / 290 | **270 / 310** |
+| Komplett + Politur | 600 / 700 | **650 / 750** |
+| Politur 1-stufig | 450 / 530 | **480 / 570** |
+| Politur 2-stufig | 700 / 830 | **750 / 890** |
+| Keramik | 950 / 1.130 | **990 / 1.190** |
+| Keramik + 2-stufige Politur | 1.200 / 1.400 | **1.290 / 1.490** |
+| Scheinwerfer | 80 | **90** |
+
+Wohnmobil (≤6 / 6–7,5 / >7,5 m): Handwäsche 200 (bleibt) · Innen 320 / 370 / 430 · I+A 480 / 540 / 590 · Politur 750 / 960 / 1.230 · Komplett + Politur 1.020 / 1.230 / 1.550 · Keramik 1.790 / 2.290 / 2.890.
+Unverändert: Zusätze, Abos, Händler (100 / 200), Firmen 65 €/h, Full Detailing (Option B).
+Wirkung im Monatsbeispiel: +ca. 250 € → deckt ca. 85 % von 300 € Werbung.
+
+**Größerer Hebel als der Preis:** Fixkosten + Werbung = 1.340 € auf 13 Aufträge = 103 € je Auftrag. Ein Innen + Außen mehr pro Woche bringt ca. +1.000 €/Monat.
+**Regel für Werbung:** Kosten pro gewonnenem Auftrag messen (Quelle im Auftragsbuch). Ziel: Werbung ≤ 10 % vom Umsatz der Werbekunden; Budget nur erhöhen, wenn das hält.
