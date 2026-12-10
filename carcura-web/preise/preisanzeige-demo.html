@@ -59,9 +59,9 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 .ex .zahl{font-size:1.1rem;flex-shrink:0}
 
 /* Auswahl unten */
-.wahl{background:var(--dark);color:#fff;border-radius:28px;padding:36px 24px;margin:0 auto}
+.wahl{background:var(--dark);color:#fff;border-radius:24px;padding:24px 20px 18px;margin:0 auto}
 .wahl .lead{color:#b9b6ad}
-.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:24px;background:#18181a;border-radius:20px;padding:6px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px;background:#18181a;border-radius:20px;padding:6px}
 .seg .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);background:var(--acc);border-radius:15px;transition:transform .6s var(--ease)}
 .seg button{position:relative;z-index:1;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:15px;min-height:96px;transition:color .3s}
 .seg button[aria-pressed="true"]{color:var(--ink)}
@@ -85,6 +85,7 @@ footer{background:var(--dark);color:#9a978f;font-size:.85rem;padding:28px 0}
   section{padding:48px 0}
   .seg button{min-height:88px}
   .seg .s{display:none}
+  .seg .t{font-size:.86rem}
   .wahl{border-radius:22px;padding:28px 16px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -102,8 +103,28 @@ footer{background:var(--dark);color:#9a978f;font-size:.85rem;padding:28px 0}
   <span class="orn">Preise</span>
   <h1>Was kostet die Aufbereitung?</h1>
   <p class="lead">Ab-Preise bei normaler Verschmutzung. Den genauen Preis bekommst du nach ein paar Fotos – vor dem Termin, ohne Überraschung.</p>
-  <a class="klchip" href="#fahrzeug">Preise für: <b data-kl-name>Mittelklasse</b> <span class="u">ändern</span></a>
-
+  <div class="wahl" id="fahrzeug" style="margin-top:26px">
+    <h2 style="margin-top:0">Welches Fahrzeug hast du?</h2>
+    <p class="lead">Alle Preise auf dieser Seite passen sich an.</p>
+    <div class="seg" role="group" aria-label="Fahrzeugklasse wählen">
+      <span class="ind" aria-hidden="true"></span>
+      <button type="button" data-kl="m" aria-pressed="true">
+        <svg viewBox="0 0 58 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h50v-5l-7-2-8-7H20l-8 7-8 2z"/><circle cx="15" cy="21" r="4" fill="currentColor"/><circle cx="43" cy="21" r="4" fill="currentColor"/></svg>
+        <span class="t">Mittelklasse</span><span class="s">Polo, Golf, A4, Passat, 3er</span></button>
+      <button type="button" data-kl="g" aria-pressed="false">
+        <svg viewBox="0 0 58 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h52v-8l-6-2-6-8H16l-7 8-6 2z"/><circle cx="15" cy="22" r="4.5" fill="currentColor"/><circle cx="43" cy="22" r="4.5" fill="currentColor"/></svg>
+        <span class="t">Groß</span><span class="s">SUV, Van, Oberklasse, großer Kombi</span></button>
+      <button type="button" data-kl="w" aria-pressed="false">
+        <svg viewBox="0 0 58 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 22h54V4H14v6l-8 3-4 3z"/><path d="M22 9h10v6H22z"/><circle cx="13" cy="23" r="4" fill="currentColor"/><circle cx="45" cy="23" r="4" fill="currentColor"/></svg>
+        <span class="t">Wohnmobil</span><span class="s">Kastenwagen bis Liner</span></button>
+    </div>
+    <div class="laenge" id="laenge" role="group" aria-label="Länge des Wohnmobils">
+      <button type="button" data-len="0" aria-pressed="true">bis 6 m</button>
+      <button type="button" data-len="1" aria-pressed="false">6 bis 7,5 m</button>
+      <button type="button" data-len="2" aria-pressed="false">über 7,5 m</button>
+    </div>
+    <p class="hinweis">Ohne Auswahl siehst du Mittelklasse. Deine Wahl gilt auf allen Seiten.</p>
+  </div>
   <div class="grp">
     <h3>Innen + Außen</h3>
     <div class="cards">
@@ -150,33 +171,6 @@ footer{background:var(--dark);color:#9a978f;font-size:.85rem;padding:28px 0}
       <div class="ex"><span>Tierhaare (zur Innenreinigung)</span><span class="zahl" data-p="tierhaare"></span></div>
       <div class="ex"><span>Ozon gegen Geruch (zur Innenreinigung)</span><span class="zahl" data-p="ozon"></span></div>
     </div>
-  </div>
-</div></section>
-
-<!-- Fast ganz unten auf jeder Seite -->
-<section id="fahrzeug" style="padding-top:0"><div class="w">
-  <div class="wahl">
-    <span class="orn" style="color:#cbbf94">Dein Fahrzeug</span>
-    <h2>Welches Fahrzeug hast du?</h2>
-    <p class="lead">Wir zeigen dir alle Preise auf der Seite passend dazu.</p>
-    <div class="seg" role="group" aria-label="Fahrzeugklasse wählen">
-      <span class="ind" aria-hidden="true"></span>
-      <button type="button" data-kl="m" aria-pressed="true">
-        <svg viewBox="0 0 58 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h50v-5l-7-2-8-7H20l-8 7-8 2z"/><circle cx="15" cy="21" r="4" fill="currentColor"/><circle cx="43" cy="21" r="4" fill="currentColor"/></svg>
-        <span class="t">Mittelklasse</span><span class="s">Polo, Golf, A4, Passat, 3er</span></button>
-      <button type="button" data-kl="g" aria-pressed="false">
-        <svg viewBox="0 0 58 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h52v-8l-6-2-6-8H16l-7 8-6 2z"/><circle cx="15" cy="22" r="4.5" fill="currentColor"/><circle cx="43" cy="22" r="4.5" fill="currentColor"/></svg>
-        <span class="t">Groß</span><span class="s">SUV, Van, Oberklasse, großer Kombi</span></button>
-      <button type="button" data-kl="w" aria-pressed="false">
-        <svg viewBox="0 0 58 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 22h54V4H14v6l-8 3-4 3z"/><path d="M22 9h10v6H22z"/><circle cx="13" cy="23" r="4" fill="currentColor"/><circle cx="45" cy="23" r="4" fill="currentColor"/></svg>
-        <span class="t">Wohnmobil</span><span class="s">Kastenwagen bis Liner</span></button>
-    </div>
-    <div class="laenge" id="laenge" role="group" aria-label="Länge des Wohnmobils">
-      <button type="button" data-len="0" aria-pressed="true">bis 6 m</button>
-      <button type="button" data-len="1" aria-pressed="false">6 bis 7,5 m</button>
-      <button type="button" data-len="2" aria-pressed="false">über 7,5 m</button>
-    </div>
-    <p class="hinweis">Ohne Auswahl zeigen wir Mittelklasse. Deine Wahl merkt sich nur dein Browser.</p>
   </div>
 </div></section>
 
