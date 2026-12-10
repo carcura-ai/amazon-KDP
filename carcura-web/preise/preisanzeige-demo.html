@@ -43,6 +43,7 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 .badge{position:absolute;top:-11px;left:18px;background:var(--acc);font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px}
 .card h4{font-size:1.05rem}
 .card p{font-size:.9rem;color:var(--muted)}
+.note2{font-size:.9rem;color:var(--muted);margin:-6px 0 14px}
 .card .dauer{font-size:.8rem;color:var(--gold)}
 .preis{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:6px}
 .preis .ab{font-size:.85rem;color:var(--muted)}
@@ -126,27 +127,19 @@ footer{background:var(--dark);color:#9a978f;font-size:.85rem;padding:28px 0}
     <p class="hinweis">Ohne Auswahl siehst du Mittelklasse. Deine Wahl gilt auf allen Seiten.</p>
   </div>
   <div class="grp">
-    <h3>Innen + Außen</h3>
+    <h3>Aufbereitung – immer komplett</h3>
+    <p class="note2">Keine Basic-Variante: Wir machen jedes Auto vollständig. Der Preis hängt nur von der Größe ab.</p>
     <div class="cards">
-      <div class="card"><h4>Frisch</h4><p>Innenraum saugen und wischen, Scheiben, Handwäsche außen.</p><span class="dauer">ca. 3 Std. Handarbeit</span>
-        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="ia_frisch"></span></div></div>
-      <div class="card top"><span class="badge">Unsere Empfehlung</span><h4>Gründlich</h4><p>Wie Frisch, dazu Flecken, Kunststoffpflege und Schnellversiegelung.</p><span class="dauer">ca. 5 Std. Handarbeit</span>
-        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="ia_gruendlich"></span></div></div>
-      <div class="card"><h4>Wie neu</h4><p>Gründlich innen und außen, dazu eine Politur für Glanz.</p><span class="dauer">ca. 1–2 Tage</span>
-        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="ia_wieneu"></span></div></div>
+      <div class="card"><h4>Außen komplett</h4><p>Vorwäsche mit Schaum, Handwäsche, Felgen und Reifen, Radhausschalen, Einstiege und Falze, Scheiben, Insekten. Zum Schluss Sprühversiegelung.</p><span class="dauer">ca. 2 Std. · Versiegelung hält bis zu 12 Monate</span>
+        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="aussen"></span></div></div>
+      <div class="card"><h4>Innen komplett</h4><p>Saugen bis in jede Fuge inkl. Kofferraum, Armaturen, Lüftungsdüsen, Türverkleidungen, Kunststoffpflege, Scheiben innen, Fußmatten.</p><span class="dauer">ca. 3–4 Std.</span>
+        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="innen"></span></div></div>
+      <div class="card top"><span class="badge">Unsere Empfehlung</span><h4>Innen + Außen komplett</h4><p>Beides zusammen – günstiger als einzeln.</p><span class="dauer">ca. 5 Std. Handarbeit</span>
+        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="ia"></span></div></div>
+      <div class="card"><h4>Komplett + Politur</h4><p>Innen + Außen komplett, dazu eine 1-stufige Politur für Glanz.</p><span class="dauer">ca. 1,5 Tage</span>
+        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="iap"></span></div></div>
     </div>
   </div>
-
-  <div class="grp">
-    <h3>Innenraum</h3>
-    <div class="cards">
-      <div class="card"><h4>Innen Frisch</h4><p>Saugen, Wischen, Scheiben innen, Fußmatten.</p><span class="dauer">ca. 2,5 Std.</span>
-        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="innen_frisch"></span></div></div>
-      <div class="card"><h4>Innen Gründlich</h4><p>Jede Fuge, Flecken, Leder und Kunststoff gepflegt.</p><span class="dauer">ca. 4 Std.</span>
-        <div class="preis"><span class="ab">ab</span><span class="zahl" data-p="innen_gruendlich"></span></div></div>
-    </div>
-  </div>
-
   <div class="grp">
     <h3>Lack und Keramik</h3>
     <div class="cards">
@@ -187,11 +180,10 @@ footer{background:var(--dark);color:#9a978f;font-size:.85rem;padding:28px 0}
 (function(){
   // Preise 2027, auf 10 € gerundet. m = Mittelklasse, g = Groß, w = Wohnmobil [bis 6 m, 6–7,5 m, über 7,5 m]; null = nach Fotos
   var P = {
-    ia_frisch:       {m:180,  g:210,  w:[300,370,450]},
-    ia_gruendlich:   {m:280,  g:330,  w:null},
-    ia_wieneu:       {m:500,  g:600,  w:[1000,1250,1500]},
-    innen_frisch:    {m:110,  g:130,  w:null},
-    innen_gruendlich:{m:180,  g:210,  w:null},
+    aussen:          {m:120,  g:140,  w:[200,200,200]},
+    innen:           {m:170,  g:200,  w:[300,350,400]},
+    ia:              {m:250,  g:290,  w:[450,500,550]},
+    iap:             {m:600,  g:700,  w:[950,1150,1450]},
     politur1:        {m:450,  g:530,  w:[700,900,1150]},
     politur2:        {m:700,  g:830,  w:null},
     keramik:         {m:950,  g:1130, w:[1690,2190,2690]},

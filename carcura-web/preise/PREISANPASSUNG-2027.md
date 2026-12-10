@@ -110,3 +110,15 @@ Anzeige: alle Preise auf volle 10 € aufgerundet (z. B. 949 → 950 €). Vorsc
 | 4 ohne + 2 mit Politur | 6 | 800 € | – | 800 € | 38 |
 | 7 ohne + 3 mit Politur | 10 | 1.300 € | 130 € | 1.170 € | 34 |
 | 10 ohne + 5 mit Politur | 15 | 2.000 € | 200 € | 1.800 € | 34 |
+
+## Stand v3 (10.12.2026, vom Nutzer): nur noch komplette Pakete, Preis nur nach Größe
+
+Ersetzt die Stufen Frisch/Gründlich/Wie neu. Mittel / Groß: Außen komplett inkl. Sprühversiegelung („hält bis zu 12 Monate“,
+Herstellerangabe vor Website-Nutzung prüfen) 120 / 140 € · Innen komplett 170 / 200 € · Innen + Außen komplett 250 / 290 € ·
+Komplett + Politur 600 / 700 €. Politur, Keramik, Extras wie oben. Kombi Care 400 / 460 €/Monat.
+Wohnmobil (bis 6 m / 6–7,5 m / über 7,5 m): Handwäsche inkl. Sprühversiegelung 200 € alle Längen · Innen komplett 300 / 350 / 400 ·
+Innen + Außen komplett 450 / 500 / 550 · Politur + Versiegelung 700 / 900 / 1.150 · Komplett + Politur 950 / 1.150 / 1.450 · Keramik 1.690 / 2.190 / 2.690.
+
+Full Detailing (ab Hebebühne 2027, 3–5 Tage): einzeln summiert 2.430 € Mittel / 2.800 € Groß, ca. 38 Std. (Groß 44), Material ca. 220 €.
+Varianten: A 2.190 / 2.490 € (−10 %, ca. 51 €/h) · **B 2.490 / 2.890 € (Empfehlung, ca. 60 €/h)** · C 2.690 / 3.090 € (ca. 65 €/h).
+Vor Kauf von Hebebühne/Trockeneisgerät: Investitionsrechnung mit echten Angeboten.
