@@ -94,3 +94,5 @@ Klassen: **Mittelklasse** = Klein-, Kompakt-, Mittelklasse (Polo, Golf, A4, Pass
 Markt Wohnmobil-Keramik: 1.300–2.770 € (GF Lukas ab 1.300, Venalo 1.520 Kastenwagen / 1.940 bei 7,6 m, PG 1.940–2.770, Polierarena ab 2.300).
 Politur Wohnmobil: Bmoved 299–379 €, Polishbaby 595 / 892 / 1.190 €. Carcura hat im Dezember eine Wohnmobil-Keramik für 850 € gemacht.
 Voraussetzung für das obere Segment: Lackanalyse mit Lampe vor Ort, Dauer je Paket angeben, Nachkontrolle nach 12 Monaten, Vorher-Nachher-Fotos je Auftrag.
+
+Anzeige: alle Preise auf volle 10 € aufgerundet (z. B. 949 → 950 €). Vorschau: `preisanzeige-demo.html` (Klassenwahl unten auf jeder Seite, Standard Mittelklasse, `?klasse=gross|wohnmobil` für Anzeigen).
