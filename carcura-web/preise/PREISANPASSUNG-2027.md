@@ -46,3 +46,18 @@ Arbeitszeiten und Material sind **Annahmen** (keine Zeiterfassung vorhanden) →
 
 Regeln: keine Keramik unter 600 €; Sonderpreise nur schriftlich, einmalig, mit Enddatum.
 Vor Umsetzung: Wettbewerbspreise im 45-km-Radius prüfen. Gutscheine, die als Leistung verkauft wurden, zum alten Preis einlösen.
+
+## Wettbewerb (Websites gelesen 10.12.2026, Endpreise brutto)
+
+| Anbieter | Innen | Innen + Außen | Politur 1-stufig | Keramik | Klassen-Zuschlag |
+|---|---|---|---|---|---|
+| Moll, Waldbröl | 59 / 129 / 179 € | 95 / 289 / 969 € (Basic/Premium/Deluxe) | in Premium 289 € | Deluxe außen 819 € | Kompakt +10 %, SUV/Van +20 % |
+| Laabs, Brandenburg | 85–150 € | 155–280 € (3 Stufen bis 635 €) | – | 700 / 950 / 1.125 / 1.600 € nach Klasse | 4 Klassen, SUV +30–60 % |
+| FahrzeugPerfektion, Rheinhessen | 139 € | 249 € | 397 € (2-stufig 597, 3-stufig 797) | ab 997 € | „je nach Größe“ |
+| Klinker, Bremen | 178,50 € | – | 298–417 € | ab 654,50 € (Diamant ab 1.130,50 €) | – |
+| GF Lukas, Grevenbroich | Intensiv 239 € | Leasing-Paket 350 € | ab 298 € | ab 499 € | – |
+| Plett, Oberbergische (Waldbröl) | keine Preise, nur Angebot | | | | |
+
+So verkaufen sie: 3 Paketstufen (Moll, Laabs, FahrzeugPerfektion), Klassen-Zuschläge, Arbeitszeit je Paket angeben (Laabs),
+Keramik mit Standzeit/Garantie und Nachkontrolle (Klinker, Laabs), Lichttunnel/Lackanalyse, Werterhalt beim Verkauf, Kombipreis.
+Folgerung: Vorschlag oben liegt im Markt. Größter fehlender Hebel: **SUV-Zuschlag** (Dezember: Tesla Model Y, Tiguan, CX-60, Geländewagen).
