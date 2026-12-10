@@ -3,6 +3,7 @@
   lexware.py offen | bezahlt | alle          Rechnungen als Kurztabelle
   lexware.py ausgaben                        Ausgabenbelege nach Kategorie
   lexware.py upload <pdf> [<pdf> ...]        PDFs als Beleg hochladen
+  lexware.py positionen                      Rechnungspositionen (ohne Storno), ohne Kundennamen
 """
 import json, subprocess, sys, time, collections
 API = "https://api.lexware.io/v1/"
@@ -30,6 +31,15 @@ def ausgaben():
         print(f"{s:>9.2f}  {n:>3}×  {k}")
     print(f"{len(rows)} Belege, Summe {sum(s for _, s in agg.values()):.2f} €")
 
+def positionen():
+    rows = get("voucherlist?voucherType=invoice&voucherStatus=open,paid&size=100").get("content", [])
+    for v in sorted(rows, key=lambda v: v["voucherNumber"]):
+        inv = get("invoices/" + v["id"])
+        for it in inv.get("lineItems", []):
+            if it.get("type") == "text": continue
+            p = (it.get("unitPrice") or {}).get("netAmount") or (it.get("unitPrice") or {}).get("grossAmount") or 0
+            print(f'{v["voucherNumber"]}  {v["voucherDate"][:10]}  {it.get("quantity", 0):>5g} {it.get("unitName") or "":<8} {p:>8.2f}  {(it.get("name") or "")[:70]}')
+
 def upload(files):
     for f in files:
         code = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST", API + "files",
@@ -45,6 +55,8 @@ if __name__ == "__main__":
         rechnungen("open,paid,voided")
     elif cmd == "ausgaben":
         ausgaben()
+    elif cmd == "positionen":
+        positionen()
     elif cmd == "upload" and args:
         upload(args)
     else:
