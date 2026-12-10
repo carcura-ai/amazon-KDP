@@ -179,5 +179,13 @@
   "titel": "Carcura: Gutschein-Annahmeschluss 18 Uhr",
   "text": "Werbung endet um 17 Uhr. Alle offenen Gutschein-Anfragen bis 18 Uhr beantworten und PDFs verschicken.",
   "erinnern_min": 0
+ },
+ {
+  "uid": "carcura-verzeichnisse-pruefung-20261217",
+  "start": "2026-12-17T18:00",
+  "minuten": 60,
+  "alarm": false,
+  "titel": "Carcura: Verzeichnis-Einträge prüfen (Claude)",
+  "text": "Claude prüft, ob Gelbe Seiten, Das Örtliche und Das Telefonbuch den Eintrag freigeschaltet haben."
  }
 ]
