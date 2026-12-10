@@ -35,3 +35,9 @@ Soll-Daten überall gleich (Name wie bei Google): **Carcura · Hauptstr. 7 · 57
 | 12/2026 (1.–9.) | 46 | 2 | 4 | 20 |
 
 Vergleich: Februar und März 2027 gegen Ø Sep–Nov (110 Aufrufe, 0,7 Anrufe, 17 Klicks, 62 Routen). Termin 10.03.2027 (Claude).
+
+## Wettbewerb: Autoaufbereitung Plett, Waldbröl (Ahrefs-Gratischeck von Alex, 10.12.2026)
+
+- Domain Rating 0, 18 Backlinks von 5 Domains: werkenntdenbesten.de (Profil mit 72 Bewertungen), coparking.ch, gartentop.de (ortsfinder), passiro.com, host.io – außer werkenntdenbesten alles automatische Verzeichnisse ohne Wert.
+- Schluss: Plett gewinnt nicht über Backlinks, sondern über Bewertungen. Carcura: 20 Google-Bewertungen, Ø 4,8 (Windsor 10.12.).
+- To-do: Carcura auf werkenntdenbesten.de anlegen bzw. übernehmen (Portal sammelt Bewertungen aus mehreren Quellen).
