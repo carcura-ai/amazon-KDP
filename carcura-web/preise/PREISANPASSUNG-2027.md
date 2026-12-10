@@ -61,3 +61,36 @@ Vor Umsetzung: Wettbewerbspreise im 45-km-Radius prüfen. Gutscheine, die als Le
 So verkaufen sie: 3 Paketstufen (Moll, Laabs, FahrzeugPerfektion), Klassen-Zuschläge, Arbeitszeit je Paket angeben (Laabs),
 Keramik mit Standzeit/Garantie und Nachkontrolle (Klinker, Laabs), Lichttunnel/Lackanalyse, Werterhalt beim Verkauf, Kombipreis.
 Folgerung: Vorschlag oben liegt im Markt. Größter fehlender Hebel: **SUV-Zuschlag** (Dezember: Tesla Model Y, Tiguan, CX-60, Geländewagen).
+
+## Preisliste 2027 – Oberes Marktsegment (Entwurf v2, 10.12.2026, ersetzt Tabelle „Vorschlag“)
+
+Klassen: **Mittelklasse** = Klein-, Kompakt-, Mittelklasse (Polo, Golf, A4, Passat, 3er).
+**Groß** = SUV, Van, Oberklasse, große Kombis (Tiguan, Model Y, CX-60, X5, Touran, E-Klasse), ca. +20 %.
+
+| Leistung | Mittelklasse | Groß | €/h (Annahme) |
+|---|---|---|---|
+| Innen „Frisch“ | 109 € | 129 € | 40 |
+| Innen „Gründlich“ (Flecken, Leder, Kunststoff) | 179 € | 209 € | – |
+| Innen + Außen „Frisch“ | 179 € | 209 € | 56 |
+| Innen + Außen „Gründlich“ | 279 € | 329 € | – |
+| Innen + Außen „Wie neu“ (inkl. 1-stufiger Politur) | 499 € | 599 € | – |
+| Politur 1-stufig | 449 € | 529 € | 61 |
+| Politur 2-stufig (Lackkorrektur) | 699 € | 829 € | – |
+| Keramik (Wäsche, Kneten, 1-stufige Politur) | 949 € | 1.129 € | 61 |
+| Keramik + 2-stufige Politur | 1.199 € | 1.399 € | – |
+| Keramik-Pflege (alle 2 Monate) | 89 € | 109 € | – |
+| Scheinwerfer (beide) | 79 € | 79 € | 69 |
+| Felgen-Keramik / Scheiben-Keramik | 229 € / 119 € | 249 € / 139 € | – |
+| Zusatz Tierhaare / Ozon / Polster / Leder | +39 / +49 / +69 / +49 € | gleich | – |
+
+| Wohnmobil | bis 6 m (Kastenwagen) | 6–7,5 m | über 7,5 m |
+|---|---|---|---|
+| Handwäsche außen | 199 € | 249 € | 299 € |
+| Basic innen + außen | 299 € | 369 € | 449 € |
+| Hochglanzpolitur + Versiegelung | 699 € | 899 € | 1.149 € |
+| Komplett (innen jeder Winkel + Politur außen) | 999 € | 1.249 € | 1.499 € |
+| Keramik inkl. Politur | 1.690 € | 2.190 € | 2.690 € |
+
+Markt Wohnmobil-Keramik: 1.300–2.770 € (GF Lukas ab 1.300, Venalo 1.520 Kastenwagen / 1.940 bei 7,6 m, PG 1.940–2.770, Polierarena ab 2.300).
+Politur Wohnmobil: Bmoved 299–379 €, Polishbaby 595 / 892 / 1.190 €. Carcura hat im Dezember eine Wohnmobil-Keramik für 850 € gemacht.
+Voraussetzung für das obere Segment: Lackanalyse mit Lampe vor Ort, Dauer je Paket angeben, Nachkontrolle nach 12 Monaten, Vorher-Nachher-Fotos je Auftrag.
