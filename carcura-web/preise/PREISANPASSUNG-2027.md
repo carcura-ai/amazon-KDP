@@ -97,16 +97,16 @@ Voraussetzung für das obere Segment: Lackanalyse mit Lampe vor Ort, Dauer je Pa
 
 Anzeige: alle Preise auf volle 10 € aufgerundet (z. B. 949 → 950 €). Vorschau: `preisanzeige-demo.html` (Klassenwahl oben auf jeder Seite, Standard Mittelklasse, `?klasse=gross|wohnmobil` für Anzeigen).
 
-## Händlerpreise 2027 (vom Nutzer vorgegeben, 10.12.2026)
+## Händlerpreise 2027 (vom Nutzer festgelegt, 10.12.2026; ersetzt 170/80 €)
 
-- Innen + Außen **mit Politur: 170 €** · Innen + Außen **ohne Politur: 80 €** (bisher „komplett“ 140 €).
+- Innen + Außen **mit Politur: 200 €** · Innen + Außen **ohne Politur: 100 €** (bisher „komplett“ 140 €).
 - Ab **10 Fahrzeugen im Kalendermonat**: 10 % des Monatsumsatzes als Gutschrift auf die nächste Rechnung
-  (Vorschlag: nur wenn alle Rechnungen des Monats bezahlt sind).
+  (Vorschlag: nur wenn alle Rechnungen des Monats bezahlt sind; fester Leistungsumfang für „ohne Politur“).
 - €/h-Annahmen: ohne Politur 2,5 Std. / 10 € Material, mit Politur 4,5 Std. / 20 € Material.
-  80 € ergeben 47 / 35 / 28 / 23 €/h bei 1,5 / 2 / 2,5 / 3 Std. → Umfang auf ca. 2 Std. festlegen.
+  100 € ergeben 60 / 45 / 36 / 30 €/h bei 1,5 / 2 / 2,5 / 3 Std.
 
 | Beispiel | Autos | Umsatz | Bonus | Netto | €/h |
 |---|---|---|---|---|---|
-| 4 ohne + 2 mit Politur | 6 | 660 € | – | 660 € | 31 |
-| 7 ohne + 3 mit Politur | 10 | 1.070 € | 107 € | 963 € | 27 |
-| 10 ohne + 5 mit Politur | 15 | 1.650 € | 165 € | 1.485 € | 27 |
+| 4 ohne + 2 mit Politur | 6 | 800 € | – | 800 € | 38 |
+| 7 ohne + 3 mit Politur | 10 | 1.300 € | 130 € | 1.170 € | 34 |
+| 10 ohne + 5 mit Politur | 15 | 2.000 € | 200 € | 1.800 € | 34 |
