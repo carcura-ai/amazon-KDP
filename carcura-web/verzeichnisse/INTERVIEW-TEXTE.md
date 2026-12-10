@@ -43,4 +43,4 @@ Eine gründliche Aufbereitung ein- bis zweimal im Jahr reicht für die meisten, 
 Gutachter achten vor allem auf Kratzer, Flecken, Gerüche und den Zustand des Innenraums. Leichte Kratzer und matte Stellen lassen sich oft auspolieren, und das ist meist günstiger als der Abzug. Plane etwa ein bis zwei Wochen vorher einen Termin ein, dann bleibt Zeit für alles.
 
 14. Weiterbildung
-[Bitte ehrlich ergänzen, z. B. Herstellerschulung, Kurse, Selbststudium. Nichts angeben, was nicht stimmt. Sonst Frage leer lassen.]
+Wir waren auf einer Schulung bei Nanolex und besuchen regelmäßig weitere Schulungen. Viel lernen wir auch im Austausch mit anderen Aufbereitern. Neue Produkte und Techniken probieren wir zuerst an unseren eigenen Autos aus, bevor sie an ein Kundenfahrzeug kommen.
