@@ -122,3 +122,10 @@ Innen + Außen komplett 450 / 500 / 550 · Politur + Versiegelung 700 / 900 / 1.
 Full Detailing (ab Hebebühne 2027, 3–5 Tage): einzeln summiert 2.430 € Mittel / 2.800 € Groß, ca. 38 Std. (Groß 44), Material ca. 220 €.
 Varianten: A 2.190 / 2.490 € (−10 %, ca. 51 €/h) · **B 2.490 / 2.890 € (Empfehlung, ca. 60 €/h)** · C 2.690 / 3.090 € (ca. 65 €/h).
 Vor Kauf von Hebebühne/Trockeneisgerät: Investitionsrechnung mit echten Angeboten.
+
+## Abos 2027 (10.12.2026, ersetzt Kombi Care und Keramik-Pflege alle 2 Monate)
+
+1 Termin pro Monat, Mittel / Groß: Außen-Abo 100 / 120 € · Innen-Abo 130 / 150 € · Innen + Außen-Abo 200 / 230 € ·
+Keramik-Abo (keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle 1×/Jahr) 120 / 140 € · Keramik-Abo + Innen 230 / 260 €.
+Bedingungen (Vorschlag): Start mit Aufbereitung zum Einzelpreis, Mindestlaufzeit 3 Monate, danach monatlich kündbar,
+Termin bis 24 Std. vorher verschiebbar. €/h Mittel (gepflegtes Auto): 61 / 50 / 53 / 60 / 49.

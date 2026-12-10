@@ -155,12 +155,26 @@ footer{background:var(--dark);color:#9a978f;font-size:.85rem;padding:28px 0}
   </div>
 
   <div class="grp">
+    <h3>Abo – einmal im Monat</h3>
+    <p class="note2">Dein Auto bleibt dauerhaft sauber. Start mit einer normalen Aufbereitung, danach monatlich kündbar nach 3 Monaten.</p>
+    <div class="cards">
+      <div class="card"><h4>Außen-Abo</h4><p>Jeden Monat Außen komplett mit Versiegelung.</p>
+        <div class="preis"><span class="zahl" data-p="abo_a"></span><span class="ab">/ Monat</span></div></div>
+      <div class="card"><h4>Innen-Abo</h4><p>Jeden Monat Innen komplett.</p>
+        <div class="preis"><span class="zahl" data-p="abo_i"></span><span class="ab">/ Monat</span></div></div>
+      <div class="card top"><span class="badge">Unsere Empfehlung</span><h4>Innen + Außen-Abo</h4><p>Jeden Monat beides komplett.</p>
+        <div class="preis"><span class="zahl" data-p="abo_ia"></span><span class="ab">/ Monat</span></div></div>
+      <div class="card"><h4>Keramik-Abo</h4><p>Keramikgerechte Wäsche jeden Monat, Booster alle 3 Monate, Nachkontrolle 1× im Jahr – damit die Keramik möglichst lange hält.</p>
+        <div class="preis"><span class="zahl" data-p="abo_k"></span><span class="ab">/ Monat</span></div></div>
+    </div>
+  </div>
+
+  <div class="grp">
     <h3>Extras</h3>
     <div class="extras">
       <div class="ex"><span>Scheinwerfer aufbereiten (beide)</span><span class="zahl" data-p="scheinwerfer"></span></div>
       <div class="ex"><span>Felgen-Keramik (alle vier)</span><span class="zahl" data-p="felgen"></span></div>
       <div class="ex"><span>Scheiben-Keramik (alle Scheiben)</span><span class="zahl" data-p="scheiben"></span></div>
-      <div class="ex"><span>Keramik-Pflege alle 2 Monate</span><span class="zahl" data-p="pflege"></span></div>
       <div class="ex"><span>Tierhaare (zur Innenreinigung)</span><span class="zahl" data-p="tierhaare"></span></div>
       <div class="ex"><span>Ozon gegen Geruch (zur Innenreinigung)</span><span class="zahl" data-p="ozon"></span></div>
     </div>
@@ -191,7 +205,10 @@ footer{background:var(--dark);color:#9a978f;font-size:.85rem;padding:28px 0}
     scheinwerfer:    {m:80,   g:80,   w:null},
     felgen:          {m:230,  g:250,  w:null},
     scheiben:        {m:120,  g:140,  w:null},
-    pflege:          {m:90,   g:110,  w:null},
+    abo_a:           {m:100,  g:120,  w:null},
+    abo_i:           {m:130,  g:150,  w:null},
+    abo_ia:          {m:200,  g:230,  w:null},
+    abo_k:           {m:120,  g:140,  w:null},
     tierhaare:       {m:40,   g:40,   w:null, plus:true},
     ozon:            {m:50,   g:50,   w:null, plus:true}
   };
