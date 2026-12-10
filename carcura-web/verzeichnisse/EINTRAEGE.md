@@ -53,3 +53,16 @@ Vergleich: Februar und März 2027 gegen Ø Sep–Nov (110 Aufrufe, 0,7 Anrufe, 1
 - Echte Links: by-josephine.de (luminée, Webdesign-Referenz, DR 11) und fahrzeugaufbereitung-in-meiner-naehe.de/walterschen/carcura-1qa7nf/ (Verzeichnis, verlinkt /leistungen/).
 - Kein Disavow nötig (Google-Empfehlung: nur bei manueller Maßnahme oder selbst gekauften Links). Einmal prüfen: Search Console → „Sicherheit und manuelle Maßnahmen“.
 - To-do: Eintrag auf fahrzeugaufbereitung-in-meiner-naehe.de übernehmen/prüfen (Daten, Öffnungszeiten, Bilder).
+
+## Website-SEO-Prüfung 10.12.2026 (Search Console, 90 Tage)
+
+- `/https-carcura-info-leistungen/` leitet bereits per 301 auf `/leistungen/` weiter. Nichts zu tun.
+- Startseite: Titel, H1, Stadt-Chips (Altenkirchen, Hachenburg, Asbach, Wissen, Neuwied, Westerwald) und FAQ waren schon da.
+  Ein zusätzlicher Linkblock wurde testweise eingefügt und wieder entfernt (doppelt). Inhalt unverändert (22.560 Zeichen).
+- Keramik-Seite: H1, FAQ-Schema, echte Ergebnisfotos, Kundenstimmen waren schon da.
+  Geändert: Rank-Math-Beschreibung (Aktion „bis 31.12.2026“ raus, damit Google ab Januar kein abgelaufenes Angebot zeigt;
+  Hachenburg und Bad Marienberg rein, weil „keramikversiegelung bad marienberg“ 51 Impressionen auf Pos. 32 hat).
+- Befund „fahrzeugaufbereitung westerwald“: Google wechselt zwischen 9 Unterseiten (Start Pos. 31, Leistungen 34,
+  Wissen 13, Westerwald-Seite 32 …). Kein Textproblem, sondern fehlende Autorität der jungen Domain.
+  Hebel: Google-Bewertungen, Verzeichnis-Einträge, echte lokale Links (Partner, Vereine, Presse). Nicht weiter umtexten.
+- Nachmessen am 10.03.2027 zusammen mit der GBP-Baseline.
