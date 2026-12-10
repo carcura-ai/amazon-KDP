@@ -66,3 +66,9 @@ Vergleich: Februar und März 2027 gegen Ø Sep–Nov (110 Aufrufe, 0,7 Anrufe, 1
   Wissen 13, Westerwald-Seite 32 …). Kein Textproblem, sondern fehlende Autorität der jungen Domain.
   Hebel: Google-Bewertungen, Verzeichnis-Einträge, echte lokale Links (Partner, Vereine, Presse). Nicht weiter umtexten.
 - Nachmessen am 10.03.2027 zusammen mit der GBP-Baseline.
+
+## 10.12.2026 – Umsetzung aus Referenz-Reels (SEO)
+- Footer (Template-Part 27): Logo-Alt-Skript greift jetzt auf beide Kubio-Logos (`img.kubio-logo-image`). Geprüft: 0 Bilder ohne Alt auf der Startseite.
+- Rank Math Modul „llms-txt“ eingeschaltet → https://carcura.info/llms.txt live (27 Seiten + Sitemap).
+- Scheinwerfer-Seite: Frage-Antwort-Block „Was kostet es?“ + FAQPage-Schema schon vorhanden, Startseite verlinkt bereits → keine Änderung.
+- Search Console 10.09.–08.12.: Kaufabsicht-Suchen 154 von 1.639 Einblendungen, 5 Klicks; Scheinwerfer-Kostenfragen 72 Einblendungen, Platz 8–19, 0 Klicks.
