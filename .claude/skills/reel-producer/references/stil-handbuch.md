@@ -89,3 +89,9 @@ Platzierung: neben dem Gesicht, nie darueber; Groesse 220–320 px; erscheint ex
 - Hook als doppelte Schmerzfrage in Großschrift („Nicht auf Seite 1? Nie in ChatGPT?“), danach **eine Zahl als Karte** (0,63 %) mit Quelle klein darunter.
 - Ablauf als nummerierte Schrittkarten (Step 1–4) mit echtem Bildschirm, gleiche Kartenform jedes Mal.
 - CTA: **„Kommentiere AI“** → Kommentar-Stichwort als Lead-Magnet. Für Carcura übertragbar: „Kommentiere KERAMIK – wir schicken dir die Preisliste“ (nur mit Antwort-Automatik oder schnellem Nachfassen).
+
+### Referenz DgxG_4_hYP1 (distribb, „5 SEO-Moves mit Claude“, 10.12.2026)
+- 82 s **ohne einen Schnitt**: durchgehende Motion-Graphic auf Schwarz, eine Akzentfarbe (Orange-Rot), Bildwechsel nur durch Formverwandlung (Balken → Netz → Ziffer → Partikel). Zählt trotzdem als „immer etwas in Bewegung“.
+- Fester Rahmen auf jedem Bild: Kicker oben links („3/5 · MOVE 3“) + große Zahl, ein Untertitelwort in Akzentfarbe, Fortschrittsleiste mit Fähnchen je Schritt unten. Zuschauer weiß immer, wo er ist → Durchhalten bis Schritt 5.
+- Spannungsbogen: „Schritt 5 macht fast niemand“ im Hook, Einlösung erst am Ende. 202 Wörter/Min, −14 LUFS.
+- CTA: „Kommentiere DANGER“ + „Speichern und Schritt 1 heute machen“ (Speichern-Aufruf als zweites, leichtes Ziel).
