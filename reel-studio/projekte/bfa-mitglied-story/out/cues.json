@@ -1,0 +1,11 @@
+[
+ {"type":"bed","file":"Air Bed","at":0,"to":12,"db":-28,"fade_in":0.8,"fade_out":1.5},
+ {"event":"line","file":"Whoosh 1","db":-16,"align":"start"},
+ {"event":"ring","file":"Tick","db":-18},
+ {"event":"morph","file":"Riser","db":-20,"align":"end","offset":0.5},
+ {"event":"badge","file":"Soft Hit","db":-12},
+ {"event":"burst","file":"Pop","db":-18},
+ {"event":"sheen","file":"Shutter","db":-24},
+ {"event":"shrink","file":"Whoosh 2","db":-20,"align":"start"},
+ {"event":"end","file":"Soft Hit","db":-16}
+]

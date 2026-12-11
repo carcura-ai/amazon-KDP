@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Carcura – BFA-Mitglied Story (9:16)</title>
+<style>
+  @font-face { font-family: Clash; src: url("fonts/ClashDisplay-Semibold.woff2"); font-weight: 600; }
+  @font-face { font-family: Clash; src: url("fonts/ClashDisplay-Medium.woff2"); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url("fonts/Satoshi-Medium.woff2"); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url("fonts/Satoshi-Bold.woff2"); font-weight: 700; }
+  html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center}
+  canvas{height:100vh;aspect-ratio:9/16;display:block}
+</style></head><body><canvas id="c"></canvas>
+
+<script>
+// Carcura BFA-Mitglied, Instagram-Story 1080x1920, 2D-Canvas. Seitenvertrag (motion-design): renderAt(t), TOTAL, ready, EVENTS, ?t=, ?scale=.
+// Ein Objekt traegt den Film: gelbe Linie -> Ring (Logo) -> Badge-Form -> Badge -> Endkarte.
+const B = { line: 0.05, lineEnd: 0.85, fold: 0.75, ring: 1.0, ringEnd: 1.55, logo: 1.25, logoSheen: 2.3, t1: 1.55, t1out: 3.05,
+  squash: 3.25, morph: 3.45, morphEnd: 4.15, badge: 3.95, badgeEnd: 4.55, burst: 4.4, t2: 4.5, t3: 5.3, sheen1: 5.2, sheen2: 7.7,
+  out: 8.55, shrink: 8.75, shrinkEnd: 9.55, end1: 9.35, end2: 9.75, end3: 10.1, endSheen: 10.6, END: 12.0 };
+window.EVENTS = [{name:'line',t:B.line},{name:'ring',t:B.ring},{name:'morph',t:B.morph},{name:'badge',t:B.badge},{name:'burst',t:B.burst},{name:'sheen',t:B.sheen1},{name:'shrink',t:B.shrink},{name:'end',t:B.end1}];
+
+const W = 1080, H = 1920, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
+const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const ctx = cv.getContext('2d');
+const YEL = '#E8F320', BG = '#09090A', GREY = '#AEB2B9', OFF = '#F3EEE6', CARD = '#141416';
+const clamp01 = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, b) => clamp01((t - a) / (b - a));
+const outExpo = k => (k = clamp01(k)) >= 1 ? 1 : 1 - Math.pow(2, -10 * k), outQuint = k => 1 - Math.pow(1 - clamp01(k), 5);
+const outCubic = k => 1 - Math.pow(1 - clamp01(k), 3), inCubic = k => Math.pow(clamp01(k), 3), sine = k => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(k));
+const inOutCubic = k => { k = clamp01(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+
+// Bild "cover" in ein Rechteck, mit Zoom und Fokuspunkt (fx, fy in 0..1 des Bildes)
+function cover(img, x, y, w, h, zoom = 1, fx = 0.5, fy = 0.5) {
+  const s = Math.max(w / img.width, h / img.height) * zoom, dw = img.width * s, dh = img.height * s;
+  let dx = x + w / 2 - fx * dw, dy = y + h / 2 - fy * dh;
+  dx = Math.min(x, Math.max(x + w - dw, dx)); dy = Math.min(y, Math.max(y + h - dh, dy));
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); }
+
+// ---------- Text: Wort fuer Wort, unscharf -> scharf mit kleinem Anstieg ----------
+// lines: [{text, y, size, font, color, accent}] ; tin: Start, tout: Abgang (oder null)
+const jit = rng(7); const JIT = Array.from({ length: 64 }, () => 0.85 + 0.3 * jit());
+function words(t, tin, tout, lines, opt = {}) {
+  if (t < tin - 0.01) return;
+  const stag = opt.stagger || 0.075, dIn = opt.dIn || 0.5, dOut = 0.24; let wi = 0;
+  ctx.save(); ctx.textBaseline = 'alphabetic';
+  for (const L of lines) {
+    ctx.font = `${L.weight || 600} ${L.size}px ${L.font || 'Clash'}`;
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = (L.track ?? -0.025) * L.size + 'px';
+    const ws = L.text.split(' '), sp = ctx.measureText(' ').width + L.size * 0.12, widths = ws.map(w => ctx.measureText(w).width);
+    const total = widths.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
+    let x = (L.x ?? W / 2) - (L.align === 'left' ? 0 : total / 2);
+    ws.forEach((w, i) => {
+      const d = (tin + (L.delay || 0)) + wi * stag * JIT[wi % 64];
+      const kIn = outQuint(prog(t, d, d + dIn));
+      const kOut = tout == null ? 0 : inCubic(prog(t, tout + i * 0.03, tout + i * 0.03 + dOut));
+      const a = kIn * (1 - kOut);
+      if (a > 0.003) {
+        const blur = (1 - kIn) * 14 + kOut * 12, dy = (1 - kIn) * 26 - kOut * 22;
+        ctx.globalAlpha = a; ctx.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
+        const isAcc = L.accent && (L.accent === true || L.accent.includes(i));
+        if (isAcc) ctx.fillStyle = YEL;
+        else { // obere Haelfte voll, untere leicht ins Grau (Politur der Schrift)
+          const g = ctx.createLinearGradient(0, L.y - L.size * 0.72, 0, L.y + 4);
+          g.addColorStop(0, L.color || OFF); g.addColorStop(0.5, L.color || OFF); g.addColorStop(1, L.color2 || '#C9C4BC'); ctx.fillStyle = g;
+        }
+        if (opt.shadow) { ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 30; }
+        ctx.fillText(w, x, L.y + dy);
+        ctx.shadowBlur = 0;
+      }
+      x += widths[i] + sp; wi++;
+    });
+  }
+  ctx.restore(); ctx.filter = 'none'; ctx.globalAlpha = 1;
+}
+
+// ---------- Hintergrund: ein Licht, ruhige Lichtpunkte, Korn ----------
+const pr = rng(11), PARTS = Array.from({ length: 34 }, () => ({ x: pr() * W, y: pr() * H, r: 3 + pr() * 13, v: 18 + pr() * 34, a: 0.05 + pr() * 0.13, ph: pr() * 6.28, yel: pr() < 0.25, z: pr() }));
+function background() {
+  ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(250, 360, 0, 250, 360, 1500); // ein warmes Licht von oben links
+  g.addColorStop(0, 'rgba(255,236,205,0.16)'); g.addColorStop(0.45, 'rgba(255,236,205,0.04)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function particles(t, alpha = 1) {
+  if (alpha <= 0) return;
+  for (const p of PARTS) {
+    const y = ((p.y + t * p.v) % (H + 60)) - 30, x = p.x + Math.sin(t * 0.6 + p.ph) * 14;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * (p.z < 0.3 ? 2.6 : 1.4));
+    const c = p.yel ? '232,243,32' : '255,240,220';
+    g.addColorStop(0, `rgba(${c},${p.a * alpha})`); g.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * (p.z < 0.3 ? 2.6 : 1.4), 0, 6.283); ctx.fill();
+  }
+}
+let NOISE = []; function makeNoise() {
+  for (let n = 0; n < 4; n++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'), d = g.createImageData(540, 960);
+    const r = rng(100 + n); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); NOISE.push(c); }
+}
+function finish(t) {
+  const v = ctx.createRadialGradient(W / 2, H * 0.44, H * 0.3, W / 2, H * 0.44, H * 0.78);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.045; ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(NOISE[Math.floor(t * 30) % 4], 0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+}
+
+const SRC = { logo: 'img/logo.png', badge: 'img/badge.png' }, IMG = {};
+const loadImgs = Promise.all(Object.entries(SRC).map(([k, s]) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.src = s; })));
+const BLUE1 = '#0E4E93', BLUE2 = '#0A2F63';
+const CX = W / 2, CY = 900, RING = 175;
+const BW = 352, BH = BW * 1406 / 640;   // Badge 352 x 773
+// Logo: sichtbarer Rahmen von logo.png (weiss auf transparent) einmal messen, damit es optisch mittig sitzt
+let LB = null;
+function logoBox() { const i = IMG.logo, c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+  const d = g.getImageData(0, 0, i.width, i.height).data; let x0 = i.width, y0 = i.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < i.height; y += 2) for (let x = 0; x < i.width; x += 2) if (d[(y * i.width + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  LB = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
+function drawLogo(cx, cy, w, a = 1) { if (a <= 0) return; const s = w / LB.w; ctx.globalAlpha = a;
+  ctx.drawImage(IMG.logo, LB.x, LB.y, LB.w, LB.h, cx - LB.w * s / 2, cy - LB.h * s / 2, LB.w * s, LB.h * s); ctx.globalAlpha = 1; }
+function sheen(t, t0, dur, x, y, w, h, clipFn, a = 0.55) { const k = prog(t, t0, t0 + dur); if (k <= 0 || k >= 1) return;
+  ctx.save(); clipFn(); ctx.clip(); const sx = lerp(x - w * 0.6, x + w * 1.6, inOutCubic(k));
+  const g = ctx.createLinearGradient(sx - 120, y, sx + 120, y + 240); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.restore(); }
+// Funken beim Ankommen des Badges
+const br = rng(31), SPARK = Array.from({ length: 26 }, () => ({ ang: br() * 6.283, v: 260 + br() * 420, r: 3 + br() * 5, yel: br() < 0.6 }));
+function burst(t, t0, cx, cy) { const k = prog(t, t0, t0 + 1.1); if (k <= 0 || k >= 1) return;
+  for (const s of SPARK) { const d = outCubic(k) * s.v, x = cx + Math.cos(s.ang) * d * 0.8, y = cy + Math.sin(s.ang) * d;
+    ctx.globalAlpha = (1 - k) * 0.9; ctx.fillStyle = s.yel ? YEL : '#fff'; ctx.beginPath(); ctx.arc(x, y, s.r * (1 - k * 0.5), 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1; }
+
+function render(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  background(); particles(t, 0.4 + 0.6 * prog(t, 0, 1.2));
+
+  // 1) Gelbe Linie zieht durchs Bild und zieht sich zur Mitte zusammen
+  if (t < B.ring + 0.1) {
+    const kIn = outExpo(prog(t, B.line, B.lineEnd)), kF = inOutCubic(prog(t, B.fold, B.ring + 0.05));
+    const x0 = lerp(lerp(-40, CX, 0), CX - 4, kF), x1 = lerp(lerp(-40, W + 40, kIn), CX + 4, kF);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(232,243,32,0.6)'; ctx.shadowBlur = 24;
+    ctx.beginPath(); ctx.moveTo(Math.min(x0, x1), CY); ctx.lineTo(Math.max(x0, x1), CY); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  // 2) Ring zeichnet sich, Logo darin; dann Ansetzen und Formwandel zur Badge-Form
+  const kM = inOutCubic(prog(t, B.morph, B.morphEnd)), sq = t > B.squash && t < B.morph ? 1 - 0.08 * sine(prog(t, B.squash, B.morph) * 2) : 1;
+  const kBadgeIn = outQuint(prog(t, B.badge, B.badgeEnd));
+  // Endphase: Badge wird kleiner und wandert nach oben
+  const kS = inOutCubic(prog(t, B.shrink, B.shrinkEnd)), push = 1 + 0.05 * sine(prog(t, B.badgeEnd, B.shrink));
+  const bScale = lerp(push, 0.62, kS), bCY = lerp(CY, 700, kS);
+  if (t >= B.ring && t < B.badgeEnd + 0.05) {
+    const w = lerp(RING * 2, BW, kM) * sq, h = lerp(RING * 2, BH, kM) * sq, r = lerp(RING, 34, kM);
+    const kR = outCubic(prog(t, B.ring, B.ringEnd));
+    if (kM <= 0) { // Ring
+      ctx.strokeStyle = YEL; ctx.lineWidth = 6; ctx.shadowColor = 'rgba(232,243,32,0.5)'; ctx.shadowBlur = 22;
+      ctx.beginPath(); ctx.arc(CX, CY, RING * sq, -Math.PI / 2, -Math.PI / 2 + 6.283 * kR); ctx.stroke(); ctx.shadowBlur = 0;
+    } else { // Form wird zur Badge, flutet blau
+      rr(CX - w / 2, CY - h / 2, w, h, r); const g = ctx.createLinearGradient(0, CY - h / 2, 0, CY + h / 2);
+      g.addColorStop(0, BLUE1); g.addColorStop(1, BLUE2); ctx.fillStyle = g; ctx.globalAlpha = Math.min(1, kM * 3) * (1 - kBadgeIn); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = YEL; ctx.lineWidth = 6; ctx.globalAlpha = 1 - kM; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    // Logo im Ring
+    const kL = outQuint(prog(t, B.logo, B.logo + 0.7)), lw = 250 * lerp(0.93, 1, kL) * sq * (1 - inCubic(kM));
+    if (lw > 2) { drawLogo(CX, CY + 6, lw, kL * (1 - kM)); }
+  }
+  // 3) Badge
+  if (t >= B.badge) {
+    const s = lerp(0.93, 1, kBadgeIn) * bScale, w = BW * s, h = BH * s, x = CX - w / 2, y = bCY - h / 2;
+    ctx.globalAlpha = kBadgeIn; ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 24;
+    ctx.drawImage(IMG.badge, x, y, w, h); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.globalAlpha = 1;
+    const clip = () => rr(x + w * 0.04, y + h * 0.015, w * 0.92, h * 0.955, 26);
+    sheen(t, B.sheen1, 1.1, x, y, w, h, clip, 0.32); sheen(t, B.sheen2, 1.1, x, y, w, h, clip, 0.25); sheen(t, B.endSheen, 1.1, x, y, w, h, clip, 0.25);
+    burst(t, B.burst, CX, bCY);
+  }
+  // Texte
+  words(t, B.t1, B.t1out, [{ text: 'Neuigkeiten aus der Halle.', y: 520, size: 62 }]);
+  words(t, B.t2, B.out, [{ text: 'Wir sind jetzt', y: 380, size: 58, weight: 500 }, { text: 'offizielles Mitglied.', y: 456, size: 70, accent: [1] }]);
+  words(t, B.t3, B.out, [{ text: 'im Bundesverband Fahrzeugaufbereitung', y: 1370, size: 34, font: 'Satoshi', weight: 500, track: 0, color: GREY, color2: GREY },
+                         { text: '& Detailing e.V.', y: 1418, size: 34, font: 'Satoshi', weight: 500, track: 0, color: GREY, color2: GREY }], { stagger: 0.05 });
+  // 4) Endkarte
+  const kE = outQuint(prog(t, B.end1, B.end1 + 0.8));
+  if (kE > 0) drawLogo(CX, 1105 + (1 - kE) * 24, 340 * lerp(0.93, 1, kE), kE);
+  words(t, B.end2, null, [{ text: 'Danke für euer Vertrauen.', y: 1290, size: 54 }]);
+  words(t, B.end3, null, [{ text: 'carcura.info · Walterschen', y: 1362, size: 34, font: 'Satoshi', weight: 500, track: 0, color: GREY, color2: GREY }]);
+  finish(t);
+}
+window.TOTAL = B.END; window.renderAt = t => render(t);
+window.ready = Promise.all([loadImgs, document.fonts.load('600 80px Clash'), document.fonts.load('500 40px Satoshi'), document.fonts.load('700 40px Satoshi'), document.fonts.load('500 40px Clash')])
+  .then(() => { logoBox(); makeNoise(); if (q.has('t')) render(parseFloat(q.get('t'))); else (function tick(n) { render((n / 1000) % B.END); requestAnimationFrame(tick); })(0); return true; });
+</script></body></html>
