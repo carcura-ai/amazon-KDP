@@ -1,13 +1,13 @@
 {
  "title": "Carcura Politur Griffmulde",
- "duration": 23.2,
+ "duration": 26.3,
  "shots": [
   {
    "id": "s01",
    "start": 0,
-   "end": 1.85,
+   "end": 1.8,
    "line": "Schau mal auf deine Griffmulde.",
-   "scene": "Strasse Nacht, Kunde geht zum Auto, Griff pulsiert",
+   "scene": "",
    "set": "street",
    "bars": null,
    "in": {
@@ -19,10 +19,10 @@
   },
   {
    "id": "s02",
-   "start": 1.85,
-   "end": 4.35,
+   "start": 1.8,
+   "end": 4.3,
    "line": "Fingernägel, Ringe, Schlüssel.",
-   "scene": "Makro Griffmulde, Kratzer + Labels je Wort",
+   "scene": "",
    "set": "macro",
    "bars": null,
    "in": {
@@ -31,17 +31,17 @@
    },
    "sfx": [
     {
-     "at": 0.13,
+     "at": 0.16,
      "name": "pop",
      "gain": -12
     },
     {
-     "at": 1.03,
+     "at": 1.08,
      "name": "pop",
      "gain": -12
     },
     {
-     "at": 1.35,
+     "at": 1.74,
      "name": "pop",
      "gain": -12
     }
@@ -50,10 +50,10 @@
   },
   {
    "id": "s03",
-   "start": 4.35,
-   "end": 6.6,
+   "start": 4.3,
+   "end": 6.5,
    "line": "Jeden Tag ein paar Kratzer mehr.",
-   "scene": "Makro, Tageszähler 1→365",
+   "scene": "",
    "set": "macro",
    "bars": null,
    "in": {
@@ -65,10 +65,10 @@
   },
   {
    "id": "s04",
-   "start": 6.6,
-   "end": 9.7,
+   "start": 6.5,
+   "end": 9.55,
    "line": "Polieren trägt eine hauchdünne Schicht Klarlack ab,",
-   "scene": "Blueprint Lackschichten, Pad trägt Klarlack ab",
+   "scene": "",
    "set": "blueprint",
    "bars": null,
    "in": {
@@ -86,10 +86,10 @@
   },
   {
    "id": "s05",
-   "start": 9.7,
-   "end": 11.65,
+   "start": 9.55,
+   "end": 11.5,
    "line": "bis feine Kratzer verschwinden.",
-   "scene": "Makro, Pad wischt Kratzer weg, Glanz",
+   "scene": "",
    "set": "macro",
    "bars": null,
    "in": {
@@ -107,10 +107,10 @@
   },
   {
    "id": "s06",
-   "start": 11.65,
-   "end": 14.95,
-   "line": "Dieses Model Y stand vier Tage bei uns in der Halle.",
-   "scene": "Halle mit LED-Balken, Profi poliert, Badge 4 TAGE",
+   "start": 11.5,
+   "end": 14.85,
+   "line": "Der Lack von diesem Model Y sieht wieder viel besser aus.",
+   "scene": "",
    "set": "hall",
    "bars": null,
    "in": {
@@ -119,19 +119,19 @@
    },
    "sfx": [
     {
-     "at": 1.45,
-     "name": "impact",
-     "gain": -10
+     "at": 2.36,
+     "name": "shimmer",
+     "gain": -9
     }
    ],
    "captions": true
   },
   {
    "id": "s07",
-   "start": 14.95,
-   "end": 15.95,
+   "start": 14.85,
+   "end": 15.75,
    "line": "Vorher.",
-   "scene": "Echtes Foto vorher",
+   "scene": "",
    "set": "photo",
    "bars": null,
    "in": {
@@ -143,10 +143,10 @@
   },
   {
    "id": "s08",
-   "start": 15.95,
-   "end": 16.5,
+   "start": 15.75,
+   "end": 16.7,
    "line": "Nachher.",
-   "scene": "Echtes Foto nachher",
+   "scene": "",
    "set": "photo",
    "bars": null,
    "in": {
@@ -163,26 +163,11 @@
    "captions": false
   },
   {
-   "id": "s09",
-   "start": 16.5,
-   "end": 18.65,
-   "line": "Carcura in Walterschen.",
-   "scene": "Logo über Halle, WALTERSCHEN",
-   "set": "hall",
-   "bars": null,
-   "in": {
-    "type": "fade",
-    "dur": 0.3
-   },
-   "sfx": [],
-   "captions": false
-  },
-  {
    "id": "s10",
-   "start": 18.65,
-   "end": 19.85,
-   "line": "Schick uns ein Foto,",
-   "scene": "Kunde Grossgesicht + Handy, Blitz bei Foto",
+   "start": 16.7,
+   "end": 20.0,
+   "line": "Braucht dein Auto auch eine Politur, damit es wieder glänzt?",
+   "scene": "",
    "set": "street",
    "bars": null,
    "in": {
@@ -191,19 +176,24 @@
    },
    "sfx": [
     {
-     "at": 0.63,
-     "name": "flash",
-     "gain": -8
+     "at": 1.5,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 2.64,
+     "name": "shimmer",
+     "gain": -10
     }
    ],
    "captions": true
   },
   {
    "id": "s11",
-   "start": 19.85,
-   "end": 23.2,
-   "line": "wir sagen dir ehrlich, was geht.",
-   "scene": "Endkarte Chat + FOTO PER WHATSAPP",
+   "start": 20.0,
+   "end": 26.3,
+   "line": "Schreib uns auf WhatsApp und vereinbare einen Termin. Carcura in Walterschen.",
+   "scene": "",
    "set": "end",
    "bars": null,
    "in": {
@@ -212,12 +202,17 @@
    },
    "sfx": [
     {
-     "at": 0.2,
+     "at": 0.15,
      "name": "blip",
      "gain": -12
     },
     {
-     "at": 0.9,
+     "at": 0.78,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 1.5,
      "name": "blip",
      "gain": -12
     }
@@ -228,13 +223,13 @@
  "music": [
   {
    "start": 0,
-   "end": 11.6,
+   "end": 11.5,
    "mood": "mystery",
    "intensity": 0.45
   },
   {
-   "start": 11.6,
-   "end": 23.2,
+   "start": 11.5,
+   "end": 26.3,
    "mood": "triumph",
    "intensity": 0.6
   }

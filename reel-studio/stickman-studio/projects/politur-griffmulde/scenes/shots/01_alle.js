@@ -103,12 +103,14 @@ registerShot('s06', { draw(g, t, info) {
     circle(g, CX - 205 + sway, GY - 175, 26, LIME);
   });
   FX.dust(g, t, { count: 40, color: '#fbfff0', a: 0.3 });
-  const gt = info.globalT, wv = wordTime('vier');
-  const k = pop(gt, wv);
-  if (k > 0) { g.save(); g.translate(E.W / 2, E.H * 0.2); g.scale(k, k);
-    rr(g, -230, -85, 460, 170, 85); g.fillStyle = 'rgba(6,17,12,.85)'; g.fill(); g.strokeStyle = LIME; g.lineWidth = 4; g.stroke();
-    text(g, '4 TAGE', 0, 4, { size: 92, color: LIME, font: FONTS.ui, weight: 900, glow: 20, glowColor: alpha(LIME, 0.5) }); g.restore(); }
-  label(g, 'MODEL Y', E.W / 2, E.H * 0.31, pop(gt, wordTime('Model')) * (gt < wv ? 1 : 0), '#f2ffe8', 54);
+  const gt = info.globalT, wb = wordTime('besser');
+  label(g, 'MODEL Y', E.W / 2, E.H * 0.36, pop(gt, wordTime('Model')), '#f2ffe8', 64);
+  const k = pop(gt, wb);
+  if (k > 0) { g.save(); g.translate(E.W / 2, E.H * 0.44); g.scale(k, k);
+    rr(g, -290, -75, 580, 150, 75); g.fillStyle = 'rgba(6,17,12,.85)'; g.fill(); g.strokeStyle = LIME; g.lineWidth = 4; g.stroke();
+    text(g, 'VIEL BESSER', 0, 4, { size: 76, color: LIME, font: FONTS.ui, weight: 900, glow: 20, glowColor: alpha(LIME, 0.5) }); g.restore();
+    const sx = lerp(E.W * 0.2, E.W * 0.95, ease.inOut(prog(gt, wb, wb + 0.8)));
+    FX.sparkle(g, sx, E.H * 0.6, 70, '#ffffff', 0.9); FX.lensStreak(g, sx, E.H * 0.6, 600, '#fbfff0', 0.3); }
 }});
 
 // Foto-Rahmen für Vorher/Nachher (bewusste Ausnahme: echtes Beweisfoto)
@@ -141,30 +143,39 @@ registerShot('s10', { draw(g, t, info) {
   const M = mood('night');
   blurLayer(g, 14, (g) => street(g, t, { z: 1.6, x: 100, y: -200 })); veil(g, '#050908', 0.35);
   const r = 300 * (1 + 0.04 * t);
-  bigFace(g, E.W * 0.42, E.H * 0.62, r, { outfit: KUNDE, expr: t > 0.7 ? 'smile' : 'thinking', look: [0.8, -0.2], rimColor: M.rim, rimSide: 1 });
+  bigFace(g, E.W * 0.42, E.H * 0.62, r, { outfit: KUNDE, expr: info.globalT > wordTime('glänzt') ? 'smile' : 'thinking', look: [0.8, -0.2], rimColor: M.rim, rimSide: 1 });
   // Handy
   const px = E.W * 0.74, py = E.H * 0.42;
   rr(g, px - 120, py - 220, 240, 440, 34); g.fillStyle = '#0a0c0b'; g.fill(); g.strokeStyle = alpha(M.rim, 0.8); g.lineWidth = 4; g.stroke();
   g.save(); rr(g, px - 104, py - 200, 208, 400, 22); g.clip(); g.drawImage(IMG.vorher, px - 250, py - 200, 500, 400 * 1.0); g.restore();
-  const ft = wordTime('Foto') - info.shot.start;
-  if (t > ft && t < ft + 0.3) veil(g, '#ffffff', 0.7 * (1 - (t - ft) / 0.3));
+  const gl = wordTime('glänzt');
+  if (info.globalT > gl) FX.sparkle(g, px - 40, py - 80, 90 * ease.outBack(clamp((info.globalT - gl) / 0.3)), '#ffffff', 0.95);
+  label(g, 'POLITUR?', E.W / 2, E.H * 0.2, pop(info.globalT, wordTime('Politur')), LIME, 84);
 }});
 
-// s11 — "wir sagen dir ehrlich, was geht." Endkarte
+// s11 — "Schreib uns auf WhatsApp und vereinbare einen Termin. Carcura in Walterschen." Endkarte passend zum Anzeigen-Button
+// Feed zeigt 9:16 als 4:5 (y 0.15–0.85 sichtbar), Stories verdecken unten ~20 % mit dem Button -> alles zwischen 0.16 und 0.76.
 registerShot('s11', { draw(g, t, info) {
+  const gt = info.globalT;
   g.fillStyle = linGrad(g, 0, 0, 0, E.H, ['#06110c', '#050908']); g.fillRect(-E.W, -E.H, E.W * 3, E.H * 3);
   FX.dust(g, t, { count: 40, color: LIME, a: 0.2 });
-  const w = E.W * 0.6, h = w * IMG.logo.height / IMG.logo.width;
-  g.save(); g.globalAlpha = ease.out(clamp(t / 0.4)); g.drawImage(IMG.logo, E.W / 2 - w / 2, E.H * 0.08, w, h); g.restore();
-  // Chat-Blasen
-  const b1 = pop(t, 0.2), b2 = pop(t, 0.9);
-  if (b1 > 0) { g.save(); g.translate(E.W * 0.6, E.H * 0.37); g.scale(b1, b1); rr(g, -260, -150, 520, 300, 30); g.fillStyle = '#1f3a2c'; g.fill();
-    g.save(); rr(g, -240, -130, 480, 260, 20); g.clip(); g.drawImage(IMG.vorher, -240, -130, 480, 260); g.restore(); g.restore(); }
-  if (b2 > 0) { g.save(); g.translate(E.W * 0.42, E.H * 0.51); g.scale(b2, b2); rr(g, -330, -55, 660, 110, 55); g.fillStyle = '#f2ffe8'; g.fill();
-    text(g, 'Schauen wir uns an!', 0, 4, { size: 46, color: '#09090a', font: FONTS.ui, weight: 900 }); g.restore(); }
-  const c = pop(t, 1.6);
+  const w = E.W * 0.44, h = w * IMG.logo.height / IMG.logo.width;
+  g.save(); g.globalAlpha = ease.out(clamp(t / 0.4)); g.drawImage(IMG.logo, E.W / 2 - w / 2, E.H * 0.17, w, h); g.restore();
+  // Chat: Kunde schickt Foto, Carcura antwortet
+  const b1 = pop(t, 0.15), b2 = pop(gt, wordTime('vereinbare'));
+  if (b1 > 0) { g.save(); g.translate(E.W * 0.6, E.H * 0.415); g.scale(b1, b1); rr(g, -230, -125, 460, 250, 28); g.fillStyle = '#1f3a2c'; g.fill();
+    g.save(); rr(g, -212, -107, 424, 214, 18); g.clip(); g.drawImage(IMG.vorher, -212, -107, 424, 214); g.restore(); g.restore(); }
+  if (b2 > 0) { g.save(); g.translate(E.W * 0.4, E.H * 0.54); g.scale(b2, b2); rr(g, -320, -52, 640, 104, 52); g.fillStyle = '#f2ffe8'; g.fill();
+    text(g, 'Wann passt es dir?', 0, 4, { size: 46, color: '#09090a', font: FONTS.ui, weight: 900 }); g.restore(); }
+  // CTA = gleicher Wortlaut wie der Anzeigen-Button
+  const c = pop(gt, wordTime('WhatsApp'));
   if (c > 0) { g.save(); g.translate(E.W / 2, E.H * 0.63); g.scale(c, c);
-    rr(g, -400, -70, 800, 140, 70); g.fillStyle = LIME; g.fill();
-    text(g, 'FOTO PER WHATSAPP', 0, 4, { size: 54, color: '#09090a', font: FONTS.ui, weight: 900, spacing: 1 }); g.restore();
-    text(g, '0170 6669516  ·  carcura.info', E.W / 2, E.H * 0.71, { size: 42, color: '#f2ffe8', font: FONTS.ui, weight: 900, alpha: clamp((t - 1.8) / 0.4) }); }
+    rr(g, -420, -72, 840, 144, 72); g.fillStyle = LIME; g.fill();
+    text(g, 'WHATSAPP-NACHRICHT', 0, 4, { size: 58, color: '#09090a', font: FONTS.ui, weight: 900, spacing: 1 }); g.restore(); }
+  const k = clamp((gt - wordTime('Termin')) / 0.4);
+  if (k > 0) { const bob = Math.sin(t * 6) * 12;
+    text(g, 'Button unten antippen', E.W / 2, E.H * 0.705, { size: 44, color: '#f2ffe8', font: FONTS.ui, weight: 900, alpha: k });
+    g.save(); g.globalAlpha = k; g.strokeStyle = LIME; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath();
+    g.moveTo(E.W / 2 - 30, E.H * 0.735 + bob); g.lineTo(E.W / 2, E.H * 0.758 + bob); g.lineTo(E.W / 2 + 30, E.H * 0.735 + bob); g.stroke(); g.restore(); }
+  label(g, 'WALTERSCHEN', E.W / 2, E.H * 0.17 + h + 40, pop(gt, wordTime('Walterschen')), LIME, 44);
 }});

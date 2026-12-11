@@ -44,3 +44,10 @@ hier als Regel eingetragen (mit Datum) und gilt ab dann fuer jedes Video. Vor je
   („nur mit der Lampe abgesucht“, „keiner hat ihn angefasst“). Lieber ein schlichter Fakt als ein dramatisierter.
 - Pro Video mindestens ein 2+2-Satz im Sprechtext oder als Texttafel; Hinweise müssen wahr sein (Auftragsbuch, Fotos, Zeiten).
 - Bild zeigt den Hinweis (Lampe am Lack, Griffmulde vorher/nachher), Text sagt nicht dazu, was man denken soll.
+
+## Regel: Video und Anzeige aus einem Guss (Nutzer am 11.12.2026)
+- Vor jedem Werbe-Video zuerst die Anzeige denken: Ziel (WhatsApp/Chat/Formular), Button-Wortlaut, Platzierung.
+- Endkarte nennt **denselben Wortlaut wie der Button** (z. B. „WhatsApp-Nachricht“) und zeigt, wo er sitzt („Button unten antippen“ + Pfeil).
+- Sichere Zone für Feed (4:5-Anschnitt) + Stories (Button unten): alle Texte zwischen 16 % und 76 % der Höhe.
+- Keine Aussagen, die der Nutzer nicht will (hier: „stand vier Tage in der Halle“ gestrichen). Ergebnis lieber direkt und schlicht sagen („sieht wieder viel besser aus“).
+- Echte Fahrzeuge in Animationen nach Seitenprofil nachzeichnen, nicht als Fantasie-Auto (wirkt sonst klobig).

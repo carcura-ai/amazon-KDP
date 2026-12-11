@@ -6,7 +6,7 @@
  "style": "emerald",
  "voiceover": "input/voiceover.mp3",
  "script": "input/script.txt",
- "duration": 23.2,
+ "duration": 26.3,
  "captions": true,
  "bars": null,
  "fadeIn": 0.5,
@@ -23,6 +23,7 @@
  "captionStyle": {
   "max": 3,
   "hi": "#e8f320",
-  "size": 80
+  "size": 80,
+  "y": 1420.8
  }
 }
