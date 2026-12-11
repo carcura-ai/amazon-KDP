@@ -1,0 +1,38 @@
+{
+ "name": "Alexander - Deep TV Narrator",
+ "voice_id": "kkJxCnlRCckmfFvzDW5Q",
+ "public_owner_id": "7f5f6797dc19f764d2d5f33b4974cc522609b9f773c25730bfc7c8a7ba54b61a",
+ "festgelegt": "2026-12-11",
+ "im_konto": "ja, in „Meine Stimmen“ übernommen am 11.12.2026",
+ "kuendigungsfrist_tage": 730,
+ "beschreibung": "Male, pleasant, adult and a deep, familiar TV voice - perfect for audio books, magazines, descriptions. Listeners have immediate confidence. ",
+ "kategorie": "professional",
+ "sprache": "de-DE",
+ "akzent": "standard",
+ "alter": "middle_aged",
+ "geschlecht": "male",
+ "modell": "eleven_multilingual_v2",
+ "modelle_de_geprueft": [
+  "eleven_multilingual_v2",
+  "eleven_turbo_v2_5",
+  "eleven_multilingual_sts_v2",
+  "eleven_v4",
+  "eleven_v4_exp",
+  "eleven_v4_hq",
+  "eleven_v4_post_trained",
+  "eleven_v4_turbo",
+  "eleven_v4_turbo_exp",
+  "eleven_v4_eval",
+  "eleven_multilingual_v2",
+  "eleven_flash_v2_5"
+ ],
+ "format": "mp3_44100_128",
+ "einstellungen": {
+  "stability": 0.3,
+  "similarity_boost": 0.54,
+  "style": 0.5,
+  "use_speaker_boost": true,
+  "speed": 1.07
+ },
+ "vorschau_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/9d5daecd4210450281f8157fe899598f/voices/kkJxCnlRCckmfFvzDW5Q/N7nzoxGsufAnISgpK2ml.mp3"
+}
