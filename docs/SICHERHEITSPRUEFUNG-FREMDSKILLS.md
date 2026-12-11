@@ -529,3 +529,15 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - Bewertung: kein Schadcode gefunden. Gegen Projektregeln: (1) Gemini-Modus speichert API-Schlüssel in Datei, (2) setup lädt und startet ein Installationsskript (uv) bzw. installiert ~1,5 GB WhisperX.
   Videos/Audio gehen im Gemini- bzw. Cloud-Modus an Google/OpenAI/Groq.
 - Entscheidung: nicht installiert, Nutzen schon durch reel-studio/pipeline/referenz.py + sichten.py abgedeckt. Falls doch gewünscht: nur Engine „local“, ohne Schlüssel, nach Freigabe von Alex.
+
+## GrowKaz Stickman Studio (Plugin v1.1.0) + „2D Niche Prompt“ (PDF) – 11.12.2026
+- Quelle: vom Nutzer hochgeladen (`GrowKaz_Stickman.plugin`, Zip, 420 KB, 5 Skills + Studio-Kit; PDF 3 Seiten).
+- Scanner: FAIL (4 kritisch, 4 hoch) – manuell geprüft, alles Fehlalarme:
+  - `render.mjs` `spawn('ffmpeg', [...])` mit Listenargumenten, nur zum Kodieren.
+  - `doctor.py` „sudo“ steht nur in Hinweistexten; `shell=True` läuft nur mit `--install` und nur für feste npm/pip-Befehle.
+  - Laufzeit-Pakete (faster-whisper, npm) sind vorab bekannt und schon installiert.
+- Kein Netzwerkzugriff außer `localhost` (eigener Renderserver) und Whisper-Modell-Download (huggingface). Keine Schlüssel, kein Lesen außerhalb des Projektordners, keine versteckten Anweisungen (keine HTML-Kommentare, keine unsichtbaren Zeichen).
+- Alle 6 SKILL/README-Dateien und 6 Referenzen vollständig gelesen; Code auf Ausführung, Netz und Dateischreiben durchsucht.
+- Änderung: Playwright 1.56 → 1.63 (vorinstalliertes Chromium). Selbsttest: 14/14 Bilder inkl. 3D, keine Fehler.
+- PDF „ScriptForge“: reiner Text-Prompt für YouTube-Skripte (Nischen-Menü, 10 Ideen, 3–4-Minuten-Skript). Keine Risiken. Übernommen: Hook-Struktur und Regel „keine erfundenen Statistiken“.
+- Ergebnis: **freigegeben** mit den Carcura-Regeln im Abschnitt „Carcura-Anpassung“ von `make-2d-video/SKILL.md`.

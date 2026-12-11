@@ -58,3 +58,8 @@ reel-studio/pipeline/daten/*.task
 3d-studio/out/
 carcura-web/Carcura_Claude_Gesamtprojekt/dist-offline/
 privat/
+# Stickman-Studio (GrowKaz): nur Code, keine Renders/Medien
+reel-studio/stickman-studio/projects/*/build/
+reel-studio/stickman-studio/projects/*/out/
+reel-studio/stickman-studio/projects/*/input/
+reel-studio/stickman-studio/examples/*/build/
