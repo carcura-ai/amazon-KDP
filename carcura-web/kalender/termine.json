@@ -1,191 +1,214 @@
 [
- {
-  "uid": "carcura-meta-check-20261127",
-  "start": "2026-11-27T09:00",
-  "minuten": 15,
-  "titel": "Carcura: Meta-Anzeigen prüfen",
-  "text": "Claude schickt um 9 Uhr die Zahlen der Keramik-Anzeigen und der Formular-Kampagne (läuft seit 26.11.). Messenger-Postfach und Leads-Center ansehen."
- },
- {
-  "uid": "carcura-meta-blackweek-20261201",
-  "start": "2026-12-01T08:00",
-  "minuten": 15,
-  "titel": "Carcura: Black-Week-Keramikanzeige pausiert – Zahlen ansehen",
-  "text": "Claude pausiert um 8 Uhr die Meta-Anzeige „Keramik waschset“ (Black Week) und schickt die ersten Zahlen. Kurz in den Chat schauen, Messenger-Postfach prüfen."
- },
- {
-  "uid": "carcura-auftrag-001-20261201",
-  "start": "2026-12-01T17:30",
-  "minuten": 150,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Motorwäsche (80 €)",
-  "text": "Auftrag Nr. 001: Motorwäsche, 17:30–20:00 Uhr, vereinbart 80 €. Fahrzeug und Abholung noch offen, Details im Auftragsbuch."
- },
- {
-  "uid": "carcura-auftrag-003-annahme-20261202",
-  "start": "2026-12-05T18:00",
-  "minuten": 60,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Wohnmobil, Keramikversiegelung (850 €) – Annahme",
-  "text": "Auftrag Nr. 003: Wohnmobil kam am Samstag in die Halle, Keramikversiegelung, 850 €. Bleibt bis Dienstag. Details im Auftragsbuch."
- },
- {
-  "uid": "carcura-auftrag-003-halle-20261202",
-  "ganztag": true,
-  "start": "2026-12-05",
-  "ende": "2026-12-08",
-  "alarm": false,
-  "titel": "Carcura: Wohnmobil in der Halle (Keramik)",
-  "text": "Auftrag Nr. 003: Wohnmobil steht Sa–Di in der Halle für die Keramikversiegelung."
- },
- {
-  "uid": "carcura-auftrag-003-rueckgabe-20261203",
-  "start": "2026-12-08T18:00",
-  "minuten": 60,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Wohnmobil fertig, Übergabe",
-  "text": "Auftrag Nr. 003: Wohnmobil fertig, Übergabe an den Kunden. Zahlung 850 €. Uhrzeit angenommen."
- },
- {
-  "uid": "carcura-claude-meta-20261204",
-  "start": "2026-12-04T09:00",
-  "minuten": 30,
-  "alarm": false,
-  "titel": "Carcura: Meta-Werbung auswerten (Claude)",
-  "text": "Claude wertet die Instagram-Werbung aus und pausiert Anzeigen über 25 € ohne Anfrage. Du bekommst einen kurzen Bericht."
- },
- {
-  "uid": "carcura-claude-suchanfragen-mo",
-  "start": "2026-12-07T10:15",
-  "minuten": 15,
-  "alarm": false,
-  "titel": "Carcura: Google-Suchanfragen prüfen (Claude)",
-  "text": "Claude prüft die Google-Suchanfragen der Woche, schließt Unpassendes aus und schickt dir 3–5 Zeilen Bericht.",
-  "rrule": "FREQ=WEEKLY;BYDAY=MO;UNTIL=20271227T225959Z",
-  "exdate": [
-   "2026-12-21T10:15",
-   "2026-12-28T10:15"
-  ]
- },
- {
-  "uid": "carcura-claude-websitecheck-3w",
-  "start": "2026-12-07T09:45",
-  "minuten": 30,
-  "alarm": false,
-  "titel": "Carcura: Website-Check (Claude)",
-  "text": "Alle 3 Wochen: Claude prüft carcura.info – Seiten, Bilder, Preise, Google-Bewertungen, Formulare, WhatsApp, Tempo am Handy – und schickt dir das Ergebnis.",
-  "rrule": "FREQ=WEEKLY;INTERVAL=3;BYDAY=MO;UNTIL=20271227T225959Z"
- },
- {
-  "uid": "carcura-werbung-ende-20261215",
-  "start": "2026-12-15T23:30",
-  "minuten": 15,
-  "alarm": false,
-  "titel": "Carcura: Werbung endet – Weihnachtspause (Claude)",
-  "text": "Instagram-Werbung endet, Claude pausiert Google und schickt dir die Dezember-Abrechnung (Ziel ca. 200 €)."
- },
- {
-  "uid": "carcura-neujahrswerbung-20261228",
-  "start": "2026-12-28T11:00",
-  "minuten": 60,
-  "erinnern_min": 0,
-  "titel": "Carcura: Neujahrs-Werbung ansehen und freigeben",
-  "text": "Claude schickt Entwurf, Motive und Januar-Budget. Bitte ansehen und freigeben. Vorher Vorher/Nachher-Videos von versalzenen Autos schicken."
- },
- {
-  "uid": "carcura-werbung-start-20270102",
-  "start": "2027-01-02T08:30",
-  "minuten": 30,
-  "erinnern_min": 0,
-  "titel": "Carcura: Werbung neu starten – Freigabe geben",
-  "text": "Claude zeigt dir die Vorschau der neuen Werbung. Erst nach deinem OK geht sie live."
- },
- {
-  "uid": "carcura-auftrag-004-20261209",
-  "start": "2026-12-09T18:00",
-  "minuten": 180,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – VW Tiguan, Innen- und Außenreinigung",
-  "text": "Kunde bringt das Auto gegen 18 Uhr. 145 €. Details im Auftragsbuch (Nr. 004)."
- },
- {
-  "uid": "carcura-auftrag-005-20261210",
-  "start": "2026-12-10T09:00",
-  "minuten": 4860,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Tesla Model Y, Keramikversiegelung",
-  "text": "Auto kommt Do 9 Uhr, bleibt bis So (Abholung 18 Uhr angenommen). 700 €. Anzahlung empfohlen. Details im Auftragsbuch (Nr. 005)."
- },
- {
-  "uid": "carcura-nachfass-porsche911-20270226",
-  "start": "2027-02-26T18:00",
-  "minuten": 60,
-  "erinnern_min": 0,
-  "titel": "Carcura: Interessent Porsche 911 Politur anrufen",
-  "text": "Nachfragen, ob er noch Interesse an der Politur hat. Name und Nummer im Handy unter „Porsche 911 Politur“."
- },
- {
-  "uid": "carcura-auftrag-006-20261211",
-  "start": "2026-12-11T18:00",
-  "minuten": 180,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Fahrzeug vom Autohändler, Innen- und Außenreinigung (wird gebracht)",
-  "text": "Händler bringt das Auto Fr 18 Uhr. Innen + außen, 150 €. Dauer 3 Std. angenommen. Details im Auftragsbuch (Nr. 006)."
- },
- {
-  "uid": "carcura-auftrag-007-20261218",
-  "start": "2026-12-18T09:00",
-  "minuten": 360,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – 2 Fahrzeuge im Steinbruch (vor Ort)",
-  "text": "Einsatz im Steinbruch, 2 Fahrzeuge. Dauer 6 Std. angenommen. Leistung und Preis noch offen. Details im Auftragsbuch (Nr. 007)."
- },
- {
-  "uid": "carcura-auftrag-008-20261212",
-  "start": "2026-12-12T12:00",
-  "minuten": 240,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Geländewagen, Innen- und Außenreinigung (wird gebracht)",
-  "text": "Kunde bringt den Geländewagen ca. 12 Uhr. Innen + außen, 200 €. Dauer 4 Std. angenommen. Details im Auftragsbuch (Nr. 008)."
- },
- {
-  "uid": "carcura-auftrag-009-20261228",
-  "start": "2026-12-28T18:00",
-  "minuten": 60,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Mazda CX-60, Keramikversiegelung",
-  "text": "Keramik für 350 € (Sonderpreis, Liste ab 700 €). Uhrzeit und Abholung noch offen, Eintrag 18 Uhr als Platzhalter. Details im Auftragsbuch (Nr. 009)."
- },
- {
-  "uid": "carcura-gutschein-start-20261209",
-  "start": "2026-12-09T19:00",
-  "minuten": 15,
-  "alarm": false,
-  "titel": "Carcura: Gutschein-Werbung gestartet (Claude)",
-  "text": "Instagram-Anzeige Weihnachts-Gutschein läuft, 5 € pro Tag bis 23.12. 17 Uhr. Anfragen beantwortet unter der Woche Richy."
- },
- {
-  "uid": "carcura-gutschein-ende-20261223",
-  "start": "2026-12-23T17:00",
-  "minuten": 60,
-  "titel": "Carcura: Gutschein-Annahmeschluss 18 Uhr",
-  "text": "Letzter Tag für Weihnachts-Gutscheine (Werbung seit 11.12. pausiert). Offene Gutschein-Anfragen bis 18 Uhr beantworten und PDFs verschicken.",
-  "erinnern_min": 0
- },
- {
-  "uid": "carcura-verzeichnisse-pruefung-20261217",
-  "start": "2026-12-17T18:00",
-  "minuten": 60,
-  "alarm": false,
-  "titel": "Carcura: Verzeichnis-Einträge prüfen (Claude)",
-  "text": "Claude prüft, ob Gelbe Seiten, Das Örtliche und Das Telefonbuch den Eintrag freigeschaltet haben."
- },
- {
-  "uid": "carcura-verzeichnisse-wirkung-20270310",
-  "start": "2027-03-10T18:00",
-  "minuten": 60,
-  "alarm": false,
-  "titel": "Carcura: Wirkung der Verzeichnis-Einträge messen (Claude)",
-  "text": "Claude vergleicht Google-Profil-Zahlen Feb/März mit dem Ausgangswert aus carcura-web/verzeichnisse/EINTRAEGE.md."
- }
+  {
+    "uid": "carcura-meta-check-20261127",
+    "start": "2026-11-27T09:00",
+    "minuten": 15,
+    "titel": "Carcura: Meta-Anzeigen prüfen",
+    "text": "Claude schickt um 9 Uhr die Zahlen der Keramik-Anzeigen und der Formular-Kampagne (läuft seit 26.11.). Messenger-Postfach und Leads-Center ansehen."
+  },
+  {
+    "uid": "carcura-meta-blackweek-20261201",
+    "start": "2026-12-01T08:00",
+    "minuten": 15,
+    "titel": "Carcura: Black-Week-Keramikanzeige pausiert – Zahlen ansehen",
+    "text": "Claude pausiert um 8 Uhr die Meta-Anzeige „Keramik waschset“ (Black Week) und schickt die ersten Zahlen. Kurz in den Chat schauen, Messenger-Postfach prüfen."
+  },
+  {
+    "uid": "carcura-auftrag-001-20261201",
+    "start": "2026-12-01T17:30",
+    "minuten": 150,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Motorwäsche (80 €)",
+    "text": "Auftrag Nr. 001: Motorwäsche, 17:30–20:00 Uhr, vereinbart 80 €. Fahrzeug und Abholung noch offen, Details im Auftragsbuch."
+  },
+  {
+    "uid": "carcura-auftrag-003-annahme-20261202",
+    "start": "2026-12-05T18:00",
+    "minuten": 60,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Wohnmobil, Keramikversiegelung (850 €) – Annahme",
+    "text": "Auftrag Nr. 003: Wohnmobil kam am Samstag in die Halle, Keramikversiegelung, 850 €. Bleibt bis Dienstag. Details im Auftragsbuch."
+  },
+  {
+    "uid": "carcura-auftrag-003-halle-20261202",
+    "ganztag": true,
+    "start": "2026-12-05",
+    "ende": "2026-12-08",
+    "alarm": false,
+    "titel": "Carcura: Wohnmobil in der Halle (Keramik)",
+    "text": "Auftrag Nr. 003: Wohnmobil steht Sa–Di in der Halle für die Keramikversiegelung."
+  },
+  {
+    "uid": "carcura-auftrag-003-rueckgabe-20261203",
+    "start": "2026-12-08T18:00",
+    "minuten": 60,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Wohnmobil fertig, Übergabe",
+    "text": "Auftrag Nr. 003: Wohnmobil fertig, Übergabe an den Kunden. Zahlung 850 €. Uhrzeit angenommen."
+  },
+  {
+    "uid": "carcura-claude-meta-20261204",
+    "start": "2026-12-04T09:00",
+    "minuten": 30,
+    "alarm": false,
+    "titel": "Carcura: Meta-Werbung auswerten (Claude)",
+    "text": "Claude wertet die Instagram-Werbung aus und pausiert Anzeigen über 25 € ohne Anfrage. Du bekommst einen kurzen Bericht."
+  },
+  {
+    "uid": "carcura-claude-suchanfragen-mo",
+    "start": "2026-12-07T10:15",
+    "minuten": 15,
+    "alarm": false,
+    "titel": "Carcura: Google-Suchanfragen prüfen (Claude)",
+    "text": "Claude prüft die Google-Suchanfragen der Woche, schließt Unpassendes aus und schickt dir 3–5 Zeilen Bericht.",
+    "rrule": "FREQ=WEEKLY;BYDAY=MO;UNTIL=20271227T225959Z",
+    "exdate": [
+      "2026-12-21T10:15",
+      "2026-12-28T10:15"
+    ]
+  },
+  {
+    "uid": "carcura-claude-websitecheck-3w",
+    "start": "2026-12-07T09:45",
+    "minuten": 30,
+    "alarm": false,
+    "titel": "Carcura: Website-Check (Claude)",
+    "text": "Alle 3 Wochen: Claude prüft carcura.info – Seiten, Bilder, Preise, Google-Bewertungen, Formulare, WhatsApp, Tempo am Handy – und schickt dir das Ergebnis.",
+    "rrule": "FREQ=WEEKLY;INTERVAL=3;BYDAY=MO;UNTIL=20271227T225959Z"
+  },
+  {
+    "uid": "carcura-werbung-ende-20261215",
+    "start": "2026-12-15T23:30",
+    "minuten": 15,
+    "alarm": false,
+    "titel": "Carcura: Werbung endet – Weihnachtspause (Claude)",
+    "text": "Instagram-Werbung endet, Claude pausiert Google und schickt dir die Dezember-Abrechnung (Ziel ca. 200 €)."
+  },
+  {
+    "uid": "carcura-neujahrswerbung-20261228",
+    "start": "2026-12-28T11:00",
+    "minuten": 60,
+    "erinnern_min": 0,
+    "titel": "Carcura: Neujahrs-Werbung ansehen und freigeben",
+    "text": "Claude schickt Entwurf, Motive und Januar-Budget. Bitte ansehen und freigeben. Vorher Vorher/Nachher-Videos von versalzenen Autos schicken."
+  },
+  {
+    "uid": "carcura-werbung-start-20270102",
+    "start": "2027-01-02T08:30",
+    "minuten": 30,
+    "erinnern_min": 0,
+    "titel": "Carcura: Werbung neu starten – Freigabe geben",
+    "text": "Claude zeigt dir die Vorschau der neuen Werbung. Erst nach deinem OK geht sie live."
+  },
+  {
+    "uid": "carcura-auftrag-004-20261209",
+    "start": "2026-12-09T18:00",
+    "minuten": 180,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – VW Tiguan, Innen- und Außenreinigung",
+    "text": "Kunde bringt das Auto gegen 18 Uhr. 145 €. Details im Auftragsbuch (Nr. 004)."
+  },
+  {
+    "uid": "carcura-auftrag-005-20261210",
+    "start": "2026-12-10T09:00",
+    "minuten": 4860,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Tesla Model Y, Keramikversiegelung",
+    "text": "Auto kommt Do 9 Uhr, bleibt bis So (Abholung 18 Uhr angenommen). 700 €. Anzahlung empfohlen. Details im Auftragsbuch (Nr. 005)."
+  },
+  {
+    "uid": "carcura-nachfass-porsche911-20270226",
+    "start": "2027-02-26T18:00",
+    "minuten": 60,
+    "erinnern_min": 0,
+    "titel": "Carcura: Interessent Porsche 911 Politur anrufen",
+    "text": "Nachfragen, ob er noch Interesse an der Politur hat. Name und Nummer im Handy unter „Porsche 911 Politur“."
+  },
+  {
+    "uid": "carcura-auftrag-006-20261211",
+    "start": "2026-12-11T18:00",
+    "minuten": 180,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Fahrzeug vom Autohändler, Innen- und Außenreinigung (wird gebracht)",
+    "text": "Händler bringt das Auto Fr 18 Uhr. Innen + außen, 150 €. Dauer 3 Std. angenommen. Details im Auftragsbuch (Nr. 006)."
+  },
+  {
+    "uid": "carcura-auftrag-007-20261218",
+    "start": "2026-12-18T09:00",
+    "minuten": 360,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – 2 Fahrzeuge im Steinbruch (vor Ort)",
+    "text": "Einsatz im Steinbruch, 2 Fahrzeuge. Dauer 6 Std. angenommen. Leistung und Preis noch offen. Details im Auftragsbuch (Nr. 007)."
+  },
+  {
+    "uid": "carcura-auftrag-008-20261212",
+    "start": "2026-12-12T12:00",
+    "minuten": 240,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Geländewagen, Innen- und Außenreinigung (wird gebracht)",
+    "text": "Kunde bringt den Geländewagen ca. 12 Uhr. Innen + außen, 200 €. Dauer 4 Std. angenommen. Details im Auftragsbuch (Nr. 008)."
+  },
+  {
+    "uid": "carcura-auftrag-009-20261228",
+    "start": "2026-12-28T18:00",
+    "minuten": 60,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Mazda CX-60, Keramikversiegelung",
+    "text": "Keramik für 350 € (Sonderpreis, Liste ab 700 €). Uhrzeit und Abholung noch offen, Eintrag 18 Uhr als Platzhalter. Details im Auftragsbuch (Nr. 009)."
+  },
+  {
+    "uid": "carcura-gutschein-start-20261209",
+    "start": "2026-12-09T19:00",
+    "minuten": 15,
+    "alarm": false,
+    "titel": "Carcura: Gutschein-Werbung gestartet (Claude)",
+    "text": "Instagram-Anzeige Weihnachts-Gutschein läuft, 5 € pro Tag bis 23.12. 17 Uhr. Anfragen beantwortet unter der Woche Richy."
+  },
+  {
+    "uid": "carcura-gutschein-ende-20261223",
+    "start": "2026-12-23T17:00",
+    "minuten": 60,
+    "titel": "Carcura: Gutschein-Annahmeschluss 18 Uhr",
+    "text": "Letzter Tag für Weihnachts-Gutscheine (Werbung seit 11.12. pausiert). Offene Gutschein-Anfragen bis 18 Uhr beantworten und PDFs verschicken.",
+    "erinnern_min": 0
+  },
+  {
+    "uid": "carcura-verzeichnisse-pruefung-20261217",
+    "start": "2026-12-17T18:00",
+    "minuten": 60,
+    "alarm": false,
+    "titel": "Carcura: Verzeichnis-Einträge prüfen (Claude)",
+    "text": "Claude prüft, ob Gelbe Seiten, Das Örtliche und Das Telefonbuch den Eintrag freigeschaltet haben."
+  },
+  {
+    "uid": "carcura-verzeichnisse-wirkung-20270310",
+    "start": "2027-03-10T18:00",
+    "minuten": 60,
+    "alarm": false,
+    "titel": "Carcura: Wirkung der Verzeichnis-Einträge messen (Claude)",
+    "text": "Claude vergleicht Google-Profil-Zahlen Feb/März mit dem Ausgangswert aus carcura-web/verzeichnisse/EINTRAEGE.md."
+  },
+  {
+    "uid": "carcura-politur-anzeige-check-20261215",
+    "start": "2026-12-15T18:00",
+    "minuten": 60,
+    "alarm": false,
+    "titel": "Carcura: Politur+Keramik-Anzeige erste Auswertung (Claude)",
+    "text": "Claude prüft Kosten, Formular-Anfragen und Qualität der Leads der Instagram-Anzeige."
+  },
+  {
+    "uid": "carcura-politur-anzeige-entscheid-20261220",
+    "start": "2026-12-20T18:00",
+    "minuten": 60,
+    "titel": "Carcura: Entscheidung Budget Politur-Anzeige ab 25.12.",
+    "text": "Claude legt die Zahlen vor; du gibst frei, ob das Budget vom 25.12. bis 02.01. auf 10 € pro Tag steigt."
+  },
+  {
+    "uid": "carcura-politur-anzeige-ende-20270102",
+    "start": "2027-01-02T18:00",
+    "minuten": 60,
+    "alarm": false,
+    "titel": "Carcura: Politur+Keramik-Anzeige endet (Claude)",
+    "text": "Die Kampagne endet automatisch um 23:59 Uhr; Claude wertet danach aus."
+  }
 ]

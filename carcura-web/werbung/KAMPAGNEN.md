@@ -114,3 +114,4 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   Video **1522254956484175** (Stickman 36 s, Stimme Alexander, Endkarte „ANGEBOT ANFORDERN“; Quelle carcura.info, Medien 1989/1990 danach gelöscht) ·
   Anzeige **52574523222407** „Politur + Keramik | Stickman 36s | Text A“, Button „Angebot anfordern“ (GET_QUOTE), Text mit Ab-Preisen + „Sprecherstimme KI-generiert“.
   „Keramik waschset“ (52569171539807) pausiert (32,98 € / 0 Anfragen). Prüfung 20.12.: ≥ 2 echte Anfragen → Vorschlag 10 €/Tag 25.12.–02.01. (nur nach Freigabe); 50 € ohne Anfrage → Video/Text tauschen.
+- 11.12.2026 **Politur + Keramik AKTIV** (Freigabe Alex „OKAY“): Anzeige, Gruppe und Kampagne eingeschaltet, 5 €/Tag bis 02.01.2027 (max. ~115 €). Prüfungen: 15.12. (Claude), 20.12. Budget-Entscheidung, Ende 02.01. – im Abo-Kalender und als Sitzungs-Erinnerung.

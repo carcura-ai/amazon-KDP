@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:carcura-meta-check-20261127@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261127T090000
 DTEND;TZID=Europe/Berlin:20261127T091500
 SUMMARY:Carcura: Meta-Anzeigen prüfen
@@ -42,7 +42,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-meta-blackweek-20261201@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261201T080000
 DTEND;TZID=Europe/Berlin:20261201T081500
 SUMMARY:Carcura: Black-Week-Keramikanzeige pausiert – Zahlen ansehen
@@ -57,7 +57,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-001-20261201@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261201T173000
 DTEND;TZID=Europe/Berlin:20261201T200000
 SUMMARY:Carcura: Auftrag – Motorwäsche (80 €)
@@ -71,7 +71,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-003-annahme-20261202@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261205T180000
 DTEND;TZID=Europe/Berlin:20261205T190000
 SUMMARY:Carcura: Auftrag – Wohnmobil\, Keramikversiegelung (850 €) –
@@ -87,7 +87,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-003-halle-20261202@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261209
 TRANSP:TRANSPARENT
@@ -97,7 +97,7 @@ DESCRIPTION:Auftrag Nr. 003: Wohnmobil steht Sa–Di in der Halle für die
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-003-rueckgabe-20261203@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261208T180000
 DTEND;TZID=Europe/Berlin:20261208T190000
 SUMMARY:Carcura: Auftrag – Wohnmobil fertig\, Übergabe
@@ -111,7 +111,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-claude-meta-20261204@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261204T090000
 DTEND;TZID=Europe/Berlin:20261204T093000
 SUMMARY:Carcura: Meta-Werbung auswerten (Claude)
@@ -120,7 +120,7 @@ DESCRIPTION:Claude wertet die Instagram-Werbung aus und pausiert Anzeigen
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-claude-suchanfragen-mo@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261207T101500
 DTEND;TZID=Europe/Berlin:20261207T103000
 RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20271227T225959Z
@@ -132,7 +132,7 @@ DESCRIPTION:Claude prüft die Google-Suchanfragen der Woche\, schließt Un
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-claude-websitecheck-3w@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261207T094500
 DTEND;TZID=Europe/Berlin:20261207T101500
 RRULE:FREQ=WEEKLY;INTERVAL=3;BYDAY=MO;UNTIL=20271227T225959Z
@@ -143,7 +143,7 @@ DESCRIPTION:Alle 3 Wochen: Claude prüft carcura.info – Seiten\, Bilder\
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-werbung-ende-20261215@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261215T233000
 DTEND;TZID=Europe/Berlin:20261215T234500
 SUMMARY:Carcura: Werbung endet – Weihnachtspause (Claude)
@@ -152,7 +152,7 @@ DESCRIPTION:Instagram-Werbung endet\, Claude pausiert Google und schickt d
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-neujahrswerbung-20261228@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261228T110000
 DTEND;TZID=Europe/Berlin:20261228T120000
 SUMMARY:Carcura: Neujahrs-Werbung ansehen und freigeben
@@ -167,7 +167,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-werbung-start-20270102@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20270102T083000
 DTEND;TZID=Europe/Berlin:20270102T090000
 SUMMARY:Carcura: Werbung neu starten – Freigabe geben
@@ -181,7 +181,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-004-20261209@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261209T180000
 DTEND;TZID=Europe/Berlin:20261209T210000
 SUMMARY:Carcura: Auftrag – VW Tiguan\, Innen- und Außenreinigung
@@ -195,7 +195,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-005-20261210@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261210T090000
 DTEND;TZID=Europe/Berlin:20261213T180000
 SUMMARY:Carcura: Auftrag – Tesla Model Y\, Keramikversiegelung
@@ -209,7 +209,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-nachfass-porsche911-20270226@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20270226T180000
 DTEND;TZID=Europe/Berlin:20270226T190000
 SUMMARY:Carcura: Interessent Porsche 911 Politur anrufen
@@ -223,7 +223,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-006-20261211@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261211T180000
 DTEND;TZID=Europe/Berlin:20261211T210000
 SUMMARY:Carcura: Auftrag – Fahrzeug vom Autohändler\, Innen- und Außen
@@ -239,7 +239,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-007-20261218@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261218T090000
 DTEND;TZID=Europe/Berlin:20261218T150000
 SUMMARY:Carcura: Auftrag – 2 Fahrzeuge im Steinbruch (vor Ort)
@@ -253,7 +253,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-008-20261212@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261212T120000
 DTEND;TZID=Europe/Berlin:20261212T160000
 SUMMARY:Carcura: Auftrag – Geländewagen\, Innen- und Außenreinigung (w
@@ -269,7 +269,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-auftrag-009-20261228@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261228T180000
 DTEND;TZID=Europe/Berlin:20261228T190000
 SUMMARY:Carcura: Auftrag – Mazda CX-60\, Keramikversiegelung
@@ -284,7 +284,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-gutschein-start-20261209@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261209T190000
 DTEND;TZID=Europe/Berlin:20261209T191500
 SUMMARY:Carcura: Gutschein-Werbung gestartet (Claude)
@@ -293,7 +293,7 @@ DESCRIPTION:Instagram-Anzeige Weihnachts-Gutschein läuft\, 5 € pro Tag
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-gutschein-ende-20261223@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261223T170000
 DTEND;TZID=Europe/Berlin:20261223T180000
 SUMMARY:Carcura: Gutschein-Annahmeschluss 18 Uhr
@@ -308,7 +308,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-verzeichnisse-pruefung-20261217@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20261217T180000
 DTEND;TZID=Europe/Berlin:20261217T190000
 SUMMARY:Carcura: Verzeichnis-Einträge prüfen (Claude)
@@ -317,11 +317,43 @@ DESCRIPTION:Claude prüft\, ob Gelbe Seiten\, Das Örtliche und Das Telefo
 END:VEVENT
 BEGIN:VEVENT
 UID:carcura-verzeichnisse-wirkung-20270310@carcura.info
-DTSTAMP:20261211T072658Z
+DTSTAMP:20261211T105540Z
 DTSTART;TZID=Europe/Berlin:20270310T180000
 DTEND;TZID=Europe/Berlin:20270310T190000
 SUMMARY:Carcura: Wirkung der Verzeichnis-Einträge messen (Claude)
 DESCRIPTION:Claude vergleicht Google-Profil-Zahlen Feb/März mit dem Ausga
  ngswert aus carcura-web/verzeichnisse/EINTRAEGE.md.
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-politur-anzeige-check-20261215@carcura.info
+DTSTAMP:20261211T105540Z
+DTSTART;TZID=Europe/Berlin:20261215T180000
+DTEND;TZID=Europe/Berlin:20261215T190000
+SUMMARY:Carcura: Politur+Keramik-Anzeige erste Auswertung (Claude)
+DESCRIPTION:Claude prüft Kosten\, Formular-Anfragen und Qualität der Lea
+ ds der Instagram-Anzeige.
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-politur-anzeige-entscheid-20261220@carcura.info
+DTSTAMP:20261211T105540Z
+DTSTART;TZID=Europe/Berlin:20261220T180000
+DTEND;TZID=Europe/Berlin:20261220T190000
+SUMMARY:Carcura: Entscheidung Budget Politur-Anzeige ab 25.12.
+DESCRIPTION:Claude legt die Zahlen vor\; du gibst frei\, ob das Budget vom
+  25.12. bis 02.01. auf 10 € pro Tag steigt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carcura: Entscheidung Budget Politur-Anzeige ab 25.12.
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:carcura-politur-anzeige-ende-20270102@carcura.info
+DTSTAMP:20261211T105540Z
+DTSTART;TZID=Europe/Berlin:20270102T180000
+DTEND;TZID=Europe/Berlin:20270102T190000
+SUMMARY:Carcura: Politur+Keramik-Anzeige endet (Claude)
+DESCRIPTION:Die Kampagne endet automatisch um 23:59 Uhr\; Claude wertet da
+ nach aus.
 END:VEVENT
 END:VCALENDAR
