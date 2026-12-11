@@ -102,3 +102,8 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   Google Ads hatte am 03.12. 1 Klick auf „autoaufbereitung in der nähe“ (0,13 €) und am 04.12. 1 Klick auf „auto innenreinigung in der nähe“ (0,10 €)
   → bezahlter Klick wahrscheinlich, Maps nicht ausgeschlossen. Google-Ausgaben 30.11.–09.12. ca. 15 € gegenüber 145 € Umsatz.
 - 09.12.2026 Annahmeschluss Gutscheine 23.12. 18:00 (Alex) → Ende Gruppe 52573734908607 auf **23.12. 17:00** vorgezogen. Anfragen unter der Woche: Richy.
+
+## 11.12.2026 – Gutschein-Kampagne pausiert (Wunsch Alex)
+- Kampagne 52573734892407 pausiert. Stand 09.–11.12.: 7,30 € · 609 Impressionen · 10 Klicks · 0 Anfragen.
+- Geplante Prüfung 12.12. abgeschaltet, Kalendereintrag entfernt. Gutschein-Seite bleibt online, Annahmeschluss 23.12. bleibt.
+- Nächster Schritt: Polier-Anzeige mit Vorher/Nachher Tesla-Griffmulde (Ideen an Alex, Start erst nach Freigabe).
