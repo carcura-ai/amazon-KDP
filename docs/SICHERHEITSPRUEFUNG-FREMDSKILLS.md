@@ -548,3 +548,10 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - Scanner: WARN (nur versteckte Manifest-Ordner `.cursor-plugin` usw. – harmlos). Keine HTML-Kommentare, keine unsichtbaren Zeichen.
 - Konflikt mit Projektregeln: Skills empfehlen Schlüssel in `.env` und `npx @elevenlabs/cli onboard`/`curl | sh`. → In CLAUDE.md überschrieben (verboten).
 - OAuth-Rechte sind breit (u. a. ads_write, convai_write, webhooks_write) → Nutzung nur für Sprache/Stimmen, Regel in CLAUDE.md.
+
+## CLI-Anything (HKUDS/CLI-Anything) – Vorprüfung 11.12.2026, NICHT installiert
+- Quelle: github.com/HKUDS/CLI-Anything, Commit 34f5195 (22.09.2026), Apache-2.0, ~1.900 Dateien / 97 MB, 80+ App-Harnesses.
+- Auslöser: Reel von Alex (Instagram, „Claude Code steuert jede App, auch ohne MCP“).
+- Auditor auf `cli-anything-plugin/`: WARN, 0 kritisch, 6 hoch – alle erklärbar (pip install von click/pytest im Setup- und Testskript, Bash-Aufrufe im Prüfskript, SKILL.md-Struktur). Keine Netz-Uploads, kein Verschleiern gefunden.
+- Kern = Befehl `/cli-anything <Programm-Quellcode>`: baut per Python/Click eine Kommandozeile für ein Programm. Wirkt nur bei Programmen mit Quellcode oder API, die im Container laufen.
+- Status: wartet auf Freigabe von Alex, welcher Umfang installiert wird. Kein `npx skills add`, kein `setup-cli-anything.sh` blind.
