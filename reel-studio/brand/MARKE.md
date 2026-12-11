@@ -80,3 +80,12 @@ Weitere Angebote: Treuekarte (5 Felder sammeln → Innen & Außen gratis), Gutsc
 - Immer „ab“-Preise wie auf der Website, Formulierung „Endpreis“; verbindlicher Preis „vor dem Termin bestaetigt“.
 - Statt-Preise nur mit dem tatsaechlichen Website-Preis (z. B. Keramik „statt ab 700 €“).
 - Website-Belege: Vorher/Nachher BMW M2, Abperleffekt nach Keramik, Felgen-Keramik, Porsche (Nanolex) – vorhandenes Bildmaterial fuer Reels nutzbar.
+
+## Carcura-Stimme (ElevenLabs, festgelegt 11.12.2026)
+
+- **Alexander – Deep TV Narrator**, voice_id `kkJxCnlRCckmfFvzDW5Q` (Community-Stimme, Deutsch, tief, Sprecher-Stil).
+- Modell `eleven_multilingual_v2`, `language_code: de`, Ausgabe `mp3_44100_128`.
+- Aufruf: `POST https://api.elevenlabs.io/v1/text-to-speech/<voice_id>` mit Header `xi-api-key` (Wert kommt aus dem Umgebungs-Geheimnis, nie in Dateien).
+- Immer diese Stimme fuer Voiceover in Reels und Stickman-Videos. Kontingent Starter: 40.000 Zeichen/Monat – Texte erst final, dann vertonen.
+- Tiefe Werbespot-Stimme: Saetze nuechtern halten (Regel „2 + 2 statt 4“, nicht uebertreiben).
+- KI-Stimme: bei Bedarf kennzeichnen (z. B. Hinweis in der Beschreibung „Voiceover KI-generiert“).
