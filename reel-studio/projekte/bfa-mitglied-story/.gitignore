@@ -1,0 +1,6 @@
+# Medien und Render-Ergebnisse nicht ins Repo (Schriften, Logo, Badge, Videos, Ton, Standbilder)
+animation/fonts/
+animation/img/
+out/*
+!out/cues.json
+!out/events.json
