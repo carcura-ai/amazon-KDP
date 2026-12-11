@@ -85,7 +85,7 @@ Weitere Angebote: Treuekarte (5 Felder sammeln → Innen & Außen gratis), Gutsc
 
 - **Alexander – Deep TV Narrator**, voice_id `kkJxCnlRCckmfFvzDW5Q` (Community-Stimme, Deutsch, tief, Sprecher-Stil).
 - Im ElevenLabs-Konto unter „Meine Stimmen“ gespeichert (11.12.2026). Zieht die Erstellerin sie aus der Bibliothek zurück, bleibt sie laut Kündigungsfrist noch 730 Tage nutzbar.
-- Profil mit Einstellungen: `reel-studio/brand/stimme.json` (Standardmodell `eleven_multilingual_v2`, auch `eleven_v4` für Deutsch geprüft).
+- Profil mit Einstellungen: `reel-studio/brand/stimme.json` (Standardmodell `eleven_v4`, vom Nutzer am 11.12.2026 gewählt; Ausweichmodell `eleven_multilingual_v2`).
 - **Vertonen nur über `python3 tools/stimme.py "<text>" <ziel.mp3>`** – liefert MP3 + Wort-Zeitstempel (`.woerter.json`) für Untertitel. `--kontingent` zeigt den Verbrauch.
 - Schlüssel kommt als Umgebungs-Geheimnis (Header `xi-api-key`) über den Proxy, nie in Dateien.
 - Immer diese Stimme fuer Voiceover in Reels und Stickman-Videos. Kontingent Starter: 40.000 Zeichen/Monat – Texte erst final, dann vertonen.
