@@ -1,0 +1,260 @@
+{
+ "source": "whisper:small+script",
+ "words": [
+  {
+   "word": "Schau",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "word": "mal",
+   "start": 0.26,
+   "end": 0.42
+  },
+  {
+   "word": "auf",
+   "start": 0.42,
+   "end": 0.58
+  },
+  {
+   "word": "deine",
+   "start": 0.58,
+   "end": 0.74
+  },
+  {
+   "word": "Griffmulde.",
+   "start": 0.74,
+   "end": 1.56
+  },
+  {
+   "word": "Fingernägel,",
+   "start": 1.98,
+   "end": 2.6
+  },
+  {
+   "word": "Ringe,",
+   "start": 2.88,
+   "end": 3.2
+  },
+  {
+   "word": "Schlüssel.",
+   "start": 3.2,
+   "end": 4.46
+  },
+  {
+   "word": "Jeden",
+   "start": 4.46,
+   "end": 4.84
+  },
+  {
+   "word": "Tag",
+   "start": 4.84,
+   "end": 5.12
+  },
+  {
+   "word": "ein",
+   "start": 5.12,
+   "end": 5.36
+  },
+  {
+   "word": "paar",
+   "start": 5.36,
+   "end": 5.62
+  },
+  {
+   "word": "Kratzer",
+   "start": 5.62,
+   "end": 6.04
+  },
+  {
+   "word": "mehr.",
+   "start": 6.04,
+   "end": 6.28
+  },
+  {
+   "word": "Polieren",
+   "start": 6.78,
+   "end": 7.34
+  },
+  {
+   "word": "trägt",
+   "start": 7.34,
+   "end": 7.72
+  },
+  {
+   "word": "eine",
+   "start": 7.72,
+   "end": 7.9
+  },
+  {
+   "word": "hauchdünne",
+   "start": 7.9,
+   "end": 8.56
+  },
+  {
+   "word": "Schicht",
+   "start": 8.56,
+   "end": 8.84
+  },
+  {
+   "word": "Klarlack",
+   "start": 8.84,
+   "end": 9.36
+  },
+  {
+   "word": "ab,",
+   "start": 9.36,
+   "end": 9.58
+  },
+  {
+   "word": "bis",
+   "start": 9.84,
+   "end": 9.92
+  },
+  {
+   "word": "feine",
+   "start": 9.92,
+   "end": 10.36
+  },
+  {
+   "word": "Kratzer",
+   "start": 10.36,
+   "end": 10.76
+  },
+  {
+   "word": "verschwinden.",
+   "start": 10.76,
+   "end": 11.32
+  },
+  {
+   "word": "Dieses",
+   "start": 11.8,
+   "end": 12.08
+  },
+  {
+   "word": "Model",
+   "start": 12.08,
+   "end": 12.4
+  },
+  {
+   "word": "Y",
+   "start": 12.4,
+   "end": 12.76
+  },
+  {
+   "word": "stand",
+   "start": 12.76,
+   "end": 13.06
+  },
+  {
+   "word": "vier",
+   "start": 13.06,
+   "end": 13.42
+  },
+  {
+   "word": "Tage",
+   "start": 13.42,
+   "end": 13.74
+  },
+  {
+   "word": "bei",
+   "start": 13.74,
+   "end": 13.98
+  },
+  {
+   "word": "uns",
+   "start": 13.98,
+   "end": 14.14
+  },
+  {
+   "word": "in",
+   "start": 14.14,
+   "end": 14.3
+  },
+  {
+   "word": "der",
+   "start": 14.3,
+   "end": 14.4
+  },
+  {
+   "word": "Halle.",
+   "start": 14.4,
+   "end": 14.74
+  },
+  {
+   "word": "Vorher.",
+   "start": 15.12,
+   "end": 15.62
+  },
+  {
+   "word": "Nachher.",
+   "start": 16.12,
+   "end": 16.64
+  },
+  {
+   "word": "Carcura",
+   "start": 16.64,
+   "end": 17.64
+  },
+  {
+   "word": "in",
+   "start": 17.64,
+   "end": 17.82
+  },
+  {
+   "word": "Walterschen.",
+   "start": 17.82,
+   "end": 18.4
+  },
+  {
+   "word": "Schick",
+   "start": 18.8,
+   "end": 18.98
+  },
+  {
+   "word": "uns",
+   "start": 18.98,
+   "end": 19.1
+  },
+  {
+   "word": "ein",
+   "start": 19.1,
+   "end": 19.28
+  },
+  {
+   "word": "Foto,",
+   "start": 19.28,
+   "end": 19.64
+  },
+  {
+   "word": "wir",
+   "start": 19.92,
+   "end": 20.06
+  },
+  {
+   "word": "sagen",
+   "start": 20.06,
+   "end": 20.32
+  },
+  {
+   "word": "dir",
+   "start": 20.32,
+   "end": 20.48
+  },
+  {
+   "word": "ehrlich,",
+   "start": 20.48,
+   "end": 20.82
+  },
+  {
+   "word": "was",
+   "start": 20.96,
+   "end": 21.08
+  },
+  {
+   "word": "geht.",
+   "start": 21.08,
+   "end": 21.32
+  }
+ ]
+}
