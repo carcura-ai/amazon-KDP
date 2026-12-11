@@ -1,11 +1,11 @@
 {
  "title": "Carcura Politur Griffmulde",
- "duration": 35.6,
+ "duration": 36.5,
  "shots": [
   {
    "id": "s01",
    "start": 0,
-   "end": 1.85,
+   "end": 1.87,
    "line": "",
    "scene": "",
    "set": "street",
@@ -19,8 +19,8 @@
   },
   {
    "id": "s02",
-   "start": 1.85,
-   "end": 4.5,
+   "start": 1.87,
+   "end": 4.49,
    "line": "",
    "scene": "",
    "set": "macro",
@@ -31,12 +31,12 @@
    },
    "sfx": [
     {
-     "at": 0.17,
+     "at": 0.15,
      "name": "pop",
      "gain": -12
     },
     {
-     "at": 1.11,
+     "at": 1.09,
      "name": "pop",
      "gain": -12
     },
@@ -50,8 +50,8 @@
   },
   {
    "id": "s03",
-   "start": 4.5,
-   "end": 6.85,
+   "start": 4.49,
+   "end": 6.75,
    "line": "",
    "scene": "",
    "set": "macro",
@@ -65,8 +65,8 @@
   },
   {
    "id": "s04",
-   "start": 6.85,
-   "end": 9.85,
+   "start": 6.75,
+   "end": 9.77,
    "line": "",
    "scene": "",
    "set": "blueprint",
@@ -86,8 +86,8 @@
   },
   {
    "id": "s05",
-   "start": 9.85,
-   "end": 12.0,
+   "start": 9.77,
+   "end": 11.77,
    "line": "",
    "scene": "",
    "set": "macro",
@@ -107,8 +107,8 @@
   },
   {
    "id": "s06",
-   "start": 12.0,
-   "end": 15.5,
+   "start": 11.77,
+   "end": 15.09,
    "line": "",
    "scene": "",
    "set": "hall",
@@ -119,7 +119,7 @@
    },
    "sfx": [
     {
-     "at": 2.48,
+     "at": 2.37,
      "name": "shimmer",
      "gain": -9
     }
@@ -128,8 +128,8 @@
   },
   {
    "id": "s07",
-   "start": 15.5,
-   "end": 16.5,
+   "start": 15.09,
+   "end": 16.01,
    "line": "",
    "scene": "",
    "set": "photo",
@@ -143,8 +143,8 @@
   },
   {
    "id": "s08",
-   "start": 16.5,
-   "end": 17.45,
+   "start": 16.01,
+   "end": 16.93,
    "line": "",
    "scene": "",
    "set": "photo",
@@ -164,8 +164,8 @@
   },
   {
    "id": "s10",
-   "start": 17.45,
-   "end": 20.55,
+   "start": 16.93,
+   "end": 20.09,
    "line": "",
    "scene": "",
    "set": "street",
@@ -176,12 +176,12 @@
    },
    "sfx": [
     {
-     "at": 1.39,
+     "at": 1.41,
      "name": "pop",
      "gain": -12
     },
     {
-     "at": 2.47,
+     "at": 2.51,
      "name": "shimmer",
      "gain": -10
     }
@@ -190,8 +190,8 @@
   },
   {
    "id": "s12",
-   "start": 20.55,
-   "end": 23.9,
+   "start": 20.09,
+   "end": 23.37,
    "line": "",
    "scene": "",
    "set": "hall",
@@ -207,7 +207,7 @@
      "gain": -12
     },
     {
-     "at": 2.01,
+     "at": 1.89,
      "name": "pop",
      "gain": -10
     }
@@ -216,8 +216,8 @@
   },
   {
    "id": "s14",
-   "start": 23.9,
-   "end": 26.85,
+   "start": 23.37,
+   "end": 26.53,
    "line": "",
    "scene": "",
    "set": "hall",
@@ -228,12 +228,12 @@
    },
    "sfx": [
     {
-     "at": 1.0,
+     "at": 1.15,
      "name": "riser",
      "gain": -12
     },
     {
-     "at": 2.8,
+     "at": 2.95,
      "name": "shimmer",
      "gain": -9
     }
@@ -242,8 +242,8 @@
   },
   {
    "id": "s13",
-   "start": 26.85,
-   "end": 29.15,
+   "start": 26.53,
+   "end": 28.85,
    "line": "",
    "scene": "",
    "set": "hall",
@@ -261,8 +261,8 @@
   },
   {
    "id": "s11",
-   "start": 29.15,
-   "end": 35.6,
+   "start": 28.85,
+   "end": 36.5,
    "line": "",
    "scene": "",
    "set": "end",
@@ -273,19 +273,24 @@
    },
    "sfx": [
     {
-     "at": 0.15,
+     "at": 0.3,
      "name": "blip",
      "gain": -12
     },
     {
-     "at": 1.15,
+     "at": 0.8,
+     "name": "blip",
+     "gain": -12
+    },
+    {
+     "at": 1.3,
+     "name": "blip",
+     "gain": -12
+    },
+    {
+     "at": 1.43,
      "name": "pop",
      "gain": -10
-    },
-    {
-     "at": 1.81,
-     "name": "blip",
-     "gain": -12
     }
    ],
    "captions": false
@@ -294,13 +299,13 @@
  "music": [
   {
    "start": 0,
-   "end": 12.0,
+   "end": 11.77,
    "mood": "mystery",
    "intensity": 0.45
   },
   {
-   "start": 12.0,
-   "end": 35.6,
+   "start": 11.77,
+   "end": 36.5,
    "mood": "triumph",
    "intensity": 0.6
   }

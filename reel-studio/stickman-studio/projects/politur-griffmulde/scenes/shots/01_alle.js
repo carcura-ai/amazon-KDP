@@ -153,7 +153,7 @@ registerShot('s10', { draw(g, t, info) {
   label(g, 'POLITUR?', E.W / 2, E.H * 0.2, pop(info.globalT, wordTime('Politur')), LIME, 84);
 }});
 
-// s11 — "Schreib uns auf WhatsApp und vereinbare einen Termin. Carcura in Walterschen." Endkarte passend zum Anzeigen-Button
+// s11 — "Tipp unten auf Angebot anfordern und sichere dir deinen Termin. Carcura in Walterschen." Endkarte passend zum Anzeigen-Button
 // Feed zeigt 9:16 als 4:5 (y 0.15–0.85 sichtbar), Stories verdecken unten ~20 % mit dem Button -> alles zwischen 0.16 und 0.76.
 registerShot('s11', { draw(g, t, info) {
   const gt = info.globalT;
@@ -161,18 +161,23 @@ registerShot('s11', { draw(g, t, info) {
   FX.dust(g, t, { count: 40, color: LIME, a: 0.2 });
   const w = E.W * 0.44, h = w * IMG.logo.height / IMG.logo.width;
   g.save(); g.globalAlpha = ease.out(clamp(t / 0.4)); g.drawImage(IMG.logo, E.W / 2 - w / 2, E.H * 0.17, w, h); g.restore();
-  // Chat: Kunde schickt Foto, Carcura antwortet
-  const b1 = pop(t, 0.15), b2 = pop(gt, wordTime('vereinbare'));
-  if (b1 > 0) { g.save(); g.translate(E.W * 0.6, E.H * 0.415); g.scale(b1, b1); rr(g, -230, -125, 460, 250, 28); g.fillStyle = '#1f3a2c'; g.fill();
-    g.save(); rr(g, -212, -107, 424, 214, 18); g.clip(); g.drawImage(IMG.vorher, -212, -107, 424, 214); g.restore(); g.restore(); }
-  if (b2 > 0) { g.save(); g.translate(E.W * 0.4, E.H * 0.54); g.scale(b2, b2); rr(g, -320, -52, 640, 104, 52); g.fillStyle = '#f2ffe8'; g.fill();
-    text(g, 'Wann passt es dir?', 0, 4, { size: 46, color: '#09090a', font: FONTS.ui, weight: 900 }); g.restore(); }
+  // Formular-Karte: drei Felder haken sich nacheinander ab (wie das Sofort-Formular der Anzeige)
+  const fk = pop(t, 0.1);
+  if (fk > 0) { g.save(); g.translate(E.W / 2, E.H * 0.44); g.scale(fk, fk);
+    rr(g, -400, -175, 800, 350, 30); g.fillStyle = 'rgba(14,34,26,.95)'; g.fill(); g.strokeStyle = alpha(LIME, 0.5); g.lineWidth = 3; g.stroke();
+    [['Fahrzeug', 'Model Y'], ['Leistung', 'Politur + Keramik'], ['Telefon', '••• ••• ••']].forEach(([l, v], i) => {
+      const yy = -110 + i * 110, on = t > 0.3 + i * 0.5;
+      text(g, l, -360, yy, { size: 34, color: '#8fb8a0', font: FONTS.ui, weight: 900, align: 'left' });
+      text(g, on ? v : '', -110, yy, { size: 40, color: '#f2ffe8', font: FONTS.ui, weight: 900, align: 'left' });
+      circle(g, 330, yy, 26, on ? LIME : alpha('#ffffff', 0.12));
+      if (on) { g.strokeStyle = '#09090a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(318, yy); g.lineTo(328, yy + 10); g.lineTo(344, yy - 10); g.stroke(); }
+    }); g.restore(); }
   // CTA = gleicher Wortlaut wie der Anzeigen-Button
-  const c = pop(gt, wordTime('WhatsApp'));
+  const c = pop(gt, wordTime('Angebot'));
   if (c > 0) { g.save(); g.translate(E.W / 2, E.H * 0.63); g.scale(c, c);
     rr(g, -420, -72, 840, 144, 72); g.fillStyle = LIME; g.fill();
-    text(g, 'WHATSAPP-NACHRICHT', 0, 4, { size: 58, color: '#09090a', font: FONTS.ui, weight: 900, spacing: 1 }); g.restore(); }
-  const k = clamp((gt - wordTime('Termin')) / 0.4);
+    text(g, 'ANGEBOT ANFORDERN', 0, 4, { size: 60, color: '#09090a', font: FONTS.ui, weight: 900, spacing: 1 }); g.restore(); }
+  const k = clamp((gt - wordTime('Tipp')) / 0.4);
   if (k > 0) { const bob = Math.sin(t * 6) * 12;
     text(g, 'Button unten antippen', E.W / 2, E.H * 0.705, { size: 44, color: '#f2ffe8', font: FONTS.ui, weight: 900, alpha: k });
     g.save(); g.globalAlpha = k; g.strokeStyle = LIME; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath();

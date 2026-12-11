@@ -107,3 +107,10 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - Kampagne 52573734892407 pausiert. Stand 09.–11.12.: 7,30 € · 609 Impressionen · 10 Klicks · 0 Anfragen.
 - Geplante Prüfung 12.12. abgeschaltet, Kalendereintrag entfernt. Gutschein-Seite bleibt online, Annahmeschluss 23.12. bleibt.
 - Nächster Schritt: Polier-Anzeige mit Vorher/Nachher Tesla-Griffmulde (Ideen an Alex, Start erst nach Freigabe).
+- 11.12.2026 **Politur + Keramik angelegt (alles pausiert), Ziel Formular, 5 €/Tag von Alex freigegeben** (Entscheidung per Abfrage: Formular statt WhatsApp, weil bisher nur Formular-Leads kamen):
+  Kampagne **52574522459607** „Carcura | Politur + Keramik | Formular | 45 km | bis 02.01.“ (Leads) ·
+  Gruppe **52574522603207** (Kopie der Gutschein-Gruppe: nur Instagram Feed + Stories, 45 km, Wohnort, 5 €/Tag, Ende 02.01.2027 23:59) ·
+  Formular **1539576401365165** „Carcura Politur + Keramik 12-26“ (höhere Absicht; Leistung Politur / Politur + Keramik / Beratung, Auto, Vorname, Telefon; Abschluss öffnet WhatsApp) ·
+  Video **1522254956484175** (Stickman 36 s, Stimme Alexander, Endkarte „ANGEBOT ANFORDERN“; Quelle carcura.info, Medien 1989/1990 danach gelöscht) ·
+  Anzeige **52574523222407** „Politur + Keramik | Stickman 36s | Text A“, Button „Angebot anfordern“ (GET_QUOTE), Text mit Ab-Preisen + „Sprecherstimme KI-generiert“.
+  „Keramik waschset“ (52569171539807) pausiert (32,98 € / 0 Anfragen). Prüfung 20.12.: ≥ 2 echte Anfragen → Vorschlag 10 €/Tag 25.12.–02.01. (nur nach Freigabe); 50 € ohne Anfrage → Video/Text tauschen.
