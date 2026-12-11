@@ -39,6 +39,8 @@ hier als Regel eingetragen (mit Datum) und gilt ab dann fuer jedes Video. Vor je
 ## Regel „2 + 2 statt 4“ (Nutzer am 10.12.2026, nach Referenz DgfBP-qBLPc, Andrew Stanton)
 - Nie das Ergebnis behaupten („wir arbeiten gründlich“, „Liebe zum Detail“, „Premium-Qualität“) – das kann jeder sagen.
 - Stattdessen zwei überprüfbare Hinweise geben, der Zuschauer rechnet die 4 selbst aus:
-  „Der Tesla stand vier Tage in der Halle. Am ersten Tag hat ihn keiner poliert – nur mit der Lampe abgesucht.“
+  „Der Tesla stand vier Tage bei uns in der Halle.“ + Vorher-Nachher der Griffmulde ohne Kommentar.
+- **Nicht übertreiben** (Nutzer am 11.12.2026): Hinweise nüchtern und wörtlich wahr, keine zugespitzten Szenen
+  („nur mit der Lampe abgesucht“, „keiner hat ihn angefasst“). Lieber ein schlichter Fakt als ein dramatisierter.
 - Pro Video mindestens ein 2+2-Satz im Sprechtext oder als Texttafel; Hinweise müssen wahr sein (Auftragsbuch, Fotos, Zeiten).
 - Bild zeigt den Hinweis (Lampe am Lack, Griffmulde vorher/nachher), Text sagt nicht dazu, was man denken soll.
