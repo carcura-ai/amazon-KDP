@@ -52,3 +52,7 @@ hier als Regel eingetragen (mit Datum) und gilt ab dann fuer jedes Video. Vor je
 - Keine Aussagen, die der Nutzer nicht will (hier: „stand vier Tage in der Halle“ gestrichen). Ergebnis lieber direkt und schlicht sagen („sieht wieder viel besser aus“).
 - Echte Fahrzeuge in Animationen nach Seitenprofil nachzeichnen, nicht als Fantasie-Auto (wirkt sonst klobig).
 - Haltbarkeitsangaben (Keramik usw.) nur mit Quelle und „laut Hersteller“: XPERTCOAT HYBRID = bis zu 5 Jahre / 70.000 km (Website). Zusatzangebot vor den einen Aufruf setzen, nie zwei Aufrufe.
+
+## Regel: „Halle“ nicht erwähnen (Nutzer am 11.12.2026)
+- In Videos (Sprechertext, Bildtexte, Endkarten) nie „in der Halle“, „aus der Halle“ o. Ä. schreiben. Wo sonst sollte gearbeitet werden – das ist kein Mehrwert.
+- Stattdessen direkt zur Sache, z. B. „Es gibt Neuigkeiten.“
