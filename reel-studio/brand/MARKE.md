@@ -91,3 +91,8 @@ Weitere Angebote: Treuekarte (5 Felder sammeln → Innen & Außen gratis), Gutsc
 - Immer diese Stimme fuer Voiceover in Reels und Stickman-Videos. Kontingent Starter: 40.000 Zeichen/Monat – Texte erst final, dann vertonen.
 - Tiefe Werbespot-Stimme: Saetze nuechtern halten (Regel „2 + 2 statt 4“, nicht uebertreiben).
 - KI-Stimme: bei Bedarf kennzeichnen (z. B. Hinweis in der Beschreibung „Voiceover KI-generiert“).
+
+## BFA-Mitgliedschaft (seit 01.12.2026)
+- Mitglied im Bundesverband Fahrzeugaufbereitung & Detailing e.V. (Badge „Mitglied 2027“, Bronze).
+- Badge auf carcura.info: Medien-ID 1993, https://carcura.info/wp-content/uploads/2026/12/bfa-mitglied-2027.webp (240 px, Original vom Verband).
+- Badge darf in Endkarten und Posts, Text: „Offizielles Mitglied im Bundesverband Fahrzeugaufbereitung & Detailing e.V.“
