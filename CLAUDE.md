@@ -110,3 +110,9 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
 - Kartenzahlung läuft über **Flatpay**. Bezahlte Aufträge im Auftragsbuch mit Zahlungsart markieren (Karte/Flatpay, bar, Rechnung).
 - **Bargeld, das Alex meldet, ist privat** → ohne Rückfrage in `privat/bargeld-privat.md` eintragen (in .gitignore, nie committen).
   Ausnahme: „Kunde hat bar gegeben, wir zahlen es ein“ → Geschäftseinnahme, ins Auftragsbuch.
+
+## ElevenLabs (Plugin installiert am 11.12.2026)
+- Offizielles Plugin `elevenlabs@elevenlabs` (Projekt-Scope), geprüft in `docs/SICHERHEITSPRUEFUNG-FREMDSKILLS.md`. Zugang über den gehosteten MCP-Server (Anmeldung per Browser) oder das Network Secret `api.elevenlabs.io`.
+- **Vorrang vor den Plugin-Skills:** Nie `ELEVENLABS_API_KEY` in `.env`/Dateien schreiben, nie `npx @elevenlabs/cli … onboard` oder `curl | sh` ausführen, nie Schlüssel im Chat.
+- Keine Agenten, Anrufe, Webhooks oder Werbe-Aktionen über ElevenLabs anlegen ohne ausdrücklichen Auftrag. Credits sparsam: Proben kurz halten.
+- Feste Carcura-Stimme: steht nach Auswahl in `reel-studio/brand/MARKE.md`.

@@ -16,5 +16,16 @@
       "Bash(git commit *)",
       "Bash(git push *)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "elevenlabs": {
+      "source": {
+        "source": "github",
+        "repo": "elevenlabs/plugin"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "elevenlabs@elevenlabs": true
   }
 }

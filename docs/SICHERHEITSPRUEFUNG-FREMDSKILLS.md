@@ -541,3 +541,10 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - Änderung: Playwright 1.56 → 1.63 (vorinstalliertes Chromium). Selbsttest: 14/14 Bilder inkl. 3D, keine Fehler.
 - PDF „ScriptForge“: reiner Text-Prompt für YouTube-Skripte (Nischen-Menü, 10 Ideen, 3–4-Minuten-Skript). Keine Risiken. Übernommen: Hook-Struktur und Regel „keine erfundenen Statistiken“.
 - Ergebnis: **freigegeben** mit den Carcura-Regeln im Abschnitt „Carcura-Anpassung“ von `make-2d-video/SKILL.md`.
+
+## ElevenLabs Plugin v0.5.0 (github.com/elevenlabs/plugin) – 11.12.2026
+- Herausgeber: ElevenLabs (offizielle Organisation), MIT. Installiert per `claude plugin` im Projekt-Scope auf ausdrücklichen Wunsch des Nutzers.
+- Inhalt: nur Markdown-Skills (99 Dateien) + MCP-Konfiguration auf `https://api.us.elevenlabs.io/v1/mcp` (OAuth). Kein ausführbarer Code, keine Hooks.
+- Scanner: WARN (nur versteckte Manifest-Ordner `.cursor-plugin` usw. – harmlos). Keine HTML-Kommentare, keine unsichtbaren Zeichen.
+- Konflikt mit Projektregeln: Skills empfehlen Schlüssel in `.env` und `npx @elevenlabs/cli onboard`/`curl | sh`. → In CLAUDE.md überschrieben (verboten).
+- OAuth-Rechte sind breit (u. a. ads_write, convai_write, webhooks_write) → Nutzung nur für Sprache/Stimmen, Regel in CLAUDE.md.
