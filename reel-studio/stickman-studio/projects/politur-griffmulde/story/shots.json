@@ -1,12 +1,12 @@
 {
  "title": "Carcura Politur Griffmulde",
- "duration": 26.3,
+ "duration": 35.6,
  "shots": [
   {
    "id": "s01",
    "start": 0,
-   "end": 1.8,
-   "line": "Schau mal auf deine Griffmulde.",
+   "end": 1.85,
+   "line": "",
    "scene": "",
    "set": "street",
    "bars": null,
@@ -19,9 +19,9 @@
   },
   {
    "id": "s02",
-   "start": 1.8,
-   "end": 4.3,
-   "line": "Fingernägel, Ringe, Schlüssel.",
+   "start": 1.85,
+   "end": 4.5,
+   "line": "",
    "scene": "",
    "set": "macro",
    "bars": null,
@@ -31,17 +31,17 @@
    },
    "sfx": [
     {
-     "at": 0.16,
+     "at": 0.17,
      "name": "pop",
      "gain": -12
     },
     {
-     "at": 1.08,
+     "at": 1.11,
      "name": "pop",
      "gain": -12
     },
     {
-     "at": 1.74,
+     "at": 1.83,
      "name": "pop",
      "gain": -12
     }
@@ -50,9 +50,9 @@
   },
   {
    "id": "s03",
-   "start": 4.3,
-   "end": 6.5,
-   "line": "Jeden Tag ein paar Kratzer mehr.",
+   "start": 4.5,
+   "end": 6.85,
+   "line": "",
    "scene": "",
    "set": "macro",
    "bars": null,
@@ -65,9 +65,9 @@
   },
   {
    "id": "s04",
-   "start": 6.5,
-   "end": 9.55,
-   "line": "Polieren trägt eine hauchdünne Schicht Klarlack ab,",
+   "start": 6.85,
+   "end": 9.85,
+   "line": "",
    "scene": "",
    "set": "blueprint",
    "bars": null,
@@ -86,9 +86,9 @@
   },
   {
    "id": "s05",
-   "start": 9.55,
-   "end": 11.5,
-   "line": "bis feine Kratzer verschwinden.",
+   "start": 9.85,
+   "end": 12.0,
+   "line": "",
    "scene": "",
    "set": "macro",
    "bars": null,
@@ -98,7 +98,7 @@
    },
    "sfx": [
     {
-     "at": 1.5,
+     "at": 1.6,
      "name": "shimmer",
      "gain": -10
     }
@@ -107,9 +107,9 @@
   },
   {
    "id": "s06",
-   "start": 11.5,
-   "end": 14.85,
-   "line": "Der Lack von diesem Model Y sieht wieder viel besser aus.",
+   "start": 12.0,
+   "end": 15.5,
+   "line": "",
    "scene": "",
    "set": "hall",
    "bars": null,
@@ -119,7 +119,7 @@
    },
    "sfx": [
     {
-     "at": 2.36,
+     "at": 2.48,
      "name": "shimmer",
      "gain": -9
     }
@@ -128,9 +128,9 @@
   },
   {
    "id": "s07",
-   "start": 14.85,
-   "end": 15.75,
-   "line": "Vorher.",
+   "start": 15.5,
+   "end": 16.5,
+   "line": "",
    "scene": "",
    "set": "photo",
    "bars": null,
@@ -143,9 +143,9 @@
   },
   {
    "id": "s08",
-   "start": 15.75,
-   "end": 16.7,
-   "line": "Nachher.",
+   "start": 16.5,
+   "end": 17.45,
+   "line": "",
    "scene": "",
    "set": "photo",
    "bars": null,
@@ -164,9 +164,9 @@
   },
   {
    "id": "s10",
-   "start": 16.7,
-   "end": 20.0,
-   "line": "Braucht dein Auto auch eine Politur, damit es wieder glänzt?",
+   "start": 17.45,
+   "end": 20.55,
+   "line": "",
    "scene": "",
    "set": "street",
    "bars": null,
@@ -176,12 +176,12 @@
    },
    "sfx": [
     {
-     "at": 1.5,
+     "at": 1.39,
      "name": "pop",
      "gain": -12
     },
     {
-     "at": 2.64,
+     "at": 2.47,
      "name": "shimmer",
      "gain": -10
     }
@@ -189,10 +189,81 @@
    "captions": true
   },
   {
+   "id": "s12",
+   "start": 20.55,
+   "end": 23.9,
+   "line": "",
+   "scene": "",
+   "set": "hall",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.17,
+     "name": "whoosh",
+     "gain": -12
+    },
+    {
+     "at": 2.01,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "captions": true
+  },
+  {
+   "id": "s14",
+   "start": 23.9,
+   "end": 26.85,
+   "line": "",
+   "scene": "",
+   "set": "hall",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "name": "riser",
+     "gain": -12
+    },
+    {
+     "at": 2.8,
+     "name": "shimmer",
+     "gain": -9
+    }
+   ],
+   "captions": true
+  },
+  {
+   "id": "s13",
+   "start": 26.85,
+   "end": 29.15,
+   "line": "",
+   "scene": "",
+   "set": "hall",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.3
+   },
+   "sfx": [],
+   "captions": true,
+   "amb": {
+    "name": "rain",
+    "gain": -24
+   }
+  },
+  {
    "id": "s11",
-   "start": 20.0,
-   "end": 26.3,
-   "line": "Schreib uns auf WhatsApp und vereinbare einen Termin. Carcura in Walterschen.",
+   "start": 29.15,
+   "end": 35.6,
+   "line": "",
    "scene": "",
    "set": "end",
    "bars": null,
@@ -207,12 +278,12 @@
      "gain": -12
     },
     {
-     "at": 0.78,
+     "at": 1.15,
      "name": "pop",
      "gain": -10
     },
     {
-     "at": 1.5,
+     "at": 1.81,
      "name": "blip",
      "gain": -12
     }
@@ -223,13 +294,13 @@
  "music": [
   {
    "start": 0,
-   "end": 11.5,
+   "end": 12.0,
    "mood": "mystery",
    "intensity": 0.45
   },
   {
-   "start": 11.5,
-   "end": 26.3,
+   "start": 12.0,
+   "end": 35.6,
    "mood": "triumph",
    "intensity": 0.6
   }

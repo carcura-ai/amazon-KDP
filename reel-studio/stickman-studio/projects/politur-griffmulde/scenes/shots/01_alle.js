@@ -4,7 +4,7 @@ import { drawFigure, POSES, posesAt, breathe, walkPose, bigFace } from '/engine/
 import * as FX from '/engine/fx2d.js';
 import * as UI from '/engine/ui2d.js';
 import { street, hall } from '../sets/places.js';
-import { carSide, panelMacro } from '../sets/car.js';
+import { carSide, carTopY, panelMacro } from '../sets/car.js';
 import { KUNDE, PROFI } from '../cast.js';
 
 const LIME = '#e8f320';
@@ -178,4 +178,60 @@ registerShot('s11', { draw(g, t, info) {
     g.save(); g.globalAlpha = k; g.strokeStyle = LIME; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath();
     g.moveTo(E.W / 2 - 30, E.H * 0.735 + bob); g.lineTo(E.W / 2, E.H * 0.758 + bob); g.lineTo(E.W / 2 + 30, E.H * 0.735 + bob); g.stroke(); g.restore(); }
   label(g, 'WALTERSCHEN', E.W / 2, E.H * 0.17 + h + 40, pop(gt, wordTime('Walterschen')), LIME, 44);
+}});
+
+// Keramik-Bühne: Auto in der dunklen Halle, eigene Kamera
+function keramikBuehne(g, t, cam, coat) {
+  const { GY, CX, M } = hall(g, t, cam);
+  let c; layer(g, cam, 1, (g) => { carSide(g, CX, GY, 0.82, M, { rim: '#fbfff0', coat }); });
+  return { GY, CX, M };
+}
+
+// s12 — "Oder willst du den Lack direkt bis zu fünf Jahre schützen?"
+registerShot('s12', { draw(g, t, info) {
+  const k = t / info.dur, cam = { z: 1.0 + 0.08 * ease.inOut(k), x: 30 - 60 * ease.inOut(k), y: 60 };
+  keramikBuehne(g, t, cam, 0);
+  FX.dust(g, t, { count: 40, color: '#fbfff0', a: 0.3 });
+  const gt = info.globalT, kb = pop(gt, wordTime('fünf'));
+  label(g, 'KERAMIK?', E.W / 2, E.H * 0.24, pop(gt, wordTime('Oder')), '#f2ffe8', 70);
+  if (kb > 0) { g.save(); g.translate(E.W / 2, E.H * 0.34); g.scale(kb, kb);
+    rr(g, -330, -85, 660, 170, 85); g.fillStyle = 'rgba(6,17,12,.85)'; g.fill(); g.strokeStyle = LIME; g.lineWidth = 4; g.stroke();
+    text(g, 'BIS ZU 5 JAHRE', 0, 4, { size: 76, color: LIME, font: FONTS.ui, weight: 900, glow: 20, glowColor: alpha(LIME, 0.5) }); g.restore();
+    text(g, 'Schutz laut Hersteller, je nach Pflege', E.W / 2, E.H * 0.34 + 120, { size: 34, color: '#f2ffe8', font: FONTS.ui, weight: 900, alpha: clamp((gt - wordTime('fünf') - 0.3) / 0.4) }); }
+}});
+
+// s14 — "Dann tragen wir gern noch eine Keramikversiegelung auf." Film zieht über das Auto
+registerShot('s14', { draw(g, t, info) {
+  const gt = info.globalT, w0 = wordTime('Keramikversiegelung') - 0.4, coat = ease.inOut(prog(gt, w0, w0 + 1.8));
+  const k = t / info.dur, cam = { z: 1.1 - 0.04 * ease.inOut(k), x: -30 + 50 * k, y: 60 };
+  keramikBuehne(g, t, cam, coat);
+  label(g, 'KERAMIKVERSIEGELUNG', E.W / 2, E.H * 0.3, pop(gt, wordTime('Keramikversiegelung')), LIME, 66);
+  if (coat >= 1) FX.sparkle(g, E.W * 0.62, E.H * 0.56, 70, '#ffffff', clamp((gt - w0 - 1.8) / 0.3));
+}});
+
+// s13 — "Wasser und Dreck finden darauf kaum Halt." Regen + Schmutz prallen ab und laufen weg
+registerShot('s13', { draw(g, t, info) {
+  const k = t / info.dur, cam = { z: 1.6 + 0.08 * ease.inOut(k), x: -40, y: 220 };
+  const { GY, CX } = keramikBuehne(g, t, cam, 1);
+  FX.rain(g, t, { a: 0.25 });
+  const gt = info.globalT, dirtOn = gt > wordTime('Dreck') - 0.1;
+  layer(g, cam, 1, (g) => {
+    for (let i = 0; i < 46; i++) {
+      const dirt = i % 3 === 0; if (dirt && !dirtOn) continue;
+      const per = 1.1 + (i % 5) * 0.12, ph = ((t + i * 0.37) % per) / per;
+      const sx = CX - 400 + ((i * 197) % 800);
+      const top = carTopY(sx, CX, GY, 0.82); if (top === null) continue;
+      const hitP = 0.55;
+      if (ph < hitP) { const yy = lerp(top - 900, top, ph / hitP);
+        if (dirt) circle(g, sx, yy, 9, '#7a5530'); else seg(g, [[sx, yy - 34], [sx, yy]], 6, alpha('#dff0ff', 0.95)); }
+      else { const q = (ph - hitP) / (1 - hitP), dir = i % 2 ? 1 : -1, bx = sx + dir * q * 140;
+        const by = (carTopY(bx, CX, GY, 0.82) ?? top) - 6 - Math.sin(Math.min(1, q * 3) * Math.PI) * 40 + q * q * 60;
+        if (dirt) circle(g, bx, by, 8 * (1 - q * 0.5), alpha('#7a5530', 1 - q));
+        else { circle(g, bx, by, 10 * (1 - q * 0.4), alpha('#e6f4ff', 0.95 * (1 - q))); circle(g, bx - 2, by - 2, 2.5, alpha('#ffffff', 1 - q)); }
+        if (q < 0.15) FX.rings(g, sx, top, q * 4, { count: 1, r0: 4, r1: 30, color: '#e6f4ff', a: 0.5 }); }
+    }
+  });
+  label(g, 'WASSER', E.W * 0.3, E.H * 0.22, pop(gt, wordTime('Wasser')), '#cfe8ff', 60);
+  label(g, 'DRECK', E.W * 0.7, E.H * 0.22, pop(gt, wordTime('Dreck')), '#e0b07a', 60);
+  label(g, 'KAUM HALT', E.W / 2, E.H * 0.3, pop(gt, wordTime('kaum')), LIME, 76);
 }});

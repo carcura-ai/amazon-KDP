@@ -1,7 +1,8 @@
 # Politur-Anzeige mit Stickman-Video „Griffmulde“ (Plan, 11.12.2026)
 
 Status: **Entwurf – nichts angelegt, kein Budget.** Start frühestens 01.02.2027 nach Freigabe von Alex.
-Video: `reel-studio/stickman-studio/projects/politur-griffmulde` (26 s, 9:16, Stimme Alexander v4).
+Video: `reel-studio/stickman-studio/projects/politur-griffmulde` (35 s, 9:16, Stimme Alexander v4).
+Aufbau: Problem Griffmulde → Politur erklärt → Model Y vorher/nachher → **Keramik-Zusatz** (bis zu 5 Jahre Schutz laut Hersteller, Film zieht über das Auto, Wasser und Dreck perlen ab) → ein Aufruf: WhatsApp.
 
 ## Wie Video und Anzeige zusammenpassen
 
@@ -18,7 +19,7 @@ Video: `reel-studio/stickman-studio/projects/politur-griffmulde` (26 s, 9:16, St
 - Darum liegen alle Texte, Untertitel (y 74 %) und die Endkarte zwischen 16 % und 76 % der Höhe.
 
 ## Anzeigentext (Vorschlag)
-- Primärtext: „Kratzer an der Griffmulde? Schick uns ein Foto per WhatsApp. Wir sagen dir ehrlich, ob eine Politur hilft, und machen einen Termin aus. Carcura, Walterschen.“
+- Primärtext: „Kratzer an der Griffmulde? Schick uns ein Foto per WhatsApp. Wir sagen dir ehrlich, ob eine Politur hilft, und machen einen Termin aus. Auf Wunsch versiegeln wir den Lack danach mit Keramik (laut Hersteller bis zu 5 Jahre Schutz, je nach Pflege). Carcura, Walterschen.“
 - Überschrift: „Politur in Walterschen“
 - Beschreibung: „Foto schicken, Termin ausmachen“
 - Hinweis im Text oder Kommentar: „Voiceover KI-generiert“ (freiwillig)
@@ -26,6 +27,7 @@ Video: `reel-studio/stickman-studio/projects/politur-griffmulde` (26 s, 9:16, St
 ## Chat-Begrüßung mit Antippfragen
 „Hallo! Schick uns gern ein Foto vom Lack. Wir melden uns mit einer ehrlichen Einschätzung und einem Terminvorschlag.“
 - „Was kostet eine Politur?“ → Antwort: ab 349 € (1-stufig) / ab 549 € (2-stufig), Endpreis nach Fotos (Preise ab Februar ggf. neu, dann anpassen)
+- „Was bringt Keramik?“ → Antwort: ab 700 € inkl. Wäsche, Kneten, 1-stufiger Politur; mit 2-stufiger Politur ab 900 €; laut Hersteller bis zu 5 Jahre oder 70.000 km
 - „Ich schicke ein Foto“
 - „Termin anfragen“
 
@@ -36,5 +38,6 @@ Video: `reel-studio/stickman-studio/projects/politur-griffmulde` (26 s, 9:16, St
 - Erfolgsmaß: Chats, Termine, Umsatz (Werbung ≤ 10 % des erzeugten Umsatzes).
 
 ## Offen
+- Keramik-Haltbarkeit: Website und Hersteller nennen **bis zu 5 Jahre** (Alex hatte 6 genannt). Im Video steht 5 + „laut Hersteller“. Für 6 Jahre bräuchte es einen Hersteller-Beleg.
 - Preis in der Anzeige zeigen (ja/nein)? Im Video bewusst kein Preis.
 - Für organisches Posten (ohne Button) eine Endkarten-Variante mit Nummer statt „Button unten antippen“.

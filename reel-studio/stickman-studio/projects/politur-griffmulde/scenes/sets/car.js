@@ -1,10 +1,17 @@
 // sets/car.js — Seitenansicht Auto (flache Formen) + Griffmulden-Makro mit Kratzern.
-import { E, V, rr, seg, circle, linGrad, radGrad, glow, alpha, shade, rng, ease, prog } from '/engine/core.js';
+import { E, V, rr, seg, circle, linGrad, radGrad, glow, alpha, shade, rng, ease, prog, lerp } from '/engine/core.js';
 
 // Seitenansicht Tesla Model Y, nachgezeichnet nach Seitenprofil (Referenz 1000 px breit, Auto 137–862, Boden y 385).
 // x = Mitte, y = Boden, s = Skala (Länge ~ 900*s)
 const BODY = [[150,345],[140,312],[137,268],[146,250],[175,240],[240,224],[300,210],[350,198],[400,175],[450,150],[500,137],[555,131],[620,132],[690,141],[740,158],[790,172],[838,178],[853,183],[850,196],[856,215],[862,262],[860,300],[852,330],[835,345],[790,348],[784,318],[770,292],[745,272],[722,266],[698,272],[676,290],[662,318],[658,348],[318,348],[314,318],[300,290],[278,272],[252,266],[226,272],[205,290],[192,318],[188,345]];
 const GLAS = [[392,204],[440,166],[490,145],[548,137],[620,138],[688,148],[735,170],[745,186],[700,190],[560,196]];
+const TOP = BODY.slice(0, 15);
+// y der Karosserie-Oberkante an Bildschirm-x (oder null außerhalb)
+export function carTopY(sx, x, y, s) {
+  const f = (900 / 725) * s, px = (sx - x) / f + 500;
+  for (let i = 0; i < TOP.length - 1; i++) { const [a1, b1] = TOP[i], [a2, b2] = TOP[i + 1]; if (px >= Math.min(a1, a2) && px <= Math.max(a1, a2)) return y + (b1 + (b2 - b1) * (px - a1) / ((a2 - a1) || 1) - 385) * f; }
+  return null;
+}
 export function carSide(g, x, y, s, M, o = {}) {
   const f = (900 / 725) * s, P = (px, py) => [x + (px - 500) * f, y + (py - 385) * f];
   const path = (pts) => { g.beginPath(); pts.forEach(([px, py], i) => { const [X, Y] = P(px, py); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); };
@@ -30,6 +37,18 @@ export function carSide(g, x, y, s, M, o = {}) {
   g.strokeStyle = alpha(rim, 0.3); g.lineWidth = 2 * f; g.beginPath(); [[180, 245], [330, 228], [560, 214], [720, 204], [850, 200]].forEach(([a, b], i) => { const [X, Y] = P(a, b); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke();
   // Lichter
   seg(g, [P(147, 252), P(185, 250)], 4 * f, alpha('#eef6ff', 0.85)); seg(g, [P(815, 206), P(848, 210)], 5 * f, alpha('#ff3b3b', 0.8));
+  // Keramik-Film: glänzende Schicht zieht von links nach rechts über die Karosserie (o.coat 0..1)
+  if (o.coat > 0) {
+    const [xa] = P(137, 0), [xb] = P(862, 0), cx = lerp(xa - 40, xb + 40, o.coat);
+    g.save(); path(BODY); g.clip(); g.beginPath(); g.rect(xa - 100, y - 400 * f, cx - xa + 100, 500 * f); g.clip();
+    g.globalCompositeOperation = 'lighter';
+    g.fillStyle = linGrad(g, 0, y - 260 * f, 0, y, [alpha('#ffffff', 0.22), alpha('#c6ff3d', 0.06), alpha('#ffffff', 0.12)]); g.fillRect(xa - 100, y - 400 * f, xb - xa + 200, 500 * f);
+    for (let k = 0; k < 4; k++) { const sx = cx - 60 * f - k * 140 * f; g.fillStyle = alpha('#ffffff', 0.08); g.beginPath(); g.moveTo(sx, y - 300 * f); g.lineTo(sx + 40 * f, y - 300 * f); g.lineTo(sx - 60 * f, y); g.lineTo(sx - 100 * f, y); g.fill(); }
+    g.restore();
+    if (o.coat < 1) { g.save(); path(BODY); g.clip(); g.globalCompositeOperation = 'lighter';
+      g.fillStyle = linGrad(g, cx - 30 * f, 0, cx + 6 * f, 0, [alpha('#e8f320', 0), alpha('#e8f320', 1)]); g.fillStyle = linGrad(g, cx - 70 * f, 0, cx + 6 * f, 0, [alpha('#e8f320', 0), alpha('#e8f320', 1)]); g.fillRect(cx - 70 * f, y - 400 * f, 76 * f, 500 * f); g.restore();
+      glow(g, cx, y - 150 * f, 220 * f, '#e8f320', 0.4); }
+  }
   // Räder (Aero-Felgen)
   for (const wx of [252, 722]) {
     const [cx, cy] = P(wx, 320);

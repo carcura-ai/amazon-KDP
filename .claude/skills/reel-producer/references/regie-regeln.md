@@ -51,3 +51,4 @@ hier als Regel eingetragen (mit Datum) und gilt ab dann fuer jedes Video. Vor je
 - Sichere Zone für Feed (4:5-Anschnitt) + Stories (Button unten): alle Texte zwischen 16 % und 76 % der Höhe.
 - Keine Aussagen, die der Nutzer nicht will (hier: „stand vier Tage in der Halle“ gestrichen). Ergebnis lieber direkt und schlicht sagen („sieht wieder viel besser aus“).
 - Echte Fahrzeuge in Animationen nach Seitenprofil nachzeichnen, nicht als Fantasie-Auto (wirkt sonst klobig).
+- Haltbarkeitsangaben (Keramik usw.) nur mit Quelle und „laut Hersteller“: XPERTCOAT HYBRID = bis zu 5 Jahre / 70.000 km (Website). Zusatzangebot vor den einen Aufruf setzen, nie zwei Aufrufe.
