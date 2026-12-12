@@ -67,3 +67,6 @@ oben ~13 % Profilzeile, darunter „Nachricht senden …“ und „Anzeige“.
   Sprechertext neutral: „Tipp unten auf deine Antwort“ bzw. „Tipp unten und sichere dir deinen Termin“ – passt zu Feed-Button und Story-Karte.
 - Die erste Formularfrage ist Teil der Anzeige: kurz, in Großbuchstaben lesbar, max. 3 Antworten (Text ≤ 20 Zeichen).
 - Endkarte: Logo + Ort oben (14–35 %), Nutzen-Satz (35–55 %), Pfeil nach unten auf die Karte bei ~58 %.
+- **Story mit Link-Sticker (Nutzer, 12.12.2026):** Der Link kommt als Sticker in die Story, nicht in die Bio. Zone **y 1450–1650 (75–86 %) das ganze Video frei** halten,
+  darüber „Hier tippen ↓“. Sprechertext „Tipp unten auf den Link …“, nie „Link in der Bio“ bei Story-Videos.
+- **Screenshots nie verzerren (Nutzer, 12.12.2026):** Bildschirm-Seitenverhältnis immer aus den echten Bildmaßen nehmen (Treuekarte: 780×1328, war fälschlich 780/1688 → 27 % gestreckt). Vor dem Render Bildmaße prüfen.
