@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Carcura Treuekarte
  * Description: Digitale Stempelkarte ohne App unter /treuekarte/. Kunde holt die Karte per Link oder QR-Code, das Team stempelt per QR-Scan oder Team-Liste. Mitteilungen auf dem Sperrbildschirm per Web-Push (Android sofort, iPhone über „Zum Home-Bildschirm“): bei jedem Stempel und als Pflege-Erinnerung nach 6 Wochen. 5 Stempel = 50 € auf die nächste Leistung.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Carcura GbR
  * Requires PHP: 7.4
  *
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const CCTK_VERSION          = '1.0.0';
+const CCTK_VERSION          = '1.0.1';
 const CCTK_ZIEL             = 5;    // Stempel bis zur Prämie
 const CCTK_PRAEMIE          = 50;   // Euro Gutschrift
 const CCTK_ERINNERUNG_TAGE  = 42;   // Pflege-Erinnerung nach 6 Wochen ohne Stempel
@@ -110,7 +110,7 @@ function cctk_daten($id) {
     $stempel = cctk_stempel($id);
     $n       = count($stempel);
     return array(
-        'name'    => get_the_title($id),
+        'name'    => get_post_field('post_title', $id),
         'stempel' => $n,
         'daten'   => array_values($stempel),
         'ziel'    => CCTK_ZIEL,
@@ -402,7 +402,7 @@ add_action('rest_api_init', function () {
                 'auth'     => preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $sub['keys']['auth']),
             ));
             update_post_meta($id, '_cctk_einwilligung', array('zeit' => current_time('mysql'), 'text' => CCTK_EINWILLIGUNG));
-            $erg = cctk_push($id, 'Erinnerungen sind aktiv', 'So sieht es aus, wenn Carcura sich meldet. Danke, ' . get_the_title($id) . '!');
+            $erg = cctk_push($id, 'Erinnerungen sind aktiv', 'So sieht es aus, wenn Carcura sich meldet. Danke, ' . get_post_field('post_title', $id) . '!');
             return array('ok' => true, 'test' => $erg, 'karte' => cctk_daten($id));
         },
     ));
