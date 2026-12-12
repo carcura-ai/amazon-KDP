@@ -35,3 +35,8 @@ Die 24-Monats-Löschung läuft im täglichen Cron mit.
 - carcura.info/karte → /treuekarte/?aktion=social (Rank Math, Weiterleitung 6): neue Karten starten mit 2 Geschenk-Stempeln (Symbol Geschenk), bis 28.02.2027.
 - Geschenk-Stempel zählen nicht für die Sperre „1 Stempel pro Tag“; der erste echte Stempel geht sofort.
 - Aktion ändern/verlängern: Konstante CCTK_AKTIONEN im Plugin.
+
+## Datenschutzerklärung (live seit 12.12.2026, Seite 122)
+Abschnitt „Digitale Treuekarte“ (#treuekarte) in Abschnitt 07 ergänzt. Gleichzeitig aktualisiert: Telegram-Benachrichtigung (Lead-Alarm),
+Google Consent Mode v2 (Tag lädt vor Einwilligung), Meta-Anzeigen/Lead-Formulare, KI-Assistent (Anthropic), Empfänger (Lexware, Flatpay, Telegram, Anthropic), Stand 12.12.2026.
+Offen (Alex entscheidet): Google-Tag erst nach Einwilligung laden, AVV-Prüfung (Anthropic-Tarif, Hoster, Lexware, Flatpay), Telegram-Meldung auf Minimum kürzen.
