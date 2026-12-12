@@ -1,0 +1,8 @@
+[
+ {"type":"bed","file":"Air Bed","at":0,"to":4.4,"db":-30,"fade_in":0.4,"fade_out":1.0},
+ {"event":"dot","file":"Tick","db":-20},
+ {"event":"draw","file":"Whoosh 3","db":-17,"align":"start"},
+ {"event":"star","file":"Pop","db":-14},
+ {"event":"word","file":"Soft Hit","db":-15,"offset":0.35},
+ {"event":"sheen","file":"Shutter","db":-22}
+]
