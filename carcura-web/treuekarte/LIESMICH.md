@@ -30,3 +30,8 @@ Vorname, Stempel-Daten, Einlösungen, Push-Abo (Adresse des Push-Dienstes von Ap
 > Du kannst deine Karte jederzeit selbst löschen („Karte löschen“). Karten ohne Stempel seit 24 Monaten löschen wir.
 
 Die 24-Monats-Löschung läuft im täglichen Cron mit.
+
+## Aktion Social Media (ab 1.1.0, live geprüft 12.12.2026)
+- carcura.info/karte → /treuekarte/?aktion=social (Rank Math, Weiterleitung 6): neue Karten starten mit 2 Geschenk-Stempeln (Symbol Geschenk), bis 28.02.2027.
+- Geschenk-Stempel zählen nicht für die Sperre „1 Stempel pro Tag“; der erste echte Stempel geht sofort.
+- Aktion ändern/verlängern: Konstante CCTK_AKTIONEN im Plugin.
