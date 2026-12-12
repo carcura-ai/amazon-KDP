@@ -49,6 +49,7 @@ hier als Regel eingetragen (mit Datum) und gilt ab dann fuer jedes Video. Vor je
 - Vor jedem Werbe-Video zuerst die Anzeige denken: Ziel (WhatsApp/Chat/Formular), Button-Wortlaut, Platzierung.
 - Endkarte nennt **denselben Wortlaut wie der Button** (z. B. „WhatsApp-Nachricht“) und zeigt, wo er sitzt („Button unten antippen“ + Pfeil).
 - Sichere Zone für Feed (4:5-Anschnitt) + Stories (Button unten): alle Texte zwischen 16 % und 76 % der Höhe.
+  **Ausnahme Formular-Anzeigen (Lead Ads) in Stories: nur 14 % bis 60 %** – siehe Regel „Formular-Karte in Stories“.
 - Keine Aussagen, die der Nutzer nicht will (hier: „stand vier Tage in der Halle“ gestrichen). Ergebnis lieber direkt und schlicht sagen („sieht wieder viel besser aus“).
 - Echte Fahrzeuge in Animationen nach Seitenprofil nachzeichnen, nicht als Fantasie-Auto (wirkt sonst klobig).
 - Haltbarkeitsangaben (Keramik usw.) nur mit Quelle und „laut Hersteller“: XPERTCOAT HYBRID = bis zu 5 Jahre / 70.000 km (Website). Zusatzangebot vor den einen Aufruf setzen, nie zwei Aufrufe.
@@ -56,3 +57,13 @@ hier als Regel eingetragen (mit Datum) und gilt ab dann fuer jedes Video. Vor je
 ## Regel: „Halle“ nicht erwähnen (Nutzer am 11.12.2026)
 - In Videos (Sprechertext, Bildtexte, Endkarten) nie „in der Halle“, „aus der Halle“ o. Ä. schreiben. Wo sonst sollte gearbeitet werden – das ist kein Mehrwert.
 - Stattdessen direkt zur Sache, z. B. „Es gibt Neuigkeiten.“
+
+## Regel: Formular-Karte in Stories (Screenshots Alex, 12.12.2026)
+Bei Formular-Anzeigen (Lead Ads) blendet Instagram in Stories die **erste Formularfrage als weiße Karte** ein
+(schwarzer Kopf „WAS SOLL GEMACHT WERDEN?“ + Antwortknöpfe). Sie deckt etwa **62 % bis 92 %** der Höhe ab, darüber
+oben ~13 % Profilzeile, darunter „Nachricht senden …“ und „Anzeige“.
+- Alles Wichtige (Texte, Untertitel, Auto, Endkarte) zwischen **14 % und 60 %**. Auto in Bodennähe höher setzen, sonst verschwinden die Räder.
+- **Kein eigener CTA-Knopf im Video** („ANGEBOT ANFORDERN“): In Stories gibt es diesen Button nicht, die Formularkarte ist der CTA.
+  Sprechertext neutral: „Tipp unten auf deine Antwort“ bzw. „Tipp unten und sichere dir deinen Termin“ – passt zu Feed-Button und Story-Karte.
+- Die erste Formularfrage ist Teil der Anzeige: kurz, in Großbuchstaben lesbar, max. 3 Antworten (Text ≤ 20 Zeichen).
+- Endkarte: Logo + Ort oben (14–35 %), Nutzen-Satz (35–55 %), Pfeil nach unten auf die Karte bei ~58 %.

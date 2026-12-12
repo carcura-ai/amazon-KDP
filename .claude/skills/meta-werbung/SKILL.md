@@ -32,3 +32,7 @@ Fehlt etwas: sinnvoll annehmen (5 €/Tag, 14 Tage, letzter passender Post) und 
 - Lieber **eine** Dauerkampagne mit wechselnden Anzeigen als viele Kurzkampagnen (jede startet die Lernphase neu).
 - Bewertet wird nach Anfragen aus dem Umkreis, nicht nach Klicks oder „Interaktionen“.
 - Abbruchregel: 50 € ohne Anfrage → Angebot/Video tauschen, nicht Budget erhöhen.
+
+## Formate (live geprüft 12.12.2026)
+- **Formular-Anzeige in Stories:** Instagram zeigt die erste Formularfrage als weiße Karte über 62–92 % der Bildhöhe. Video-Inhalte nur 14–60 %, kein eigener CTA-Knopf im Video. Details: `reel-producer/references/regie-regeln.md`, Regel „Formular-Karte in Stories“.
+- Erste Formularfrage = sichtbarer Teil der Anzeige: kurz, klar, höchstens 3 Antworten.

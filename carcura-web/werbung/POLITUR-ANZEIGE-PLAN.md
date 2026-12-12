@@ -14,6 +14,8 @@ Aufbau: Problem Griffmulde → Politur erklärt → Model Y vorher/nachher → *
 | Kunde schickt Foto → „Wann passt es dir?“ | Begrüßung im Chat fragt nach Foto + Wunschtermin |
 
 ## Platzierung und sichere Zonen (im Video eingehalten)
+
+> **Erkenntnis 12.12.2026 (Screenshots live):** In Stories legt Instagram die erste Formularfrage als Karte über 62–92 % der Höhe. Der Knopf „ANGEBOT ANFORDERN“ (Endkarte bei 63 %) und die Räder des Autos werden verdeckt. Für Version 2: Inhalte nur 14–60 %, kein eigener Knopf, Sprechertext „Tipp unten …“. Siehe regie-regeln.md.
 - Nur **Instagram Feed + Instagram Stories** (Regel seit 01.12.2026). Reels/Facebook nur als späterer Test.
 - Feed zeigt 9:16 als 4:5 → sichtbar nur y 15–85 %. Stories verdecken unten ~20 % mit dem Button.
 - Darum liegen alle Texte, Untertitel (y 74 %) und die Endkarte zwischen 16 % und 76 % der Höhe.
