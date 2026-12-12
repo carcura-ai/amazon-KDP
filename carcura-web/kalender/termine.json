@@ -210,5 +210,13 @@
     "alarm": false,
     "titel": "Carcura: Politur+Keramik-Anzeige endet (Claude)",
     "text": "Die Kampagne endet automatisch um 23:59 Uhr; Claude wertet danach aus."
+  },
+  {
+    "uid": "carcura-auftrag-010-20261212",
+    "start": "2026-12-12T18:00",
+    "minuten": 180,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Ford Puma, Innen- und Außenreinigung (Autohändler)",
+    "text": "Ford Puma vom Autohändler, 140 €; Rechnung mit Leistungsdatum ausstellen."
   }
 ]
