@@ -9,6 +9,7 @@
   var istApp = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   var pushGeht = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   var HAKEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var GESCHENK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.2S10 9 12 9zm0 0c1.5-3.5 6-4 6-1.2S14 9 12 9z"/></svg>';
   var TEILEN = '<svg class="ios-share" viewBox="0 0 24 24" fill="none" stroke="#e8f320" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/></svg>';
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -41,7 +42,7 @@
     for (var i = 0; i < d.ziel; i++) {
       var on = i < d.stempel;
       var cls = 'st' + (on ? ' on' : '') + (on && neu && i === d.stempel - 1 ? ' neu' : '') + (!on && i === d.ziel - 1 ? ' ziel' : '');
-      s += '<div class="' + cls + '">' + (on ? HAKEN : (i === d.ziel - 1 ? d.praemie + '€' : i + 1)) + '</div>';
+      s += '<div class="' + cls + '">' + (on ? (i < (d.geschenk || 0) ? GESCHENK : HAKEN) : (i === d.ziel - 1 ? d.praemie + '€' : i + 1)) + '</div>';
     }
     return s;
   }
@@ -72,6 +73,7 @@
   function anmelden(fehler) {
     app.innerHTML = kopf('Treuekarte') +
       '<h1>Sammeln. <span>' + C.praemie + ' € sparen.</span></h1>' +
+      (C.aktion ? '<div class="reward" style="margin:0 0 16px">🎁 ' + C.aktion.stempel + ' Stempel geschenkt<span>Hol dir jetzt deine Karte, die Stempel sind sofort drauf.</span></div>' : '') +
       '<p class="lead">Deine digitale Stempelkarte, ohne App und ohne Konto. Bei jedem Termin gibt es einen Stempel, bei ' + C.ziel + ' Stempeln ' + C.praemie + ' € auf deine nächste Leistung.</p>' +
       '<form class="box" id="f" novalidate><label for="n">Dein Vorname</label><input id="n" type="text" autocomplete="given-name" maxlength="40" required placeholder="z. B. Max">' +
       '<button class="btn" type="submit">Karte holen</button>' + (fehler ? '<p class="small" style="color:#ffb4a8">' + fehler + '</p>' : '') + regeln() + '</form>' + fuss();
@@ -81,7 +83,7 @@
       var name = document.getElementById('n').value.trim();
       if (!name) { toast('Bitte gib deinen Vornamen ein.'); return; }
       f.querySelector('button').disabled = true;
-      api('karte', { body: { name: name } }).then(function (j) {
+      api('karte', { body: { name: name, aktion: C.aktion ? C.aktion.code : '' } }).then(function (j) {
         ls(LS_K, j.token);
         location.replace(C.basis + '?k=' + j.token + '&neu=1');
       }).catch(function (e) { anmelden(e.message); });
@@ -132,7 +134,7 @@
     }).catch(function (e) { btn.disabled = false; toast('Hat nicht geklappt: ' + e.message); });
   }
 
-  var letzterStand = null, timer = null;
+  var letzterStand = null, timer = null, letzterGezeigt = false;
   function zeigeKarte(k, neuAngelegt) {
     return api('karte/' + k).then(function (d) {
       var neu = letzterStand !== null && d.stempel > letzterStand;
@@ -154,6 +156,7 @@
         if (!confirm('Karte wirklich löschen? Deine Stempel gehen verloren.')) return;
         api('karte/' + k + '/loeschen', { body: {} }).then(function () { ls(LS_K, null); location.replace(C.basis); });
       });
+      if (neuAngelegt && d.geschenk && !letzterGezeigt) { letzterGezeigt = true; toast('🎁 ' + d.geschenk + ' Stempel geschenkt! Noch ' + (d.ziel - d.stempel) + ' bis zu ' + d.praemie + ' €.'); }
       if (neu) toast(d.bereit ? 'Karte voll – ' + d.praemie + ' € sind bereit!' : 'Neuer Stempel! ' + d.stempel + ' von ' + d.ziel + '.');
     }).catch(function (e) {
       if (e.status === 404) { ls(LS_K, null); anmelden('Diese Karte gibt es nicht mehr. Hol dir einfach eine neue.'); }
@@ -216,7 +219,7 @@
 
   function teamListe() {
     api('team/karten', { team: true }).then(function (liste) {
-      app.innerHTML = kopf('Team') + '<h1>Alle <span>Karten</span></h1><p class="lead">' + liste.length + ' Karten. Tippen zum Stempeln.</p>' +
+      app.innerHTML = kopf('Team') + '<h1>Alle <span>Karten</span></h1><p class="lead">' + liste.length + (liste.length === 1 ? ' Karte' : ' Karten') + '. Tippen zum Stempeln.</p>' +
         '<div class="box" style="padding:6px 14px"><input id="such" type="text" placeholder="Name suchen" style="margin:10px 0"><div id="l"></div></div>' +
         fuss('<button id="ab" type="button">Team abmelden</button>');
       var l = document.getElementById('l');

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Carcura Treuekarte
  * Description: Digitale Stempelkarte ohne App unter /treuekarte/. Kunde holt die Karte per Link oder QR-Code, das Team stempelt per QR-Scan oder Team-Liste. Mitteilungen auf dem Sperrbildschirm per Web-Push (Android sofort, iPhone über „Zum Home-Bildschirm“): bei jedem Stempel und als Pflege-Erinnerung nach 6 Wochen. 5 Stempel = 50 € auf die nächste Leistung.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Author: Carcura GbR
  * Requires PHP: 7.4
  *
@@ -18,12 +18,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const CCTK_VERSION          = '1.0.1';
+const CCTK_VERSION          = '1.1.0';
 const CCTK_ZIEL             = 5;    // Stempel bis zur Prämie
 const CCTK_PRAEMIE          = 50;   // Euro Gutschrift
 const CCTK_ERINNERUNG_TAGE  = 42;   // Pflege-Erinnerung nach 6 Wochen ohne Stempel
 const CCTK_NS               = 'carcura-karte/v1';
 const CCTK_EINWILLIGUNG     = 'v1 (12.12.2026): Mitteilungen zur Treuekarte (Stempel, Prämie) und Pflege-Erinnerungen von Carcura auf dieses Gerät. Abbestellbar jederzeit in der Karte.';
+// Aktions-Links: /treuekarte/?aktion=CODE schenkt neuen Karten Stempel (nur bis zum Enddatum).
+const CCTK_AKTIONEN         = array('social' => array('stempel' => 2, 'bis' => '2027-02-28'));
 const CCTK_PUSH_HOSTS       = array('fcm.googleapis.com', 'updates.push.services.mozilla.com', 'push.services.mozilla.com', 'web.push.apple.com', 'notify.windows.com');
 
 /* ------------------------------------------------------------------ */
@@ -102,6 +104,26 @@ function cctk_stempel($id) {
     return is_array($s) ? $s : array();
 }
 
+/** Zeitpunkt eines Stempel-Eintrags. Geschenk-Stempel sind mit „G“ vorangestellt. */
+function cctk_zeit($eintrag) {
+    return (int) strtotime(ltrim((string) $eintrag, 'G'));
+}
+
+function cctk_geschenkt($stempel) {
+    return count(array_filter($stempel, function ($e) {
+        return strpos((string) $e, 'G') === 0;
+    }));
+}
+
+function cctk_aktion($code) {
+    $code = (string) $code;
+    if (!array_key_exists($code, CCTK_AKTIONEN)) {
+        return null;
+    }
+    $a = CCTK_AKTIONEN[$code];
+    return wp_date('Y-m-d') <= $a['bis'] ? $a : null;
+}
+
 function cctk_karten_url($token) {
     return home_url('/treuekarte/?k=' . $token);
 }
@@ -113,6 +135,7 @@ function cctk_daten($id) {
         'name'    => get_post_field('post_title', $id),
         'stempel' => $n,
         'daten'   => array_values($stempel),
+        'geschenk' => cctk_geschenkt($stempel),
         'ziel'    => CCTK_ZIEL,
         'praemie' => CCTK_PRAEMIE,
         'bereit'  => $n >= CCTK_ZIEL,
@@ -315,7 +338,7 @@ add_action('cctk_taeglich', function () {
     $grenze = time() - CCTK_ERINNERUNG_TAGE * DAY_IN_SECONDS;
     foreach ($ids as $id) {
         $stempel = cctk_stempel($id);
-        $letzte  = $stempel ? strtotime(end($stempel)) : get_post_time('U', true, $id);
+        $letzte  = $stempel ? cctk_zeit(end($stempel)) : get_post_time('U', true, $id);
         $erinnert = (int) get_post_meta($id, '_cctk_erinnert', true);
         if ($letzte > $grenze || $erinnert > $grenze) {
             continue;
@@ -329,7 +352,7 @@ add_action('cctk_taeglich', function () {
     $alt = time() - 730 * DAY_IN_SECONDS;
     foreach (get_posts(array('post_type' => 'cc_treuekarte', 'post_status' => 'private', 'numberposts' => 1000, 'fields' => 'ids')) as $id) {
         $stempel = cctk_stempel($id);
-        $letzte  = $stempel ? strtotime(end($stempel)) : get_post_time('U', true, $id);
+        $letzte  = $stempel ? cctk_zeit(end($stempel)) : get_post_time('U', true, $id);
         if ($letzte < $alt) {
             wp_delete_post($id, true);
         }
@@ -369,7 +392,15 @@ add_action('rest_api_init', function () {
                 return cctk_fehler('speichern', 'Karte konnte nicht angelegt werden.', 500);
             }
             update_post_meta($id, '_cctk_token', $token);
-            update_post_meta($id, '_cctk_stempel', array());
+            $aktion  = cctk_aktion($r->get_param('aktion'));
+            $stempel = array();
+            for ($i = 0; $aktion && $i < $aktion['stempel']; $i++) {
+                $stempel[] = 'G' . gmdate('c');
+            }
+            update_post_meta($id, '_cctk_stempel', $stempel);
+            if ($aktion) {
+                update_post_meta($id, '_cctk_aktion', sanitize_key((string) $r->get_param('aktion')));
+            }
             return array('token' => $token, 'karte' => cctk_daten($id));
         },
     ));
@@ -479,7 +510,10 @@ add_action('rest_api_init', function () {
             if (count($stempel) >= CCTK_ZIEL) {
                 return cctk_fehler('voll', 'Karte ist voll. Erst die Prämie einlösen.', 409);
             }
-            $letzte = $stempel ? strtotime(end($stempel)) : 0;
+            $echte  = array_values(array_filter($stempel, function ($e) {
+                return strpos((string) $e, 'G') !== 0;
+            }));
+            $letzte = $echte ? cctk_zeit(end($echte)) : 0;
             if ($letzte > time() - 20 * HOUR_IN_SECONDS && !$r->get_param('force')) {
                 return cctk_fehler('heute', 'Heute wurde schon gestempelt.', 409);
             }
@@ -555,6 +589,7 @@ add_action('rest_api_init', function () {
                 'vapid'    => cctk_vapid()['pub'],
                 'cron'     => wp_next_scheduled('cctk_taeglich') ? wp_date('d.m.Y H:i', wp_next_scheduled('cctk_taeglich')) : null,
                 'openssl'  => function_exists('openssl_pkey_derive'),
+                'aktionen' => CCTK_AKTIONEN,
             );
         },
     ));
@@ -610,6 +645,7 @@ add_action('parse_request', function () {
             'basis'   => home_url('/treuekarte/'),
             'datenschutz' => home_url('/datenschutz/'),
             'impressum'   => home_url('/impressum/'),
+            'aktion'      => (isset($_GET['aktion']) && cctk_aktion(sanitize_key((string) $_GET['aktion']))) ? array('code' => sanitize_key((string) $_GET['aktion']), 'stempel' => cctk_aktion(sanitize_key((string) $_GET['aktion']))['stempel']) : null,
         );
         $manifest = home_url('/treuekarte-manifest.webmanifest' . ($k ? '?k=' . $k : ''));
         $v        = CCTK_VERSION;

@@ -1,0 +1,14 @@
+[
+ {"event":"pop1","file":"Pop","db":-14},
+ {"event":"pop2","file":"Pop","db":-13},
+ {"event":"paper","file":"Whoosh 1","db":-20,"align":"start"},
+ {"event":"morph","file":"Riser","db":-22,"align":"end","offset":0.75},
+ {"event":"tap","file":"Tick","db":-16},
+ {"event":"rev1","file":"Whoosh 2","db":-22,"align":"start"},
+ {"event":"zoom","file":"Whoosh 3","db":-24,"align":"start"},
+ {"event":"notif","file":"Soft Hit","db":-18},
+ {"event":"rev2","file":"Whoosh 2","db":-22,"align":"start"},
+ {"event":"rev3","file":"Whoosh 2","db":-22,"align":"start"},
+ {"event":"burst","file":"Pop","db":-16},
+ {"event":"end","file":"Soft Hit","db":-16}
+]

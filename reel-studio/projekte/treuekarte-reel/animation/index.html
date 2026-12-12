@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Carcura – Treuekarte Reel (9:16)</title>
+<style>
+  @font-face { font-family: Clash; src: url("fonts/ClashDisplay-Semibold.woff2"); font-weight: 600; }
+  @font-face { font-family: Clash; src: url("fonts/ClashDisplay-Medium.woff2"); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url("fonts/Satoshi-Medium.woff2"); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url("fonts/Satoshi-Bold.woff2"); font-weight: 700; }
+  html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center}
+  canvas{height:100vh;aspect-ratio:9/16;display:block}
+</style></head><body><canvas id="c"></canvas>
+
+<script>
+// Carcura Treuekarte-Reel 1080x1920. Seitenvertrag (motion-design): renderAt(t), TOTAL, ready, EVENTS, ?t=, ?scale=.
+
+const W = 1080, H = 1920, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
+const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const ctx = cv.getContext('2d');
+const YEL = '#E8F320', BG = '#09090A', GREY = '#AEB2B9', OFF = '#F3EEE6', CARD = '#141416';
+const clamp01 = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, b) => clamp01((t - a) / (b - a));
+const outExpo = k => (k = clamp01(k)) >= 1 ? 1 : 1 - Math.pow(2, -10 * k), outQuint = k => 1 - Math.pow(1 - clamp01(k), 5);
+const outCubic = k => 1 - Math.pow(1 - clamp01(k), 3), inCubic = k => Math.pow(clamp01(k), 3), sine = k => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(k));
+const inOutCubic = k => { k = clamp01(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+
+// Bild "cover" in ein Rechteck, mit Zoom und Fokuspunkt (fx, fy in 0..1 des Bildes)
+function cover(img, x, y, w, h, zoom = 1, fx = 0.5, fy = 0.5) {
+  const s = Math.max(w / img.width, h / img.height) * zoom, dw = img.width * s, dh = img.height * s;
+  let dx = x + w / 2 - fx * dw, dy = y + h / 2 - fy * dh;
+  dx = Math.min(x, Math.max(x + w - dw, dx)); dy = Math.min(y, Math.max(y + h - dh, dy));
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); }
+
+// ---------- Text: Wort fuer Wort, unscharf -> scharf mit kleinem Anstieg ----------
+// lines: [{text, y, size, font, color, accent}] ; tin: Start, tout: Abgang (oder null)
+const jit = rng(7); const JIT = Array.from({ length: 64 }, () => 0.85 + 0.3 * jit());
+function words(t, tin, tout, lines, opt = {}) {
+  if (t < tin - 0.01) return;
+  const stag = opt.stagger || 0.075, dIn = opt.dIn || 0.5, dOut = 0.24; let wi = 0;
+  ctx.save(); ctx.textBaseline = 'alphabetic';
+  for (const L of lines) {
+    ctx.font = `${L.weight || 600} ${L.size}px ${L.font || 'Clash'}`;
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = (L.track ?? -0.025) * L.size + 'px';
+    const ws = L.text.split(' '), sp = ctx.measureText(' ').width + L.size * 0.12, widths = ws.map(w => ctx.measureText(w).width);
+    const total = widths.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
+    let x = (L.x ?? W / 2) - (L.align === 'left' ? 0 : total / 2);
+    ws.forEach((w, i) => {
+      const d = (tin + (L.delay || 0)) + wi * stag * JIT[wi % 64];
+      const kIn = outQuint(prog(t, d, d + dIn));
+      const kOut = tout == null ? 0 : inCubic(prog(t, tout + i * 0.03, tout + i * 0.03 + dOut));
+      const a = kIn * (1 - kOut);
+      if (a > 0.003) {
+        const blur = (1 - kIn) * 14 + kOut * 12, dy = (1 - kIn) * 26 - kOut * 22;
+        ctx.globalAlpha = a; ctx.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
+        const isAcc = L.accent && (L.accent === true || L.accent.includes(i));
+        if (isAcc) ctx.fillStyle = YEL;
+        else { // obere Haelfte voll, untere leicht ins Grau (Politur der Schrift)
+          const g = ctx.createLinearGradient(0, L.y - L.size * 0.72, 0, L.y + 4);
+          g.addColorStop(0, L.color || OFF); g.addColorStop(0.5, L.color || OFF); g.addColorStop(1, L.color2 || '#C9C4BC'); ctx.fillStyle = g;
+        }
+        if (opt.shadow) { ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 30; }
+        ctx.fillText(w, x, L.y + dy);
+        ctx.shadowBlur = 0;
+      }
+      x += widths[i] + sp; wi++;
+    });
+  }
+  ctx.restore(); ctx.filter = 'none'; ctx.globalAlpha = 1;
+}
+
+// ---------- Hintergrund: ein Licht, ruhige Lichtpunkte, Korn ----------
+const pr = rng(11), PARTS = Array.from({ length: 34 }, () => ({ x: pr() * W, y: pr() * H, r: 3 + pr() * 13, v: 18 + pr() * 34, a: 0.05 + pr() * 0.13, ph: pr() * 6.28, yel: pr() < 0.25, z: pr() }));
+function background() {
+  ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(250, 360, 0, 250, 360, 1500); // ein warmes Licht von oben links
+  g.addColorStop(0, 'rgba(255,236,205,0.16)'); g.addColorStop(0.45, 'rgba(255,236,205,0.04)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function particles(t, alpha = 1) {
+  if (alpha <= 0) return;
+  for (const p of PARTS) {
+    const y = ((p.y + t * p.v) % (H + 60)) - 30, x = p.x + Math.sin(t * 0.6 + p.ph) * 14;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * (p.z < 0.3 ? 2.6 : 1.4));
+    const c = p.yel ? '232,243,32' : '255,240,220';
+    g.addColorStop(0, `rgba(${c},${p.a * alpha})`); g.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * (p.z < 0.3 ? 2.6 : 1.4), 0, 6.283); ctx.fill();
+  }
+}
+let NOISE = []; function makeNoise() {
+  for (let n = 0; n < 4; n++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'), d = g.createImageData(540, 960);
+    const r = rng(100 + n); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); NOISE.push(c); }
+}
+function finish(t) {
+  const v = ctx.createRadialGradient(W / 2, H * 0.44, H * 0.3, W / 2, H * 0.44, H * 0.78);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.045; ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(NOISE[Math.floor(t * 30) % 4], 0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+}
+
+const SRC = { logo: 'img/logo.png', icon: 'img/icon.png', a: 'img/a-anmelden.png', a2: 'img/a2-name.png', b: 'img/b-geschenk.png', c: 'img/c-drei.png', d: 'img/d-voll.png' }, IMG = {};
+const loadImgs = Promise.all(Object.entries(SRC).map(([k, s]) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.src = s; })));
+let LB = null;
+function logoBox() { const i = IMG.logo, c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+  const d = g.getImageData(0, 0, i.width, i.height).data; let x0 = i.width, y0 = i.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < i.height; y += 2) for (let x = 0; x < i.width; x += 2) if (d[(y * i.width + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  LB = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
+function drawLogo(cx, cy, w, a = 1) { if (a <= 0) return; const s = w / LB.w; ctx.globalAlpha = a;
+  ctx.drawImage(IMG.logo, LB.x, LB.y, LB.w, LB.h, cx - LB.w * s / 2, cy - LB.h * s / 2, LB.w * s, LB.h * s); ctx.globalAlpha = 1; }
+const br = rng(31), SPARK = Array.from({ length: 26 }, () => ({ ang: br() * 6.283, v: 220 + br() * 380, r: 3 + br() * 5, yel: br() < 0.6 }));
+function burst(t, t0, cx, cy) { const k = prog(t, t0, t0 + 1.0); if (k <= 0 || k >= 1) return;
+  for (const s of SPARK) { const d = outCubic(k) * s.v, x = cx + Math.cos(s.ang) * d, y = cy + Math.sin(s.ang) * d * 0.8;
+    ctx.globalAlpha = (1 - k) * 0.9; ctx.fillStyle = s.yel ? YEL : '#fff'; ctx.beginPath(); ctx.arc(x, y, s.r * (1 - k * 0.5), 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1; }
+
+// Voiceover beginnt bei 0,35 s; alle Zeiten = Wort-Zeitstempel + 0,35
+const B = { pop1: 0.72, pop2: 1.12, einfach: 1.95, hookOut: 2.55, paper: 2.7, fly: 2.7, flyEnd: 3.3, t2: 2.99, morph: 4.75, morphEnd: 5.55,
+  t3: 5.63, t4: 7.47, typing: 8.55, tap: 9.5, rev1: 9.62, t5: 10.35, zoomIn: 10.35, zoomOut: 11.75, t6: 12.11, notif: 13.0, rev2: 13.95,
+  t7: 15.31, rev3: 15.5, burst: 16.75, endM: 17.7, endMEnd: 18.4, t8: 17.95, END: 21.5 };
+window.EVENTS = [{name:'pop1',t:B.pop1},{name:'pop2',t:B.pop2},{name:'paper',t:B.paper},{name:'morph',t:B.morph},{name:'tap',t:B.tap},{name:'rev1',t:B.rev1},
+  {name:'zoom',t:B.zoomIn},{name:'notif',t:B.notif},{name:'rev2',t:B.rev2},{name:'rev3',t:B.rev3},{name:'burst',t:B.burst},{name:'end',t:B.endM}];
+
+const PX = W / 2, PW = 640, BZ = 12, IW = PW - 2 * BZ, IH = IW / (780 / 1688), PH = IH + 2 * BZ, PTOP = 530; const PAPER_CY = 1060;
+const PAPER = '#F3EFE4';
+// Stempelfelder der Papierkarte (lokal zur Kartenmitte)
+const SLOTS = [-224, -112, 0, 112, 224].map(x => ({ x, y: 50 }));
+const ROT0 = -5 * Math.PI / 180;
+function slotWorld(i, cx, cy, rot) { const s = SLOTS[i]; return { x: cx + s.x * Math.cos(rot) - s.y * Math.sin(rot), y: cy + s.x * Math.sin(rot) + s.y * Math.cos(rot) }; }
+
+function gift(cx, cy, r, col) { // Geschenk-Symbol
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = r * 0.12; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const w = r * 0.95, h = r * 0.62, y0 = cy - r * 0.12;
+  ctx.strokeRect(cx - w / 2, y0, w, h); ctx.beginPath(); ctx.moveTo(cx - w / 2 - r * 0.07, y0); ctx.lineTo(cx + w / 2 + r * 0.07, y0);
+  ctx.moveTo(cx, y0); ctx.lineTo(cx, y0 + h);
+  ctx.moveTo(cx, y0); ctx.bezierCurveTo(cx - r * 0.1, y0 - r * 0.42, cx - r * 0.55, y0 - r * 0.38, cx - r * 0.38, y0 - r * 0.08); ctx.lineTo(cx, y0);
+  ctx.moveTo(cx, y0); ctx.bezierCurveTo(cx + r * 0.1, y0 - r * 0.42, cx + r * 0.55, y0 - r * 0.38, cx + r * 0.38, y0 - r * 0.08); ctx.lineTo(cx, y0);
+  ctx.stroke(); ctx.restore();
+}
+function stampDisk(cx, cy, r, a = 1, glow = true) { if (a <= 0 || r <= 0) return; ctx.globalAlpha = a;
+  if (glow) { ctx.shadowColor = 'rgba(232,243,32,0.55)'; ctx.shadowBlur = r * 0.6; }
+  ctx.fillStyle = YEL; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0; gift(cx, cy, r, BG); ctx.globalAlpha = 1; }
+
+// Telefon: Rahmen + Bildschirm-Inhalt (fn zeichnet in den Bildschirm, Koordinaten = Bildschirmrechteck)
+function phoneRect(t) { const fl = Math.sin(t * 1.3) * 6; return { x: PX - PW / 2, y: PTOP + fl, w: PW, h: PH }; }
+function screenRect(p) { return { x: p.x + BZ, y: p.y + BZ, w: p.w - 2 * BZ, h: p.h - 2 * BZ }; }
+function drawFrame(p, r = 62, fill = '#0d0d0f') {
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 30; rr(p.x, p.y, p.w, p.h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+  rr(p.x, p.y, p.w, p.h, r); ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 3; ctx.stroke(); }
+function img(k, s) { ctx.drawImage(IMG[k], s.x, s.y, s.w, s.h); }
+function clipScreen(s, r = 50) { rr(s.x, s.y, s.w, s.h, r); ctx.clip(); }
+function reveal(s, from, to, k, ox, oy) { img(from, s); if (k <= 0) return; ctx.save(); const R = lerp(0, 1500, outCubic(k));
+  ctx.beginPath(); ctx.arc(ox, oy, R, 0, 6.283); ctx.clip(); img(to, s); ctx.restore();
+  if (k < 1) { ctx.strokeStyle = YEL; ctx.globalAlpha = 1 - k; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(ox, oy, R, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1; } }
+function tapAt(t, t0, x, y) { const k = prog(t, t0 - 0.25, t0 + 0.5); if (k <= 0 || k >= 1) return;
+  const press = sine(prog(t, t0 - 0.25, t0)), rel = outCubic(prog(t, t0, t0 + 0.5));
+  ctx.fillStyle = `rgba(255,255,255,${0.42 * press * (1 - rel)})`; ctx.beginPath(); ctx.arc(x, y, 44 - 8 * press + 50 * rel, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = `rgba(255,255,255,${0.8 * (1 - rel)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 34 + 70 * rel, 0, 6.283); ctx.stroke(); }
+function notification(s, t) { const kIn = outQuint(prog(t, B.notif, B.notif + 0.55)), kOut = inCubic(prog(t, B.rev2 + 0.6, B.rev2 + 1.0)); if (kIn <= 0 || kOut >= 1) return;
+  const h = 132, x = s.x + 16, w = s.w - 32, y = s.y + lerp(-h - 20, 22, kIn) - kOut * (h + 40);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; rr(x, y, w, h, 26); ctx.fillStyle = 'rgba(246,246,248,0.97)'; ctx.fill(); ctx.restore();
+  ctx.save(); rr(x + 18, y + 20, 46, 46, 11); ctx.clip(); ctx.drawImage(IMG.icon, x + 18, y + 20, 46, 46); ctx.restore();
+  ctx.fillStyle = '#6b6b70'; ctx.font = '700 17px Satoshi'; ctx.fillText('CARCURA', x + 78, y + 36); ctx.textAlign = 'right'; ctx.fillText('jetzt', x + w - 18, y + 36); ctx.textAlign = 'left';
+  ctx.fillStyle = '#111'; ctx.font = '700 22px Satoshi'; ctx.fillText('Stempel 3 von 5', x + 78, y + 68);
+  ctx.fillStyle = '#333'; ctx.font = '500 19px Satoshi'; ctx.fillText('Noch 2 Stempel bis zu 50 € Gutschrift.', x + 78, y + 98); }
+
+function paperContent(cx, cy, rot, a) { if (a <= 0) return; ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.globalAlpha = a;
+  ctx.fillStyle = '#1b1b1d'; ctx.font = '700 22px Satoshi'; if (ctx.letterSpacing !== undefined) ctx.letterSpacing = '5px'; ctx.fillText('CARCURA · STEMPELKARTE', -270, -110); if (ctx.letterSpacing !== undefined) ctx.letterSpacing = '0px';
+  ctx.fillStyle = '#8a857a'; ctx.font = '500 20px Satoshi'; ctx.fillText('Name: ______________________', -270, -62);
+  SLOTS.forEach((s, i) => { ctx.setLineDash([7, 7]); ctx.strokeStyle = '#a59f92'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(s.x, s.y, 44, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); });
+  ctx.fillStyle = '#8a857a'; ctx.font = '500 18px Satoshi'; ctx.fillText('5 Stempel = 50 €', -270, 150); ctx.restore(); ctx.globalAlpha = 1; }
+
+function render(t) {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  background(); particles(t, 0.4 + 0.6 * prog(t, 0, 1.2));
+  const P = phoneRect(t), CXp = PX, CYp = P.y + P.h / 2;
+
+  // 1) Hook: zwei Geschenk-Stempel ploppen, fliegen dann in die Papierkarte
+  const kFly = inOutCubic(prog(t, B.fly, B.flyEnd));
+  const kPaper = outQuint(prog(t, B.paper, B.paper + 0.6)), kMorph = inOutCubic(prog(t, B.morph, B.morphEnd));
+  const drift = 1 - kMorph, pRot = lerp(ROT0, 0, kMorph) + Math.sin(t * 1.1) * 0.012 * drift, pCY = lerp(PAPER_CY, CYp, kMorph) + (1 - kPaper) * 60 + Math.sin(t * 1.3) * 8 * drift;
+  if (t < B.morph + 0.3) {
+    [[B.pop1, 405], [B.pop2, 675]].forEach(([t0, x], i) => {
+      const kP = prog(t, t0, t0 + 0.55); if (kP <= 0) return;
+      const pop = kP < 1 ? (1 + 0.18 * Math.sin(kP * Math.PI) ) * outQuint(kP) : 1;
+      const tgt = slotWorld(i, CXp, PAPER_CY, ROT0);
+      const x0 = x, y0 = 1120, xx = lerp(x0, tgt.x, kFly), yy = lerp(y0, tgt.y, kFly) - Math.sin(kFly * Math.PI) * 120;
+      const r = lerp(118, 44, kFly) * pop * (1 - kMorph);
+      stampDisk(xx, yy, r, 1 - kMorph, kFly < 1);
+    });
+  }
+  // 2) Papierkarte -> Formwandel zum Telefon
+  if (t >= B.paper) {
+    const kE = inOutCubic(prog(t, B.endM, B.endMEnd));
+    let w = lerp(660, PW, kMorph), h = lerp(410, PH, kMorph), r = lerp(26, 62, kMorph);
+    let cy = pCY, col = kMorph < 0.5 ? PAPER : '#0d0d0f';
+    // Ende: Telefon wird zur Endkarte
+    w = lerp(w, 880, kE); h = lerp(h, 860, kE); cy = lerp(cy, 860, kE); r = lerp(r, 48, kE);
+    ctx.save(); ctx.translate(CXp, cy); ctx.rotate(pRot); ctx.scale(kPaper * 0.08 + 0.92, kPaper * 0.08 + 0.92); ctx.globalAlpha = kPaper;
+    const p = { x: -w / 2, y: -h / 2, w, h };
+    if (kMorph < 1) { // Papier blendet in dunkel ueber (Farbe wechselt waehrend der Form)
+      drawFrame(p, r, PAPER); ctx.globalAlpha = kPaper * clamp01(kMorph * 1.6); rr(p.x, p.y, p.w, p.h, r); ctx.fillStyle = '#0d0d0f'; ctx.fill(); ctx.globalAlpha = kPaper;
+    } else drawFrame(p, r, kE > 0 ? '#141416' : '#0d0d0f');
+    if (kE > 0) { rr(p.x, p.y, p.w, p.h, r); ctx.strokeStyle = `rgba(232,243,32,${0.5 * kE})`; ctx.lineWidth = 3; ctx.stroke(); }
+    ctx.restore(); ctx.globalAlpha = 1;
+    paperContent(CXp, pCY, pRot, kPaper * (1 - clamp01(kMorph * 2.2)));
+    // gefuellte Geschenk-Stempel liegen auf der Papierkarte
+    if (kFly >= 1 && kMorph < 0.5) [0, 1].forEach(i => { const s = slotWorld(i, CXp, pCY, pRot); stampDisk(s.x, s.y, 44 * (1 - clamp01(kMorph * 2.2)), 1, false); });
+    // Bildschirm
+    const kScreen = clamp01((kMorph - 0.55) / 0.45) * (1 - clamp01(kE * 2));
+    if (kScreen > 0) {
+      const S = screenRect({ x: CXp - PW / 2, y: cy - PH / 2, w: PW, h: PH });
+      // Kamera-Zoom auf die Stempel
+      const z = 1 + 0.34 * inOutCubic(prog(t, B.zoomIn, B.zoomIn + 0.7)) * (1 - inOutCubic(prog(t, B.zoomOut, B.zoomOut + 0.6)));
+      ctx.save(); ctx.globalAlpha = kScreen; const fx = CXp, fy = S.y + S.h * 0.3;
+      ctx.translate(fx, fy); ctx.scale(z, z); ctx.translate(-fx, -fy);
+      ctx.save(); clipScreen(S);
+      if (t < B.typing) img('a', S);
+      else if (t < B.rev1) img('a2', S);
+      else if (t < B.rev2) reveal(S, 'a2', 'b', prog(t, B.rev1, B.rev1 + 0.6), S.x + S.w / 2, S.y + S.h * 0.762);
+      else if (t < B.rev3) reveal(S, 'b', 'c', prog(t, B.rev2, B.rev2 + 0.6), S.x + S.w * 0.5, S.y + S.h * 0.3);
+      else reveal(S, 'c', 'd', prog(t, B.rev3, B.rev3 + 0.6), S.x + S.w * 0.83, S.y + S.h * 0.3);
+      notification(S, t);
+      ctx.restore();
+      // Dynamic Island
+      rr(CXp - 56, S.y + 12, 112, 32, 16); ctx.fillStyle = '#000'; ctx.fill();
+      tapAt(t, B.typing - 0.05, S.x + S.w / 2, S.y + S.h * 0.66);
+      tapAt(t, B.tap, S.x + S.w / 2, S.y + S.h * 0.762);
+      ctx.restore(); ctx.globalAlpha = 1;
+      burst(t, B.burst, CXp, S.y + S.h * 0.43);
+    }
+  }
+  // Texte (oben, sichere Zone)
+  const T1 = { size: 150 };
+  words(t, 0.35, B.hookOut, [{ text: '2 Stempel', y: 760, size: 150, accent: [0] }, { text: 'geschenkt.', y: 910, size: 150 }], { stagger: 0.4, dIn: 0.45 });
+  words(t, B.einfach, B.hookOut, [{ text: 'Einfach so.', y: 1330, size: 56, font: 'Satoshi', weight: 500, track: 0, color: GREY, color2: GREY }]);
+  const top = (a, b, tin, tout, acc) => words(t, tin, tout, [{ text: a, y: 330, size: 70, weight: 500 }, { text: b, y: 420, size: 84, accent: acc }], { shadow: true });
+  top('Unsere Treuekarte', 'ist jetzt digital.', B.t2, B.t3 - 0.3, [2]);
+  top('Kein Papier.', 'Keine App.', B.t3, B.t4 - 0.3, [1]);
+  top('Link öffnen.', 'Vorname. Fertig.', B.t4, B.t5 - 0.3, [1]);
+  top('Die 2 Stempel sind', 'schon drauf.', B.t5, B.t6 - 0.3, [1]);
+  top('Jeder Termin ab 90 €', '= 1 Stempel', B.t6, B.t7 - 0.3, [1]);
+  top('5 Stempel', '= 50 € gespart', B.t7, B.endM - 0.2, [1, 2]);
+  // Endkarte
+  const kE2 = outQuint(prog(t, B.endM + 0.35, B.endM + 1.0));
+  if (kE2 > 0) {
+    drawLogo(CXp, 560 + (1 - kE2) * 20, 360, kE2);
+    // Pille
+    const pw = 470, ph = 74, py = 860 - 37; ctx.globalAlpha = outQuint(prog(t, B.endM + 0.55, B.endM + 1.1));
+    rr(CXp - pw / 2, py, pw, ph, 37); ctx.fillStyle = YEL; ctx.fill(); gift(CXp - pw / 2 + 54, py + ph / 2 + 4, 34, BG);
+    ctx.fillStyle = BG; ctx.font = '700 34px Satoshi'; ctx.textAlign = 'center'; ctx.fillText('2 Stempel geschenkt', CXp + 26, py + 48); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  }
+  words(t, B.endM + 0.45, null, [{ text: 'Hol dir deine Karte.', y: 760, size: 74 }]);
+  words(t, B.t8 + 0.6, null, [{ text: 'carcura.info/karte', y: 990, size: 60, font: 'Satoshi', weight: 700, track: 0, accent: true }]);
+  words(t, B.t8 + 0.9, null, [{ text: 'Link in der Bio', y: 1060, size: 40, font: 'Satoshi', weight: 500, track: 0, color: GREY, color2: GREY }]);
+  words(t, B.t8 + 1.3, null, [{ text: 'Aktion bis 28.02.2027 · 1 Stempel je Auftrag ab 90 €', y: 1180, size: 25, font: 'Satoshi', weight: 500, track: 0, color: '#8a8c93', color2: '#8a8c93' },
+                              { text: '50 € auf eine Leistung ab 100 € · Bedingungen in der Karte', y: 1216, size: 25, font: 'Satoshi', weight: 500, track: 0, color: '#8a8c93', color2: '#8a8c93' }], { stagger: 0.02 });
+  finish(t);
+}
+window.TOTAL = B.END; window.renderAt = t => render(t);
+window.ready = Promise.all([loadImgs, document.fonts.load('600 80px Clash'), document.fonts.load('500 40px Satoshi'), document.fonts.load('700 40px Satoshi'), document.fonts.load('500 40px Clash')])
+  .then(() => { logoBox(); makeNoise(); if (q.has('t')) render(parseFloat(q.get('t'))); else (function tick(n) { render((n / 1000) % B.END); requestAnimationFrame(tick); })(0); return true; });
+</script></body></html>
