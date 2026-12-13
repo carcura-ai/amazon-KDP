@@ -201,4 +201,5 @@ Nicht enthalten (vom Nutzer ausgeschlossen): Lidl-Ratenzahlung, Riverty (Mahnung
 
 Keramik: Material ca. 90 € je Auftrag (Annahme), steckt in der Materialzeile (Lieferant noch zu bestätigen).
 Bei ca. 13 Aufträgen im Monat: ca. 130 € Kosten je Auftrag, bevor Arbeitszeit bezahlt ist.
-Offen: Rechtsschutz ADVOCARD (115,33 €/Monat bis Juli), Kfz-Versicherung Generali (bis Mai), Joric Possart 238 €, Software-Abos (Lexware „Lizenzen“ 382 €).
+Einmalig, nicht in der Summe: Videograf Joric Possart 238 € (06.11.2026, Marketing).
+Offen: Rechtsschutz ADVOCARD (115,33 €/Monat bis Juli), Kfz-Versicherung Generali (bis Mai), Software-Abos (Lexware „Lizenzen“ 382 €).
