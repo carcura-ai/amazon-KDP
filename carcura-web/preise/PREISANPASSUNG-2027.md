@@ -183,16 +183,22 @@ Annahmen (offen): Wohnmobil-Wäsche/-Innen behalten die Längenstaffel; Felgen-/
 
 ## Laufende Kosten Carcura (Stand 13.12.2026, je Monat)
 
-Quellen: Kontoauszug VR-Bank 14.09.–07.12.2026, Windsor (Werbung), Angaben des Nutzers.
+Quellen: Kontoauszug VR-Bank März–Dez. 2026 (Durchschnitt **Juni–Nov.**, 6 Monate, Erstattungen verrechnet), Windsor (Werbung), Angaben des Nutzers.
+Nicht enthalten (vom Nutzer ausgeschlossen): Lidl-Ratenzahlung, Riverty (Mahnung, einmalig), Privatentnahmen, Bargeldabhebungen, Lebensmittel.
 
-| Kosten | je Monat | Quelle / Stand |
+| Kosten | je Monat | Grundlage |
 |---|---|---|
-| Miete Halle | 780 € | Bank („Miete November“) |
-| Versicherung Generali (Haftpflicht 70,73 + Unternehmensschutz 32,35) | 103 € | Bank; Rhythmus prüfen (Sept./Okt. abgebucht, Nov. nicht) |
-| Werbung Meta/Google | ca. 170 € | Windsor: Okt 172 €, Nov 160 €; aktuell 5 €/Tag |
-| Gasflaschen (2× pro Woche à 30 €) | ca. 260 € | Nutzer |
-| Bundesverband (BFA) | 25 € | Nutzer (monatlich angenommen) |
-| Reinigungsmittel/Material | ca. 260 € (Annahme) | Bank Sept.–Nov.: Yildiz 459,97 + INFINITEC 316,61 € = 776,58 € / 3 – zu bestätigen |
-| **Summe** | **ca. 1.600 €** | |
+| Miete Halle | 780 € | Bank |
+| Versicherung Generali (Haftpflicht 70,73 + Unternehmensschutz 32,35) | 103 € | Bank, monatlich |
+| BG Verkehr (2 Mitglieder à 25,05 €) | 50 € | Bank, Nutzer |
+| Kontoführung | 28 € | Bank: Abschluss 3. Quartal 85,02 € |
+| Bundesverband (BFA) | 25 € | Nutzer |
+| Gasflaschen (2× pro Woche à 30 €) | 260 € | Nutzer; Baucentrum-Käufe (Juni–Nov. 837 €) als Gas gewertet, nicht doppelt gezählt |
+| Werbung Meta/Google | 170 € | Windsor: Okt 172 €, Nov 160 € |
+| Reinigungsmittel und Material inkl. Keramik | 277 € | Bank Juni–Nov.: INFINITEC, Yildiz, Amazon, toom, Action, Driessen, Bauking, Jaeger = 1.662,85 € / 6 |
+| Sprit | 17 € | Bank Juni–Nov.: 103 € / 6 |
+| **Summe** | **ca. 1.710 €** | |
 
-Bei ca. 13 Aufträgen im Monat sind das ca. 123 € Kosten je Auftrag, bevor Arbeitszeit bezahlt ist.
+Keramik: Material ca. 90 € je Auftrag (Annahme), steckt in der Materialzeile (Lieferant noch zu bestätigen).
+Bei ca. 13 Aufträgen im Monat: ca. 130 € Kosten je Auftrag, bevor Arbeitszeit bezahlt ist.
+Offen: Rechtsschutz ADVOCARD (115,33 €/Monat bis Juli), Kfz-Versicherung Generali (bis Mai), Joric Possart 238 €, Software-Abos (Lexware „Lizenzen“ 382 €).
