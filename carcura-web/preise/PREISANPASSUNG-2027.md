@@ -156,3 +156,43 @@ Wirkung im Monatsbeispiel: +ca. 250 € → deckt ca. 85 % von 300 € Werbung.
 
 **Größerer Hebel als der Preis:** Fixkosten + Werbung = 1.340 € auf 13 Aufträge = 103 € je Auftrag. Ein Innen + Außen mehr pro Woche bringt ca. +1.000 €/Monat.
 **Regel für Werbung:** Kosten pro gewonnenem Auftrag messen (Quelle im Auftragsbuch). Ziel: Werbung ≤ 10 % vom Umsatz der Werbekunden; Budget nur erhöhen, wenn das hält.
+
+## v5 – Größe nur noch bei Politur und Keramik (vom Nutzer festgelegt, 13.12.2026)
+
+Wäsche und Innenreinigung: ein Preis für jeden PKW (Mehraufwand bei großen Autos minimal), jeweils der **niedrigere** v4-Preis.
+Politur und Keramik: 3 Klassen **Klein bis Mittel / Groß / Wohnmobil**. Vorschau: `preisanzeige-demo.html` (angepasst).
+
+| Leistung | PKW (alle Größen) | Wohnmobil (≤6 / 6–7,5 / >7,5 m) |
+|---|---|---|
+| Außen komplett | 130 € | 200 € |
+| Innen komplett | 180 € | 320 / 370 / 430 € |
+| Innen + Außen komplett | 270 € | 480 / 540 / 590 € |
+| Abo Außen / Innen / Innen + Außen / Keramik (je Monat) | 100 / 130 / 200 / 120 € | nach Fotos |
+| Extras: Scheinwerfer 90 € · Tierhaare +40 € · Ozon +50 € | gleich | nach Fotos |
+
+| Leistung | Klein bis Mittel | Groß (SUV, Van) | Wohnmobil (≤6 / 6–7,5 / >7,5 m) |
+|---|---|---|---|
+| Komplett + Politur | 650 € | 750 € | 1.020 / 1.230 / 1.550 € |
+| Politur 1-stufig | 480 € | 570 € | 750 / 960 / 1.230 € |
+| Politur 2-stufig | 750 € | 890 € | nach Fotos |
+| Keramik | 990 € | 1.190 € | 1.790 / 2.290 / 2.890 € |
+| Keramik + 2-stufige Politur | 1.290 € | 1.490 € | nach Fotos |
+| Felgen- / Scheiben-Keramik | 230 / 120 € | 250 / 140 € | nach Fotos |
+
+Annahmen (offen): Wohnmobil-Wäsche/-Innen behalten die Längenstaffel; Felgen-/Scheiben-Keramik bleiben in 2 Klassen.
+
+## Laufende Kosten Carcura (Stand 13.12.2026, je Monat)
+
+Quellen: Kontoauszug VR-Bank 14.09.–07.12.2026, Windsor (Werbung), Angaben des Nutzers.
+
+| Kosten | je Monat | Quelle / Stand |
+|---|---|---|
+| Miete Halle | 780 € | Bank („Miete November“) |
+| Versicherung Generali (Haftpflicht 70,73 + Unternehmensschutz 32,35) | 103 € | Bank; Rhythmus prüfen (Sept./Okt. abgebucht, Nov. nicht) |
+| Werbung Meta/Google | ca. 170 € | Windsor: Okt 172 €, Nov 160 €; aktuell 5 €/Tag |
+| Gasflaschen (2× pro Woche à 30 €) | ca. 260 € | Nutzer |
+| Bundesverband (BFA) | 25 € | Nutzer (monatlich angenommen) |
+| Reinigungsmittel/Material | ca. 260 € (Annahme) | Bank Sept.–Nov.: Yildiz 459,97 + INFINITEC 316,61 € = 776,58 € / 3 – zu bestätigen |
+| **Summe** | **ca. 1.600 €** | |
+
+Bei ca. 13 Aufträgen im Monat sind das ca. 123 € Kosten je Auftrag, bevor Arbeitszeit bezahlt ist.
