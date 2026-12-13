@@ -195,11 +195,12 @@ Nicht enthalten (vom Nutzer ausgeschlossen): Lidl-Ratenzahlung, Riverty (Mahnung
 | Bundesverband (BFA) | 25 € | Nutzer |
 | Gasflaschen (2× pro Woche à 30 €) | 260 € | Nutzer; Baucentrum-Käufe (Juni–Nov. 837 €) als Gas gewertet, nicht doppelt gezählt |
 | Werbung Meta/Google | 170 € | Windsor: Okt 172 €, Nov 160 € |
-| Reinigungsmittel und Material inkl. Keramik | 277 € | Bank Juni–Nov.: INFINITEC, Yildiz, Amazon, toom, Action, Driessen, Bauking, Jaeger = 1.662,85 € / 6 |
+| Reinigungsmittel und Material | 277 € | Bank Juni–Nov.: INFINITEC, Yildiz, Amazon, toom, Action, Driessen, Bauking, Jaeger = 1.662,85 € / 6 |
 | Sprit | 17 € | Bank Juni–Nov.: 103 € / 6 |
-| **Summe** | **ca. 1.710 €** | |
+| Keramik XPERTCOAT | ca. 90 € | Annahme: ca. 1 Keramik-Auftrag/Monat (Juni–Dez. 6 Aufträge) × ca. 90 € Material; XPERTCOAT nicht im Kontoauszug → Einkaufspreis je Auftrag beim Nutzer erfragen |
+| **Summe** | **ca. 1.800 €** | |
 
-Keramik: Material ca. 90 € je Auftrag (Annahme), steckt in der Materialzeile (Lieferant noch zu bestätigen).
-Bei ca. 13 Aufträgen im Monat: ca. 130 € Kosten je Auftrag, bevor Arbeitszeit bezahlt ist.
+Keramik-Lieferant: XPERTCOAT (Nutzer, 13.12.2026); INFINITEC ist kein Keramik-Lieferant.
+Bei ca. 13 Aufträgen im Monat: ca. 138 € Kosten je Auftrag, bevor Arbeitszeit bezahlt ist.
 Einmalig, nicht in der Summe: Videograf Joric Possart 238 € (06.11.2026, Marketing).
 Offen: Rechtsschutz ADVOCARD (115,33 €/Monat bis Juli), Kfz-Versicherung Generali (bis Mai), Software-Abos (Lexware „Lizenzen“ 382 €).
