@@ -64,7 +64,7 @@ nicht ausgelastet. Deshalb gilt, **bis der Nutzer ausdrücklich meldet, dass die
 Kapazität voll ist:** Jeder Auftrag ist wichtig, auch wenn der Stundensatz unter
 dem Ziel (60 €/h) liegt. Nicht von Aufträgen abraten, nur weil sie die eigene
 Zeit nicht voll bezahlen. Bewertet wird nach Deckungsbeitrag (Umsatz minus
-Sprit und Material, Beitrag zu 1.040 € Fixkosten/Monat). Weiterhin offen
+Sprit und Material, Beitrag zu 1.300 € Fixkosten/Monat inkl. Material und Gas, Werbung extra; vom Nutzer am 13.12.2026 geschätzt). Weiterhin offen
 nennen: Untergrenze knapp über den direkten Kosten, besserer Auftrag am selben
 Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Aufträgen.
 

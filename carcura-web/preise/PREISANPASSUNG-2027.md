@@ -183,6 +183,10 @@ Annahmen (offen): Wohnmobil-Wäsche/-Innen behalten die Längenstaffel; Felgen-/
 
 ## Laufende Kosten Carcura (Stand 13.12.2026, je Monat)
 
+**Festgelegt vom Nutzer (13.12.2026): Fixkosten pauschal 1.300 €/Monat** (Miete, Versicherung, BG, Konto, Bundesverband ca. 1.050 € + Material inkl. Keramik ca. 200 € + Gas), Werbung extra.
+Die Aufstellung unten ist die Herleitung aus dem Kontoauszug und liegt höher (Gas/Material geschätzt); gerechnet wird mit 1.300 €.
+PDF: Carcura-Preise-2027-v5.pdf (Beispielmonat 13 Aufträge, Werbung 300 € geplant: ca. 40 €/h, ca. 1.635 € pro Person).
+
 Quellen: Kontoauszug VR-Bank März–Dez. 2026 (Durchschnitt **Juni–Nov.**, 6 Monate, Erstattungen verrechnet), Windsor (Werbung), Angaben des Nutzers.
 Nicht enthalten (vom Nutzer ausgeschlossen): Lidl-Ratenzahlung, Riverty (Mahnung, einmalig), Privatentnahmen, Bargeldabhebungen, Lebensmittel.
 
