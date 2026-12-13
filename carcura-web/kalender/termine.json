@@ -218,5 +218,21 @@
     "erinnern_min": 60,
     "titel": "Carcura: Auftrag – Ford Puma, Innen- und Außenreinigung (Autohändler)",
     "text": "Ford Puma vom Autohändler, 140 €; Rechnung mit Leistungsdatum ausstellen."
+  },
+  {
+    "uid": "carcura-auftrag-011-20261215",
+    "start": "2026-12-15T18:00",
+    "minuten": 180,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – BMW X2, Innen- und Außenreinigung (Autohändler)",
+    "text": "BMW X2 vom Autohändler, 140 €; Uhrzeit offen (18:00 Platzhalter). Rechnung mit Leistungsdatum ausstellen."
+  },
+  {
+    "uid": "carcura-auftrag-012-20261217",
+    "start": "2026-12-17T18:00",
+    "minuten": 180,
+    "erinnern_min": 60,
+    "titel": "Carcura: Auftrag – Fahrzeug Autohändler, Innen- und Außenreinigung",
+    "text": "Weiteres Auto vom Autohändler, 140 €; Fahrzeug und Uhrzeit offen (18:00 Platzhalter). Rechnung mit Leistungsdatum ausstellen."
   }
 ]
