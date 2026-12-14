@@ -19,10 +19,21 @@ Auftrag: Masterprompt des Nutzers vom 14.12.2026 (Website-Relaunch, 3 Fachagente
 - docs/TRACKING-WEBSITE.md, docs/WEBSITE-CHECKS.md, carcura-web/auftraege/AUFTRAEGE.md (nur Summen/Arten, keine Namen)
 - reel-studio/brand/MARKE.md (Marke, Kontakte, Farben)
 
-## Preisstand – Konflikt (zu markieren, nicht auflösen)
-Der Masterprompt nennt als „interne Preisstruktur“: Abo Basic 120 €, Care 230 €, Protect 280 €, Weekly 450 € monatlich; Politur 1-stufig 200 €, 2-stufig 300 €, Keramik 400 €.
-Bestätigt sind dagegen (PREISANPASSUNG-2027.md): Politur 449/529 €, 2-stufig 699/829 €, Keramik 949/1.129 €, Abos 2027 100–260 €/Monat, gültig ab 05.01.2027. Live heute: Preise 2026.
-→ Drei-Spalten-Vergleich: Masterprompt · live 2026 · bestätigt 2027. Abweichungen markieren.
+## Preise – verbindlich: Preisliste v5 (PDF vom 13.12.2026), Text in PREISE-V5.txt
+Nutzer am 14.12.2026: „benutze die Preise aus der letzten PDF“. Die Liste im Masterprompt (Abo Basic 120 / Care 230 / Protect 280 / Weekly 450, Politur 200/300, Keramik 400) ist veraltet → nur in der Vergleichstabelle als „veraltet“ zeigen.
+Kern v5: PKW Außen komplett 130 € · Innen komplett 180 € · Innen + Außen 270 € · Scheinwerfer 90 €.
+Politur/Keramik Klein-Mittel / Groß: Komplett + 1-st. Politur 650/750 · Politur 1-st. 480/570 · 2-st. 750/890 · Keramik 990/1.190 · Keramik + 2-st. Politur 1.290/1.490 · Felgen-Keramik 230/250 · Scheiben-Keramik 120/140.
+Extras: Polster 70 · Tierhaare 40 · Ozon 50 · Leder 50 · Einzelner Sitz 60 · Fleck+Geruch 140 · Notfall 200 · Lederversiegelung 40 · Motorraum 90. Hol- und Bringservice bis 10 km gratis, dann 2 €/km.
+Wohnmobil (≤6 / 6–7,5 / >7,5 m): Handwäsche 200 · Innen 320/370/430 · Innen+Außen 480/540/590 · Politur+Versiegelung 750/960/1.230 · Komplett+Politur 1.020/1.230/1.550 · Keramik inkl. Politur 1.790/2.290/2.890.
+Händler: 100 € ohne / 200 € mit Politur, ab 10 Autos/Monat 10 % Gutschrift; Firmenarbeiten 65 €/h.
+Abos (1×/Monat): Außen 100 · Innen 130 · Innen+Außen 200 · Keramik-Abo 120 · Keramik-Abo + Innen 230. Mindestlaufzeit 3 Monate (Vorschlag), Kündigungsbutton Pflicht.
+Alle Preise als „ab“; Gültig ab 05.01.2027 (Nutzer-Entscheidung, PDF nannte 01.02.). „Hält bis 12 Monate“ (Sprühversiegelung) erst nach Herstellerabgleich verwenden.
+
+## Verband – bestätigt
+Carcura ist Mitglied im Bundesverband Fahrzeugaufbereitung & Detailing e.V. (BFA); Badge live: https://carcura.info/wp-content/uploads/2026/12/bfa-mitglied-2027.webp (Link https://bundesverbandfahrzeugaufbereitung.de/). Oben und unten auf der Startseite zeigen, nur dieses offizielle Badge verwenden.
+
+## Lieferform
+Der Nutzer will den kompletten Relaunch jetzt als ansehbare Vorschau hier im Chat (nicht live): vollständige Seitenprototypen, die er prüfen kann.
 
 ## Ablage
 carcura-web/redesign-2027/{marketing,design,technik,prototyp}/ – Berichte als Markdown, Deutsch, knapp, mit Quellen.
