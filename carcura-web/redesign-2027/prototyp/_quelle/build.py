@@ -118,7 +118,7 @@ def price(key=None, *, fixed=None, ab=True, suffix=""):
 
 
 LEGAL = ("Endpreise. Als Kleinunternehmer nach § 19 UStG weisen wir keine Umsatzsteuer aus. "
-         "Ab-Preise bei normaler Verschmutzung, gültig ab 05.01.2027. Den verbindlichen Preis nennen wir dir vor dem Termin, nachdem wir uns dein Auto angesehen haben. "
+         "Ab-Preise bei normaler Verschmutzung, gültig ab 05.01.2027. Den verbindlichen Preis nennen wir dir vor dem Termin, nach einer kostenlosen Besichtigung. "
          "Ab 500 € 50 % Anzahlung bei Terminbestätigung.")
 
 INCL_AUSSEN = ["Vorwäsche mit Schaum, Handwäsche mit zwei Eimern", "Felgen innen und außen, Reifen, Radschrauben", "Radhausschalen",
@@ -417,6 +417,7 @@ SPEC_CARCURA = [
     ("Inhaber", "Alex &amp; Richy"),
     ("Verband", "Mitglied BFA 2027"),
     ("Google", '4,8 ★ <span class="check">Zahl live prüfen</span>'),
+    ("Besichtigung", "kostenlos, bei uns oder bei dir"),
     ("Abholung", "bis 10 km gratis"),
     ("Termine", "abends und samstags"),
 ]

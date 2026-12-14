@@ -32,7 +32,7 @@ def start():
 <p class="hero__claim"><strong>Wir sind Alex und Richy.</strong> Wir machen nur Fahrzeugpflege: innen, außen, Politur, Keramik. Von Hand, in Walterschen bei Altenkirchen. Keine Waschstraße, keine Reparaturen, nur Pflege.</p>
 <ul class="hero__facts">
 <li>Innen- und Außenreinigung {price("ia")}</li><li>Keramik {price("ker")}</li></ul>
-<div class="btn-row"><a class="btn btn--y" href="anfragen.html">Termin anfragen</a><a class="btn" href="{wa("Hallo Carcura, ich möchte mein Auto ansehen lassen. Fahrzeug: ")}">Auto ansehen lassen</a></div>
+<div class="btn-row"><a class="btn btn--y" href="anfragen.html">Termin anfragen</a><a class="btn" href="{wa("Hallo Carcura, ich möchte eine kostenlose Besichtigung. Fahrzeug: ")}">Kostenlose Besichtigung</a></div>
 <p class="hero__more">Oder direkt: <a href="{wa(WA_DEFAULT)}">WhatsApp</a> · <a href="tel:{TEL}">{TEL_TXT}</a></p>
 </div>
 <div class="hero__side">
@@ -54,7 +54,7 @@ def start():
 <section class="section paper" aria-labelledby="st-h"><div class="wrap">
 <div class="section-head"><h2 id="st-h">So läuft’s.</h2></div>
 {steps([("Anfrage", "Per WhatsApp, Telefon oder Formular. Wir melden uns meist am selben Tag."),
-        ("Wir schauen uns dein Auto an", "Du kommst vorbei, oder wir kommen zu dir."),
+        ("Kostenlose Besichtigung", "Bei uns in Walterschen oder bei dir vor Ort."),
         ("Fester Preis vor dem Termin", "Du weißt vorher, was es kostet. Keine Überraschung bei der Übergabe."),
         ("Aufbereitung und Übergabe", "Von Hand in Walterschen. Bis 10 km holen und bringen wir gratis.")])}
 </div></section>
@@ -143,7 +143,7 @@ def leistungen():
                 ("Keramik-Abo (außen, keramikgerecht + Booster)", "abo_k", "–", "1,75 Std."), ("Keramik-Abo + Innen", "abo_ki", "–", "4,25 Std.")]
     abo_tbl = "".join(f'<tr><th scope="row">{n}</th><td class="n">{price(k)}</td><td class="n">{e}</td><td class="n">{t}</td></tr>' for n, k, e, t in abo_rows)
     body = f"""
-{pagehead("Leistungen &amp; Preise", "Leistungen und Preise. Gründlich, nicht halb.", "Jede Aufbereitung bei uns ist gründlich: Wäsche, Innenraum, Politur, Keramik. Wähl dein Fahrzeug, dann siehst du deinen Ab-Preis.", aside=spec([("Preise", "ab, bei normaler Verschmutzung"), ("Fester Preis", "vor dem Termin"), ("Besichtigung", "bei uns oder bei dir"), ("Umsatzsteuer", "keine, § 19 UStG"), ("Anzahlung", "50 % ab 500 €"), ("Gültig ab", "05.01.2027")], "Preise", "Datenblatt 2027") + f'<p class="muted" style="margin:0">Unsicher, was dein Auto braucht? Wir sagen dir auch, wenn die günstigere Leistung reicht. <a class="link" href="{wa("Hallo Carcura, ich brauche eine Beratung für mein Auto.")}">Kontakt per WhatsApp</a></p>', ctas=False)}
+{pagehead("Leistungen &amp; Preise", "Leistungen und Preise. Gründlich, nicht halb.", "Jede Aufbereitung bei uns ist gründlich: Wäsche, Innenraum, Politur, Keramik. Wähl dein Fahrzeug, dann siehst du deinen Ab-Preis.", aside=spec([("Preise", "ab, bei normaler Verschmutzung"), ("Fester Preis", "vor dem Termin"), ("Besichtigung", "kostenlos, bei uns oder bei dir"), ("Umsatzsteuer", "keine, § 19 UStG"), ("Anzahlung", "50 % ab 500 €"), ("Gültig ab", "05.01.2027")], "Preise", "Datenblatt 2027") + f'<p class="muted" style="margin:0">Unsicher, was dein Auto braucht? Wir sagen dir auch, wenn die günstigere Leistung reicht. <a class="link" href="{wa("Hallo Carcura, ich brauche eine Beratung für mein Auto.")}">Kontakt per WhatsApp</a></p>', ctas=False)}
 {klasse_bar()}
 <section class="section paper" aria-labelledby="g1"><div class="wrap">
 <div class="pgroup"><div class="pgroup__head"><h2 id="g1">Aufbereitung</h2><p class="note">Ein Preis für jeden PKW</p></div>{plist(a)}</div>
@@ -329,9 +329,9 @@ def anfragen():
 <p class="crumbs"><a href="start.html">Start</a> / Anfragen</p>
 <div class="pagehead__grid"><div>
 <h1 class="words">{words("Anfrage in einer Minute.")}</h1>
-<p class="lead">Sag uns kurz, worum es geht. Wir melden uns meist am selben Tag, schauen uns dein Auto an und nennen dir den festen Preis vor dem Termin.</p>
+<p class="lead">Sag uns kurz, worum es geht. Wir melden uns meist am selben Tag, schauen uns dein Auto kostenlos an und nennen dir den festen Preis vor dem Termin.</p>
 <div class="btn-row" style="margin-top:24px"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte einen Termin anfragen.")}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div></div>
-<div class="pagehead__aside">{spec([("Antwort", "meist am selben Tag"), ("Besichtigung", "bei uns oder bei dir"), ("Preis", "fest, vor dem Termin"), ("Abholung", "bis 10 km gratis"), ("Termine", "abends und samstags")], "So läuft’s", "Ablauf")}</div>
+<div class="pagehead__aside">{spec([("Antwort", "meist am selben Tag"), ("Besichtigung", "kostenlos, bei uns oder bei dir"), ("Preis", "fest, vor dem Termin"), ("Abholung", "bis 10 km gratis"), ("Termine", "abends und samstags")], "So läuft’s", "Ablauf")}</div>
 </div></div></section>
 <section class="section paper" aria-labelledby="fo-h"><div class="wrap">
 <h2 id="fo-h" style="margin-bottom:var(--s-5)">Oder hier eintragen.</h2>
@@ -340,7 +340,7 @@ def anfragen():
 <section class="section" aria-labelledby="ab-h"><div class="wrap">
 <div class="section-head"><h2 id="ab-h">So geht es weiter.</h2></div>
 {steps([("Wir melden uns", "Meist am selben Tag, per WhatsApp oder Anruf."),
-        ("Wir schauen es uns an", "Du kommst vorbei, oder wir kommen zu dir. Danach steht der feste Preis."),
+        ("Kostenlose Besichtigung", "Bei uns in Walterschen oder bei dir vor Ort. Danach steht der feste Preis."),
         ("Termin und Abholung", "Meist in 1–2 Wochen, auch abends und samstags. Bis 10 km holen wir kostenlos ab.")])}
 </div></section>
 """
