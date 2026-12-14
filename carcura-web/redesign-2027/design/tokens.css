@@ -1,0 +1,83 @@
+/* Carcura Designsystem 2027 – Tokens (Quelle der Wahrheit)
+   Wird von prototyp/_quelle/build.py unverändert an den Anfang von prototyp/assets/carcura.css kopiert.
+   Kontrastwerte (WCAG 2.2, berechnet nach WCAG-Formel) stehen in design/BERICHT.md. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-wdth.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Farbe – Halle bei Nacht (dunkel) */
+  --ink: #0d0e10;          /* Grund dunkel */
+  --ink-2: #15171a;        /* gehobene Fläche */
+  --ink-3: #1e2125;        /* Steuerelement-Grund */
+  --line: #2b2f34;         /* Linie auf dunkel (dekorativ) */
+  --line-strong: #6e747b;  /* Rand von Eingabefeldern auf dunkel, ≥3:1 */
+  --text: #f2f3f4;         /* Text auf dunkel */
+  --muted: #a3a8af;        /* Nebentext auf dunkel */
+
+  /* Farbe – Hallenboden (hell, für Preis- und Lesestrecken) */
+  --paper: #edeff0;
+  --paper-2: #f8f9f9;
+  --paper-line: #cdd1d5;
+  --paper-line-strong: #767c84;
+  --paper-text: #111315;
+  --paper-muted: #50565d;
+
+  /* Signal – das Prüflicht */
+  --y: #e8f320;
+  --y-press: #d3de0e;
+  --on-y: #0d0e10;
+
+  /* Zustände */
+  --ok: #5fd18e;
+  --ok-paper: #146c3a;
+  --err: #ff8a7a;
+  --err-paper: #a8261b;
+
+  /* Schrift */
+  --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wide: 118%;            /* font-stretch Überschriften und Preise */
+  --fs-xs: 0.8125rem;      /* 13 */
+  --fs-s: 0.9375rem;       /* 15 */
+  --fs-m: 1.0625rem;       /* 17 – Fließtext */
+  --fs-l: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-h2: clamp(1.75rem, 1.25rem + 2.2vw, 3rem);
+  --fs-h1: clamp(2.375rem, 1.35rem + 4.4vw, 5rem);
+  --fs-price: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --lh-body: 1.55;
+  --lh-tight: 1.06;
+  --track-display: -0.025em;
+  --measure: 66ch;
+
+  /* Abstand (4er-Raster) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section: clamp(64px, 8vw, 128px);
+
+  /* Raster */
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+
+  /* Form */
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 16px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 32px -12px rgb(0 0 0 / 0.45);
+  --tap: 48px;
+
+  /* Bewegung (emil-design-eng / review-animations, eigene Werte gekennzeichnet in BERICHT.md) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 140ms;
+  --t-ui: 200ms;
+  --t-panel: 320ms;
+  --t-reveal: 1100ms;      /* nur Hero-Prüflicht, einmalig */
+}

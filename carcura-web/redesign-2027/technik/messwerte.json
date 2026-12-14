@@ -1,0 +1,732 @@
+{
+ "hinweis": "Labor gemessen am 14.12.2026 aus Cloud-Container (Standort/Proxy unbekannt), Lighthouse 12 mit Chromium 147 headless, Standard-Drosselung (mobil: simuliertes Moto G Power, 4G-Drosselung; desktop: preset desktop). Je 1 Lauf, kein Median. Keine Felddaten: PageSpeed/CrUX-API ohne Schlüssel lieferte HTTP 429.",
+ "lighthouse": {
+  "firmenkunde-desktop": {
+   "perf": 89,
+   "a11y": 96,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 1401,
+   "lcp_ms": 1401,
+   "tbt_ms": 54,
+   "cls": 0.069,
+   "si_ms": 1597,
+   "ttfb_ms": 126,
+   "bytes_kb": 819,
+   "requests": 37,
+   "lcp_el": "",
+   "bremsen": [
+    [
+     "render-blocking-resources",
+     197,
+     0
+    ],
+    [
+     "uses-responsive-images",
+     0,
+     213
+    ],
+    [
+     "unused-javascript",
+     0,
+     144
+    ],
+    [
+     "unused-css-rules",
+     10,
+     21
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "firmenkunde-mobile": {
+   "perf": 47,
+   "a11y": 96,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 1762,
+   "lcp_ms": 6718,
+   "tbt_ms": 1930,
+   "cls": 0,
+   "si_ms": 3082,
+   "ttfb_ms": 124,
+   "bytes_kb": 840,
+   "requests": 38,
+   "lcp_el": "<div class=\"cmplz-message\" id=\"cmplz-message-1-optin\">",
+   "bremsen": [
+    [
+     "unused-javascript",
+     610,
+     144
+    ],
+    [
+     "render-blocking-resources",
+     461,
+     0
+    ],
+    [
+     "uses-responsive-images",
+     150,
+     211
+    ],
+    [
+     "unused-css-rules",
+     150,
+     21
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "galerie-desktop": {
+   "perf": 80,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 574,
+   "lcp_ms": 2628,
+   "tbt_ms": 172,
+   "cls": 0,
+   "si_ms": 1192,
+   "ttfb_ms": 124,
+   "bytes_kb": 3944,
+   "requests": 58,
+   "lcp_el": "<img src=\"https://carcura.info/wp-content/uploads/2026/12/carcura-bmw-m2-heck.webp\" alt=\"Heck eines BMW M2 beim Einschäu",
+   "bremsen": [
+    [
+     "uses-responsive-images",
+     940,
+     3119
+    ],
+    [
+     "unused-javascript",
+     160,
+     150
+    ],
+    [
+     "modern-image-formats",
+     0,
+     264
+    ],
+    [
+     "unused-css-rules",
+     0,
+     21
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "galerie-mobile": {
+   "perf": 50,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 1753,
+   "lcp_ms": 9893,
+   "tbt_ms": 1121,
+   "cls": 0,
+   "si_ms": 3353,
+   "ttfb_ms": 128,
+   "bytes_kb": 3944,
+   "requests": 58,
+   "lcp_el": "<img src=\"https://carcura.info/wp-content/uploads/2026/12/carcura-bmw-m2-front.webp\" alt=\"BMW M2 mit Vorwäsche-Schaum in",
+   "bremsen": [
+    [
+     "uses-responsive-images",
+     3540,
+     3020
+    ],
+    [
+     "render-blocking-resources",
+     572,
+     0
+    ],
+    [
+     "unused-javascript",
+     550,
+     150
+    ],
+    [
+     "unused-css-rules",
+     100,
+     21
+    ],
+    [
+     "modern-image-formats",
+     0,
+     264
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ]
+   ],
+   "fails": []
+  },
+  "home-desktop": {
+   "perf": 98,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 595,
+   "lcp_ms": 1046,
+   "tbt_ms": 22,
+   "cls": 0,
+   "si_ms": 1134,
+   "ttfb_ms": 134,
+   "bytes_kb": 911,
+   "requests": 39,
+   "lcp_el": "<img decoding=\"async\" src=\"https://carcura.info/wp-content/uploads/2026/10/carcura-team-alexander-ric…\" alt=\"Alex und Ri",
+   "bremsen": [
+    [
+     "unused-javascript",
+     50,
+     149
+    ],
+    [
+     "uses-responsive-images",
+     20,
+     236
+    ],
+    [
+     "unused-css-rules",
+     0,
+     21
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "home-mobile": {
+   "perf": 79,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 1851,
+   "lcp_ms": 2058,
+   "tbt_ms": 762,
+   "cls": 0,
+   "si_ms": 2637,
+   "ttfb_ms": 132,
+   "bytes_kb": 911,
+   "requests": 39,
+   "lcp_el": "<img decoding=\"async\" src=\"https://carcura.info/wp-content/uploads/2026/10/carcura-team-alexander-ric…\" alt=\"Alex und Ri",
+   "bremsen": [
+    [
+     "render-blocking-resources",
+     404,
+     0
+    ],
+    [
+     "uses-responsive-images",
+     130,
+     237
+    ],
+    [
+     "unused-css-rules",
+     150,
+     21
+    ],
+    [
+     "unused-javascript",
+     0,
+     149
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "keramik-desktop": {
+   "perf": 89,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 535,
+   "lcp_ms": 625,
+   "tbt_ms": 106,
+   "cls": 0.191,
+   "si_ms": 1144,
+   "ttfb_ms": 124,
+   "bytes_kb": 1106,
+   "requests": 43,
+   "lcp_el": "<h1>",
+   "bremsen": [
+    [
+     "offscreen-images",
+     40,
+     8
+    ],
+    [
+     "uses-responsive-images",
+     0,
+     213
+    ],
+    [
+     "unused-javascript",
+     0,
+     149
+    ],
+    [
+     "unused-css-rules",
+     0,
+     21
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "keramik-mobile": {
+   "perf": 71,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 1631,
+   "lcp_ms": 1965,
+   "tbt_ms": 1819,
+   "cls": 0,
+   "si_ms": 2966,
+   "ttfb_ms": 131,
+   "bytes_kb": 1118,
+   "requests": 43,
+   "lcp_el": "<p class=\"cc-lp__lead\">",
+   "bremsen": [
+    [
+     "render-blocking-resources",
+     330,
+     0
+    ],
+    [
+     "uses-responsive-images",
+     0,
+     211
+    ],
+    [
+     "unused-javascript",
+     0,
+     149
+    ],
+    [
+     "unused-css-rules",
+     0,
+     21
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "leistungen-desktop": {
+   "perf": 70,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 542,
+   "lcp_ms": 692,
+   "tbt_ms": 312,
+   "cls": 0.305,
+   "si_ms": 1280,
+   "ttfb_ms": 127,
+   "bytes_kb": 2638,
+   "requests": 43,
+   "lcp_el": "<h1 id=\"cc-sv-title\" style=\"color: rgb(255, 255, 255) !important;\">",
+   "bremsen": [
+    [
+     "modern-image-formats",
+     40,
+     23
+    ],
+    [
+     "uses-responsive-images",
+     0,
+     213
+    ],
+    [
+     "unused-javascript",
+     0,
+     149
+    ],
+    [
+     "unused-css-rules",
+     0,
+     21
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ],
+    [
+     "legacy-javascript",
+     0,
+     0
+    ]
+   ],
+   "fails": []
+  },
+  "leistungen-mobile": {
+   "perf": 71,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "fcp_ms": 1760,
+   "lcp_ms": 2305,
+   "tbt_ms": 1511,
+   "cls": 0.02,
+   "si_ms": 3115,
+   "ttfb_ms": 129,
+   "bytes_kb": 2658,
+   "requests": 44,
+   "lcp_el": "<p class=\"cc-sv__lead\" style=\"color: rgb(210, 211, 216) !important;\">",
+   "bremsen": [
+    [
+     "render-blocking-resources",
+     325,
+     0
+    ],
+    [
+     "uses-responsive-images",
+     0,
+     211
+    ],
+    [
+     "unused-javascript",
+     0,
+     149
+    ],
+    [
+     "modern-image-formats",
+     0,
+     23
+    ],
+    [
+     "unused-css-rules",
+     0,
+     21
+    ],
+    [
+     "offscreen-images",
+     0,
+     8
+    ]
+   ],
+   "fails": []
+  }
+ },
+ "playwright_mobil_ungedrosselt": {
+  "hinweis": "Pixel-7-Emulation ohne Drosselung, LCP/CLS per PerformanceObserver inkl. Scrollen; Transfer nur aus content-length (untere Grenze)",
+  "seiten": {
+   "home": {
+    "lcp": 1388,
+    "cls": 0,
+    "lcpEl": "IMG. https://carcura.info/wp-content/uploads/2026/10/carcura-team-alexander-richy.webp",
+    "requests": 40,
+    "transfer_kb_content_length": 673,
+    "by_type_kb": {
+     "document": 0,
+     "stylesheet": 0,
+     "image": 261,
+     "script": 369,
+     "font": 43,
+     "fetch": 0,
+     "xhr": 0
+    },
+    "horizontal_overflow": false
+   },
+   "leistungen": {
+    "lcp": 1136,
+    "cls": 0.02363929317234199,
+    "lcpEl": "P.cc-sv__lead",
+    "requests": 43,
+    "transfer_kb_content_length": 2432,
+    "by_type_kb": {
+     "document": 0,
+     "stylesheet": 0,
+     "script": 369,
+     "image": 364,
+     "media": 1607,
+     "font": 92,
+     "xhr": 0,
+     "fetch": 0
+    },
+    "horizontal_overflow": false
+   },
+   "galerie": {
+    "lcp": 1576,
+    "cls": 0,
+    "lcpEl": "IMG. https://carcura.info/wp-content/uploads/2026/12/carcura-bmw-m2-heck.webp",
+    "requests": 61,
+    "transfer_kb_content_length": 4725,
+    "by_type_kb": {
+     "document": 0,
+     "stylesheet": 0,
+     "script": 370,
+     "image": 3360,
+     "font": 35,
+     "media": 960,
+     "xhr": 0,
+     "fetch": 0
+    },
+    "horizontal_overflow": false
+   },
+   "keramik": {
+    "lcp": 1224,
+    "cls": 0,
+    "lcpEl": "P.cc-lp__lead",
+    "requests": 41,
+    "transfer_kb_content_length": 697,
+    "by_type_kb": {
+     "document": 0,
+     "stylesheet": 0,
+     "script": 369,
+     "image": 262,
+     "font": 66,
+     "xhr": 0,
+     "fetch": 0
+    },
+    "horizontal_overflow": false
+   },
+   "firmenkunde": {
+    "lcp": 1752,
+    "cls": 0,
+    "lcpEl": "DIV.cmplz-message",
+    "requests": 39,
+    "transfer_kb_content_length": 641,
+    "by_type_kb": {
+     "document": 0,
+     "stylesheet": 0,
+     "image": 221,
+     "script": 369,
+     "font": 51,
+     "xhr": 0,
+     "fetch": 0
+    },
+    "horizontal_overflow": false
+   }
+  }
+ },
+ "consent_test": {
+  "vor_einwilligung": {
+   "fremd_requests": [
+    "https://www.googletagmanager.com/gtag/js"
+   ],
+   "cookies": [
+    "cmplz_policy_id"
+   ],
+   "banner": {
+    "visible": true,
+    "buttons": [
+     "Akzeptieren",
+     "Ablehnen",
+     "Einstellungen ansehen"
+    ]
+   }
+  },
+  "nach_akzeptieren": {
+   "fremd_requests": [
+    "https://www.googletagmanager.com/gtag/js",
+    "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18306339433/",
+    "https://www.google.com/rmkt/collect/18306339433/ [collect]",
+    "https://stats.g.doubleclick.net/g/collect [collect]",
+    "https://ad.doubleclick.net/ccm/s/collect [collect]",
+    "https://www.google.com/pagead/1p-user-list/18306339433/"
+   ],
+   "cookies": [
+    "cmplz_policy_id",
+    "cmplz_consented_services",
+    "cmplz_marketing",
+    "wp_consent_marketing",
+    "_gcl_au",
+    "test_cookie",
+    "cmplz_statistics",
+    "wp_consent_statistics",
+    "_ga",
+    "_ga_GVKYYLLGMN",
+    "wp_consent_statistics-anonymous",
+    "cmplz_preferences",
+    "wp_consent_preferences",
+    "cmplz_functional",
+    "wp_consent_functional",
+    "cmplz_banner-status"
+   ]
+  }
+ },
+ "axe_core_wcag2a_aa_mobil": {
+  "home": [],
+  "leistungen": [],
+  "galerie": [],
+  "keramik": [],
+  "firmenkunde": [
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "nodes": 3,
+    "help": "Links must be distinguishable without relying on color",
+    "beispiel": "a[data-cc-location=\"haendler-footer\"][data-cc-track=\"anruf\"][href=\"tel:+491706669516\"]"
+   }
+  ]
+ },
+ "kuendigung": {
+  "links_auf_startseite": [
+   {
+    "text": "Verträge hier kündigen",
+    "href": "https://carcura.info/kuendigen/",
+    "sichtbar": true
+   }
+  ],
+  "formular": {
+   "felder": [
+    {
+     "name": "cck_action",
+     "type": "hidden",
+     "required": false,
+     "label": ""
+    },
+    {
+     "name": "cck_art",
+     "type": "radio",
+     "required": false,
+     "label": "Ordentliche Kündigung"
+    },
+    {
+     "name": "cck_art",
+     "type": "radio",
+     "required": false,
+     "label": "Außerordentliche Kündigung (aus wichtigem Grund)"
+    },
+    {
+     "name": "cck_grund",
+     "type": "textarea",
+     "required": false,
+     "label": "Kündigungsgrund (nur bei außerordentlicher Kündigung) *"
+    },
+    {
+     "name": "cck_name",
+     "type": "text",
+     "required": true,
+     "label": "Vor- und Nachname bzw. Firma *"
+    },
+    {
+     "name": "cck_email",
+     "type": "email",
+     "required": true,
+     "label": "E-Mail für die Bestätigung *"
+    },
+    {
+     "name": "cck_anschrift",
+     "type": "text",
+     "required": false,
+     "label": "Anschrift (optional, hilft bei der Zuordnung)"
+    },
+    {
+     "name": "cck_vertrag",
+     "type": "select-one",
+     "required": true,
+     "label": "Welcher Vertrag? *"
+    },
+    {
+     "name": "cck_vertragsnr",
+     "type": "text",
+     "required": false,
+     "label": "Vertrags- oder Kundennummer (falls zur Hand)"
+    },
+    {
+     "name": "cck_zeitpunkt",
+     "type": "radio",
+     "required": false,
+     "label": "Zum nächstmöglichen Zeitpunkt"
+    },
+    {
+     "name": "cck_zeitpunkt",
+     "type": "radio",
+     "required": false,
+     "label": "Zu einem bestimmten Datum"
+    },
+    {
+     "name": "cck_datum",
+     "type": "date",
+     "required": false,
+     "label": "Gewünschtes Vertragsende"
+    },
+    {
+     "name": "cck_web",
+     "type": "text",
+     "required": false,
+     "label": "Website"
+    }
+   ],
+   "buttons": [
+    "Jetzt kündigen"
+   ]
+  }
+ },
+ "server": {
+  "ip": "188.68.47.169 (Netz netcup, Annahme)",
+  "server": "nginx, HTTP/2",
+  "seitencache": "x-cache-status HIT nach erstem Aufruf, TTFB 0,39–0,48 s aus Container (Lighthouse TTFB ~0,13 s)",
+  "statische_dateien": "keine Cache-Control/Expires-Header (Lighthouse uses-long-cache-ttl: TTL 0)",
+  "kompression": "HTML gzip, CSS br",
+  "sicherheitsheader": "HSTS, X-Content-Type-Options, Referrer-Policy nicht gesetzt (Startseite)"
+ },
+ "html_startseite": {
+  "html_kb_unkomprimiert": 263,
+  "inline_css_kb": 120,
+  "style_bloecke": 26,
+  "inline_js_kb": 78
+ },
+ "fonts": "Kubio lädt lokal gecachte Google-Fonts per admin-ajax (kubio_get_google_font_css): 8 Familien (Roboto, Open Sans, Mulish, Poppins, Syne, Syncopate, Urbanist, Carter One), ~280 @font-face-Regeln; tatsächlich geladen 35–92 KB Fonts je Seite"
+}
