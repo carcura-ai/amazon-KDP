@@ -1,0 +1,47 @@
+leistung;masterprompt_veraltet;live_heute_2026 (carcura.info, gelesen 14.12.2026);v5_verbindlich_ab_05.01.2027 (PREISE-V5.txt);abweichung_markierung
+Innen (Normal / komplett);nicht genannt;ab 90 € (Normal) · ab 150 € (Detailliert);ab 180 € (Innen komplett, jeder PKW);+100 % ggü. Normal · Stufen Normal/Detailliert entfallen
+Außen (Handwäsche);nicht genannt;ab 69 € · mit Wachs ab 99 € · mit Sprühversiegelung ab 119 €;ab 130 € (Außen komplett inkl. Sprühversiegelung);+88 % ggü. 69 € · „hält bis 12 Monate“ erst nach Herstellerabgleich
+Innen + Außen;nicht genannt;ab 145 € (Basic);ab 270 €;+86 % · Name „Basic“ entfällt
+Familienpaket (I+A + Tierhaare);nicht genannt;ab 169 €;kein eigenes Paket (270 € + Tierhaare 40 € = 310 €);ENTFÄLLT in v5 – Startseite/Ads verweisen heute darauf
+Innen + Tierhaare;nicht genannt;ab 119 € (Startseite);180 € + 40 € = 220 €;Paket entfällt
+Leasingrückgabe-/Verkaufspaket;nicht genannt;ab 229 €;nicht in v5;OFFEN – Seite /leasingrueckgabe-aufbereitung/ braucht Preis (Vorschlag in regeln.py: I+A 270 €)
+Komplett + 1-stufige Politur (Klein-Mittel / Groß);nicht genannt;–;650 / 750 €;neu
+Politur 1-stufig (Klein-Mittel / Groß);200 €;ab 349 €;480 / 570 €;Masterprompt 58 % unter v5 · v5 +38 % ggü. live
+Politur 2-stufig (Klein-Mittel / Groß);300 €;ab 549 €;750 / 890 €;Masterprompt 60 % unter v5 · v5 +37 % ggü. live
+Keramik inkl. 1-st. Politur (Klein-Mittel / Groß);400 €;ab 700 €;990 / 1.190 €;Masterprompt 60 % unter v5 und unter der v5-Regel „keine Keramik unter 600 €“
+Keramik + 2-st. Politur (Klein-Mittel / Groß);nicht genannt;ab 900 €;1.290 / 1.490 €;+43 %
+Felgen-Keramik (Klein-Mittel / Groß);nicht genannt;ab 200 € · +170 € als Zusatz;230 / 250 €;Zusatzrabatt (+170) in v5 nicht mehr genannt
+Scheiben-Keramik (Klein-Mittel / Groß);nicht genannt;ab 100 € · +80 € als Zusatz;120 / 140 €;Zusatzrabatt (+80) in v5 nicht mehr genannt
+Scheinwerfer (beide);nicht genannt;69 €;90 €;+30 %
+Zusatz Polster/Sitze;nicht genannt;ab 79 € · +59 € zur Innenreinigung;+70 €;Einzelpreis 79 € in v5 nicht genannt
+Zusatz Tierhaare;nicht genannt;ab 69 € · +29 €;+40 €;Einzelpreis in v5 nicht genannt
+Zusatz Ozon;nicht genannt;ab 59 € · +39 €;+50 €;Einzelpreis in v5 nicht genannt
+Zusatz Leder;nicht genannt;ab 49 € · +39 €;+50 €;–
+Lederversiegelung;nicht genannt;+40 €;+40 €;gleich
+Einzelner Sitz (Fleck);nicht genannt;ab 49 €;ab 60 €;+22 %
+Fleck + Geruch;nicht genannt;ab 119 €;ab 140 €;+18 %
+Notfall-Reinigung;nicht genannt;ab 179 €;ab 200 €;+12 %
+Motorraum;nicht genannt;nicht auf der Website;ab 90 €;neu sichtbar
+Spezialreinigung (Dampf, Schimmel, Öl);nicht genannt;nach Foto, kein Preis;nicht in v5;bleibt „nach Fotos“
+Keramik-Pflege (alle 2 Monate);nicht genannt;79 € je Termin;ersetzt durch Keramik-Abo 120 €/Monat;Modell geändert
+Wohnmobil Handwäsche (≤6 / 6–7,5 / >7,5 m);nicht genannt;–;200 / 200 / 200 €;neu
+Wohnmobil Innen komplett;nicht genannt;–;320 / 370 / 430 €;neu
+Wohnmobil Innen + Außen;nicht genannt;ab 245 € (Basic);480 / 540 / 590 €;+96 % (kleinste Klasse)
+Wohnmobil Politur + Versiegelung;nicht genannt;nach Fotos;750 / 960 / 1.230 €;neu sichtbar
+Wohnmobil Komplett + Politur;nicht genannt;ab 800 € (Komplett ohne Politur);1.020 / 1.230 / 1.550 €;Umfang nicht gleich – Vergleich nur eingeschränkt
+Wohnmobil Keramik inkl. Politur;nicht genannt;nach Fotos (Auftragsbuch: 850 € im Dez.);1.790 / 2.290 / 2.890 €;+111 % ggü. Dez.-Auftrag
+Hol- und Bringservice;nicht genannt;bis 10 km gratis, darüber 2 €/km;unverändert;gleich
+Händler Innen + Außen ohne Politur;nicht genannt;keine Preisliste („Konditionen nach Volumen“) · Auftragsbuch Dez.: 140–150 €;100 €;ACHTUNG: v5 liegt 29–33 % UNTER dem, was der aktive Händler heute zahlt
+Händler Innen + Außen mit Politur;nicht genannt;keine Preisliste · Fahrschule Nov.: 200 € je Fzg.;200 €;gleich zum Fahrschul-Preis
+Händler Mengenbonus;nicht genannt;–;ab 10 Fzg./Monat 10 % Gutschrift;neu
+Firmenarbeiten nach Stunde;nicht genannt;nicht auf der Website (bisher 60 €/h);65 €/h;+8 %
+Abo „Basic“ (Masterprompt) / Kombi Basic 1×/Monat;120 €/Monat;120 €/Monat (Kombi Basic, 1×/Monat);Innen + Außen-Abo 200 €/Monat (1×);Masterprompt = live 2026 · v5 +67 % mit Umfang „komplett“
+Abo „Care“ / Kombi Care 2×/Monat;230 €/Monat;230 €/Monat (2×/Monat);entfällt (nur 1×/Monat-Abos);Masterprompt = live 2026 · v5 ohne 2×-Abo
+Abo „Protect“ / Kombi Protect 2×/Monat;280 €/Monat;265 €/Monat;entfällt;Masterprompt ≠ live (280 vs. 265)
+Abo „Weekly“ / Weekly Basic · Weekly Care;450 €/Monat;399 € / 439 €/Monat;entfällt (wöchentlich = Firmentarif);Masterprompt ≠ live (450 vs. 399/439)
+Außenwäsche-Abo;nicht genannt;Basic 55/100/190 € · Protect 75/140/260 € (1×/2×/wöchentlich);Außen-Abo 100 €/Monat (1×);v5 1×-Preis fast doppelt so hoch wie live 1×
+Innenraum-Abo;nicht genannt;Basic 80/150/285 € · Pflege Plus 95/175/330 €;Innen-Abo 130 €/Monat (1×);+37–63 % ggü. live 1×
+Keramik-Abo;nicht genannt;–;120 €/Monat;neu
+Keramik-Abo + Innen;nicht genannt;–;230 €/Monat;neu
+Abo-Mindestlaufzeit;nicht genannt;12 Monate;3 Monate (Vorschlag);Bedingungen müssen auf /abo-bedingungen/ angepasst werden
+Anzahlung;nicht genannt;50 % ab 500 €;nicht in v5 geregelt;bleibt vermutlich – bestätigen
