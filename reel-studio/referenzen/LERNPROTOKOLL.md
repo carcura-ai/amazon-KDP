@@ -125,3 +125,9 @@ Fuers Format: Serien-Zaehler „Tag x/30“ + Halbzeit-Moment als Community-Anke
 - Hook mit Zahl und Bild: „100 Leute landen auf der Website. 3 kaufen. 97 gehen.“ Danach 4 nummerierte „Lecks“ mit je Problem → Zahl → Lösung.
 - Gerüst übertragbar auf Carcura: „100 Autos kommen rein – 4 Stellen, an denen Lack kaputtgeht“ (nummerierte Lecks, je eine Zahl, Lösung).
 - CTA als Kennwort per DM („WORK“) → Kommentar-/DM-Auslöser, passt zu Chat-Anzeigen.
+
+## 14.12.2026 – Dg5wgPJgUSZ (Tool-Erklärreel „Claude lernt jedes YouTube-Video“)
+- 42,6 s, 231 Wörter/Min., nur 5 harte Schnitte; Tempo kommt aus der Grafik, nicht aus Schnitten.
+- Aufbau: oben Illustration (Pixel-Maskottchen, Papier-Hintergrund), unten Sprecher; Erklär-Teile als Vollbild-Grafik, Sprecher kehrt für Beispiel und CTA zurück.
+- Untertitel: 2–3 Wörter, Versalien, Wort-Highlight. Titelkarte „Claude lernt offiziell jedes YouTube-Video 🤯“ in den ersten 4 s.
+- CTA: Kommentar-Stichwort („LERNEN“) → automatische DM. Übertragbar auf Carcura: „Schreib PREIS“ → Preisliste per DM (nur mit eingerichteter Auto-Antwort).
