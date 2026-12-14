@@ -83,8 +83,9 @@ for name, sig in (("salz_musik.wav", musik), ("salz_effekte.wav", fx)):
     sig = sig / (np.max(np.abs(sig)) + 1e-9) * .89
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(AUS / name)],
                    input=sig.astype(np.float32).tobytes(), check=True)
+# Stimme kommt mit 44,1 kHz: vorher und nach loudnorm auf 48 kHz bringen, sonst schneidet der Mix das Ende ab (Fehler 14.12.)
 FL = (t("ach") - .1, t("also") - .05)                                       # geflüsterte Stelle +6 dB
-kette = (f"[2]aformat=channel_layouts=stereo,volume=2:enable='between(t,{FL[0]:.2f},{FL[1]:.2f})',loudnorm=I=-16:TP=-2,asplit=2[v][sc];[0]volume=0.22[m];"
+kette = (f"[2]aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo,volume=2:enable='between(t,{FL[0]:.2f},{FL[1]:.2f})',loudnorm=I=-16:TP=-2,aresample=48000,asplit=2[v][sc];[0]volume=0.22[m];"
          "[m][sc]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[md];"
          f"[1]volume=0.4[f];[v][md][f]amix=inputs=3:normalize=0,atrim=0:{DAUER},loudnorm=I=-14:TP=-1.5:LRA=9[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(AUS / "salz_musik.wav"), "-i", str(AUS / "salz_effekte.wav"), "-i", str(AUS / "stimme.mp3"),

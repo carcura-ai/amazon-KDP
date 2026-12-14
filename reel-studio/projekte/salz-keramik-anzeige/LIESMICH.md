@@ -23,6 +23,8 @@ Wortzeiten in `salz.html` (Objekt `T`) stammen aus `stimme.woerter.json`. Bei ne
 - „Aber nur bei Carcura“ bewusst weggelassen: Alleinstellungsbehauptung, andere Betriebe bieten Keramik auch an (Irreführungsrisiko nach UWG).
 - Bild: Flüster-Szene mit glänzendem Auto in der Mitte, dreckige Nachbarautos; Logo groß bei „Carcura“.
 
+- Fix Ton: Stimme wurde im Mix wegen 44,1 vs. 48 kHz am Ende abgeschnitten (Datum fehlte); behoben, fertiges MP4 komplett transkribiert.
+
 ## Aussagen (geprüft)
 - Salz schadet vor allem an Lackschäden (ADAC), deshalb „Rost am Steinschlag“, nie „Keramik verhindert Rost“.
 - Keramik: „Wasser perlt ab, Salz und Dreck finden kaum Halt“.
