@@ -24,7 +24,7 @@ def py(p):
 
 def R(muster, ersatz):
     # $1 → ${1}, damit eine folgende Ziffer nicht zur Gruppennummer wird
-    return [muster, re.sub(r'\$(\d)', r'${\1}', ersatz.replace('${', '$')), 0, 1]
+    return [muster, re.sub(r'\$\{(\d)\}|\$(\d)', lambda m: '${' + (m.group(1) or m.group(2)) + '}', ersatz), 0, 1]
 
 
 def T(text, ersatz):
@@ -143,6 +143,7 @@ SEITEN[777] = {
           'Mit dem Keramik-Abo: jeden Monat keramikgerechte Wäsche, alle 3 Monate Booster – 120&nbsp;€ im Monat.'),
         T('Keramik-Pflege anfragen', 'Keramik-Abo anfragen'),
         R(r'Mit der richtigen Pflege und der Keramik-Pflege alle 2 Monate', 'Mit der richtigen Pflege und dem Keramik-Abo'),
+        R(r'Keramik-Pflege bei uns\.', 'Keramik-Abo bei uns.'),
         T('Die Sprühversiegelung mit XPERTCOAT GRAPHENE SPRAY ist der schnelle, günstige Einstieg ohne Politur – oder die Auffrischung einer bestehenden Keramik.',
           f'Die Sprühversiegelung ist bei jeder Außenwäsche (ab {AUSSEN}&nbsp;€) dabei und hält einige Monate – die Keramik schützt für Jahre.'),
         R(r'"price":"700"', f'"price":"{KERAMIK[0]}"'), R(r'"minPrice":"700"', f'"minPrice":"{KERAMIK[0]}"'),
@@ -360,7 +361,7 @@ for _id in (1048, 1117, 1259, 1260, 1261, 1263, 1864):
     SEITEN[_id] = {'regeln': [T('Verkaufs- & Leasingrückgabe-Paket', 'Leasingrückgabe & Verkauf'),
                               R(r'Innenraum und schonende Handwäsche in einem Termin', 'Innen komplett und Außenwäsche mit Sprühversiegelung in einem Termin'),
                               R(r'Rechenbeispiel: Keramikversiegelung ab 700', f'Rechenbeispiel: Keramikversiegelung ab {KERAMIK[0]}'),
-                              R(r'Innenreinigung, Fleckenbehandlung und Handwäsche mit Glanz\.', 'Innen und außen komplett, Flecken inklusive.')]
+                              R(r'(?:Detaillierte )?Innenreinigung, Fleckenbehandlung und Handwäsche mit Glanz\.', 'Innen und außen komplett, Flecken inklusive.')]
                    + ORT}
 
 # ---------------------------------------------------------------- Block 1062 Schnellanfrage (auf fast allen Seiten)
@@ -507,7 +508,7 @@ SEITEN[382] = {
           f'Innen komplett gibt es ab {INNEN} € – ein Preis für jeden PKW. Dazu buchbar: Tierhaare (+{TIERHAARE} €), Ozon (+{OZON} €), Polster shampoonieren (+{POLSTER} €).'),
         R(r'Die 1-stufige Politur kostet ab 349 ' + EU + r', die 2-stufige Lackkorrektur ab 549 ' + EU + r'\.',
           f'Die 1-stufige Politur kostet ab {POLITUR1[0]} €, die 2-stufige Lackkorrektur ab {POLITUR2[0]} € – je nach Fahrzeuggröße.'),
-        R(r'Die Keramikversiegelung für den Lack gibt es ab 700 ' + EU + r' – inklusive Handwäsche, Kneten, 1-stufiger Politur\. Bis 31\.12\.2026 gibt es zusätzlich ein Nanolex-Waschset im Wert von fast 100 ' + EU + r' geschenkt\. Felgen \(\+170 ' + EU + r'\) und Scheiben \(\+80 ' + EU + r'\) kannst du günstiger mitversiegeln lassen\.',
+        R(r'Die Keramikversiegelung für den Lack gibt es ab 700 ' + EU + r' – inklusive Handwäsche, Kneten, 1-stufiger Politur\.(?: Bis 31\.12\.2026 gibt es zusätzlich ein Nanolex-Waschset im Wert von fast 100 ' + EU + r' geschenkt\.)? Felgen \(\+170 ' + EU + r'\) und Scheiben \(\+80 ' + EU + r'\) kannst du günstiger mitversiegeln lassen\.',
           f'Die Keramikversiegelung für den Lack gibt es ab {KERAMIK[0]} € – inklusive Handwäsche, Kneten, 1-stufiger Politur, je nach Fahrzeuggröße. Felgen (ab {FELGEN_K[0]} €) und Scheiben (ab {SCHEIBEN_K[0]} €) kannst du mitversiegeln lassen.'),
         R(r'Die Scheinwerferaufbereitung gibt es ab 69 ' + EU, f'Die Scheinwerferaufbereitung gibt es ab {SCHEINWERFER} €'),
         R(r'dann kostet sie nur 39 ' + EU + ' Aufpreis', f'dann kostet sie nur {OZON} € Aufpreis'),
