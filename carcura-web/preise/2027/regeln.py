@@ -542,7 +542,11 @@ SEITEN[843]['beschreibung'] = f'Autoaufbereitung mit Hol- und Bringservice im We
 SEITEN[1113]['titel'] = f'Auto polieren lassen im Westerwald ab {POLITUR1[0]} € | Carcura'
 SEITEN[1113]['beschreibung'] = f'Autopolitur in Walterschen bei Altenkirchen: 1-stufig ab {POLITUR1[0]} €, 2-stufige Lackkorrektur ab {POLITUR2[0]} €, je nach Fahrzeuggröße. Wäsche und Kneten inklusive.'
 SEITEN[1114]['titel'] = f'Auto vor Leasingrückgabe & Verkauf aufbereiten: ab {IA} €'
-SEITEN[1115]['titel'] = f'Wohnmobil-Aufbereitung Westerwald ab {W_AUSSEN} € | Carcura'
+# Wohnmobil-Seite wurde am 14.12.2026 neu gebaut: ganzer Inhalt ab 05.01. kommt aus seite_wohnmobil.py 2027 → hier nur SEO.
+SEITEN[1115] = {'quelle': None,
+                'titel': f'Wohnmobil-Aufbereitung & Keramik Westerwald ab {W_AUSSEN} € | Carcura',
+                'beschreibung': f'Wohnmobil reinigen, polieren und versiegeln in unserer Halle in Walterschen: Handwäsche ab {W_AUSSEN} €, innen & außen komplett ab {W_IA} €. Preis nach Länge.',
+                'regeln': []}
 SEITEN[1116]['titel'] = f'Geruch im Auto entfernen: Innen + Ozon ab {INNEN + OZON} € | Westerwald'
 SEITEN[1334]['titel'] = f'Tierhaare im Auto entfernen | Westerwald | Carcura'
 SEITEN[1335]['titel'] = f'Autositz reinigen & Flecken entfernen: ab {SITZ} € | Westerwald'
