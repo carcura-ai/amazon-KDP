@@ -41,7 +41,7 @@
   /* ---------- Fahrzeugklasse ---------- */
   const KEY = 'carcura-klasse-2027';
   const LABEL = { km: 'Klein bis Mittel', gr: 'Groß (SUV, Van)', wm: 'Wohnmobil' };
-  const LEN = { 1: 'bis 7,5 m', 2: 'über 7,5 m' };
+  const LEN = { 1: 'bis 7 m', 2: 'über 7 m' };
   const fromUrl = () => {
     const p = new URLSearchParams(location.search); const k = p.get('klasse');
     const map = { klein: 'km', mittel: 'km', gross: 'gr', groß: 'gr', wohnmobil: 'wm' };

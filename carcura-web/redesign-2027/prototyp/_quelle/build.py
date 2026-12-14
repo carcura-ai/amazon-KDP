@@ -74,7 +74,7 @@ def img(key, cls="", eager=False, sizes="(min-width: 900px) 40vw, 90vw"):
 
 
 # ---------------------------------------------------------------- Preise v5 (PREISE-V5.txt, gültig ab 05.01.2027)
-# km = Klein bis Mittel, gr = Groß (SUV, Van), wm = Wohnmobil (bis 7,5 m | über 7,5 m) oder Text
+# km = Klein bis Mittel, gr = Groß (SUV, Van), wm = Wohnmobil (bis 7 m | über 7 m) oder Text
 P = {
     "aussen": (130, 130, "200"),
     "innen": (180, 180, "320|370"),
@@ -304,7 +304,7 @@ def klasse(paper=True, wm=True, title="Dein Fahrzeug"):
 <button type="button" data-k="gr" aria-pressed="false">Groß<small>SUV, Van, Oberklasse</small></button>
 {btn_wm}</div>
 <div class="seg seg--sub" role="group" aria-label="Länge des Wohnmobils" hidden><span class="seg__thumb" aria-hidden="true"></span>
-<button type="button" data-l="1" aria-pressed="true">bis 7,5 m</button><button type="button" data-l="2" aria-pressed="false">über 7,5 m</button></div>
+<button type="button" data-l="1" aria-pressed="true">bis 7 m</button><button type="button" data-l="2" aria-pressed="false">über 7 m</button></div>
 </div>
 <p class="klasse__hint" data-klasse-hint aria-live="polite">Wäsche und Innenraum kosten bei jedem PKW gleich. Die Größe zählt bei Politur und Keramik.</p>
 </div>"""
@@ -360,7 +360,7 @@ REVIEWS_KER = [
 def reviews(items=REVIEWS, title="4,8 von 5 bei Google."):
     q = "".join(f'<li>{stars()}<blockquote><p>„{escape(t)}“</p></blockquote><cite>{escape(c)}</cite></li>' for t, c in items)
     return f"""<section class="section" aria-labelledby="rev-h"><div class="wrap reviews">
-<div class="score"><h2 id="rev-h" class="sr-only">Bewertungen</h2><b>4,8</b><span>{stars()}</span><p class="muted" style="margin:0">von 5 · 19 Bewertungen bei Google. Wörtlich übernommen, nur mit „…“ gekürzt.</p>
+<div class="score"><h2 id="rev-h" class="sr-only">Bewertungen</h2><b>4,8</b><span>{stars()}</span><p class="muted" style="margin:0">von 5 · 20 Bewertungen bei Google. Wörtlich übernommen, nur mit „…“ gekürzt.</p>
 <span class="check">Zahl vor Livegang live prüfen</span>
 <a class="link" href="https://www.google.com/search?q=Carcura+Walterschen+Bewertungen" rel="noopener">Alle Bewertungen bei Google</a></div>
 <ul class="quotes">{q}</ul>
@@ -416,7 +416,7 @@ SPEC_CARCURA = [
     ("Standort", "Walterschen bei Altenkirchen"),
     ("Inhaber", "Alex &amp; Richy"),
     ("Verband", "Mitglied BFA 2027"),
-    ("Google", '4,8 ★ <span class="check">Zahl live prüfen</span>'),
+    ("Google", '4,8 ★'),
     ("Besichtigung", "kostenlos, bei uns oder bei dir"),
     ("Abholung", "bis 10 km gratis"),
     ("Termine", "abends und samstags"),
@@ -433,7 +433,7 @@ def reviews_band(items=REVIEWS_BAND, title="Was Kunden sagen."):
     li = "".join(f'<li><span class="rtag">{escape(tag)}</span>{stars()}<blockquote><p>„{escape(t)}“</p></blockquote><cite>{escape(c)}</cite></li>' for tag, (t, c) in items)
     return f"""<section class="section" aria-labelledby="rb-h"><div class="wrap">
 <div class="rband__head"><h2 id="rb-h">{title}</h2>
-<p class="rband__meta">{stars()} 4,8 von 5 · 19 Bewertungen bei Google <span class="check">Zahl live prüfen</span> <a class="link" href="https://www.google.com/search?q=Carcura+Walterschen+Bewertungen" rel="noopener">Alle bei Google</a></p></div>
+<p class="rband__meta">{stars()} 4,8 von 5 · 20 Bewertungen bei Google <a class="link" href="https://www.google.com/search?q=Carcura+Walterschen+Bewertungen" rel="noopener">Alle bei Google</a></p></div>
 <ul class="rband" tabindex="0" aria-label="Google-Bewertungen, seitlich scrollen">{li}</ul>
 <p class="note" style="margin:0">Wörtlich übernommen, nur mit „…“ gekürzt.</p>
 </div></section>"""

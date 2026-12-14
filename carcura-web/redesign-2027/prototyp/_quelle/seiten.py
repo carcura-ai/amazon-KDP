@@ -355,7 +355,7 @@ def wohnmobil():
          ("Innen, außen + Politur", ["1.020", "1.230"]), ("Keramik inklusive Politur", ["1.790", "2.290"])]
     tr = "".join(f'<tr><th scope="row">{n}{" <span class=tag>Empfehlung</span>" if "Keramik" in n else ""}</th>' + "".join(f'<td class="n" data-col="{i+1}">ab {v} €</td>' for i, v in enumerate(vs)) + "</tr>" for n, vs in T)
     sub = """<div class="klasse"><span class="klasse__label" id="wl">Länge deines Wohnmobils</span>
-<div class="seg" role="group" aria-labelledby="wl"><span class="seg__thumb" aria-hidden="true"></span><button type="button" data-l="1" aria-pressed="true">bis 7,5 m<small>Kastenwagen, Teilintegriert</small></button><button type="button" data-l="2" aria-pressed="false">über 7,5 m<small>Integriert, Liner</small></button></div>
+<div class="seg" role="group" aria-labelledby="wl"><span class="seg__thumb" aria-hidden="true"></span><button type="button" data-l="1" aria-pressed="true">bis 7 m<small>Kastenwagen, Teilintegriert</small></button><button type="button" data-l="2" aria-pressed="false">über 7 m<small>Integriert, Liner</small></button></div>
 <p class="klasse__hint" data-klasse-hint aria-live="polite"></p></div>"""
     body = f"""
 <section class="pagehead"><div class="wrap">
@@ -365,12 +365,12 @@ def wohnmobil():
 <p class="lead">Regenstreifen, Insekten und Schmutz haften schlechter, Lack und GFK sind vor Sonne geschützt, die Wäsche geht schneller. Gewaschen, poliert und versiegelt in Walterschen bei Altenkirchen.</p>
 <div style="display:grid;gap:20px;margin-top:28px"><div class="from">{price("ker")}<small>Keramik inklusive Politur</small></div>
 <div class="btn-row"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte ein Angebot für mein Wohnmobil. Länge: ")}">{ICON["wa"]}Angebot per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage-Formular</a></div></div></div>
-<div class="pagehead__aside">{spec([("Längen", "bis 7,5 m · über 7,5 m"), ("Drinnen bis", "4 m Höhe, 7 m Länge"), ("Längere Fahrzeuge", "Ort nach Absprache"), ("Keramik", "inklusive Politur"), ("Besichtigung", "bei uns oder bei dir")], "Wohnmobil", "Datenblatt 2027")}</div>
+<div class="pagehead__aside">{spec([("Längen", "bis 7 m · über 7 m"), ("Über 7 m", "Ort nach Absprache"), ("Keramik", "inklusive Politur"), ("Besichtigung", "bei uns oder bei dir")], "Wohnmobil", "Datenblatt 2027")}</div>
 </div></div></section>
 <section class="section paper" id="preise" aria-labelledby="wp-h"><div class="wrap">
 <div class="section-head"><h2 id="wp-h">Preise nach Länge.</h2><p class="lead">Ab-Preise bei normaler Verschmutzung. Dein Angebot bekommst du nach Länge und Zustand, vor dem Termin.</p></div>
 <div style="margin-bottom:24px;max-width:640px">{sub}</div>
-<div class="tbl-wrap"><table class="tbl"><caption class="sr-only">Wohnmobil-Preise nach Länge</caption><thead><tr><th scope="col">Leistung</th><th scope="col" class="n" data-col="1">bis 7,5 m</th><th scope="col" class="n" data-col="2">über 7,5 m</th></tr></thead><tbody>{tr}</tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption class="sr-only">Wohnmobil-Preise nach Länge</caption><thead><tr><th scope="col">Leistung</th><th scope="col" class="n" data-col="1">bis 7 m</th><th scope="col" class="n" data-col="2">über 7 m</th></tr></thead><tbody>{tr}</tbody></table></div>
 <p class="legal">Extras wie Ozon gegen Geruch, Polster oder Abo: Angebot nach Besichtigung. {LEGAL}</p>
 </div></section>
 <section class="section" aria-labelledby="wk-h"><div class="wrap split">
