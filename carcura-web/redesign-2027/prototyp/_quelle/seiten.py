@@ -319,7 +319,7 @@ def anfragen():
 {klasse(title="Fahrzeugklasse")}
 <div class="grid-2">
 <div class="field"><label for="a-auto">Marke und Modell <span class="hint">(optional)</span></label><input class="input" id="a-auto" name="auto" placeholder="z. B. VW Golf" autocomplete="off"></div>
-<div class="field"><label for="a-termin">Wunschtermin <span class="hint">(optional)</span></label><input class="input" id="a-termin" name="termin" placeholder="z. B. Samstag vormittags"></div>
+<div class="field"><label for="a-termin">Wunschtermin <span class="hint">(optional)</span></label><input class="input" id="a-termin" name="termin" autocomplete="off" placeholder="z. B. Samstag vormittags"></div>
 </div>
 <div class="field"><span class="lbl" id="ab-l">Sollen wir das Auto abholen?</span><div class="choices" role="radiogroup" aria-labelledby="ab-l">
 <label class="choice"><input type="radio" name="abholung" value="nein" checked><span>Nein, ich bringe es</span></label>

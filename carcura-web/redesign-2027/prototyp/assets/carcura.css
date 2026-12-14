@@ -452,7 +452,7 @@ html { scrollbar-color: var(--line-strong) var(--ink); }
   font: inherit; font-size: 1rem; transition: border-color var(--t-ui) ease, box-shadow var(--t-ui) ease;
 }
 .textarea { min-height: 120px; resize: vertical; }
-.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: none; border-color: var(--paper-text); box-shadow: 0 0 0 3px rgb(17 19 21 / 0.18); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--paper-text); outline-offset: 2px; border-color: var(--paper-text); }
 .field[data-invalid="true"] .input, .field[data-invalid="true"] .select { border-color: var(--err-paper); }
 .err { color: var(--err-paper); font-size: var(--fs-s); font-weight: 600; }
 .err:empty { display: none; }
