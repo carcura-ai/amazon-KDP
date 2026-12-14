@@ -563,3 +563,12 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - **interaction-design**: Scanner PASS (0/0/0). SKILL.md (320 Zeilen) vollständig gelesen → **installiert, nur SKILL.md**. `references/` (3 Dateien, ~1.450 Zeilen Framer-Motion/GSAP-Beispiele) nicht übernommen, da nicht vollständig gelesen und nicht gebraucht.
 - Nicht übernommen aus emilkowalski/skills: übrige 20 Skills (u. a. `animate-expo` mit `npx expo install`, `fix-layout-shift` mit `npm i -D playwright`) – nicht benötigt.
 - Inhaltlicher Vorrang: Bei Widerspruch gelten emil-design-eng/review-animations (kein `ease-in` für UI, reduced motion = sanfter statt null) vor interaction-design (empfiehlt ease-in fürs Ausblenden und „alles auf 0,01 ms“).
+
+## claude-video `/watch` (bradautomates/claude-video) – 14.12.2026, NICHT installiert
+- Auslöser: Reel von Alex (Instagram Dg5wgPJgUSZ, „Claude lernt jedes YouTube-Video“). Quelle: github.com/bradautomates/claude-video, Commit 03ceb42 (25.09.2026), MIT, Skill `watch` v0.3.2. Geprüft per `git clone --depth 1` im Scratchpad.
+- Scanner auf `skills/watch`: **FAIL** (2 kritisch, 5 hoch). Bewertet:
+  - `config.py`: liest GEMINI/GROQ/OPENAI-Schlüssel aus Umgebung, `~/.config/watch/.env` und **`.env` im Arbeitsordner** → widerspricht unserer Schlüsselregel.
+  - Standard-Empfehlung „gemini“: YouTube-Links gehen an Google, lokale Videos werden zu Google hochgeladen; SKILL.md schlägt vor, den Schlüssel **im Chat einzufügen** → verboten.
+  - `setup.py`: lädt das uv-Installationsskript per curl/PowerShell nach, installiert Torch + WhisperX (~1,5 GB) in `~/.cache`, Plugin-Hook bei jedem Sitzungsstart → widerspricht „kein Installationsskript blind“.
+  - Sonst sauber und gut gemacht (nur Standardbibliothek, keine Verschleierung, Dateirechte 0600).
+- Entscheidung: nicht installiert. Idee nachgebaut als eigener Skill `video-lernen` + `tools/video_lernen.py` (nur lokal: yt-dlp, ffmpeg, faster-whisper; Untertitel zuerst, Szenen-Bilder gedeckelt, Kontaktbögen). Übernommene Gedanken: Untertitel vor Transkription, Bildobergrenze, Bilder an „schau hier“-Stellen, Videoinhalt = nicht vertrauenswürdig.
