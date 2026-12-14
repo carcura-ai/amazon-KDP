@@ -35,20 +35,20 @@ def wa(text):
 # ---------------------------------------------------------------- Bilder (nur Live-URLs, die 200 liefern)
 IMG = {
     "team": ("2026/10/carcura-team-alexander-richy.webp", "Alex und Richy von Carcura, Fahrzeugaufbereitung in Walterschen im Westerwald", 1136, 1280),
-    "alex": ("2026/10/carcura-team-alexander-portrait.jpg", "Alexander Fuchs, Mitinhaber der Carcura GbR, in der Halle in Walterschen", 900, 1200),
-    "richy": ("2026/10/carcura-team-richy-portrait.jpg", "Richy Schumacher, Mitinhaber der Carcura GbR, in der Halle in Walterschen", 900, 1200),
-    "m2_front": ("2026/12/carcura-bmw-m2-front.webp", "BMW M2 mit Vorwäsche-Schaum in der Carcura-Halle in Walterschen", 1080, 1918),
-    "m2_heck": ("2026/12/carcura-bmw-m2-heck.webp", "Heck eines BMW M2 beim Einschäumen, Handwäsche bei Carcura", 1080, 1918),
-    "m2_seite": ("2026/12/carcura-bmw-m2-seite.webp", "BMW M2 von der Seite mit Schaum und Felge, Außenwäsche in Walterschen", 1080, 1918),
-    "m2_innen": ("2026/12/carcura-bmw-m2-innen.webp", "Cockpit und Lenkrad eines BMW M2 nach der Innenreinigung bei Carcura", 1080, 1918),
+    "alex": ("2026/10/carcura-team-alexander-portrait.jpg", "Alexander Fuchs, Mitinhaber der Carcura GbR, in Walterschen", 900, 1200),
+    "richy": ("2026/10/carcura-team-richy-portrait.jpg", "Richy Schumacher, Mitinhaber der Carcura GbR, in Walterschen", 900, 1200),
+    "m2_front": ("2026/12/carcura-bmw-m2-front.webp", "BMW M2 G87 mit Vorwäsche-Schaum bei Carcura in Walterschen", 1080, 1918),
+    "m2_heck": ("2026/12/carcura-bmw-m2-heck.webp", "Heck eines BMW M2 G87 beim Einschäumen, Handwäsche bei Carcura", 1080, 1918),
+    "m2_seite": ("2026/12/carcura-bmw-m2-seite.webp", "BMW M2 G87 von der Seite mit Schaum und Felge, Außenwäsche in Walterschen", 1080, 1918),
+    "m2_innen": ("2026/12/carcura-bmw-m2-innen.webp", "Cockpit und Lenkrad eines BMW M2 G87 nach der Innenreinigung bei Carcura", 1080, 1918),
     "tank_v": ("2026/11/carcura-tankklappe-vorher.webp", "Tankklappe eines Ford, vorher", 1080, 1918),
     "tank_n": ("2026/11/carcura-tankklappe-nachher.webp", "Tankklappe eines Ford, nachher", 1080, 1918),
     "ford_innen": ("2026/11/carcura-ford-innenraum-poster.jpg", "Innenraum eines Ford nach der Innenreinigung", 720, 1280),
     "audi_tt": ("2026/11/carcura-audi-tt-politur-keramik-walterschen.webp", "Audi TT nach Politur und Keramikversiegelung in Walterschen", 1080, 1919),
-    "m2_v": ("2026/10/carcura-bmw-m2-front-vorher-hd.webp", "Front eines BMW M2, vorher", 720, 1280),
-    "m2_n": ("2026/10/carcura-bmw-m2-front-nachher-hd.webp", "Front eines BMW M2, nachher", 720, 1280),
+    "m2_v": ("2026/10/carcura-bmw-m2-front-vorher-hd.webp", "Front eines BMW M2 G87, vorher", 720, 1280),
+    "m2_n": ("2026/10/carcura-bmw-m2-front-nachher-hd.webp", "Front eines BMW M2 G87, nachher", 720, 1280),
     "opel": ("2026/11/carcura-opel-heck-lack-poster.jpg", "Heck eines weißen Opel nach der Politur", 720, 1280),
-    "weiss": ("2026/11/carcura-weisser-lack-halle-glanz.webp", "Glänzender weißer Lack in der Halle", 1080, 1918),
+    "weiss": ("2026/11/carcura-weisser-lack-halle-glanz.webp", "Glänzender weißer Lack nach der Politur", 1080, 1918),
     "ford_schaum": ("2026/11/carcura-ford-schaum-vorwaesche.webp", "Ford in Schaum bei der Vorwäsche", 1080, 1918),
     "cockpit": ("2026/10/carcura-innenreinigung-cockpit-hd.webp", "Cockpit nach der Innenreinigung", 721, 1280),
     "felge": ("2026/11/carcura-felge-felgenreiniger-schaum.webp", "Felge mit Felgenreiniger-Schaum", 1080, 1920),
@@ -57,11 +57,11 @@ IMG = {
     "sitz_v": ("2026/10/img_1689.webp", "Sitzrahmen und Fußraum, vorher", 723, 1280),
     "sitz_n": ("2026/10/img_1690.webp", "Sitzrahmen und Fußraum, nachher", 721, 1280),
     "porsche": ("2026/06/IMG_1962-1-scaled.jpeg", "Porsche-Heck mit rosa Schaum bei der Vorwäsche", 1440, 2560),
-    "bmw3": ("2026/10/carcura-video-poster.jpg", "Weißer BMW 3er nach der Aufbereitung in der Halle", 720, 1280),
-    "politur": ("2026/10/carcura-politur-schwarzer-lack-hd.webp", "Maschinenpolitur am schwarzen Lack eines BMW M2 vor der Keramikversiegelung", 720, 1280),
+    "bmw3": ("2026/10/carcura-video-poster.jpg", "Weißer BMW 3er nach der Aufbereitung bei Carcura", 720, 1280),
+    "politur": ("2026/10/carcura-politur-schwarzer-lack-hd.webp", "Maschinenpolitur am schwarzen Lack eines BMW M2 G87 vor der Keramikversiegelung", 720, 1280),
     "abperl": ("2026/10/carcura-keramik-abperleffekt-hd.webp", "Wasser perlt nach der Keramikversiegelung vom Lack ab", 720, 1280),
-    "niere_v": ("2026/10/635f7551-da78-4944-8c59-54b266326336-576x1024.jpeg", "BMW M2 Frontniere vorher: Wasserflecken und Schmutz", 576, 1024),
-    "niere_n": ("2026/10/9f8682c3-03c3-46ce-a152-94b734841ac2-576x1024.jpeg", "BMW M2 Frontniere nachher: sauber, glänzend, ohne Wasserflecken", 576, 1024),
+    "niere_v": ("2026/10/635f7551-da78-4944-8c59-54b266326336-576x1024.jpeg", "BMW M2 G87 Frontniere vorher: Wasserflecken und Schmutz", 576, 1024),
+    "niere_n": ("2026/10/9f8682c3-03c3-46ce-a152-94b734841ac2-576x1024.jpeg", "BMW M2 G87 Frontniere nachher: sauber, glänzend, ohne Wasserflecken", 576, 1024),
     "e300": ("2026/11/carcura-mercedes-e300-leasingrueckgabe-768x1024.jpg", "Schwarzer Mercedes E 300 de nach der Aufbereitung bei Carcura", 768, 1024),
 }
 LOGO = U + "2026/11/carcura-logo-weiss.webp"
@@ -74,28 +74,28 @@ def img(key, cls="", eager=False, sizes="(min-width: 900px) 40vw, 90vw"):
 
 
 # ---------------------------------------------------------------- Preise v5 (PREISE-V5.txt, gültig ab 05.01.2027)
-# km = Klein bis Mittel, gr = Groß (SUV, Van), wm = Wohnmobil (bis 6 m | 6–7,5 m | über 7,5 m) oder Text
+# km = Klein bis Mittel, gr = Groß (SUV, Van), wm = Wohnmobil (bis 7,5 m | über 7,5 m) oder Text
 P = {
     "aussen": (130, 130, "200"),
-    "innen": (180, 180, "320|370|430"),
-    "ia": (270, 270, "480|540|590"),
-    "kpol": (650, 750, "1020|1230|1550"),
-    "pol1": (480, 570, "750|960|1230"),
-    "pol2": (750, 890, "nach Fotos"),
-    "ker": (990, 1190, "1790|2290|2890"),
-    "ker2": (1290, 1490, "nach Fotos"),
-    "felgker": (230, 250, "nach Fotos"),
-    "scheibker": (120, 140, "nach Fotos"),
-    "scheinw": (90, 90, "nach Fotos"),
-    "polster": (70, 70, "nach Fotos"),
-    "tier": (40, 40, "nach Fotos"),
-    "ozon": (50, 50, "nach Fotos"),
-    "leder": (50, 50, "nach Fotos"),
-    "sitz": (60, 60, "nach Fotos"),
-    "fleckgeruch": (140, 140, "nach Fotos"),
-    "notfall": (200, 200, "nach Fotos"),
-    "lederversieg": (40, 40, "nach Fotos"),
-    "motor": (90, 90, "nach Fotos"),
+    "innen": (180, 180, "320|370"),
+    "ia": (270, 270, "480|540"),
+    "kpol": (650, 750, "1020|1230"),
+    "pol1": (480, 570, "750|960"),
+    "pol2": (750, 890, "auf Anfrage"),
+    "ker": (990, 1190, "1790|2290"),
+    "ker2": (1290, 1490, "auf Anfrage"),
+    "felgker": (230, 250, "auf Anfrage"),
+    "scheibker": (120, 140, "auf Anfrage"),
+    "scheinw": (90, 90, "auf Anfrage"),
+    "polster": (70, 70, "auf Anfrage"),
+    "tier": (40, 40, "auf Anfrage"),
+    "ozon": (50, 50, "auf Anfrage"),
+    "leder": (50, 50, "auf Anfrage"),
+    "sitz": (60, 60, "auf Anfrage"),
+    "fleckgeruch": (140, 140, "auf Anfrage"),
+    "notfall": (200, 200, "auf Anfrage"),
+    "lederversieg": (40, 40, "auf Anfrage"),
+    "motor": (90, 90, "auf Anfrage"),
     "abo_a": (100, 100, "auf Anfrage"),
     "abo_i": (130, 130, "auf Anfrage"),
     "abo_ia": (200, 200, "auf Anfrage"),
@@ -118,12 +118,12 @@ def price(key=None, *, fixed=None, ab=True, suffix=""):
 
 
 LEGAL = ("Endpreise. Als Kleinunternehmer nach § 19 UStG weisen wir keine Umsatzsteuer aus. "
-         "Ab-Preise bei normaler Verschmutzung, gültig ab 05.01.2027. Den verbindlichen Preis bekommst du nach Fotos, vor dem Termin. "
+         "Ab-Preise bei normaler Verschmutzung, gültig ab 05.01.2027. Den verbindlichen Preis nennen wir dir vor dem Termin, nachdem wir uns dein Auto angesehen haben. "
          "Ab 500 € 50 % Anzahlung bei Terminbestätigung.")
 
 INCL_AUSSEN = ["Vorwäsche mit Schaum, Handwäsche mit zwei Eimern", "Felgen innen und außen, Reifen, Radschrauben", "Radhausschalen",
                "Einstiege, Tür- und Kofferraumfalze, Tankdeckel", "Insekten und Teer", "Scheiben außen, Spiegel",
-               "Trocknen mit Tuch und Luft", "Sprühversiegelung"]
+               "Trocknen mit Tuch und Luft", "Sprühversiegelung, 12 Monate Haltbarkeit"]
 INCL_INNEN = ["Saugen bis in jede Fuge: Sitze, Teppich, Kofferraum", "Armaturen, Mittelkonsole, Lüftungsdüsen",
               "Türverkleidungen, Türtaschen, Gurte", "Kunststoffpflege", "Scheiben und Spiegel innen", "Fußmatten reinigen",
               "Leichte Flecken im Polster"]
@@ -139,8 +139,9 @@ def page(slug, title, group, level):
     return deco
 
 
-NAV = [("leistungen", "Leistungen & Preise"), ("galerie", "Galerie"), ("wohnmobil-aufbereitung", "Wohnmobil"),
-       ("firmenkunde", "Händler & Firmen"), ("hol-und-bringservice", "Hol- & Bringservice"), ("ueber-uns", "Über uns")]
+# Reihenfolge nach Wichtigkeit (Wunsch Alex 14.12.): Anfragen ganz oben
+NAV = [("anfragen", "Anfragen"), ("leistungen", "Leistungen & Preise"), ("firmenkunde", "Händler & Firmen"),
+       ("wohnmobil-aufbereitung", "Wohnmobil"), ("hol-und-bringservice", "Hol- & Bringservice"), ("galerie", "Galerie"), ("ueber-uns", "Über uns")]
 
 
 def href(slug):
@@ -191,21 +192,21 @@ def proto_bar():
 def trustbar():
     return f"""<div class="trustbar"><div class="wrap trustbar__in">
 <a href="{BFA_URL}" rel="noopener" target="_blank"><img src="{BFA_IMG}" alt="{escape(BFA_ALT)}" width="240" height="527" decoding="async">Mitglied im Bundesverband Fahrzeugaufbereitung &amp; Detailing e.V.</a>
-<span class="sep" aria-hidden="true"></span><span>Eigene Halle in Walterschen</span>
+<span class="sep" aria-hidden="true"></span><span>Walterschen bei Altenkirchen</span>
 <span class="sep" aria-hidden="true"></span><span>Abholung bis 10 km kostenlos</span>
 </div></div>"""
 
 
 def header(active):
     links = "".join(
-        f'<li><a href="{href(s)}"{" aria-current=" + chr(34) + "page" + chr(34) if s == active else ""}>{t}</a></li>' for s, t in NAV)
+        f'<li><a href="{href(s)}"{" aria-current=" + chr(34) + "page" + chr(34) if s == active else ""}>{t}</a></li>' for s, t in NAV if s != "anfragen")  # Desktop: Anfragen ist der gelbe Knopf rechts
     more = [("auto-innenreinigung", "Innenreinigung"), ("autopolitur", "Politur"), ("keramikversiegelung", "Keramik"),
             ("scheinwerfer-aufbereiten", "Scheinwerfer"), ("tierhaare-auto-entfernen", "Tierhaare"), ("geruch-im-auto-entfernen", "Geruch"),
             ("autositz-reinigen-flecken", "Flecken"), ("spezialreinigung-auto", "Spezialreinigung"), ("leasingrueckgabe-aufbereitung", "Leasingrückgabe"),
             ("gutschein", "Gutschein"), ("partner", "Partner")]
     sheet_links = "".join(
         f'<li><a href="{href(s)}"{" aria-current=" + chr(34) + "page" + chr(34) if s == active else ""}>{t}<span aria-hidden="true">{ICON["arrow"][:0]}</span></a></li>'
-        for s, t in [("start", "Start")] + NAV + [("anfragen", "Anfragen")])
+        for s, t in NAV + [("start", "Startseite")])
     sheet_more = "".join(f'<a href="{href(s)}">{t}</a>' for s, t in more)
     return f"""<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="top"><div class="wrap top__in">
@@ -303,7 +304,7 @@ def klasse(paper=True, wm=True, title="Dein Fahrzeug"):
 <button type="button" data-k="gr" aria-pressed="false">Groß<small>SUV, Van, Oberklasse</small></button>
 {btn_wm}</div>
 <div class="seg seg--sub" role="group" aria-label="Länge des Wohnmobils" hidden><span class="seg__thumb" aria-hidden="true"></span>
-<button type="button" data-l="1" aria-pressed="true">bis 6 m</button><button type="button" data-l="2" aria-pressed="false">6–7,5 m</button><button type="button" data-l="3" aria-pressed="false">über 7,5 m</button></div>
+<button type="button" data-l="1" aria-pressed="true">bis 7,5 m</button><button type="button" data-l="2" aria-pressed="false">über 7,5 m</button></div>
 </div>
 <p class="klasse__hint" data-klasse-hint aria-live="polite">Wäsche und Innenraum kosten bei jedem PKW gleich. Die Größe zählt bei Politur und Keramik.</p>
 </div>"""
@@ -322,7 +323,7 @@ def prow(name, key=None, desc="", incl=None, link=None, tag="", meta="", fixed=N
     actions = ""
     if cta:
         msg = req or f"Hallo Carcura, ich interessiere mich für: {re.sub('<[^>]+>', '', name)}."
-        actions = f'<div class="prow__actions"><a class="btn btn--ink" href="anfragen.html">Anfragen</a><a class="btn" href="{wa(msg)}">{ICON["wa"]}Fotos per WhatsApp</a></div>'
+        actions = f'<div class="prow__actions"><a class="btn btn--ink" href="anfragen.html">Anfragen</a><a class="btn" href="{wa(msg)}">{ICON["wa"]}Kontakt per WhatsApp</a></div>'
     return f"""<li class="prow"><div><h3>{h}{f'<span class="tag">{tag}</span>' if tag else ''}</h3>{f'<p class="prow__meta">{meta}</p>' if meta else ''}</div>
 <div class="prow__price">{pr}</div>{f'<p class="prow__desc">{desc}</p>' if desc else ''}{det}{actions}</li>"""
 
@@ -351,7 +352,7 @@ REVIEWS = [
 ]
 REVIEWS_KER = [
     ("… super beeindruckend was die jungs aus meinem alten lack rausgeholt haben und die keramikversieglung ist wirklich ein MUSS.", "Audi TT 8n · Politur & Keramik · Nov. 2026"),
-    ("Ich war mit meinem M2 G87 bei Carcura für eine Keramikversiegelung und bin mit dem Ergebnis wirklich super zufrieden!", "BMW M2 · Keramik · Okt. 2026"),
+    ("Ich war mit meinem M2 G87 bei Carcura für eine Keramikversiegelung und bin mit dem Ergebnis wirklich super zufrieden!", "BMW M2 G87 · Keramik · Okt. 2026"),
     ("Mein Auto wurde professionell versiegelt und das Ergebnis ist wirklich top. … Man merkt einfach, dass hier Wert auf saubere Arbeit und Details gelegt wird.", "Keramikversiegelung · Aug. 2026"),
 ]
 
@@ -396,11 +397,11 @@ def steps(items, row=True, n=None):
     return f'<ol class="steps{" steps--row" if row else ""}" style="--n:{n or len(items)}">{li}</ol>'
 
 
-def close(title="Schreib uns kurz. Du bekommst ein faires Angebot.", text="Per WhatsApp, Telefon oder Formular. Fotos helfen, sind aber kein Muss.", wa_text="Hallo Carcura, ich möchte einen Termin anfragen."):
+def close(title="Schreib uns kurz. Du bekommst ein faires Angebot.", text="Per WhatsApp, Telefon oder Formular. Wir melden uns meist am selben Tag.", wa_text="Hallo Carcura, ich möchte einen Termin anfragen."):
     return f"""<section class="close" aria-labelledby="close-h"><div class="wrap close__in">
 <h2 id="close-h">{title}</h2>
 <div style="display:grid;gap:16px"><p class="lead" style="margin:0">{text}</p>
-<div class="btn-row"><a class="btn btn--y" href="{wa(wa_text)}">{ICON["wa"]}Fotos per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage senden</a><a class="btn btn--ghost" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
+<div class="btn-row"><a class="btn btn--y" href="{wa(wa_text)}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage senden</a><a class="btn btn--ghost" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
 <p class="addr">{ADDR} · {HOURS}</p></div>
 </div></section>"""
 
@@ -411,7 +412,7 @@ def pagehead(crumb, h1, lead, aside="", media=None, from_key=None, from_fixed=No
         fr = f'<div class="from">{price(from_key, fixed=from_fixed)}<small>{from_label}</small></div>'
     btns = ""
     if ctas:
-        btns = (f'<div class="btn-row"><a class="btn btn--y" href="{wa(wa_text or "Hallo Carcura, ich möchte einen Termin anfragen.")}">{ICON["wa"]}Fotos per WhatsApp</a>'
+        btns = (f'<div class="btn-row"><a class="btn btn--y" href="{wa(wa_text or "Hallo Carcura, ich möchte einen Termin anfragen.")}">{ICON["wa"]}Kontakt per WhatsApp</a>'
                 f'<a class="btn" href="anfragen.html">Anfrage senden</a></div>')
     right = ""
     if media:

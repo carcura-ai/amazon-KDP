@@ -7,7 +7,7 @@ from build import (page, doc, pagehead, klasse_bar, klasse, prow, plist, price, 
 WA_DEFAULT = "Hallo Carcura, ich möchte einen Termin anfragen."
 KER_FIX = {
     "Wie lange hält die Versiegelung?": "Laut Hersteller bis zu 5 Jahre oder 70.000 km. Wie lange es bei dir hält, hängt von Pflege, Waschanlage und Nutzung ab. Mit richtiger Handwäsche und dem Keramik-Abo holst du das Maximum heraus.",
-    "Was ist mit SUV, Transporter oder Wohnmobil?": "Für SUV, Van und Oberklasse gilt der Preis „Groß“ (ab 1.190 €). Wohnmobile rechnen wir nach Länge, ab 1.790 € inklusive Politur. Transporter: Angebot nach Fotos.",
+    "Was ist mit SUV, Transporter oder Wohnmobil?": "Für SUV, Van und Oberklasse gilt der Preis „Groß“ (ab 1.190 €). Wohnmobile rechnen wir nach Länge, ab 1.790 € inklusive Politur. Transporter: Angebot nach Besichtigung.",
 }
 
 
@@ -15,9 +15,9 @@ KER_FIX = {
 @page("start", "Startseite", "Kernseiten", "voll")
 def start():
     paths = [
-        ("leistungen", "Außen komplett", "Handwäsche, Felgen, Falze, Sprühversiegelung", "aussen"),
-        ("auto-innenreinigung", "Innen komplett", "Jede Fuge, Polster, Kunststoff, Scheiben", "innen"),
-        ("leistungen", "Innen + Außen komplett", "Beides an einem Termin", "ia"),
+        ("leistungen", "Außenreinigung", "Handwäsche, Felgen, Falze, Sprühversiegelung mit 12 Monaten Haltbarkeit", "aussen"),
+        ("auto-innenreinigung", "Innenreinigung", "Jede Fuge, Polster, Kunststoff, Scheiben", "innen"),
+        ("leistungen", "Innen- und Außenreinigung", "Beides an einem Termin", "ia"),
         ("autopolitur", "Politur", "Waschkratzer raus, Glanz zurück", "pol1"),
         ("keramikversiegelung", "Keramikversiegelung", "Inklusive Wäsche, Kneten und Politur", "ker"),
     ]
@@ -29,21 +29,19 @@ def start():
 <div class="hero__copy">
 <h1 class="words">{words("Mehr als nur sauber.")}<span class="sr-only"> Fahrzeugaufbereitung im Westerwald</span></h1>
 <p style="margin:0;font-weight:650;font-size:var(--fs-l)">Fahrzeugaufbereitung im Westerwald</p>
-<p class="lead">Innen, außen, Politur, Keramik. Von Hand in unserer Halle in Walterschen. Auf Wunsch holen wir dein Auto ab.</p>
+<p class="lead">Innen, außen, Politur, Keramik. Von Hand in Walterschen bei Altenkirchen. Auf Wunsch holen wir dein Auto ab.</p>
 <ul class="hero__facts">
-<li>Innen + Außen {price("ia")}</li><li>Keramik {price("ker")}</li><li><strong>Abholung bis 10 km gratis</strong></li></ul>
-<div class="btn-row"><a class="btn btn--y" href="{wa(WA_DEFAULT)}">{ICON["wa"]}Fotos per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage senden</a><a class="btn btn--ghost" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
+<li>Innen- und Außenreinigung {price("ia")}</li><li>Keramik {price("ker")}</li><li><strong>Abholung bis 10 km gratis</strong></li></ul>
+<div class="btn-row"><a class="btn btn--y" href="{wa(WA_DEFAULT)}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage senden</a><a class="btn btn--ghost" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
 <p class="note" style="margin:0">{stars()} 4,8 aus 19 Google-Bewertungen <span class="check">Zahl live prüfen</span></p>
 </div>
-<div class="hero__media">
-<figure class="frame frame--tall light drift" style="margin:0">{img("team", eager=True)}<figcaption>Alex und Richy, Inhaber. Jedes Auto machen wir selbst.</figcaption></figure>
-<figure class="frame frame--sq" style="margin:0">{img("m2_front")}</figure>
-<figure class="frame frame--sq" style="margin:0">{img("audi_tt")}</figure>
+<div class="hero__media hero__media--solo">
+<figure class="frame frame--tall light drift" style="margin:0">{img("team", eager=True)}<a class="frame__badge" href="{BFA_URL}" rel="noopener" target="_blank"><img src="{BFA_IMG}" alt="{escape(BFA_ALT)}" width="240" height="527" decoding="async"></a><figcaption>Alex und Richy, Inhaber. Jedes Auto machen wir selbst.</figcaption></figure>
 </div>
 </div></section>
 
 <section class="section" aria-labelledby="w-h" style="padding-top:0"><div class="wrap">
-<div class="split" style="margin-bottom:32px;align-items:end"><div class="section-head" style="margin:0"><h2 id="w-h">Was darf’s sein?</h2><p class="lead">Ab-Preise, Stand 2027. Schick uns Fotos, dann sagen wir dir den genauen Preis vor dem Termin.</p></div>
+<div class="split" style="margin-bottom:32px;align-items:end"><div class="section-head" style="margin:0"><h2 id="w-h">Was darf’s sein?</h2><p class="lead">Ab-Preise, Stand 2027. Wir schauen uns dein Auto vorher an, bei uns oder bei dir, und nennen dir den festen Preis vor dem Termin.</p></div>
 {klasse(paper=False, title="Dein Auto")}</div>
 <div class="paths">{rows}</div>
 <p class="legal">{LEGAL}</p>
@@ -51,15 +49,15 @@ def start():
 </div></section>
 
 <section class="section paper" aria-labelledby="ba-h"><div class="wrap ba-grid">
-<div>{ba("m2_v", "m2_n", "Vorher und nachher: Front eines BMW M2")}</div>
-<div><h2 id="ba-h">Echte Autos aus unserer Halle. Keine Symbolbilder.</h2>
-<p class="lead">Zieh am Regler: Das ist dieselbe BMW-M2-Front vor und nach der Wäsche. Alle Fotos auf dieser Seite sind bei uns in Walterschen entstanden.</p>
+<div>{ba("m2_v", "m2_n", "Vorher und nachher: Front eines BMW M2 G87")}</div>
+<div><h2 id="ba-h">Echte Kundenautos. Keine Symbolbilder.</h2>
+<p class="lead">Zieh am Regler: Das ist dieselbe Front eines BMW M2 G87 vor und nach der Wäsche. Alle Bilder auf dieser Seite zeigen Autos unserer Kunden.</p>
 <div class="btn-row" style="margin-top:24px"><a class="btn btn--ink" href="galerie.html">Zur Galerie</a><a class="btn" href="https://www.instagram.com/_carcura_/" rel="noopener">Mehr auf Instagram</a></div></div>
 </div></section>
 
 <section class="section" aria-labelledby="st-h"><div class="wrap">
 <div class="section-head"><h2 id="st-h">In drei Schritten zum sauberen Auto.</h2></div>
-{steps([("Fotos schicken", "Per WhatsApp oder Formular. Du bekommst ein faires Angebot, meist am selben Tag."),
+{steps([("Kontakt aufnehmen", "Per WhatsApp, Telefon oder Formular. Wir schauen uns dein Auto an, bei uns oder bei dir, und nennen dir den festen Preis."),
         ("Termin ausmachen", "Meist in 1–2 Wochen, auch abends und samstags. Bis 10 km holen wir kostenlos ab."),
         ("Gepflegt zurück", "Bezahlt wird bei der Übergabe, mit Karte oder auf Rechnung. Ab 500 € mit 50 % Anzahlung.")])}
 </div></section>
@@ -70,7 +68,7 @@ def start():
 <div class="section-head" style="margin:0"><h2 id="abo-h">Einmal im Monat gepflegt.</h2><p class="lead">Mit dem Abo bleibt dein Auto in Form, und der Termin geht schneller. Start mit einer normalen Aufbereitung, danach monatlich.</p>
 <a class="link" href="leistungen.html#abos">Abos und Bedingungen</a></div>
 {plist([prow("Außen-Abo", "abo_a", suffix="<small>/Monat</small>", cta=False), prow("Innen-Abo", "abo_i", suffix="<small>/Monat</small>", cta=False),
-        prow("Innen + Außen-Abo", "abo_ia", suffix="<small>/Monat</small>", cta=False), prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Nur für Autos mit Keramik: keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle einmal im Jahr.", cta=False)])}
+        prow("Innen- und Außen-Abo", "abo_ia", suffix="<small>/Monat</small>", cta=False), prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Nur für Autos mit Keramik: keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle einmal im Jahr.", cta=False)])}
 </div></section>
 
 <section class="section" aria-labelledby="ort-h"><div class="wrap split">
@@ -84,7 +82,7 @@ def start():
 </div></section>
 
 {faq_live("home", drop=("☰",), fix={
-        "Was kostet eine Aufbereitung bei euch?": "Außen komplett ab 130 €, innen komplett ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur ab 480 €, Keramik ab 990 € (große Autos und Wohnmobile mehr). Dein Angebot bekommst du vorher, am schnellsten mit 2–3 Fotos per WhatsApp.",
+        "Was kostet eine Aufbereitung bei euch?": "Außenreinigung ab 130 €, Innenreinigung ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur ab 480 €, Keramik ab 990 € (große Autos und Wohnmobile mehr). Dein Angebot bekommst du vorher, am schnellsten mit 2–3 Kontakt per WhatsApp.",
         "Muss ich mein Auto nach Walterschen bringen?": "Nein. Im Umkreis von 10 km holen wir kostenlos ab, weiter entfernt für 2 € pro zusätzlichem Kilometer."}, title="Häufige Fragen.")}
 {close()}"""
     return doc("start", "Fahrzeugaufbereitung Westerwald mit Abholung | Carcura", "Carcura: Fahrzeugaufbereitung von Hand in Walterschen bei Altenkirchen. Innenreinigung, Politur, Keramik. Abholung bis 10 km kostenlos.", body, trust=True)
@@ -94,16 +92,16 @@ def start():
 @page("leistungen", "Leistungen & Preise", "Kernseiten", "voll")
 def leistungen():
     a = [
-        prow("Außen komplett", "aussen", desc="Von der Vorwäsche bis zur Sprühversiegelung, inklusive Felgen und Falzen.", incl=INCL_AUSSEN, meta="Wohnmobil: Handwäsche außen inkl. Sprühversiegelung, alle Längen"),
-        prow("Innen komplett", "innen", link="auto-innenreinigung", desc="Ersetzt „Innen Normal“ und „Innen Detailliert“: Wir machen den Innenraum immer ganz.", incl=INCL_INNEN),
-        prow("Innen + Außen komplett", "ia", desc="Beides an einem Termin.", incl=INCL_INNEN + INCL_AUSSEN, tag="Beliebt"),
-        prow("Komplett + 1-stufige Politur", "kpol", desc="Innen und außen komplett, dazu Maschinenpolitur am ganzen Lack.", tag="Neu"),
+        prow("Außenreinigung", "aussen", desc="Von der Vorwäsche bis zur Sprühversiegelung (12 Monate Haltbarkeit), inklusive Felgen und Falzen.", incl=INCL_AUSSEN),
+        prow("Innenreinigung", "innen", link="auto-innenreinigung", desc="Ersetzt „Innen Normal“ und „Innen Detailliert“: Wir machen den Innenraum immer ganz.", incl=INCL_INNEN),
+        prow("Innen- und Außenreinigung", "ia", desc="Beides an einem Termin.", incl=INCL_INNEN + INCL_AUSSEN, tag="Beliebt"),
+        prow("Innen, außen + Politur", "kpol", desc="Innen- und Außenreinigung, dazu Maschinenpolitur am ganzen Lack.", tag="Neu"),
         prow("Scheinwerfer aufbereiten", "scheinw", link="scheinwerfer-aufbereiten", desc="Beide Scheinwerfer: anschleifen, klar polieren, UV-Schutz."),
     ]
     b = [
         prow("Politur 1-stufig", "pol1", link="autopolitur", desc="Inklusive Handwäsche, Flugrost- und Teerentfernung und Kneten. Gegen leichte Waschkratzer und matten Lack.", meta="Wohnmobil: Hochglanzpolitur + Versiegelung"),
         prow("Politur 2-stufig (Lackkorrektur)", "pol2", link="autopolitur", desc="Erst Schleifpolitur gegen Swirls und Kratzer, dann Hochglanz ohne Hologramme."),
-        prow("Keramikversiegelung", "ker", link="keramikversiegelung", desc="XPERTCOAT HYBRID inklusive Wäsche, Kneten und 1-stufiger Politur. Bis zu 5 Jahre laut Hersteller.", tag="Empfehlung", meta="Meist 3 Tage in der Halle"),
+        prow("Keramikversiegelung", "ker", link="keramikversiegelung", desc="XPERTCOAT HYBRID inklusive Wäsche, Kneten und 1-stufiger Politur. Bis zu 5 Jahre laut Hersteller.", tag="Empfehlung", meta="Meist 3 Tage bei uns"),
         prow("Keramik + 2-stufige Politur", "ker2", link="keramikversiegelung", desc="Für Lack mit Swirls, Waschkratzern und Hologrammen."),
         prow("Felgen-Keramik", "felgker", desc="Alle vier Felgen. Bremsstaub haftet deutlich schlechter."),
         prow("Scheiben-Keramik", "scheibker", desc="Alle Scheiben. Regen perlt ab, bessere Sicht bei Nacht."),
@@ -119,11 +117,11 @@ def leistungen():
         ("Notfall-Reinigung", "notfall", "Erbrochenes: Sitze und Teppich, Desinfektion, Ozon. Wir schieben dich schnell dazwischen.", "Einzeln buchbar"),
         ("Motorraum", "motor", "Schonend gereinigt, Undichtigkeiten fallen leichter auf.", "Einzeln buchbar")]]
     c.append(prow("Hol- und Bringservice", fixed="0 €", ab=False, desc="Bis 10 km um Walterschen kostenlos, danach 2 € pro Kilometer.", link="hol-und-bringservice", cta=False))
-    abo_rows = [("Außen-Abo", "abo_a", "130 €", "1,5 Std."), ("Innen-Abo", "abo_i", "180 €", "2,5 Std."), ("Innen + Außen-Abo", "abo_ia", "270 €", "3,5 Std."),
+    abo_rows = [("Außen-Abo", "abo_a", "130 €", "1,5 Std."), ("Innen-Abo", "abo_i", "180 €", "2,5 Std."), ("Innen- und Außen-Abo", "abo_ia", "270 €", "3,5 Std."),
                 ("Keramik-Abo (außen, keramikgerecht + Booster)", "abo_k", "–", "1,75 Std."), ("Keramik-Abo + Innen", "abo_ki", "–", "4,25 Std.")]
     abo_tbl = "".join(f'<tr><th scope="row">{n}</th><td class="n">{price(k)}</td><td class="n">{e}</td><td class="n">{t}</td></tr>' for n, k, e, t in abo_rows)
     body = f"""
-{pagehead("Leistungen &amp; Preise", "Leistungen und Preise. Komplett, nicht halb.", "Jede Aufbereitung bei uns ist komplett: Wäsche, Innenraum, Politur, Keramik. Wähl dein Fahrzeug, dann siehst du deinen Ab-Preis.", aside=f'<div class="callout"><h3>Unsicher, was dein Auto braucht?</h3><p class="muted">Schick 2–3 Fotos. Wir sagen dir auch, wenn die günstigere Leistung reicht.</p><a class="btn btn--y" href="{wa("Hallo Carcura, ich schicke euch Fotos von meinem Auto.")}">{ICON["wa"]}Fotos schicken</a></div>', ctas=False)}
+{pagehead("Leistungen &amp; Preise", "Leistungen und Preise. Gründlich, nicht halb.", "Jede Aufbereitung bei uns ist gründlich: Wäsche, Innenraum, Politur, Keramik. Wähl dein Fahrzeug, dann siehst du deinen Ab-Preis.", aside=f'<div class="callout"><h3>Unsicher, was dein Auto braucht?</h3><p class="muted">Schreib oder ruf an. Wir sagen dir auch, wenn die günstigere Leistung reicht.</p><a class="btn btn--y" href="{wa("Hallo Carcura, ich brauche eine Beratung für mein Auto.")}">{ICON["wa"]}Kontakt per WhatsApp</a></div>', ctas=False)}
 {klasse_bar()}
 <section class="section paper" aria-labelledby="g1"><div class="wrap">
 <div class="pgroup"><div class="pgroup__head"><h2 id="g1">Aufbereitung</h2><p class="note">Ein Preis für jeden PKW</p></div>{plist(a)}</div>
@@ -141,12 +139,12 @@ def leistungen():
 <div><h2 id="bah">Der Unterschied liegt im Detail.</h2><p class="lead">Sitzrahmen und Fußraum, vorher und nachher. Genau die Stellen, die eine schnelle Wäsche übersieht.</p></div>
 <div>{ba("sitz_v", "sitz_n", "Vorher und nachher: Sitzrahmen und Fußraum")}</div></div></section>
 <section class="section paper" aria-labelledby="st"><div class="wrap"><div class="section-head"><h2 id="st">Vier Schritte zum gepflegten Auto.</h2></div>
-{steps([("Fahrzeug zeigen", "2–3 Fotos per WhatsApp oder über das Formular."), ("Empfehlung bekommen", "Wir sagen dir, was nötig ist, mit Preis."), ("Termin ausmachen", "Meist in 1–2 Wochen, auch abends und samstags."), ("Sauber abholen", "Oder wir bringen es dir. Bezahlt wird bei Übergabe.")])}
+{steps([("Fahrzeug zeigen", "2–3 Kontakt per WhatsApp oder über das Formular."), ("Empfehlung bekommen", "Wir sagen dir, was nötig ist, mit Preis."), ("Termin ausmachen", "Meist in 1–2 Wochen, auch abends und samstags."), ("Sauber abholen", "Oder wir bringen es dir. Bezahlt wird bei Übergabe.")])}
 </div></section>
 {faq_live("leistungen", pick=["Was kostet eine Autoaufbereitung", "Wie lange hält eine Keramik", "Reinigt ihr auch Wohnmobile", "Gibt es bei den Pflege-Abos", "Wie bekomme ich einen Termin"], fix={
-        "Was kostet eine Autoaufbereitung": "Außen komplett ab 130 €, innen komplett ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur und Keramik richten sich nach der Größe: Politur ab 480 € (groß 570 €), Keramik ab 990 € (groß 1.190 €). Den verbindlichen Preis bekommst du nach Fotos, vor dem Termin.",
+        "Was kostet eine Autoaufbereitung": "Außenreinigung ab 130 €, Innenreinigung ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur und Keramik richten sich nach der Größe: Politur ab 480 € (groß 570 €), Keramik ab 990 € (groß 1.190 €). Den verbindlichen Preis nennen wir dir vor dem Termin, nachdem wir uns dein Auto angesehen haben.",
         "Wie lange hält eine Keramik": "Laut Hersteller bis zu 5 Jahre oder 70.000 km, je nach Pflege und Nutzung. Mit Handwäsche und dem Keramik-Abo holst du das Maximum heraus.",
-        "Reinigt ihr auch Wohnmobile": "Ja. Die Preise richten sich nach der Länge: Handwäsche außen 200 €, innen und außen komplett ab 480 €, Keramik inklusive Politur ab 1.790 €. Alles auf der Seite Wohnmobil.",
+        "Reinigt ihr auch Wohnmobile": "Ja. Die Preise richten sich nach der Länge: Handwäsche außen 200 €, Innen- und Außenreinigung ab 480 €, Keramik inklusive Politur ab 1.790 €. Alles auf der Seite Wohnmobil.",
         "Gibt es bei den Pflege-Abos": "Ja, 3 Monate. Danach kannst du monatlich kündigen, ganz einfach über den Button „Verträge hier kündigen“ unten auf jeder Seite."})}
 {close()}"""
     return doc("leistungen", "Leistungen & Preise 2027: Autoaufbereitung Westerwald | Carcura", "Alle Preise für Autoaufbereitung im Westerwald: Außen ab 130 €, Innen ab 180 €, Politur ab 480 €, Keramik ab 990 €. Nach Fahrzeuggröße.", body)
@@ -156,7 +154,7 @@ def leistungen():
 @page("keramikversiegelung", "Keramikversiegelung", "Leistungen", "voll")
 def keramik():
     rows = [
-        prow("Keramikversiegelung", "ker", desc="XPERTCOAT HYBRID. Inklusive Handwäsche, Dekontamination, Kneten und 1-stufiger Politur.", tag="Empfehlung", meta="Meist 3 Tage in der Halle"),
+        prow("Keramikversiegelung", "ker", desc="XPERTCOAT HYBRID. Inklusive Handwäsche, Dekontamination, Kneten und 1-stufiger Politur.", tag="Empfehlung", meta="Meist 3 Tage bei uns"),
         prow("Keramik + 2-stufige Politur", "ker2", desc="Für Lack mit Swirls, Waschkratzern und Hologrammen."),
         prow("+ Felgen-Keramik", "felgker", desc="XPERTCOAT WHEEL, alle vier Felgen. Bis 750 °C, bis 3 Jahre laut Hersteller."),
         prow("+ Scheiben-Keramik", "scheibker", desc="Alle Scheiben. Regen perlt ab, bessere Sicht bei Nacht."),
@@ -164,7 +162,7 @@ def keramik():
         prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Keramikgerechte Wäsche einmal im Monat, Booster alle 3 Monate, Nachkontrolle einmal im Jahr."),
     ]
     body = f"""
-{pagehead('<a href="leistungen.html">Leistungen</a> / Keramikversiegelung', "Keramikversiegelung mit offenen Karten.", "XPERTCOAT HYBRID: eine Schicht, bis zu 5 Jahre Standzeit laut Hersteller. Vorher polieren wir, ausgehärtet wird in unserer Halle in Walterschen.", media="politur", from_key="ker", from_label="inkl. Wäsche, Kneten und 1-stufiger Politur", wa_text="Hallo Carcura, ich interessiere mich für eine Keramikversiegelung.")}
+{pagehead('<a href="leistungen.html">Leistungen</a> / Keramikversiegelung', "Keramikversiegelung mit offenen Karten.", "XPERTCOAT HYBRID: eine Schicht, bis zu 5 Jahre Standzeit laut Hersteller. Vorher polieren wir, ausgehärtet wird in Walterschen bei Altenkirchen.", media="politur", from_key="ker", from_label="inkl. Wäsche, Kneten und 1-stufiger Politur", wa_text="Hallo Carcura, ich interessiere mich für eine Keramikversiegelung.")}
 {klasse_bar()}
 <section class="section" aria-labelledby="f-h"><div class="wrap split">
 <div><h2 id="f-h">XPERTCOAT HYBRID – die Fakten.</h2><p class="lead">SiO₂-Keramik mit Nanodiamanten, Graphenoxid und Carbon Nanotubes. Alles Herstellerangaben.</p>
@@ -175,18 +173,18 @@ def keramik():
 <div><dt>bis 165°</dt><dd>Wasserkontaktwinkel, Wasser perlt stark ab</dd></div>
 <div><dt>bis 350 °C</dt><dd>temperaturbeständig</dd></div>
 <div><dt>pH 3–11</dt><dd>beständig gegen saure und alkalische Reiniger</dd></div>
-<div><dt>12 Std.</dt><dd>erste Aushärtung in der Halle</dd></div>
+<div><dt>12 Std.</dt><dd>erste Aushärtung, drinnen</dd></div>
 </dl></div></section>
 <section class="section paper" aria-labelledby="a-h"><div class="wrap">
 <div class="section-head"><h2 id="a-h">So versiegeln wir dein Auto.</h2><p class="lead">Keramik hält nur so gut wie die Vorbereitung.</p></div>
 {steps([("Waschen und dekontaminieren", "Handwäsche, Flugrost- und Teerentfernung, Kneten. Gummis und Kunststoff abkleben."),
         ("Lack prüfen und polieren", "Unter Licht sehen wir jeden Kratzer. 1-stufig für Glanz, 2-stufig bei Swirls."),
-        ("Versiegeln und aushärten", "In der Halle, 12 Stunden erste Aushärtung. Übergabe mit Pflegeanleitung.")])}
+        ("Versiegeln und aushärten", "Drinnen, 12 Stunden erste Aushärtung. Übergabe mit Pflegeanleitung.")])}
 <div class="callout" style="margin-top:40px"><p><b>Ehrlich vorab:</b> Kratzer bis in die Farbschicht gehen nicht ganz raus. Bleibt der Fingernagel hängen, sagen wir dir das vor dem Termin.</p></div>
 </div></section>
 <section class="section" aria-labelledby="b-h"><div class="wrap ba-grid">
-<div>{ba("niere_v", "niere_n", "Vorher und nachher: BMW-M2-Frontniere")}</div>
-<div><h2 id="b-h">Ergebnisse, keine Symbolbilder.</h2><p class="lead">BMW M2, Frontniere vor und nach der Aufbereitung. Alle Fotos sind bei uns in Walterschen entstanden.</p>
+<div>{ba("niere_v", "niere_n", "Vorher und nachher: BMW M2 G87-Frontniere")}</div>
+<div><h2 id="b-h">Ergebnisse, keine Symbolbilder.</h2><p class="lead">BMW M2 G87, Frontniere vor und nach der Aufbereitung. Echte Kundenautos, keine Symbolbilder.</p>
 <figure class="frame" style="margin:24px 0 0;aspect-ratio:4/5;max-width:320px">{img("abperl")}<figcaption>Abperleffekt nach der Keramik</figcaption></figure></div>
 </div></section>
 {prices_section("Keramik und Zusätze.", "Preis nach Größe. Wohnmobile rechnen wir nach Länge.", rows)}
@@ -199,7 +197,7 @@ def keramik():
 {reviews(REVIEWS_KER)}
 {faq_live("keramikversiegelung", drop=("☰",), fix=KER_FIX, paper=True, title="Keramik – ehrlich beantwortet.")}
 {related([("autopolitur", "Autopolitur", "Swirls und Kratzer raus", "pol1"), ("scheinwerfer-aufbereiten", "Scheinwerfer", "Wieder klar, mit UV-Schutz", "scheinw"), ("wohnmobil-aufbereitung", "Wohnmobil", "Keramik nach Länge", None), ("auto-innenreinigung", "Innenreinigung", "Dazu buchbar", "innen")], "Mehr Glanz, mehr Schutz.")}
-{close("3 Fotos vom Lack. Du bekommst ein faires Angebot.", "Wir sagen dir, ob 1-stufig reicht. Antwort meist am selben Tag.", "Hallo Carcura, ich schicke euch Fotos vom Lack für eine Keramikversiegelung.")}"""
+{close("Wir schauen uns deinen Lack an. Danach weißt du genau, was es kostet.", "Wir sagen dir, ob 1-stufig reicht. Antwort meist am selben Tag.", "Hallo Carcura, ich interessiere mich für eine Keramikversiegelung.")}"""
     return doc("keramikversiegelung", "Keramikversiegelung Westerwald ab 990 € | Carcura", "Keramikversiegelung XPERTCOAT HYBRID in Walterschen: inkl. Wäsche, Kneten und Politur. Ab 990 €, SUV ab 1.190 €.", body)
 
 
@@ -229,7 +227,7 @@ def galerie():
         f'<li data-cat="{cs}"><figure><div class="frame">{img(k)}{badge(b)}</div><figcaption>{escape(IMG[k][1])}</figcaption></figure></li>'
         for k, cs, b in GAL)
     body = f"""
-{pagehead("Galerie", "Ergebnisse sehen.", "Fotos aus unserer Halle in Walterschen, an Autos unserer Kunden. Kennzeichen machen wir unkenntlich.", ctas=False, aside=f'<p class="muted" style="margin:0">Mehr Autos, auch als Video, zeigen wir laufend auf Instagram.</p><a class="btn" href="https://www.instagram.com/_carcura_/" rel="noopener">@_carcura_ auf Instagram</a>')}
+{pagehead("Galerie", "Ergebnisse sehen.", "Fotos aus Walterschen, an Autos unserer Kunden. Kennzeichen machen wir unkenntlich.", ctas=False, aside=f'<p class="muted" style="margin:0">Mehr Autos, auch als Video, zeigen wir laufend auf Instagram.</p><a class="btn" href="https://www.instagram.com/_carcura_/" rel="noopener">@_carcura_ auf Instagram</a>')}
 <section class="section" aria-labelledby="g-h" style="padding-top:48px"><div class="wrap">
 <h2 id="g-h" class="sr-only">Fotos filtern</h2>
 <div class="filters" role="group" aria-label="Fotos filtern" data-filters="#gal">{btns}</div>
@@ -240,12 +238,12 @@ def galerie():
 <div class="section-head"><h2 id="v-h">Vorher und nachher, zum Schieben.</h2><p class="lead">Dieselbe Stelle, dasselbe Licht.</p></div>
 <div class="strip" style="grid-auto-columns:minmax(260px,32%)">
 <div>{ba("tank_v", "tank_n", "Vorher und nachher: Tankklappe")}<p class="note">Tankklappe, Ford</p></div>
-<div>{ba("m2_v", "m2_n", "Vorher und nachher: BMW-M2-Front")}<p class="note">Front, BMW M2</p></div>
+<div>{ba("m2_v", "m2_n", "Vorher und nachher: BMW M2 G87-Front")}<p class="note">Front, BMW M2 G87</p></div>
 <div>{ba("sitz_v", "sitz_n", "Vorher und nachher: Sitzrahmen")}<p class="note">Sitzrahmen und Fußraum</p></div>
-<div>{ba("niere_v", "niere_n", "Vorher und nachher: Frontniere")}<p class="note">Frontniere, BMW M2</p></div>
+<div>{ba("niere_v", "niere_n", "Vorher und nachher: Frontniere")}<p class="note">Frontniere, BMW M2 G87</p></div>
 </div></div></section>
-{close("Dein Auto sieht bald auch so aus?", "Schick uns ein Foto. Wir sagen dir, was drin ist und was es kostet.")}"""
-    return doc("galerie", "Galerie: Ergebnisse unserer Fahrzeugaufbereitung | Carcura", "Echte Fotos aus der Carcura-Halle in Walterschen: Außenwäsche, Innenreinigung, Politur und Keramik, vorher und nachher.", body)
+{close("Dein Auto sieht bald auch so aus?", "Melde dich. Wir schauen uns dein Auto an und sagen dir, was drin ist und was es kostet.")}"""
+    return doc("galerie", "Galerie: Ergebnisse unserer Fahrzeugaufbereitung | Carcura", "Echte Fotos von Carcura aus Walterschen: Außenwäsche, Innenreinigung, Politur und Keramik, vorher und nachher.", body)
 
 
 # ================================================================= Händler & Firmen
@@ -260,7 +258,7 @@ def firmenkunde():
     body = f"""
 {pagehead("Händler &amp; Firmen", "Verkaufsfertig vom Hof.", "Wir bereiten Gebrauchtwagen, Inzahlungnahmen und Leasingrückläufer auf: mit festem Ansprechpartner, Terminfenstern und klaren Händlerpreisen.", media="e300", ctas=False)}
 <section class="section--tight section" style="padding-top:40px"><div class="wrap"><div class="btn-row"><a class="btn btn--y" href="tel:{TEL}">{ICON["tel"]}Jetzt anrufen</a><a class="btn" href="{wa("Guten Tag, wir sind Autohändler und möchten ein Fahrzeug zur Probe aufbereiten lassen.")}">{ICON["wa"]}Per WhatsApp</a><a class="btn btn--ghost" href="#gespraech">Gespräch vereinbaren</a></div>
-<dl class="facts facts--3" style="margin-top:40px"><div><dt>Fester Kontakt</dt><dd>Direkt mit den Gründern, kein Callcenter</dd></div><div><dt>Abholung vom Hof</dt><dd>Und verkaufsfertig zurück</dd></div><div><dt>Westerwald &amp; Rhein-Sieg</dt><dd>Eigene Halle in Walterschen</dd></div></dl>
+<dl class="facts facts--3" style="margin-top:40px"><div><dt>Fester Kontakt</dt><dd>Direkt mit den Gründern, kein Callcenter</dd></div><div><dt>Abholung vom Hof</dt><dd>Und verkaufsfertig zurück</dd></div><div><dt>Westerwald &amp; Rhein-Sieg</dt><dd>Walterschen bei Altenkirchen</dd></div></dl>
 </div></section>
 <section class="section paper" id="preise" aria-labelledby="k-h"><div class="wrap">
 <div class="section-head"><h2 id="k-h">Händlerpreise 2027.</h2><p class="lead">Ein Preis pro Fahrzeug, egal ob Polo oder SUV. Am besten starten Sie mit einem Probefahrzeug.</p></div>
@@ -271,7 +269,7 @@ def firmenkunde():
 <div><h2 id="v-h">Fahrzeuge, die sich verkaufen lassen.</h2><p class="lead">Der erste Eindruck verkauft, im Inserat und auf dem Hof. Wir bereiten auf, Ihr Team verkauft.</p></div>
 {bullets(["<b>Bessere Inseratfotos.</b> Glänzender Lack, saubere Felgen, aufgeräumter Innenraum, klare Scheinwerfer.",
           "<b>Starker erster Eindruck.</b> Kein Geruch, keine Tierhaare, keine Flecken bei der Besichtigung.",
-          "<b>Wir holen ab und bringen zurück.</b> Vom Hof in die Halle und verkaufsfertig zurück.",
+          "<b>Wir holen ab und bringen zurück.</b> Vom Hof zu uns und verkaufsfertig zurück.",
           "<b>Planbare Durchläufe.</b> Abgestimmte Terminfenster, damit Fahrzeuge nicht unnötig stehen.",
           "<b>Auslieferung und Keramik für Ihre Käufer.</b> Sie bieten Keramik als Zusatzprodukt an, wir führen sie aus.",
           "<b>Fuhrparkpflege für Firmen.</b> Innen und außen im festen Rhythmus oder auf Abruf."])}
@@ -304,74 +302,65 @@ def firmenkunde():
 # ================================================================= Anfragen
 @page("anfragen", "Anfragen", "Kernseiten", "voll")
 def anfragen():
-    choices = [("Außen komplett", "aussen"), ("Innen komplett", "innen"), ("Innen + Außen komplett", "ia"), ("Komplett + Politur", "kpol"),
-               ("Politur", "pol1"), ("Keramikversiegelung", "ker"), ("Scheinwerfer", "scheinw"), ("Tierhaare", "tier"), ("Geruch / Ozon", "ozon"),
-               ("Fleck im Sitz", "sitz"), ("Notfall (z. B. Erbrochenes)", "notfall"), ("Abo", "abo_a")]
-    ch = "".join(f'<label class="choice"><input type="checkbox" name="leistung" value="{escape(n)}"><span>{n}<em>{price(k)}</em></span></label>' for n, k in choices)
-    ch += '<label class="choice"><input type="checkbox" name="leistung" value="Wohnmobil"><span>Wohnmobil<em>nach Länge</em></span></label><label class="choice"><input type="checkbox" name="leistung" value="Etwas anderes"><span>Etwas anderes<em>nach Fotos</em></span></label>'
+    opts = ["Innenreinigung", "Außenreinigung", "Innen- und Außenreinigung", "Politur", "Keramikversiegelung", "Wohnmobil",
+            "Flecken, Tierhaare oder Geruch", "Händler oder Firma", "Gutschein", "Etwas anderes"]
+    ch = "".join(f'<label class="choice"><input type="radio" name="leistung" value="{escape(o)}"><span>{o}</span></label>' for o in opts)
     body = f"""
-{pagehead("Anfragen", "Anfrage senden. Antwort meist am selben Tag.", "Kreuz an, was dein Auto braucht. Fotos per WhatsApp machen das Angebot genauer, sind aber kein Muss.", ctas=False, aside=f'<div class="callout"><h3>Schneller per WhatsApp</h3><p class="muted">2–3 Fotos, Preis meist am selben Tag.</p><div class="btn-row"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte einen Termin anfragen. Fotos schicke ich mit.")}">{ICON["wa"]}WhatsApp öffnen</a><a class="btn" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div></div>')}
+<section class="pagehead"><div class="wrap">
+<p class="crumbs"><a href="start.html">Start</a> / Anfragen</p>
+<h1 class="words">{words("Anfrage in einer Minute.")}</h1>
+<p class="lead">Sag uns kurz, worum es geht. Wir melden uns meist am selben Tag, schauen uns dein Auto an und nennen dir den festen Preis vor dem Termin.</p>
+<div class="btn-row" style="margin-top:24px"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte einen Termin anfragen.")}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
+</div></section>
 <section class="section paper" aria-labelledby="fo-h"><div class="wrap">
-<h2 id="fo-h" class="sr-only">Anfrageformular</h2>
+<h2 id="fo-h" style="margin-bottom:var(--s-5)">Oder hier eintragen.</h2>
 <form class="form" data-proto novalidate>
-<fieldset><legend>1. Was soll gemacht werden?</legend><div class="choices">{ch}</div></fieldset>
-<fieldset><legend>2. Dein Fahrzeug</legend>
-{klasse(title="Fahrzeugklasse")}
-<div class="grid-2">
-<div class="field"><label for="a-auto">Marke und Modell <span class="hint">(optional)</span></label><input class="input" id="a-auto" name="auto" placeholder="z. B. VW Golf" autocomplete="off"></div>
-<div class="field"><label for="a-termin">Wunschtermin <span class="hint">(optional)</span></label><input class="input" id="a-termin" name="termin" autocomplete="off" placeholder="z. B. Samstag vormittags"></div>
-</div>
-<div class="field"><span class="lbl" id="ab-l">Sollen wir das Auto abholen?</span><div class="choices" role="radiogroup" aria-labelledby="ab-l">
-<label class="choice"><input type="radio" name="abholung" value="nein" checked><span>Nein, ich bringe es</span></label>
-<label class="choice"><input type="radio" name="abholung" value="ja"><span>Ja, bitte abholen<em>bis 10 km gratis</em></span></label></div></div>
-<div class="field"><label for="a-ort">PLZ und Ort für die Abholung <span class="hint">(optional)</span></label><input class="input" id="a-ort" name="ort" autocomplete="postal-code" placeholder="z. B. 57610 Altenkirchen"></div>
-</fieldset>
-<fieldset><legend>3. Wie erreichen wir dich?</legend>
+<fieldset><legend>Worum geht es?</legend><div class="choices">{ch}</div></fieldset>
 <div class="grid-2">
 <div class="field" data-req="Bitte gib deinen Namen an."><label for="a-name">Name</label><input class="input" id="a-name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
 <div class="field" data-req="Bitte gib eine Nummer für Rückruf oder WhatsApp an."><label for="a-tel">Telefon oder WhatsApp</label><input class="input" id="a-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
 </div>
-<div class="field"><label for="a-mail">E-Mail <span class="hint">(optional)</span></label><input class="input" id="a-mail" name="mail" type="email" inputmode="email" autocomplete="email" spellcheck="false"></div>
-<div class="field"><label for="a-msg">Nachricht <span class="hint">(optional)</span></label><textarea class="textarea" id="a-msg" name="msg" placeholder="Was ist dir wichtig? Flecken, Gerüche, Kratzer …"></textarea></div>
-</fieldset>
-<p class="note">Mit dem Absenden nutzen wir deine Angaben nur für diese Anfrage. <a href="datenschutz.html">Datenschutz</a></p>
+<div class="field"><label for="a-msg">Fahrzeug und Wunsch <span class="hint">(optional)</span></label><textarea class="textarea" id="a-msg" name="msg" rows="3" placeholder="z. B. VW Golf, Hundehaare im Kofferraum, gern abholen"></textarea></div>
+<p class="note">Wir nutzen deine Angaben nur für diese Anfrage. <a href="datenschutz.html">Datenschutz</a></p>
 <div><button class="btn btn--ink" type="submit">Anfrage senden</button></div>
 </form>
 <div class="form-done" tabindex="-1" hidden><b>Danke, deine Anfrage ist da.</b> Wir melden uns meist noch am selben Tag. (Prototyp: Es wurde nichts gesendet.)</div>
 </div></section>
-<section class="section" aria-labelledby="tk-h"><div class="wrap split">
-<div><h2 id="tk-h">5 Felder sammeln. Innen &amp; Außen gratis.</h2><p class="lead">Mit der Carcura-Treuekarte lohnt sich jeder Besuch. Frag beim nächsten Termin nach deiner Karte.</p></div>
-<div class="btn-row"><a class="btn" href="treuekarte.html">Zur Treuekarte</a><a class="btn btn--ghost" href="gutschein.html">Gutschein verschenken</a></div>
+<section class="section" aria-labelledby="ab-h"><div class="wrap">
+<div class="section-head"><h2 id="ab-h">So geht es weiter.</h2></div>
+{steps([("Wir melden uns", "Meist am selben Tag, per WhatsApp oder Anruf."),
+        ("Wir schauen es uns an", "Du kommst vorbei, oder wir kommen zu dir. Danach steht der feste Preis."),
+        ("Termin und Abholung", "Meist in 1–2 Wochen, auch abends und samstags. Bis 10 km holen wir kostenlos ab.")])}
 </div></section>
-{close("Lieber kurz sprechen?", "Ruf an oder schreib uns per WhatsApp. Sind wir gerade am Auto, rufen wir zurück.")}"""
-    return doc("anfragen", "Fahrzeugpflege anfragen | Carcura Walterschen", "Anfrage für Autoaufbereitung in Walterschen: Leistung wählen, Fahrzeug angeben, Antwort meist am selben Tag.", body)
+"""
+    return doc("anfragen", "Fahrzeugpflege anfragen | Carcura Walterschen bei Altenkirchen", "Anfrage für Autoaufbereitung in Walterschen bei Altenkirchen: drei Angaben, Antwort meist am selben Tag.", body)
 
 
 # ================================================================= Wohnmobil
 @page("wohnmobil-aufbereitung", "Wohnmobil", "Kernseiten", "voll")
 def wohnmobil():
-    T = [("Handwäsche außen inkl. Sprühversiegelung", ["200", "200", "200"]), ("Innen komplett", ["320", "370", "430"]),
-         ("Innen + Außen komplett", ["480", "540", "590"]), ("Hochglanzpolitur + Versiegelung", ["750", "960", "1.230"]),
-         ("Komplett + Politur", ["1.020", "1.230", "1.550"]), ("Keramik inklusive Politur", ["1.790", "2.290", "2.890"])]
+    T = [("Handwäsche außen inkl. Sprühversiegelung (12 Monate Haltbarkeit)", ["200", "200"]), ("Innenreinigung", ["320", "370"]),
+         ("Innen- und Außenreinigung", ["480", "540"]), ("Hochglanzpolitur + Versiegelung", ["750", "960"]),
+         ("Innen, außen + Politur", ["1.020", "1.230"]), ("Keramik inklusive Politur", ["1.790", "2.290"])]
     tr = "".join(f'<tr><th scope="row">{n}{" <span class=tag>Empfehlung</span>" if "Keramik" in n else ""}</th>' + "".join(f'<td class="n" data-col="{i+1}">ab {v} €</td>' for i, v in enumerate(vs)) + "</tr>" for n, vs in T)
     sub = """<div class="klasse"><span class="klasse__label" id="wl">Länge deines Wohnmobils</span>
-<div class="seg" role="group" aria-labelledby="wl"><span class="seg__thumb" aria-hidden="true"></span><button type="button" data-l="1" aria-pressed="true">bis 6 m<small>Kastenwagen</small></button><button type="button" data-l="2" aria-pressed="false">6–7,5 m<small>Teilintegriert</small></button><button type="button" data-l="3" aria-pressed="false">über 7,5 m<small>Integriert, Liner</small></button></div>
+<div class="seg" role="group" aria-labelledby="wl"><span class="seg__thumb" aria-hidden="true"></span><button type="button" data-l="1" aria-pressed="true">bis 7,5 m<small>Kastenwagen, Teilintegriert</small></button><button type="button" data-l="2" aria-pressed="false">über 7,5 m<small>Integriert, Liner</small></button></div>
 <p class="klasse__hint" data-klasse-hint aria-live="polite"></p></div>"""
     body = f"""
 <section class="pagehead"><div class="wrap">
 <p class="crumbs"><a href="start.html">Start</a> / Wohnmobil</p>
 <div class="pagehead__grid">
 <div><h1 class="words">{words("Keramik fürs Wohnmobil. Weniger schrubben, mehr reisen.")}</h1>
-<p class="lead">Regenstreifen, Insekten und Schmutz haften schlechter, Lack und GFK sind vor Sonne geschützt, die Wäsche geht schneller. Gewaschen, poliert und versiegelt in unserer Halle.</p>
+<p class="lead">Regenstreifen, Insekten und Schmutz haften schlechter, Lack und GFK sind vor Sonne geschützt, die Wäsche geht schneller. Gewaschen, poliert und versiegelt in Walterschen bei Altenkirchen.</p>
 <div style="display:grid;gap:20px;margin-top:28px"><div class="from">{price("ker")}<small>Keramik inklusive Politur</small></div>
 <div class="btn-row"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte ein Angebot für mein Wohnmobil. Länge: ")}">{ICON["wa"]}Angebot per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage-Formular</a></div></div></div>
-<div class="pagehead__aside"><div class="callout"><h3>Passt es in die Halle?</h3><p class="muted">Bis 4 m Höhe und 7 m Länge versiegeln wir drinnen. Bei längeren Fahrzeugen sprechen wir den Ort vorher mit dir ab.</p></div></div>
+<div class="pagehead__aside"><div class="callout"><h3>Wie groß darf es sein?</h3><p class="muted">Bis 4 m Höhe und 7 m Länge arbeiten wir drinnen, geschützt vor Wetter. Bei längeren Fahrzeugen sprechen wir den Ort vorher mit dir ab.</p></div></div>
 </div></div></section>
 <section class="section paper" id="preise" aria-labelledby="wp-h"><div class="wrap">
 <div class="section-head"><h2 id="wp-h">Preise nach Länge.</h2><p class="lead">Ab-Preise bei normaler Verschmutzung. Dein Angebot bekommst du nach Länge und Zustand, vor dem Termin.</p></div>
 <div style="margin-bottom:24px;max-width:640px">{sub}</div>
-<div class="tbl-wrap"><table class="tbl"><caption class="sr-only">Wohnmobil-Preise nach Länge</caption><thead><tr><th scope="col">Leistung</th><th scope="col" class="n" data-col="1">bis 6 m</th><th scope="col" class="n" data-col="2">6–7,5 m</th><th scope="col" class="n" data-col="3">über 7,5 m</th></tr></thead><tbody>{tr}</tbody></table></div>
-<p class="legal">Extras wie Ozon gegen Geruch, Polster oder Abo: Angebot nach Fotos. {LEGAL}</p>
+<div class="tbl-wrap"><table class="tbl"><caption class="sr-only">Wohnmobil-Preise nach Länge</caption><thead><tr><th scope="col">Leistung</th><th scope="col" class="n" data-col="1">bis 7,5 m</th><th scope="col" class="n" data-col="2">über 7,5 m</th></tr></thead><tbody>{tr}</tbody></table></div>
+<p class="legal">Extras wie Ozon gegen Geruch, Polster oder Abo: Angebot nach Besichtigung. {LEGAL}</p>
 </div></section>
 <section class="section" aria-labelledby="wk-h"><div class="wrap split">
 <div><h2 id="wk-h">Darum versiegeln wir jedes Wohnmobil.</h2><p class="lead">Ein Wohnmobil steht viel draußen und hat riesige Flächen. Genau da zahlt sich Keramik am meisten aus.</p></div>
@@ -385,17 +374,17 @@ def wohnmobil():
 <section class="section paper" aria-labelledby="ws-h"><div class="wrap">
 <div class="section-head"><h2 id="ws-h">In sechs Schritten zum Schutz.</h2><p class="lead">Keramik ist nur so gut wie die Vorarbeit.</p></div>
 {steps([("Waschen", "Handwäsche inklusive Dach. Regenstreifen, Insekten und Grünbelag kommen runter."), ("Kneten", "Festsitzender Schmutz und Flugrost raus aus dem Lack."), ("Polieren", "Die matte, kreidende Schicht kommt runter."),
-        ("Versiegeln", "Fläche für Fläche auf Lack und GFK."), ("Aushärten", "In der Halle, geschützt vor Regen und Staub."), ("Übergabe", "Wir zeigen dir, wie du danach richtig wäschst.")], n=3)}
+        ("Versiegeln", "Fläche für Fläche auf Lack und GFK."), ("Aushärten", "Drinnen, geschützt vor Regen und Staub."), ("Übergabe", "Wir zeigen dir, wie du danach richtig wäschst.")], n=3)}
 </div></section>
 <section class="section" aria-labelledby="wi-h"><div class="wrap split">
 <div><h2 id="wi-h">Vom Dach bis zur letzten Schublade.</h2><p class="lead">Was genau dabei ist, steht vorher im Angebot. Wohnwagen und Kastenwagen machen wir auch.</p></div>
 {bullets(["Außen: Vorwäsche und Handwäsche inklusive Dach, Wänden und Klappen.", "Außen: Fenster schonend gereinigt, Felgen und Reifen.",
           "Innen: alle Schränke, Fächer und Schubladen ausgewischt.", "Innen: Küche mit Kochfeld, Spüle und Kühlschrank.",
-          "Innen: Bad und Nasszelle, Polster gesaugt, Böden, Fenster und Rollos.", "Fahrerhaus komplett wie bei einer PKW-Innenreinigung."])}
+          "Innen: Bad und Nasszelle, Polster gesaugt, Böden, Fenster und Rollos.", "Fahrerhaus wie bei einer PKW-Innenreinigung."])}
 </div></section>
 {faq_live("wohnmobil-aufbereitung", drop=("☰",), paper=True, fix={
-        "Was kostet eine Wohnmobil-Aufbereitung?": "Je nach Länge: Handwäsche außen 200 €, innen und außen komplett ab 480 €, Keramik inklusive Politur ab 1.790 €. Den Endpreis bestätigen wir nach Länge und Zustand vor dem Termin."})}
-{close("3 Fotos vom Wohnmobil. Du bekommst ein faires Angebot.", "Sag uns dazu die Länge und was dir wichtig ist.", "Hallo Carcura, ich möchte ein Angebot für mein Wohnmobil. Länge: ")}"""
+        "Was kostet eine Wohnmobil-Aufbereitung?": "Je nach Länge: Handwäsche außen 200 €, Innen- und Außenreinigung ab 480 €, Keramik inklusive Politur ab 1.790 €. Den Endpreis bestätigen wir nach Länge und Zustand vor dem Termin."})}
+{close("Wir schauen uns dein Wohnmobil an. Danach steht der Preis.", "Sag uns dazu die Länge und was dir wichtig ist.", "Hallo Carcura, ich möchte ein Angebot für mein Wohnmobil. Länge: ")}"""
     return doc("wohnmobil-aufbereitung", "Wohnmobil Keramikversiegelung & Aufbereitung Westerwald | Carcura", "Wohnmobil-Aufbereitung nach Länge: Handwäsche 200 €, innen + außen ab 480 €, Keramik inkl. Politur ab 1.790 €.", body, force_k="wm")
 
 
@@ -416,30 +405,30 @@ def service(slug, crumb, h1, lead, media, from_key, from_label, does_title, does
 {ba_html}
 {faq_live(faq_src, drop=("☰",) + tuple(faq_drop), fix=faq_fix)}
 {related(rel) if rel else ""}
-{close(close_t or "Schick uns ein Foto. Du bekommst ein faires Angebot.", wa_text=wa_text or WA_DEFAULT)}"""
+{close(close_t or "Melde dich. Wir schauen es uns an und machen dir ein faires Angebot.", wa_text=wa_text or WA_DEFAULT)}"""
     return body
 
 
 @page("auto-innenreinigung", "Innenreinigung", "Leistungen", "vorlage")
 def innen():
     body = service("auto-innenreinigung", "Innenreinigung", "Auto-Innenreinigung im Westerwald. Wie neu einsteigen.",
-                   "Von Hand in unserer Halle: jede Fuge, Polster, Kunststoff, Scheiben, Kofferraum. Zusätze wie Tierhaare sind mit der Innenreinigung günstiger.",
-                   "cockpit", "innen", "Innen komplett, jeder PKW",
-                   "Was „Innen komplett“ heißt.", INCL_INNEN, "Kein „Normal“ oder „Detailliert“ mehr: Wir machen den Innenraum immer ganz. Starke Verschmutzung? Angebot nach Fotos.",
-                   [prow("Innen komplett", "innen", incl=INCL_INNEN, tag="Basis"), prow("Innen + Außen komplett", "ia", incl=INCL_AUSSEN),
+                   "Von Hand gemacht: jede Fuge, Polster, Kunststoff, Scheiben, Kofferraum. Zusätze wie Tierhaare sind mit der Innenreinigung günstiger.",
+                   "cockpit", "innen", "Innenreinigung, jeder PKW",
+                   "Was bei der Innenreinigung drin ist.", INCL_INNEN, "Kein „Normal“ oder „Detailliert“ mehr: Wir machen den Innenraum immer ganz. Starke Verschmutzung? Angebot nach Besichtigung.",
+                   [prow("Innenreinigung", "innen", incl=INCL_INNEN, tag="Basis"), prow("Innen- und Außenreinigung", "ia", incl=INCL_AUSSEN),
                     prow("+ Polster / Sitze shampoonieren", "polster", cta=False), prow("+ Tierhaare", "tier", link="tierhaare-auto-entfernen", cta=False),
                     prow("+ Ozon gegen Geruch", "ozon", link="geruch-im-auto-entfernen", cta=False), prow("+ Leder reinigen und pflegen", "leder", cta=False),
                     prow("+ Lederversiegelung", "lederversieg", cta=False), prow("Innen-Abo, einmal im Monat", "abo_i", suffix="<small>/Monat</small>", cta=False)],
                    "auto-innenreinigung", faq_drop=("Was ist der Unterschied zwischen Normal",), faq_fix={
-                       "Was kostet eine Auto-Innenreinigung": "Innen komplett kostet ab 180 €, für jeden PKW gleich, bei normaler Verschmutzung. Bei starker Verschmutzung schick uns Fotos, dann machen wir dir ein faires Angebot.",
+                       "Was kostet eine Auto-Innenreinigung": "Innenreinigung kostet ab 180 €, für jeden PKW gleich, bei normaler Verschmutzung. Bei starker Verschmutzung schauen wir es uns vorher an und machen dir ein faires Angebot.",
                        "Bekommt ihr Hundehaare": "Ja, mit Spezialbürsten für Teppich und Polster und dem Tornador für Ritzen und Nähte. Zusammen mit der Innenreinigung kostet das +40 €. Gegen Hundegeruch hilft zusätzlich die Ozonbehandlung.",
                        "Was hilft gegen Rauch": "Die Ozonbehandlung: Das Gerät arbeitet im geschlossenen Fahrzeug und zersetzt Geruchsmoleküle in Polstern, Dachhimmel, Teppich und Lüftung. Zur Innenreinigung +50 €, dabei entfernen wir auch die Ursache.",
                        "Bekommt ihr Flecken aus den Sitzen": "Wir behandeln Flecken vor und reinigen Stoffsitze per Sprühextraktion, das Schmutzwasser wird direkt abgesaugt. Zur Innenreinigung +70 €.",
                        "Gibt es die Innenreinigung auch regelmäßig": "Ja, als Innen-Abo für 130 € im Monat, einmal im Monat. Mindestlaufzeit 3 Monate, danach monatlich kündbar."},
                    rel=[("tierhaare-auto-entfernen", "Tierhaare", "Hundehaare raus, auch die feinen", "tier"), ("geruch-im-auto-entfernen", "Geruch entfernen", "Ozon statt Duftbaum", "ozon"), ("autositz-reinigen-flecken", "Fleck im Sitz", "Sprühextraktion", "sitz")],
-                   ba_pair=("sitz_v", "sitz_n", "Vorher und nachher: Sitzrahmen", "Sauber bis in die Fugen.", "Keine Symbolbilder: Diese Fotos entstehen bei uns in Walterschen, an Autos unserer Kunden."),
+                   ba_pair=("sitz_v", "sitz_n", "Vorher und nachher: Sitzrahmen", "Sauber bis in die Fugen.", "Keine Symbolbilder: Diese Bilder zeigen Autos unserer Kunden."),
                    close_t="Wieder gerne einsteigen.")
-    return doc("auto-innenreinigung", "Auto-Innenreinigung Westerwald ab 180 € | Carcura Walterschen", "Innen komplett ab 180 € für jeden PKW: jede Fuge, Polster, Kunststoff, Scheiben. Zusätze Tierhaare, Ozon, Leder.", body)
+    return doc("auto-innenreinigung", "Auto-Innenreinigung Westerwald ab 180 € | Carcura Walterschen", "Innenreinigung ab 180 € für jeden PKW: jede Fuge, Polster, Kunststoff, Scheiben. Zusätze Tierhaare, Ozon, Leder.", body)
 
 
 @page("autopolitur", "Autopolitur", "Leistungen", "vorlage")
@@ -451,13 +440,13 @@ def politur():
                                                       "Gummis und Kunststoffteile abkleben, damit nichts ausbleicht.", "1-stufig: Maschinenpolitur des ganzen Lacks für mehr Glanz und weniger Swirls.",
                                                       "2-stufig: erst Schleifpolitur gegen Kratzer, dann Hochglanz ohne Hologramme.", "Endkontrolle bei gutem Licht, erst dann geht das Auto zurück."],
                    "Leichte Waschkratzer: meist 1-stufig. Swirls und Hologramme: 2-stufig. Entschieden wird unter Licht. Bleibt der Fingernagel im Kratzer hängen, ist er für eine Politur meist zu tief.",
-                   [prow("Politur 1-stufig", "pol1", tag="Basis"), prow("Politur 2-stufig (Lackkorrektur)", "pol2"), prow("Komplett + 1-stufige Politur", "kpol", desc="Innen und außen komplett, dazu Politur."),
+                   [prow("Politur 1-stufig", "pol1", tag="Basis"), prow("Politur 2-stufig (Lackkorrektur)", "pol2"), prow("Innen, außen + Politur", "kpol", desc="Innen- und Außenreinigung, dazu Politur."),
                     prow("Keramik nach der Politur", "ker", link="keramikversiegelung", desc="Politur macht den Lack klar, schützt aber nicht. Keramik hält den Glanz für Jahre.")],
                    "autopolitur", faq_drop=("Soll ich nach der Politur",), faq_fix={
                        "Was kostet es, das Auto polieren": "Die 1-stufige Politur kostet ab 480 € (große Autos ab 570 €), die 2-stufige Lackkorrektur ab 750 € (groß ab 890 €), jeweils inklusive Handwäsche, Flugrost- und Teerentfernung und Kneten."},
                    rel=[("keramikversiegelung", "Keramikversiegelung", "Glanz für Jahre", "ker"), ("scheinwerfer-aufbereiten", "Scheinwerfer", "Wieder klar", "scheinw")],
-                   ba_pair=("niere_v", "niere_n", "Vorher und nachher: Frontniere", "Mehr Glanz durch Politur.", "BMW M2, Frontniere vor und nach der Aufbereitung."),
-                   close_t="Bereit für Glanz statt Kratzer?", wa_text="Hallo Carcura, ich schicke euch Fotos vom Lack für eine Politur.")
+                   ba_pair=("niere_v", "niere_n", "Vorher und nachher: Frontniere", "Mehr Glanz durch Politur.", "BMW M2 G87, Frontniere vor und nach der Aufbereitung."),
+                   close_t="Bereit für Glanz statt Kratzer?", wa_text="Hallo Carcura, ich interessiere mich für eine Politur.")
     return doc("autopolitur", "Auto polieren lassen im Westerwald ab 480 € | Carcura", "Maschinenpolitur in Walterschen: 1-stufig ab 480 €, 2-stufig ab 750 €, inkl. Wäsche und Kneten.", body)
 
 
@@ -466,19 +455,19 @@ def sitz():
     extra = f"""<section class="section paper" aria-labelledby="nf-h"><div class="wrap split"><div><h2 id="nf-h">Kind hat sich übergeben? Ruf an.</h2><p class="lead">Bei Erbrochenem zählt jede Stunde. Notfälle schieben wir schnell dazwischen.</p><a class="btn btn--ink" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
 {bullets(["Bis zum Termin grob abtupfen, nicht reiben.", "Kein heißes Wasser.", "Fenster einen Spalt offen lassen.", "Notfall-Reinigung ab 200 €: Sitze und Teppiche, Desinfektion, Ozon. Verschütteter Kakao ist kein Notfall, das ist ein Fleck ab 60 €."])}</div></section>"""
     body = service("autositz-reinigen-flecken", "Fleck im Sitz", "Fleck im Autositz? Wir holen ihn raus.",
-                   "Kaffee, Kakao, Saft oder Essen: Wir reinigen mit Sprühextraktion, tief aus dem Stoff. Foto schicken, faires Angebot bekommen.",
+                   "Kaffee, Kakao, Saft oder Essen: Wir reinigen mit Sprühextraktion, tief aus dem Stoff. Wir schauen es uns an, du bekommst ein faires Angebot.",
                    None, "sitz", "ein Sitz oder eine Fleckenstelle",
-                   "Vom Foto zum sauberen Sitz.", ["<b>Foto schicken.</b> Fleck und ganzen Sitz fotografieren. Wir sagen dir ehrlich, was realistisch ist.",
+                   "In drei Schritten zum sauberen Sitz.", ["<b>Melden.</b> Wir schauen uns den Fleck an und sagen dir ehrlich, was realistisch ist.",
                                                    "<b>Reinigen.</b> Flecken vorbehandeln, mit Sprühextraktion tief reinigen, bei Bedarf Ozon gegen den Geruch.",
                                                    "<b>Trocknen und zurück.</b> Erst wenn alles trocken ist. Bezahlt wird bei Übergabe."], "Termin meist in 1–2 Wochen, Notfälle schneller.",
                    [prow("Einzelner Sitz (Fleck)", "sitz", tag="Basis"), prow("Fleck + Geruch", "fleckgeruch", desc="Mit Ozonbehandlung, z. B. nach Milch oder Kakao."),
-                    prow("Notfall-Reinigung", "notfall", desc="Erbrochenes: Sitze und Teppiche, Desinfektion, Ozon."), prow("Innen komplett + Polster shampoonieren", "innen", desc="Ganzes Auto: Innen komplett, Polster dann +70 €.", link="auto-innenreinigung")],
+                    prow("Notfall-Reinigung", "notfall", desc="Erbrochenes: Sitze und Teppiche, Desinfektion, Ozon."), prow("Innenreinigung + Polster shampoonieren", "innen", desc="Ganzes Auto: Innenreinigung, Polster dann +70 €.", link="auto-innenreinigung")],
                    "autositz-reinigen-flecken", faq_fix={
                        "Was kostet ein einzelner Sitz": "Ab 60 €. Sind mehrere Sitze betroffen, ist die Innenreinigung mit Polster-Shampoonieren (+70 €) meist günstiger.",
                        "Riecht es danach noch": "Bei Milch oder Kakao kann ein Geruch bleiben, dafür gibt es Fleck + Geruch ab 140 € mit Ozonbehandlung. Bei Erbrochenem gilt die Notfall-Reinigung ab 200 € mit Desinfektion.",
                        "Reinigt ihr auch Ledersitze": "Ja: Lederreinigung und -pflege zur Innenreinigung +50 €. Danach auf Wunsch versiegelt mit XPERTCOAT LEATHER für +40 €, dann haften neue Flecken schlechter."},
                    rel=[("auto-innenreinigung", "Innenreinigung", "Das ganze Auto", "innen"), ("geruch-im-auto-entfernen", "Geruch entfernen", "Ozon", "ozon")],
-                   close_t="Foto schicken. Du weißt sofort, woran du bist.", wa_text="Hallo Carcura, ich habe einen Fleck im Sitz und schicke ein Foto.", extra=extra)
+                   close_t="Melde dich. Du weißt schnell, woran du bist.", wa_text="Hallo Carcura, ich habe einen Fleck im Sitz.", extra=extra)
     return doc("autositz-reinigen-flecken", "Autositz reinigen & Flecken entfernen ab 60 € | Westerwald", "Fleck im Autositz: Sprühextraktion ab 60 €, Fleck + Geruch ab 140 €, Notfall-Reinigung ab 200 €.", body)
 
 
@@ -491,7 +480,7 @@ def geruch():
                                                        "Bei Bedarf Polster und Stoffsitze per Sprühextraktion tief reinigen.", "Bei Hundegeruch die Haare gleich mit raus.",
                                                        "Das Ozongerät arbeitet im geschlossenen, leeren Fahrzeug, auch durch Lüftung und Klimakanäle.", "Gründlich auslüften, dann bekommst du dein Auto zurück."],
                    "Ehrlich: Sehr alter Rauchgeruch wird stark reduziert, aber nicht immer ganz entfernt. Das sagen wir dir vorher.",
-                   [prow("Innen komplett + Ozon", fixed="230 €", desc="Rauch im ganzen Auto: Innenreinigung 180 € plus Ozon 50 €.", tag="Typisch"),
+                   [prow("Innenreinigung + Ozon", fixed="230 €", desc="Rauch im ganzen Auto: Innenreinigung 180 € plus Ozon 50 €.", tag="Typisch"),
                     prow("+ Ozon gegen Geruch", "ozon", cta=False), prow("Fleck + Geruch", "fleckgeruch", desc="Geruch nur aus den Sitzen, z. B. nach Milch oder Kakao.", link="autositz-reinigen-flecken")],
                    "geruch-im-auto-entfernen", faq_fix={
                        "Was kostet eine Ozonbehandlung": "Zur Innenreinigung +50 €. Die Innenreinigung kostet ab 180 €, zusammen also ab 230 €."},
@@ -505,17 +494,17 @@ def tierhaare():
     body = service("tierhaare-auto-entfernen", "Tierhaare", "Hundehaare im Auto? Wir kriegen sie raus.",
                    "Aus Teppich, Sitzen, Ritzen und Kofferraum, auch die feinen, festsitzenden Haare.",
                    None, "tier", "als Zusatz zur Innenreinigung",
-                   "In drei Schritten haarfrei.", ["<b>Foto schicken.</b> Kofferraum und Rückbank reichen. Du bekommst ein faires Angebot.",
+                   "In drei Schritten haarfrei.", ["<b>Melden.</b> Wir schauen uns Kofferraum und Rückbank an. Du bekommst ein faires Angebot.",
                                                    "<b>Haare raus.</b> Gründlich saugen, Haare aus Teppich und Polster herausarbeiten, Ritzen und Kofferraum.",
                                                    "<b>Sauber zurück.</b> Auf Wunsch mit Geruchsbehandlung. Bezahlt wird bei Übergabe."], "Termin meist in 1–2 Wochen, auch abends und samstags. Bis 10 km Abholung gratis.",
-                   [prow("Innen komplett + Tierhaare", fixed="220 €", desc="Innenreinigung 180 € plus Tierhaare 40 €.", tag="Typisch"), prow("+ Tierhaare", "tier", cta=False),
-                    prow("+ Ozon gegen Hundegeruch", "ozon", cta=False), prow("Innen + Außen komplett", "ia", desc="Tierhaare dann +40 €.")],
+                   [prow("Innenreinigung + Tierhaare", fixed="220 €", desc="Innenreinigung 180 € plus Tierhaare 40 €.", tag="Typisch"), prow("+ Tierhaare", "tier", cta=False),
+                    prow("+ Ozon gegen Hundegeruch", "ozon", cta=False), prow("Innen- und Außenreinigung", "ia", desc="Tierhaare dann +40 €.")],
                    "tierhaare-auto-entfernen", faq_fix={
                        "Mein Auto riecht nach Hund": "Meist ja, mit Ozonbehandlung. Zusammen mit der Innenreinigung kostet sie +50 €.",
-                       "Ich will das Auto verkaufen": "Dann lohnt sich Innen + Außen komplett ab 270 €, auf Wunsch mit Politur. Mehr unter Leasingrückgabe und Verkauf.",
+                       "Ich will das Auto verkaufen": "Dann lohnt sich Innen- und Außenreinigung ab 270 €, auf Wunsch mit Politur. Mehr unter Leasingrückgabe und Verkauf.",
                        "Kostet ein Van": "Nein. Innenreinigung und Tierhaare kosten bei jedem PKW gleich, auch beim Van."},
                    rel=[("geruch-im-auto-entfernen", "Geruch entfernen", "Ozon gegen Hundegeruch", "ozon"), ("auto-innenreinigung", "Innenreinigung", "Die Basis", "innen")],
-                   close_t="Foto vom Kofferraum. Du bekommst ein faires Angebot.", wa_text="Hallo Carcura, ich habe Tierhaare im Auto und schicke ein Foto.")
+                   close_t="Wir schauen es uns an. Du bekommst ein faires Angebot.", wa_text="Hallo Carcura, ich habe Tierhaare im Auto.")
     return doc("tierhaare-auto-entfernen", "Tierhaare im Auto entfernen | Westerwald | Carcura", "Hundehaare raus aus Teppich, Sitzen und Kofferraum: Innenreinigung plus Tierhaare ab 220 €.", body)
 
 
@@ -523,17 +512,17 @@ def tierhaare():
 def spezial():
     body = service("spezialreinigung-auto", "Spezialreinigung", "Dampf- und Spezialreinigung. Schimmel, Öl, Leder und mehr.",
                    "Wenn eine normale Innenreinigung nicht reicht: Wir reinigen mit einem Thermostar-Dampfreiniger, entfernen Schimmel und Ölflecken, pflegen Leder, reinigen Himmel, Motorraum und Cabrio-Verdeck.",
-                   None, "motor", "Motorraum; Spezialfälle nach Fotos",
+                   None, "motor", "Motorraum; Spezialfälle nach Besichtigung",
                    "Sieben Leistungen für schwierige Fälle.", ["<b>Dampfreinigung.</b> Heißer Dampf löst Schmutz auf Polstern, Kunststoff und in Ritzen, mit wenig Chemie.",
                                                               "<b>Schimmelentfernung.</b> Wir reinigen ihn. Die Ursache, meist eine Undichtigkeit, behebt die Werkstatt.",
                                                               "<b>Ölentfernung.</b> Ob ein Fleck ganz verschwindet, hängt von Material und Alter ab.", "<b>Motorraum.</b> Schonend gereinigt, Undichtigkeiten fallen leichter auf.",
                                                               "<b>Leder reinigen und pflegen.</b> Sitze, Lenkrad und Verkleidungen.", "<b>Himmelreinigung.</b> Vorsichtig, ohne ihn durchzunässen.",
                                                               "<b>Cabrio-Verdeck.</b> Reinigung von Stoffverdecken, auf Wunsch mit Imprägnierung."],
-                   "Spezialreinigungen hängen stark vom Zustand ab. Deshalb gibt es ein faires Angebot nach deinen Fotos, bevor du buchst.",
-                   [prow("Motorraum", "motor"), prow("Leder reinigen und pflegen", "leder", desc="Als Zusatz zur Innenreinigung."), prow("Dampf, Schimmel, Öl, Himmel, Verdeck", fixed="nach Fotos", ab=False)],
+                   "Spezialreinigungen hängen stark vom Zustand ab. Deshalb schauen wir es uns an und machen dir ein faires Angebot, bevor du buchst.",
+                   [prow("Motorraum", "motor"), prow("Leder reinigen und pflegen", "leder", desc="Als Zusatz zur Innenreinigung."), prow("Dampf, Schimmel, Öl, Himmel, Verdeck", fixed="auf Anfrage", ab=False)],
                    "spezialreinigung-auto",
                    rel=[("auto-innenreinigung", "Innenreinigung", "Standard für jeden PKW", "innen"), ("geruch-im-auto-entfernen", "Geruch entfernen", "Ozon", "ozon")])
-    return doc("spezialreinigung-auto", "Auto Dampfreinigung, Schimmel & Leder | Carcura", "Dampfreinigung, Schimmel, Öl, Leder, Himmel, Cabrio-Verdeck und Motorraum: Angebot nach Fotos.", body)
+    return doc("spezialreinigung-auto", "Auto Dampfreinigung, Schimmel & Leder | Carcura", "Dampfreinigung, Schimmel, Öl, Leder, Himmel, Cabrio-Verdeck und Motorraum: Angebot nach Besichtigung.", body)
 
 
 @page("scheinwerfer-aufbereiten", "Scheinwerfer", "Leistungen", "vorlage")
@@ -542,13 +531,13 @@ def scheinwerfer():
                    "Matte, vergilbte Scheinwerfer streuen das Licht. Wir schleifen, polieren klar und versiegeln mit UV-Schutz, beide Scheinwerfer zusammen.",
                    None, "scheinw", "für beide Scheinwerfer",
                    "Von vergilbt zu klar.", ["Abkleben der Lackflächen rundherum.", "Mehrstufiges Anschleifen der vergilbten Schicht.", "Politur bis zur klaren Oberfläche.", "UV-Schutzversiegelung gegen erneutes Vergilben."],
-                   "Risse, Feuchtigkeit innen oder tiefe Steinschläge behebt eine Aufbereitung nicht. Foto per WhatsApp, wir sagen dir, ob es sich lohnt.",
-                   [prow("Scheinwerfer aufbereiten (beide)", "scheinw", tag="inkl. UV-Schutz"), prow("Außen komplett", "aussen", desc="Gleich mitwaschen lassen.")],
+                   "Risse, Feuchtigkeit innen oder tiefe Steinschläge behebt eine Aufbereitung nicht. Schreib uns kurz, wir sagen dir, ob es sich lohnt.",
+                   [prow("Scheinwerfer aufbereiten (beide)", "scheinw", tag="inkl. UV-Schutz"), prow("Außenreinigung", "aussen", desc="Gleich mitwaschen lassen.")],
                    "scheinwerfer-aufbereiten", faq_fix={
                        "Was kostet es, Scheinwerfer aufbereiten": "Bei Carcura kostet die Scheinwerferaufbereitung ab 90 €, für beide Scheinwerfer zusammen, inklusive UV-Schutzversiegelung.",
                        "Was kostet Scheinwerfer polieren": "Ab 90 € für beide Scheinwerfer, mit UV-Schutzversiegelung. Den Endpreis bestätigen wir dir vor dem Termin."},
                    rel=[("autopolitur", "Autopolitur", "Der Lack gleich mit", "pol1"), ("leasingrueckgabe-aufbereitung", "Leasingrückgabe", "Klare Scheinwerfer zählen beim Gutachter", None)],
-                   close_t="Klare Scheinwerfer ab 90 €.", wa_text="Hallo Carcura, ich schicke ein Foto meiner Scheinwerfer.")
+                   close_t="Klare Scheinwerfer ab 90 €.", wa_text="Hallo Carcura, meine Scheinwerfer sind matt.")
     return doc("scheinwerfer-aufbereiten", "Scheinwerfer aufbereiten lassen ab 90 € | Carcura", "Matte Scheinwerfer wieder klar: schleifen, polieren, UV-Schutz. Ab 90 € für beide.", body)
 
 
@@ -556,17 +545,17 @@ def scheinwerfer():
 def leasing():
     body = service("leasingrueckgabe-aufbereitung", "Leasingrückgabe &amp; Verkauf", "Vor Rückgabe oder Verkauf. Der erste Eindruck zählt.",
                    "Leasingrückgabe, Inzahlungnahme oder Verkauf: Ein gepflegtes Auto macht beim Gutachter und beim Käufer mehr her. Eilig? Sag uns den Termin, wir planen rechtzeitig.",
-                   "e300", "ia", "Innen + Außen komplett",
-                   "Was wir machen, bevor du abgibst.", ["Innen komplett: Sitze, Polster, Ritzen und Lüftungsdüsen.", "Leichte Flecken an Sitzen und Teppich.", "Kofferraum komplett.",
-                                                         "Handwäsche inklusive Felgen, Türfalzen und Tankdeckel.", "Sprühversiegelung für frischen Glanz, Scheiben innen und außen.", "Gegen Kratzer: Komplett + Politur."],
+                   "e300", "ia", "Innen- und Außenreinigung",
+                   "Was wir machen, bevor du abgibst.", ["Innenreinigung: Sitze, Polster, Ritzen und Lüftungsdüsen.", "Leichte Flecken an Sitzen und Teppich.", "Kofferraum ausgesaugt und ausgewischt.",
+                                                         "Handwäsche inklusive Felgen, Türfalzen und Tankdeckel.", "Sprühversiegelung mit 12 Monaten Haltbarkeit, Scheiben innen und außen.", "Gegen Kratzer: Innen, außen + Politur."],
                    "Dellen, tiefe Kratzer und Steinschläge bewertet der Gutachter extra. Wir verbessern den Pflegezustand, leichte Kratzer per Politur.",
-                   [prow("Innen + Außen komplett", "ia", tag="Basis", incl=INCL_INNEN + INCL_AUSSEN), prow("Komplett + 1-stufige Politur", "kpol", desc="Wenn der Lack matt ist oder Waschkratzer hat."),
+                   [prow("Innen- und Außenreinigung", "ia", tag="Basis", incl=INCL_INNEN + INCL_AUSSEN), prow("Innen, außen + Politur", "kpol", desc="Wenn der Lack matt ist oder Waschkratzer hat."),
                     prow("+ Ozon gegen Geruch", "ozon", cta=False), prow("Scheinwerfer aufbereiten", "scheinw", link="scheinwerfer-aufbereiten")],
                    "leasingrueckgabe-aufbereitung", faq_fix={
-                       "Was kostet das Paket": "Innen + Außen komplett kostet ab 270 € für jeden PKW. Mit Politur ab 650 € (groß ab 750 €). Dein faires Angebot bekommst du vor dem Termin."},
+                       "Was kostet das Paket": "Innen- und Außenreinigung kostet ab 270 € für jeden PKW. Mit Politur ab 650 € (groß ab 750 €). Dein faires Angebot bekommst du vor dem Termin."},
                    rel=[("autopolitur", "Autopolitur", "Gegen Waschkratzer", "pol1"), ("scheinwerfer-aufbereiten", "Scheinwerfer", "Wieder klar", "scheinw")],
                    close_t="Auto bald abgeben oder verkaufen?", wa_text="Hallo Carcura, ich gebe mein Auto bald zurück. Termin: ")
-    return doc("leasingrueckgabe-aufbereitung", "Auto vor Leasingrückgabe & Verkauf aufbereiten | Carcura", "Vor Leasingrückgabe oder Verkauf: Innen + Außen komplett ab 270 €, mit Politur ab 650 €.", body)
+    return doc("leasingrueckgabe-aufbereitung", "Auto vor Leasingrückgabe & Verkauf aufbereiten | Carcura", "Vor Leasingrückgabe oder Verkauf: Innen- und Außenreinigung ab 270 €, mit Politur ab 650 €.", body)
 
 
 @page("hol-und-bringservice", "Hol- & Bringservice", "Kernseiten", "vorlage")
@@ -575,24 +564,24 @@ def holbring():
 {pagehead("Hol- &amp; Bringservice", "Wir holen dein Auto ab.", "Gepflegt, ohne dass du fahren musst: Wir holen dein Auto zu Hause oder am Arbeitsplatz ab, bereiten es von Hand auf und bringen es zurück.", aside='<dl class="facts"><div><dt>0 €</dt><dd>bis 10 km um Walterschen</dd></div><div><dt>2 € / km</dt><dd>darüber, Hin- und Rückweg inklusive</dd></div></dl>', wa_text="Hallo Carcura, bitte holt mein Auto ab. Adresse: ")}
 <section class="section" aria-labelledby="hb-h"><div class="wrap split">
 <div><h2 id="hb-h">So einfach rechnen wir.</h2><p class="lead">2 € pro Kilometer, der über die 10 km hinausgeht, Straßenentfernung, einfache Strecke. Den Betrag für deine Adresse nennen wir vorher.</p></div>
-{bullets(["<b>Keine Fahrt, kein Warten.</b> Du gibst den Schlüssel ab, wir machen den Rest.", "<b>Zu Hause oder am Arbeitsplatz.</b> Auch abends oder samstags nach Absprache.", "<b>Von Hand in unserer Halle.</b> Nicht auf dem Parkplatz.", "<b>Klare Kosten.</b> Abholung steht vorher im Angebot."])}
+{bullets(["<b>Keine Fahrt, kein Warten.</b> Du gibst den Schlüssel ab, wir machen den Rest.", "<b>Zu Hause oder am Arbeitsplatz.</b> Auch abends oder samstags nach Absprache.", "<b>Von Hand bei uns in Walterschen.</b> Nicht auf dem Parkplatz.", "<b>Klare Kosten.</b> Abholung steht vorher im Angebot."])}
 </div></section>
 <section class="section paper" aria-labelledby="hs-h"><div class="wrap"><div class="section-head"><h2 id="hs-h">In vier Schritten zum gepflegten Auto.</h2></div>
-{steps([("Anfragen", "Leistung wählen oder Fotos schicken. Angebot inklusive Abholung."), ("Abholen", "Zum vereinbarten Termin bei dir."), ("Aufbereiten", "Von Hand in unserer Halle in Walterschen."), ("Zurückbringen", "Bezahlt wird bei Übergabe.")])}</div></section>
+{steps([("Anfragen", "Leistung wählen oder kurz schreiben. Angebot inklusive Abholung."), ("Abholen", "Zum vereinbarten Termin bei dir."), ("Aufbereiten", "Von Hand in Walterschen bei Altenkirchen."), ("Zurückbringen", "Bezahlt wird bei Übergabe.")])}</div></section>
 <section class="section" aria-labelledby="ho-h"><div class="wrap"><div class="section-head"><h2 id="ho-h">Abgeholt im Westerwald.</h2><p class="lead">Bis 10 km kostenlos, zum Beispiel in Altenkirchen, Weyerbusch und Flammersfeld. Weiter weg holen wir für 2 € pro zusätzlichem Kilometer ab.</p></div>
 <ul class="places">{"".join(f'<li><a href="{href(s)}">{t}</a></li>' for s, t in ORTE)}</ul></div></section>
-{prices_section("Alles, was dein Auto wieder schön macht.", "Mit Abholung buchbar.", [prow("Innen komplett", "innen", link="auto-innenreinigung"), prow("Innen + Außen komplett", "ia"), prow("Politur 1-stufig", "pol1", link="autopolitur"), prow("Keramikversiegelung", "ker", link="keramikversiegelung"), prow("Scheinwerfer", "scheinw", link="scheinwerfer-aufbereiten")])}
+{prices_section("Alles, was dein Auto wieder schön macht.", "Mit Abholung buchbar.", [prow("Innenreinigung", "innen", link="auto-innenreinigung"), prow("Innen- und Außenreinigung", "ia"), prow("Politur 1-stufig", "pol1", link="autopolitur"), prow("Keramikversiegelung", "ker", link="keramikversiegelung"), prow("Scheinwerfer", "scheinw", link="scheinwerfer-aufbereiten")])}
 {faq_live("hol-und-bringservice", drop=("☰",))}
 {close("Dein Auto. Abgeholt und gepflegt zurück.", wa_text="Hallo Carcura, bitte holt mein Auto ab. Adresse: ")}"""
-    return doc("hol-und-bringservice", "Autoaufbereitung mit Hol- & Bringservice Westerwald | Carcura", "Abholung bis 10 km um Walterschen kostenlos, darüber 2 € pro km. Aufbereitung von Hand in der Halle.", body)
+    return doc("hol-und-bringservice", "Autoaufbereitung mit Hol- & Bringservice Westerwald | Carcura", "Abholung bis 10 km um Walterschen kostenlos, darüber 2 € pro km. Aufbereitung von Hand in Walterschen.", body)
 
 
 @page("gutschein", "Gutschein", "Leistungen", "vorlage")
 def gutschein():
     rows = [prow("Wertgutschein", fixed="Betrag frei", ab=False, desc="Einlösbar für jede Leistung bei Carcura.", req="Hallo Carcura, ich möchte einen Wertgutschein über … € verschenken."),
             prow("Scheinwerfer aufbereiten", "scheinw", req="Hallo Carcura, ich möchte einen Gutschein für eine Scheinwerferaufbereitung."),
-            prow("Innen komplett", "innen", req="Hallo Carcura, ich möchte einen Gutschein für eine Innenreinigung."),
-            prow("Innen + Außen komplett", "ia", req="Hallo Carcura, ich möchte einen Gutschein für Innen + Außen."),
+            prow("Innenreinigung", "innen", req="Hallo Carcura, ich möchte einen Gutschein für eine Innenreinigung."),
+            prow("Innen- und Außenreinigung", "ia", req="Hallo Carcura, ich möchte einen Gutschein für Innen + Außen."),
             prow("Politur 1-stufig", "pol1", req="Hallo Carcura, ich möchte einen Gutschein für eine Politur."),
             prow("Keramikversiegelung", "ker", req="Hallo Carcura, ich möchte einen Keramik-Gutschein.")]
     body = f"""
@@ -603,7 +592,7 @@ def gutschein():
 {prices_section("Das Richtige für jedes Auto.", "Ab-Preise für PKW bei normaler Verschmutzung. Bei größeren oder stärker verschmutzten Autos wird der Gutschein angerechnet.", rows)}
 {faq_live("gutschein", drop=("☰", "Ist ein Carcura-Gutschein ein gutes Weihnachtsgeschenk"))}
 {close("Glanz verschenken.", wa_text="Hallo Carcura, ich möchte einen Gutschein verschenken.")}"""
-    return doc("gutschein", "Gutschein für Autoaufbereitung verschenken | Carcura", "Carcura-Gutschein: Wertgutschein oder Leistung, z. B. Innen komplett ab 180 €, eingelöst in Walterschen.", body)
+    return doc("gutschein", "Gutschein für Autoaufbereitung verschenken | Carcura", "Carcura-Gutschein: Wertgutschein oder Leistung, z. B. Innenreinigung ab 180 €, eingelöst in Walterschen.", body)
 
 
 @page("partner", "Partner", "Carcura", "vorlage")
@@ -628,7 +617,7 @@ def ueber():
 {pagehead("Über uns", "Wir sind Carcura. Autoaufbereitung mit Handschrift.", "Inhabergeführte Fahrzeugaufbereitung in Walterschen im Westerwald, zwischen Altenkirchen und Asbach. Jedes Auto machen wir beide selbst.", media="team", ctas=False)}
 <section class="section" aria-labelledby="n-h"><div class="wrap split">
 <div><h2 id="n-h">Ein Name, der für Pflege steht.</h2><p class="lead">Car und cura, lateinisch für Sorgfalt: nicht drüberwischen, sondern pflegen, bis in Ritzen, Falze und Felgen.</p></div>
-<div><h3 style="margin-bottom:12px">Glanz ist Handarbeit.</h3><p class="muted">Innenreinigung, Handwäsche, Politur, Keramikversiegelung und Pflege-Abos. Alles von Hand, in unserer Halle in Walterschen.</p></div>
+<div><h3 style="margin-bottom:12px">Glanz ist Handarbeit.</h3><p class="muted">Innenreinigung, Handwäsche, Politur, Keramikversiegelung und Pflege-Abos. Alles von Hand, in Walterschen bei Altenkirchen.</p></div>
 </div></section>
 <section class="section paper" aria-labelledby="t-h"><div class="wrap">
 <div class="section-head"><h2 id="t-h">Persönlich statt anonym.</h2><p class="lead">Du sprichst direkt mit den beiden Gründern der Carcura GbR, und genau die bereiten dein Auto auf.</p></div>
@@ -640,7 +629,7 @@ def ueber():
 <div class="section-head"><h2 id="g-h">Drei Grundsätze. Jedes Fahrzeug.</h2></div>
 {steps([("Ehrliche Empfehlung", "Wir sagen dir offen, welche Leistung sinnvoll ist und welche nicht. Klarer Preis vorher, kein Verkaufsdruck."),
         ("Gründlich statt schnell", "Wir waschen von Hand, kneten den Lack vor jeder Politur und reinigen Lüftungsdüsen mit dem Pinsel."),
-        ("Regional verwurzelt", "Halle in Walterschen, Hol- und Bringservice, Partner aus der Region.")])}
+        ("Regional verwurzelt", "Walterschen bei Altenkirchen, Hol- und Bringservice, Partner aus der Region.")])}
 </div></section>
 <section class="section paper" aria-labelledby="bf-h"><div class="wrap split">
 <div><h2 id="bf-h">Mitglied im Bundesverband.</h2><p class="lead">Carcura ist Mitglied im Bundesverband Fahrzeugaufbereitung &amp; Detailing e.V. (BFA).</p></div>
@@ -666,17 +655,17 @@ def treue():
 
 # ================================================================= Ortsseiten
 ORT = {
-    "altenkirchen": ("Altenkirchen", "Fahrzeugaufbereitung Altenkirchen. Abholung gratis.", 0, "Unsere Halle steht in Walterschen, direkt vor den Toren von Altenkirchen. Altenkirchen liegt in unserem kostenlosen Abholgebiet: Wir holen dein Auto zu Hause oder am Arbeitsplatz ab, bereiten es von Hand auf und bringen es zurück.", ("unter 10 km", "Abholung und Rückgabe kostenlos")),
-    "asbach": ("Asbach", "Fahrzeugaufbereitung für Asbach. Gleich nebenan.", 11, "Von Asbach bis zu unserer Halle in Walterschen sind es rund 16 km, knapp 20 Minuten über die L 272. Du bringst dein Auto vorbei oder wir holen es ab.", ("16 km", "Abholung aus Asbach Mitte ca. 11 €")),
-    "hachenburg": ("Hachenburg", "Fahrzeugaufbereitung für Hachenburg. Wir holen ab.", 28, "Von der Hachenburger Innenstadt bis zu unserer Halle sind es knapp 24 km, rund 25 Minuten über die B 414 und Altenkirchen. Auch aus Bad Marienberg und Nistertal holen wir dein Auto ab.", ("24 km", "Abholung aus Hachenburg Mitte ca. 28 €")),
-    "neuwied": ("Neuwied", "Fahrzeugaufbereitung für Neuwied. Mit Abholung.", 51, "Von Neuwied bis zu unserer Halle in Walterschen sind es rund 36 km, etwa 40 Minuten über die B 256, vorbei an Rengsdorf und Straßenhaus. Für Politur und Keramik lohnt sich die Abholung.", ("36 km", "Abholung aus Neuwied Mitte ca. 51 €")),
-    "wissen": ("Wissen", "Fahrzeugaufbereitung für Wissen. Wir holen ab.", 31, "Von Wissen bis zu unserer Halle sind es gut 25 km, knapp 30 Minuten über die B 62 und B 256 via Altenkirchen. Auch aus Betzdorf, Kirchen und Hamm (Sieg).", ("25 km", "Abholung aus Wissen Mitte ca. 31 €")),
-    "waldbroel": ("Waldbröl", "Fahrzeugaufbereitung für Waldbröl. Wir holen ab.", 30, "Du wohnst in Waldbröl, Morsbach oder Nümbrecht? Unsere Halle in Walterschen liegt rund 25 km von Waldbröl. Wir holen dein Auto ab, bereiten es von Hand auf und bringen es zurück.", ("25 km", "Abholung aus Waldbröl Mitte ca. 30 €")),
-    "westerwald": ("Westerwald", "Fahrzeugaufbereitung im Westerwald. Von Hand, in Walterschen.", None, "Carcura ist die inhabergeführte Autoaufbereitung im Westerwald. In unserer eigenen Halle in Walterschen bei Altenkirchen machen wir Innenraum, Lack und Scheinwerfer wieder richtig schön. Keine Zeit? Wir holen dein Auto ab.", ("10 km", "kostenloses Abholgebiet um Walterschen")),
+    "altenkirchen": ("Altenkirchen", "Fahrzeugaufbereitung Altenkirchen. Abholung gratis.", 0, "Wir sitzen in Walterschen, direkt vor den Toren von Altenkirchen. Altenkirchen liegt in unserem kostenlosen Abholgebiet: Wir holen dein Auto zu Hause oder am Arbeitsplatz ab, bereiten es von Hand auf und bringen es zurück.", ("unter 10 km", "Abholung und Rückgabe kostenlos")),
+    "asbach": ("Asbach", "Fahrzeugaufbereitung für Asbach. Gleich nebenan.", 11, "Von Asbach bis zu uns nach Walterschen sind es rund 16 km, knapp 20 Minuten über die L 272. Du bringst dein Auto vorbei oder wir holen es ab.", ("16 km", "Abholung aus Asbach Mitte ca. 11 €")),
+    "hachenburg": ("Hachenburg", "Fahrzeugaufbereitung für Hachenburg. Wir holen ab.", 28, "Von der Hachenburger Innenstadt bis zu uns nach Walterschen sind es knapp 24 km, rund 25 Minuten über die B 414 und Altenkirchen. Auch aus Bad Marienberg und Nistertal holen wir dein Auto ab.", ("24 km", "Abholung aus Hachenburg Mitte ca. 28 €")),
+    "neuwied": ("Neuwied", "Fahrzeugaufbereitung für Neuwied. Mit Abholung.", 51, "Von Neuwied bis zu uns nach Walterschen sind es rund 36 km, etwa 40 Minuten über die B 256, vorbei an Rengsdorf und Straßenhaus. Für Politur und Keramik lohnt sich die Abholung.", ("36 km", "Abholung aus Neuwied Mitte ca. 51 €")),
+    "wissen": ("Wissen", "Fahrzeugaufbereitung für Wissen. Wir holen ab.", 31, "Von Wissen bis zu uns nach Walterschen sind es gut 25 km, knapp 30 Minuten über die B 62 und B 256 via Altenkirchen. Auch aus Betzdorf, Kirchen und Hamm (Sieg).", ("25 km", "Abholung aus Wissen Mitte ca. 31 €")),
+    "waldbroel": ("Waldbröl", "Fahrzeugaufbereitung für Waldbröl. Wir holen ab.", 30, "Du wohnst in Waldbröl, Morsbach oder Nümbrecht? Walterschen liegt rund 25 km von Waldbröl. Wir holen dein Auto ab, bereiten es von Hand auf und bringen es zurück.", ("25 km", "Abholung aus Waldbröl Mitte ca. 30 €")),
+    "westerwald": ("Westerwald", "Fahrzeugaufbereitung im Westerwald. Von Hand, in Walterschen.", None, "Carcura ist die inhabergeführte Autoaufbereitung im Westerwald. In Walterschen bei Altenkirchen machen wir Innenraum, Lack und Scheinwerfer wieder richtig schön. Keine Zeit? Wir holen dein Auto ab.", ("10 km", "kostenloses Abholgebiet um Walterschen")),
 }
 ORT_FIX = {
-    "Was kostet eine Innenreinigung?": "Innen komplett ab 180 €, für jeden PKW gleich. Schick uns Fotos per WhatsApp, dann nennen wir dir den Preis vor dem Termin.",
-    "Was kostet eine Fahrzeugaufbereitung im Westerwald": "Außen komplett ab 130 €, innen komplett ab 180 €, innen und außen ab 270 €. Politur ab 480 €, Keramik inklusive Politur ab 990 € (große Autos mehr). Das Angebot bestätigen wir vor dem Termin.",
+    "Was kostet eine Innenreinigung?": "Innenreinigung ab 180 €, für jeden PKW gleich. Schick uns Kontakt per WhatsApp, dann nennen wir dir den Preis vor dem Termin.",
+    "Was kostet eine Fahrzeugaufbereitung im Westerwald": "Außenreinigung ab 130 €, Innenreinigung ab 180 €, innen und außen ab 270 €. Politur ab 480 €, Keramik inklusive Politur ab 990 € (große Autos mehr). Das Angebot bestätigen wir vor dem Termin.",
     "Macht ihr auch Keramikversiegelung für Bad Marienberg?": "Ja. Die Keramikversiegelung kostet ab 990 € (SUV und Van ab 1.190 €), inklusive Handwäsche, Kneten und 1-stufiger Politur. Wir holen dein Auto in Bad Marienberg ab: bis 10 km um Walterschen kostenlos, darüber 2 € pro Kilometer.",
 }
 
@@ -684,7 +673,7 @@ ORT_FIX = {
 def ort_page(key):
     name, h1, cost, lead, fact = ORT[key]
     slug = f"fahrzeugaufbereitung-{key}"
-    rows = [prow("Innen komplett", "innen", link="auto-innenreinigung"), prow("Innen + Außen komplett", "ia"), prow("Politur 1-stufig", "pol1", link="autopolitur"),
+    rows = [prow("Innenreinigung", "innen", link="auto-innenreinigung"), prow("Innen- und Außenreinigung", "ia"), prow("Politur 1-stufig", "pol1", link="autopolitur"),
             prow("Keramikversiegelung", "ker", link="keramikversiegelung"), prow("Scheinwerfer", "scheinw", link="scheinwerfer-aufbereiten")]
     if cost is None:
         cost_txt = "Bis 10 km um Walterschen holen wir kostenlos ab, darüber 2 € pro zusätzlichem Kilometer."
@@ -696,7 +685,7 @@ def ort_page(key):
 {pagehead(f"Einzugsgebiet / {name}", h1, lead, aside=f'<dl class="facts"><div><dt>{fact[0]}</dt><dd>{fact[1]}</dd></div><div><dt>Inhabergeführt</dt><dd>Alex &amp; Richy</dd></div></dl>', wa_text=f"Hallo Carcura, ich komme aus {name} und möchte einen Termin anfragen.")}
 <section class="section" aria-labelledby="o-h"><div class="wrap split">
 <div><h2 id="o-h">Aus {name} in drei Schritten.</h2><p class="lead">{cost_txt} Lieber selbst fahren? Dann entfällt die Abholung.</p></div>
-{steps([("Anfragen", "Leistung wählen oder Fotos per WhatsApp. Angebot inklusive Abholung."), ("Abholen lassen", "Auch abends oder samstags nach Absprache."), ("Gepflegt zurück", "Aufbereitung von Hand in unserer Halle. Bezahlt wird bei Übergabe.")], row=False)}
+{steps([("Anfragen", "Leistung wählen oder Kontakt per WhatsApp. Angebot inklusive Abholung."), ("Abholen lassen", "Auch abends oder samstags nach Absprache."), ("Gepflegt zurück", "Aufbereitung von Hand in Walterschen. Bezahlt wird bei Übergabe.")], row=False)}
 </div></section>
 {klasse_bar()}
 {prices_section(f"Leistungen für {name}.", "Ab-Preise bei normaler Verschmutzung. Das Angebot bestätigen wir vor dem Termin.", rows)}

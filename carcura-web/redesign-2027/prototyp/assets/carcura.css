@@ -530,3 +530,11 @@ html { scrollbar-color: var(--line-strong) var(--ink); }
   html { scroll-behavior: auto; }
 }
 @media print { .top, .dock, .sheet, .proto, .trustbar { display: none; } body { background: #fff; color: #000; } }
+
+/* Startseite: nur Teamfoto, Verbandsbadge im Bild (Wunsch Alex 14.12.) */
+.hero__media--solo { grid-template-columns: 1fr; max-width: 520px; justify-self: end; width: 100%; }
+.hero__media--solo .frame--tall { grid-row: auto; }
+.frame__badge { position: absolute; top: var(--s-3); right: var(--s-3); z-index: 2; display: block; width: 72px; line-height: 0; border-radius: 6px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.45); transition: transform var(--t-ui) var(--ease-out); }
+.frame__badge img { width: 100%; height: auto; object-fit: contain; }
+.frame__badge:hover { transform: translateY(-2px); }
+@media (max-width: 700px) { .hero__media--solo { justify-self: stretch; max-width: none; } .frame__badge { width: 56px; } }

@@ -41,16 +41,17 @@
   /* ---------- Fahrzeugklasse ---------- */
   const KEY = 'carcura-klasse-2027';
   const LABEL = { km: 'Klein bis Mittel', gr: 'Groß (SUV, Van)', wm: 'Wohnmobil' };
-  const LEN = { 1: 'bis 6 m', 2: '6–7,5 m', 3: 'über 7,5 m' };
+  const LEN = { 1: 'bis 7,5 m', 2: 'über 7,5 m' };
   const fromUrl = () => {
     const p = new URLSearchParams(location.search); const k = p.get('klasse');
     const map = { klein: 'km', mittel: 'km', gross: 'gr', groß: 'gr', wohnmobil: 'wm' };
     if (!map[k]) return null;
-    return { k: map[k], l: ['1', '2', '3'].includes(p.get('laenge')) ? p.get('laenge') : '1' };
+    return { k: map[k], l: ['1', '2'].includes(p.get('laenge')) ? p.get('laenge') : '1' };
   };
   let state = fromUrl();
   try { state = state || JSON.parse(localStorage.getItem(KEY)); } catch (_) { /* privat */ }
   state = state && LABEL[state.k] ? state : { k: 'km', l: '1' };
+  if (!LEN[state.l]) state = { ...state, l: '2' };
   if (document.body.dataset.forceK) state = { ...state, k: document.body.dataset.forceK };
 
   const valueFor = (el) => {
