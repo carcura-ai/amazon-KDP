@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Carcura Preise 2027
  * Description: Stellt am Stichtag (05.01.2027, 00:00 Uhr) alle vorbereiteten Seiten automatisch auf die neuen Preise um: Seiteninhalt, SEO-Titel und SEO-Beschreibung. Vorher nur als Vorschau mit geheimem Link sichtbar. Dazu die Fahrzeuggrößen-Auswahl für Politur- und Keramikpreise.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Carcura GbR
  * Requires PHP: 7.4
  *
@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const CCP_VERSION  = '1.1.0';
+const CCP_VERSION  = '1.2.0';
 const CCP_STICHTAG = '2027-01-05 00:00:00'; // Europe/Berlin
 const CCP_NS       = 'carcura-preise/v1';
 
@@ -211,7 +211,12 @@ add_action('template_redirect', function () {
             // Regeln für Vorlagen-Teile und Blöcke auf die fertige Ausgabe anwenden (deren HTML wird unverändert ausgegeben).
             ob_start(function ($html) {
                 foreach (ccp_entwuerfe() as $id) {
-                    if (get_post_type($id) !== 'page') {
+                    $typ = get_post_type($id);
+                    // Vorlagen-Teile (z. B. Startseiten-Kopf) nur auf der Startseite anwenden, sonst greifen ihre Regeln fremde Seiten an.
+                    if ($typ === 'wp_template_part' && !is_front_page()) {
+                        continue;
+                    }
+                    if ($typ !== 'page') {
                         list($neu) = ccp_neuer_inhalt($id, $html, true);
                         if (is_string($neu) && $neu !== '' && !get_post_meta($id, '_ccp_neu', true)) {
                             $html = $neu;

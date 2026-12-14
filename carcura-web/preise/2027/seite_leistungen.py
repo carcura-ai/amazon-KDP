@@ -124,6 +124,23 @@ S = f'''  <!-- EINZELPREISE -->
   '''
 c = zwischen(c, "<!-- EMPFOHLEN -->", "<!-- ERGEBNISSE -->", S)
 
+# 2b) Leistungslisten: drei Punkte sichtbar, Rest kompakt aufklappen (Nutzer 14.12.2026)
+HL_CSS = """  <style id="cc-sv-hl-css">
+  /* 14.12.2026: drei Punkte immer sichtbar, Rest kompakt aufklappen */
+  .cc-sv .cc-sv__hl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .cc-sv .cc-sv__hl li,.cc-sv .cc-sv__det li{position:relative;padding-left:24px;color:#d2d3d8;font-size:13.5px;line-height:1.5}
+  .cc-sv .cc-sv__hl li::before,.cc-sv .cc-sv__det li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;background:rgba(232,243,32,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%23e8f320' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+  .cc-sv .cc-sv__hl li b,.cc-sv .cc-sv__det li b{display:inline;font-size:inherit;font-weight:700;color:#fff}
+  .cc-sv .cc-sv__det{margin-top:6px}
+  .cc-sv .cc-sv__det ul{gap:6px 24px;margin:6px 0 0;padding:0}
+  .cc-sv .cc-sv__det[open]>ul,.cc-sv .cc-sv__det[open]>.cc-sv__det-note{animation:ccSvAuf .45s cubic-bezier(.2,.9,.2,1) both}
+  .cc-sv .cc-sv__det[open]>.cc-sv__det-note{animation-delay:.08s}
+  @keyframes ccSvAuf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.cc-sv .cc-sv__det[open]>*{animation:none}}
+  </style>
+"""
+c = ersetze(c, "<!-- EINZELPREISE -->", HL_CSS + "  <!-- EINZELPREISE -->")
+
 # 3) FAQ-Antworten mit Preisen
 faq = [
  (re.compile(r'(<summary>Was kostet eine Autoaufbereitung bei Carcura\?</summary>\s*<p class="cc-faq__a">).*?(</p>)', re.S),

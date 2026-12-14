@@ -44,6 +44,19 @@
 
   function waehle(v) { set(v); zeichne(); }
 
+  // Schreibt „ab 480 €“; in der Startseiten-Preisliste (.pl) ist „ab“ klein wie in den übrigen Zeilen.
+  function abPreis(el, n, mitAb) {
+    el.innerHTML = '';
+    var zahl = fmt(n).replace(' ', '\u00a0');
+    if (!mitAb) { el.appendChild(document.createTextNode(zahl)); return; }
+    if (el.closest('.pl')) {
+      var ab = document.createElement('small'); ab.textContent = 'ab'; el.appendChild(ab);
+      el.appendChild(document.createTextNode(zahl));
+    } else {
+      el.appendChild(document.createTextNode('ab\u00a0' + zahl));
+    }
+  }
+
   function zeichne() {
     var v = get();
     document.querySelectorAll('.ccp-wahl').forEach(function (el) {
@@ -54,7 +67,13 @@
     document.querySelectorAll('.ccp-p').forEach(function (el) {
       var a = el.closest('a');
       if (!v) {
-        el.textContent = 'Fahrzeug wählen';
+        // Ohne gewähltes Fahrzeug: kleinster Ab-Preis plus Hinweis; Tippen öffnet die Fahrzeugwahl.
+        var basis = el.getAttribute('data-k') || el.getAttribute('data-g') || el.getAttribute('data-w');
+        if (basis) { abPreis(el, basis, true); } else { el.textContent = 'nach Fotos'; }
+        var hint = document.createElement('small');
+        hint.className = 'ccp-hint';
+        hint.textContent = 'je nach Fahrzeuggröße';
+        el.appendChild(hint);
         el.classList.add('ccp-p--offen');
         if (!el.dataset.ccpBound) {
           el.dataset.ccpBound = '1';
@@ -66,7 +85,7 @@
       el.classList.remove('ccp-p--offen');
       if (!a) { el.removeAttribute('role'); el.removeAttribute('tabindex'); }
       var n = el.getAttribute('data-' + v);
-      el.textContent = n ? ((el.hasAttribute('data-ab') || v === 'w' ? 'ab ' : '') + fmt(n)) : 'nach Fotos';
+      if (n) { abPreis(el, n, el.hasAttribute('data-ab') || v === 'w'); } else { el.textContent = 'nach Fotos'; }
       // Anfrage-Rechner: Summe nach Fahrzeuggröße
       var it = el.closest('.cc-rq__item'), inp = it && it.querySelector('input[data-price]');
       if (inp && inp.getAttribute('data-price') !== (n || '0')) {

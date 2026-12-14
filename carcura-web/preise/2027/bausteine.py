@@ -55,9 +55,20 @@ def pill(leistung, preis_html, ort):
 
 
 def item(name, kurz, punkte, notiz, leistung, preis_html, ort, tag=""):
-    li = "".join(f"<li>{p}</li>" for p in punkte)
-    det = (f'<details class="cc-sv__det"><summary>Was ist enthalten?</summary><ul>{li}</ul>'
-           + (f'<p class="cc-sv__det-note">{notiz}</p>' if notiz else '') + '</details>') if punkte else ''
+    # Die ersten 3 Punkte stehen immer sichtbar da, der Rest klappt auf (Nutzer 14.12.2026: zu leer zu / erschlägt offen).
+    hl = "".join(f"<li>{p}</li>" for p in punkte[:3])
+    rest = punkte[3:]
+    hl = f'<ul class="cc-sv__hl">{hl}</ul>' if hl else ''
+    note = f'<p class="cc-sv__det-note">{notiz}</p>' if notiz else ''
+    if rest:
+        li = "".join(f"<li>{p}</li>" for p in rest)
+        det = (f'<details class="cc-sv__det"><summary>+ {len(rest)} {"weitere Punkte" if len(rest) > 1 else "weiterer Punkt"}</summary>'
+               f'<ul>{li}</ul>{note}</details>')
+    elif note and punkte:
+        det = f'<details class="cc-sv__det"><summary>Gut zu wissen</summary>{note}</details>'
+    else:
+        det = ''
+    det = hl + det
     t = f'<span class="cc-sv__tag">{tag}</span>' if tag else ''
     return (f'        <div class="cc-sv__item"><div><b>{name}{t}</b><span>{kurz}</span>{det}</div>'
             f'<div class="cc-sv__pricecol">{pill(leistung, preis_html, ort)}</div></div>\n')

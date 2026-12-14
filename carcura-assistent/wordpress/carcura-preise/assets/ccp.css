@@ -6,7 +6,7 @@
 .ccp-btn span{font-size:12.5px;opacity:.72}
 .ccp-btn[aria-pressed="true"]{background:#e8f320;border-color:#e8f320;color:#09090a}
 .ccp-btn:focus-visible{outline:3px solid #e8f320;outline-offset:2px}
-.ccp-p--offen{text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.ccp-p--offen{cursor:pointer;white-space:nowrap}
 .ccp-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:16px}
 .ccp-dlg[hidden]{display:none}
 .ccp-dlg__box{position:relative;width:100%;max-width:520px;background:#121214;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px 18px 18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -18,3 +18,8 @@
 @media (max-width:560px){.ccp-opt{grid-template-columns:1fr}}
 html body span.ccp-p.ccp-p{display:inline!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;letter-spacing:inherit!important;opacity:1!important;margin:0!important;padding:0!important;background:none!important}
 .cc-sv__pill .ccp-p--offen,.cc-band .ccp-p--offen{text-decoration:none}
+
+/* v1.2: Hinweis unter dem Ab-Preis, solange kein Fahrzeug gewählt ist */
+html body span.ccp-p.ccp-p small.ccp-hint{display:block!important;margin:3px 0 0!important;padding:0!important;font-size:10.5px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;opacity:.72;color:inherit!important;-webkit-text-fill-color:currentColor!important;text-align:inherit!important}
+html body .cc-sv__pill span.ccp-p.ccp-p--offen.ccp-p{display:inline-block!important;margin:0 -22px!important;text-align:center!important}
+@media (max-width:680px){.cc-sv .cc-sv__pill:has(.ccp-hint)::after{display:none!important}}
