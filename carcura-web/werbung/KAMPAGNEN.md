@@ -133,3 +133,10 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   Anzeige **52575169210407** „Keramik Salz | Ey du 35s | Text A“, Button „Angebot anfordern“ (GET_QUOTE), Text mit „ab 700 € – nur noch bis zum 31.12.2026“, „Sprecherstimme KI-generiert“, „Animation, vereinfachte Darstellung“.
 - Max. ca. 84 € (12 Tage × 7 €). Prüfung 18.12. 18 Uhr (send_later + Abo-Kalender), Ende 25.12. automatisch.
 - Offen: Gilt „ab 700 €“ auch, wenn bis 31.12. gebucht und später ausgeführt wird? (Alex klären, bevor Leads beantwortet werden.)
+- 14.12.2026 **Facebook ergänzt (Wunsch Alex: „Mache auch Facebook, aber Formular, damit keine Versehens-Leads kommen“):**
+  Gruppe **52575169353207** „Keramik Salz | FB Feed+Stories | 45 km | ab 26 | 3 €/Tag | Formular streng“ (nur Facebook Feed + Story, Reels/Marketplace aus, Ende 25.12. 23:59) ·
+  Anzeige **52575169392207** (gleiches Video/Text) → Formular **1197681659270787** „Carcura Keramik Salz FB streng 12-26“:
+  höhere Absicht (Prüfschritt vor Absenden), Hinweis „Terminanfrage, kein Gewinnspiel … nur ausfüllen, wenn du wirklich Interesse hast“,
+  Pflichtfragen Leistung, **Zeitraum** (Dezember/Januar/Februar+), Auto (Freitext), **Kontaktweg** (WhatsApp/Anruf), Vorname, Telefon.
+  Budget aufgeteilt, Gesamt weiter 7 €/Tag: **Instagram 4 €** (52575169164407), **Facebook 3 €**. Vergleich am 18.12.: Antwortquote je Plattform.
+  Hinweis: Formulartext verspricht „melden sich innerhalb von 24 Stunden“ – einhalten oder Formular neu anlegen.
