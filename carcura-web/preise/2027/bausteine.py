@@ -16,18 +16,18 @@ SCHEIBEN_K = (120, 140, None)
 POLSTER, TIERHAARE, OZON, LEDER, LEDERVERS = 70, 40, 50, 50, 40
 SITZ, FLECK_GERUCH, NOTFALL = 60, 140, 200
 # Abos, 1 Termin pro Monat
-ABOS = [("Außen-Abo", "Jeden Monat Außen komplett mit Sprühversiegelung.", 100),
-        ("Innen-Abo", "Jeden Monat Innen komplett.", 130),
-        ("Innen + Außen-Abo", "Jeden Monat beides komplett.", 200),
-        ("Keramik-Abo", "Keramikgerechte Wäsche jeden Monat, Booster alle 3 Monate, Nachkontrolle einmal im Jahr. Nur für Fahrzeuge mit unserer Keramik.", 120),
-        ("Keramik-Abo + Innen", "Keramik-Abo und dazu jeden Monat Innen komplett.", 230)]
-# Wohnmobil nach Länge (bis 6 m, 6–7,5 m, über 7,5 m)
-WOMO = [("Handwäsche außen inkl. Sprühversiegelung", (200, 200, 200)),
-        ("Innen komplett", (320, 370, 430)),
-        ("Innen + Außen komplett", (480, 540, 590)),
-        ("Hochglanzpolitur + Versiegelung", (750, 960, 1230)),
-        ("Komplett + Politur", (1020, 1230, 1550)),
-        ("Keramik inkl. Politur", (1790, 2290, 2890))]
+ABOS = [("Außen-Abo", "Jeden Monat Außenreinigung mit Sprühversiegelung.", 100),
+        ("Innen-Abo", "Jeden Monat Innenreinigung.", 130),
+        ("Innen + Außen-Abo", "Jeden Monat Innen- und Außenreinigung.", 200),
+        ("Keramik-Abo", "Keramikgerechte Wäsche jeden Monat, Booster alle 3 Monate, Nachkontrolle nach 6 Monaten. Nur für Fahrzeuge mit unserer Keramik.", 120),
+        ("Keramik-Abo + Innen", "Keramik-Abo und dazu jeden Monat Innenreinigung.", 230)]
+# Wohnmobil nach Länge (bis 7 m, über 7 m) – Nutzer 14.12.2026
+WOMO = [("Handwäsche außen inkl. Sprühversiegelung", (200, 200)),
+        ("Innenreinigung", (320, 370)),
+        ("Innen- und Außenreinigung", (480, 540)),
+        ("Hochglanzpolitur + Versiegelung", (750, 960)),
+        ("Innen, außen + Politur", (1020, 1230)),
+        ("Keramik inkl. Politur", (1790, 2290))]
 
 
 def eur(n):
@@ -46,7 +46,7 @@ def gr(t, ab_=True):
 
 
 def anfrage(leistung):
-    return "/anfragen/?leistung=" + quote(leistung, safe="")
+    return "/anfragen/?leistung=" + quote(ohne_komplett(leistung), safe="")
 
 
 def pill(leistung, preis_html, ort):
@@ -145,3 +145,58 @@ def farbskript_fix(c):
     """Das Farbskript der Seite färbt jeden span in .cc-sv__item grau – Preisfelder ausnehmen."""
     alt = '".cc-sv__note, .cc-sv__pcap p, .cc-sv__item > div span"'
     return c.replace(alt, '".cc-sv__note, .cc-sv__pcap p, .cc-sv__item > div span:not(.ccp-p)"')
+
+
+# Nutzer 14.12.2026: Das Wort „komplett“ entfällt überall.
+_OHNE_KOMPLETT = [
+    ("Paket Innen und Außen komplett", "Paket Innen- und Außenreinigung"),
+    ("Innen &amp; Außen komplett", "Innen- und Außenreinigung"), ("Innen & Außen komplett", "Innen- und Außenreinigung"),
+    ("Innen &amp; außen komplett", "Innen- und Außenreinigung"), ("Innen + Außen komplett", "Innen- und Außenreinigung"),
+    ("Innen und Außen komplett", "Innen- und Außenreinigung"), ("innen und außen komplett", "Innen- und Außenreinigung"),
+    ("innen &amp; außen komplett", "innen und außen"), ("innen & außen komplett", "innen und außen"),
+    ("Innen komplett", "Innenreinigung"), ("innen komplett", "Innenreinigung"),
+    ("Außen komplett", "Außenreinigung"), ("außen komplett", "Außenreinigung"),
+    ("Komplett + Politur", "Innen, außen + Politur"), ("komplett mit Politur", "innen, außen + Politur"),
+]
+
+
+def ohne_komplett(t):
+    for a, b in _OHNE_KOMPLETT:
+        t = t.replace(a, b)
+    return t
+
+
+# Anfrage-Links auf die Leistungsnamen im neuen Formular (/anfragen/) umstellen, sonst greift die Vorauswahl nicht.
+LINK_MAP = {
+    "Basic Innen & Außen": ["Innen- und Außenreinigung"], "Innenraumreinigung Normal": ["Innenreinigung"],
+    "Scheinwerfer aufbereiten": ["Scheinwerferaufbereitung"], "Notfall-Reinigung": ["Notfall: Erbrochenes"],
+    "Polster-Tiefenreinigung": ["Polster- & Sitzreinigung (Tiefenreinigung)"], "Schonende Handwäsche": ["Außenreinigung"],
+    "Motorraum": ["Andere Wünsche"], "Keramik-Pflege": ["Abo: Keramik-Abo (1x/Monat)"],
+    "Verkaufs- & Leasingrückgabe-Paket": ["Leasingrückgabe & Verkauf"], "Wohnmobil-Keramik": ["Andere Wünsche"],
+    "Innen, außen + Politur": ["Innen- und Außenreinigung", "1-stufige Politur"],
+    "Keramik mit 2-stufiger Politur": ["Keramikversiegelung", "2-stufige Politur"],
+    "Hol- und Bringservice": ["Hol- & Bringservice"],
+}
+_LINK_RE = __import__("re").compile(r'(anfragen/\?leistung=)([^"&\s<]+)')
+
+
+def _link_neu(m):
+    from urllib.parse import unquote_plus
+    alt = unquote_plus(m.group(2))
+    if alt not in LINK_MAP:
+        return m.group(0)
+    return m.group(1) + "&leistung=".join(quote(x, safe="") for x in LINK_MAP[alt])
+
+
+def links_fix(t):
+    return _LINK_RE.sub(_link_neu, t)
+
+
+def links_regeln(t):
+    """Feste Ersetzungsregeln [alt, neu, anzahl, 0] für alle umzustellenden Anfrage-Links in t."""
+    out = {}
+    for m in _LINK_RE.finditer(t):
+        neu = _link_neu(m)
+        if neu != m.group(0):
+            out[m.group(0)] = neu
+    return [[a, b, t.count(a), 0] for a, b in out.items()]

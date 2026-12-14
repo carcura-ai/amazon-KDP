@@ -9,7 +9,7 @@ Prüft jede Regel gegen das öffentliche HTML (zählt Treffer, setzt die Sollzah
 import json, re, sys, html
 from bausteine import (AUSSEN, INNEN, IA, SCHEINWERFER, KOMPLETT_POLITUR, POLITUR1, POLITUR2, KERAMIK, KERAMIK2,
                        FELGEN_K, SCHEIBEN_K, POLSTER, TIERHAARE, OZON, LEDER, LEDERVERS, SITZ, FLECK_GERUCH, NOTFALL,
-                       WOMO, INNEN_PUNKTE, AUSSEN_PUNKTE, gr, eur)
+                       WOMO, INNEN_PUNKTE, AUSSEN_PUNKTE, gr, eur, ohne_komplett, links_regeln)
 
 NB = r'(?:&nbsp;|\\u00a0|\x{00a0}| )'        # Leerzeichen vor €
 EU = r'(?:€|\\u20ac|&euro;)'
@@ -138,7 +138,7 @@ SEITEN[777] = {
         R(r'Felgen-Keramik ab 200' + NB + EU + r', Scheiben ab 100' + NB + EU + r', Lederpflege ab 49' + NB + EU + r'\.',
           f'Felgen und Scheiben einzeln: Preis nach Fahrzeuggröße auf Anfrage. Lederreinigung +{LEDER}&nbsp;€.'),
         T('Ab-Preise für PKW und Kombi. SUV, Van, Transporter und Wohnmobile: faires Angebot nach Fotos.',
-          'Wähle oben dein Fahrzeug, dann siehst du den passenden Preis. Wohnmobile bis 7&nbsp;m passen in unsere Halle.'),
+          'Wähle oben dein Fahrzeug, dann siehst du den passenden Preis. Wohnmobile über 7&nbsp;m nach Absprache.'),
         R(r'Alle 2 Monate Handwäsche plus Auffrischung mit XPERTCOAT GRAPHENE SPRAY – 79' + NB + EU + ' pro Termin.',
           'Mit dem Keramik-Abo: jeden Monat keramikgerechte Wäsche, alle 3 Monate Booster – 120&nbsp;€ im Monat.'),
         T('Keramik-Pflege anfragen', 'Keramik-Abo anfragen'),
@@ -268,7 +268,7 @@ SEITEN[1114] = {
 W_IA, W_AUSSEN = WOMO[2][1][0], WOMO[0][1][0]
 SEITEN[1115] = {
     'titel': f'Wohnmobil-Aufbereitung Westerwald ab {W_AUSSEN} € | Carcura',
-    'beschreibung': f'Wohnmobil-Aufbereitung in Walterschen: Handwäsche ab {W_AUSSEN} €, innen und außen komplett ab {W_IA} €, Politur und Keramik nach Länge. Halle bis 7 m.',
+    'beschreibung': f'Wohnmobil-Aufbereitung in Walterschen: Handwäsche ab {W_AUSSEN} €, innen und außen komplett ab {W_IA} €, Politur und Keramik nach Länge.',
     'regeln': [
         R(r'Komplettreinigung innen und außen · nur innen \+ außen Basic ab 245' + NB + EU,
           f'Innen und außen komplett · Handwäsche außen ab {W_AUSSEN}&nbsp;€'),
@@ -458,7 +458,7 @@ SEITEN[382] = {
         rq('leasing', rq_item('leasing', 'Leasingrückgabe &amp; Verkauf', 'Leasingrückgabe &amp; Verkauf', 'Innen und außen komplett, Flecken inklusive – bereit für Rückgabe oder Besichtigung.',
                               rq_ab(IA), data_price=IA)),
         rq('womo', rq_item('womo', 'Wohnmobil innen &amp; außen komplett', 'Wohnmobil innen &amp; außen komplett',
-                           f'Preis nach Länge: bis 6&nbsp;m ab {WOMO[2][1][0]}&nbsp;€, bis 7,5&nbsp;m ab {WOMO[2][1][1]}&nbsp;€, darüber ab {WOMO[2][1][2]}&nbsp;€.',
+                           f'Preis nach Länge: bis 7&nbsp;m ab {WOMO[2][1][0]}&nbsp;€, über 7&nbsp;m ab {WOMO[2][1][1]}&nbsp;€.',
                            rq_ab(WOMO[2][1][0]), data_price=WOMO[2][1][0])),
         rq('womob', rq_item('womob', 'Wohnmobil Handwäsche außen', 'Wohnmobil Handwäsche außen', 'Von Hand inklusive Sprühversiegelung, jede Länge.',
                             rq_ab(WOMO[0][1][0]), data_price=WOMO[0][1][0])),
@@ -513,7 +513,7 @@ SEITEN[382] = {
         R(r'dann kostet sie nur 39 ' + EU + ' Aufpreis', f'dann kostet sie nur {OZON} € Aufpreis'),
         R(r'Das Verkaufs- ' + AMP + r' Leasingrückgabe-Paket ab 229 ' + EU + r' umfasst eine detaillierte Innenreinigung mit Fleckenbehandlung, Kofferraum, Kunststoffpflege und eine Handwäsche mit Schnellversiegelung\.',
           f'Die Aufbereitung vor Leasingrückgabe oder Verkauf ab {IA} € umfasst Innen komplett mit Fleckenbehandlung, Kofferraum, Kunststoffpflege und eine Handwäsche mit Sprühversiegelung.'),
-        R(r'Die Wohnmobil-Komplettreinigung ab 800 ' + EU + ' umfasst', f'Die Wohnmobil-Reinigung innen und außen komplett ab {WOMO[2][1][0]} € umfasst'),
+        R(r'Die Wohnmobil-Komplettreinigung ab 800 ' + EU + ' umfasst', f'Die Wohnmobil-Reinigung innen und außen ab {WOMO[2][1][0]} € umfasst'),
     ],
 }
 
@@ -545,7 +545,7 @@ SEITEN[1114]['titel'] = f'Auto vor Leasingrückgabe & Verkauf aufbereiten: ab {I
 # Wohnmobil-Seite wurde am 14.12.2026 neu gebaut: ganzer Inhalt ab 05.01. kommt aus seite_wohnmobil.py 2027 → hier nur SEO.
 SEITEN[1115] = {'quelle': None,
                 'titel': 'Wohnmobil Keramikversiegelung & Aufbereitung Westerwald | Carcura',
-                'beschreibung': f'Keramikversiegelung fürs Wohnmobil inkl. Politur ab {WOMO[5][1][0]:,} € in unserer Halle in Walterschen: Regenstreifen und Schmutz haften schlechter. Reinigung ab {W_AUSSEN} €.'.replace(',', '.'),
+                'beschreibung': f'Keramikversiegelung fürs Wohnmobil inkl. Politur ab {WOMO[5][1][0]:,} € in Walterschen bei Altenkirchen: Regenstreifen und Schmutz haften schlechter. Reinigung ab {W_AUSSEN} €.'.replace(',', '.'),
                 'regeln': []}
 SEITEN[1116]['titel'] = f'Geruch im Auto entfernen: Innen + Ozon ab {INNEN + OZON} € | Westerwald'
 SEITEN[1334]['titel'] = f'Tierhaare im Auto entfernen | Westerwald | Carcura'
@@ -567,7 +567,7 @@ if __name__ == '__main__':
     for sid, d in SEITEN.items():
         q = d.get('quelle', sid)
         if q is None:
-            aus[sid] = {'regeln': [], **{k: d[k] for k in SEO_KEYS if d.get(k)}}
+            aus[sid] = {'regeln': [], **{k: ohne_komplett(d[k]) for k in SEO_KEYS if d.get(k)}}
             print(f'{sid}: nur SEO')
             continue
         t = open(f'{ordner}/{q}.html', encoding='utf-8').read()
@@ -578,6 +578,7 @@ if __name__ == '__main__':
             t = t.replace(qf.group(0), '')
         regeln, leer = [], 0
         for g in d['regeln']:
+            g = [g[0], ohne_komplett(g[1])] + list(g[2:])
             # (?s) für .*? über Zeilen; PHP bekommt dasselbe über den s-Modifikator im Muster
             m = '(?s)' + g[0]
             t2, n = py_sub(m, g[1], t)
@@ -586,12 +587,15 @@ if __name__ == '__main__':
                 continue
             t = t2
             regeln.append([m, g[1], n, 1])
+        for lr in links_regeln(t):
+            t = t.replace(lr[0], lr[1])
+            regeln.append(lr)
         sichtbar = re.sub(r'<script(?![^>]*ld\+json)[^>]*>.*?</script>|<style.*?</style>|<head.*?</head>', '', t, flags=re.S)
         rest = sorted(set(html.unescape(re.sub(r'<[^>]+>', ' ', x.group(0))) for x in re.finditer(r'.{0,50}' + py(ALT), sichtbar)))
         print(f'{sid}: {len(regeln)} Regeln, {leer} ohne Treffer, alte Preise übrig: {len(rest)}')
         for r_ in rest:
             print('   ·', re.sub(r'\s+', ' ', r_)[-90:])
-        aus[sid] = {'regeln': regeln, **{k: d[k] for k in SEO_KEYS if d.get(k)}}
+        aus[sid] = {'regeln': regeln, **{k: ohne_komplett(d[k]) for k in SEO_KEYS if d.get(k)}}
         open(f'{ordner}/neu-{sid}.html', 'w', encoding='utf-8').write(t)
     if len(sys.argv) > 2:
         json.dump(aus, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

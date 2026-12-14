@@ -1,0 +1,2446 @@
+{
+ "11": {
+  "regeln": [],
+  "titel": "Fahrzeugaufbereitung Westerwald mit Abholung | Carcura",
+  "beschreibung": "Autoaufbereitung im Westerwald: Innenreinigung ab 180 €, Fleck im Sitz ab 60 €, Politur und Keramik nach Fahrzeuggröße. Abholung bis 10 km gratis.",
+  "fb_titel": "Fahrzeugaufbereitung Westerwald mit Abholung",
+  "fb_beschreibung": "Autoaufbereitung im Westerwald: Innenreinigung ab 180 €, Fleck im Sitz ab 60 €, Politur und Keramik nach Fahrzeuggröße. Abholung bis 10 km gratis.",
+  "tw_titel": "Fahrzeugaufbereitung Westerwald mit Abholung",
+  "tw_beschreibung": "Autoaufbereitung im Westerwald: Innenreinigung ab 180 €, Fleck im Sitz ab 60 €, Politur und Keramik nach Fahrzeuggröße. Abholung bis 10 km gratis."
+ },
+ "28": {
+  "regeln": [
+   [
+    "(?s)(<span class=\"p\"><small>ab</small><span data-to=\")90(\">)90(</span>)",
+    "${1}}180${2}180${3}",
+    1,
+    1
+   ],
+   [
+    "(?s)(<span class=\"p\"><small>ab</small><span data-to=\")145(\">)145(</span>)",
+    "${1}}270${2}270${3}",
+    1,
+    1
+   ],
+   [
+    "(?s)(<span class=\"p\"><small>ab</small><span data-to=\")119(\">)119(</span>)",
+    "${1}}220${2}220${3}",
+    1,
+    1
+   ],
+   [
+    "(?s)(<span class=\"p\"><small>ab</small><span data-to=\")49(\">)49(</span>)",
+    "${1}}60${2}60${3}",
+    1,
+    1
+   ],
+   [
+    "(?s)<span class=\"p\"><small>ab</small><span data-to=\"349\">349</span>(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</span>",
+    "<span class=\"p\"><span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span></span>",
+    1,
+    1
+   ],
+   [
+    "(?s)<span class=\"p\"><small>ab</small><span data-to=\"700\">700</span>(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</span>",
+    "<span class=\"p\"><span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span></span>",
+    1,
+    1
+   ],
+   [
+    "(?s)Aussaugen,(?:\\s|&nbsp;|\\x{00a0})+Armaturen,(?:\\s|&nbsp;|\\x{00a0})+Fußmatten,(?:\\s|&nbsp;|\\x{00a0})+Tornador",
+    "Der ganze Innenraum, ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenreinigung(?:\\s|&nbsp;|\\x{00a0})+plus(?:\\s|&nbsp;|\\x{00a0})+Handwäsche(?:\\s|&nbsp;|\\x{00a0})+mit(?:\\s|&nbsp;|\\x{00a0})+Felgen",
+    "Innenreinigung plus Handwäsche mit Sprühversiegelung",
+    1,
+    1
+   ],
+   [
+    "(?s)Inkl\\.(?:\\s|&nbsp;|\\x{00a0})+Politur\\.(?:\\s|&nbsp;|\\x{00a0})+Aktion(?:\\s|&nbsp;|\\x{00a0})+bis(?:\\s|&nbsp;|\\x{00a0})+31\\.12\\.:(?:\\s|&nbsp;|\\x{00a0})+\\+(?:\\s|&nbsp;|\\x{00a0})+Waschset",
+    "Inklusive Wäsche, Kneten und Politur",
+    1,
+    1
+   ],
+   [
+    "(?s)<li>Bis 31\\.12\\.2026: Nanolex-Waschset geschenkt</li>",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)Weitere Sitze \\(Polster- und Sitzreinigung ab 79(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\)",
+    "Weitere Sitze (zur Innenreinigung +70&nbsp;€)",
+    1,
+    1
+   ],
+   [
+    "(?s)2-stufige Lackkorrektur \\(ab 549(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\)",
+    "2-stufige Lackkorrektur (Preis nach Fahrzeuggröße)",
+    1,
+    1
+   ],
+   [
+    "(?s)\\(Keramik dann ab 900(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\)",
+    "(Preis nach Fahrzeuggröße)",
+    1,
+    1
+   ],
+   [
+    "(?s)Gleicher(?:\\s|&nbsp;|\\x{00a0})+Ab\\-Preis(?:\\s|&nbsp;|\\x{00a0})+für(?:\\s|&nbsp;|\\x{00a0})+PKW,(?:\\s|&nbsp;|\\x{00a0})+Kombi(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Van\\.",
+    "Wäsche und Innenreinigung: ein Preis für jeden PKW. Politur und Keramik nach Fahrzeuggröße.",
+    1,
+    1
+   ],
+   [
+    "(?s)<b>Familienpaket ab 169(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</b>",
+    "<b>Innen + außen ab 270&nbsp;€</b>",
+    1,
+    1
+   ],
+   [
+    "(?s)Fleck \\+ Geruch ab 119(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Fleck + Geruch ab 140&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)<span>Innen \\+ Tierhaare</span><b>ab 119(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<span>Innen + Tierhaare</span><b>ab 220&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)<span>Fleck im Sitz</span><b>ab 49(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<span>Fleck im Sitz</span><b>ab 60&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)[Dd]ie Innenreinigung beginnt bei 90(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), innen und außen bei 145(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), das Familienpaket mit Tierhaaren bei 169(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\.",
+    "Innenreinigung kostet ab 180&nbsp;€, innen und außen ab 270&nbsp;€ – ein Preis für jeden PKW. Politur und Keramik richten sich nach der Fahrzeuggröße.",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)Innenreinigung,(?:\\s|&nbsp;|\\x{00a0})+Familienpaket,(?:\\s|&nbsp;|\\x{00a0})+Flecken",
+    "Innenreinigung, Flecken",
+    1,
+    1
+   ],
+   [
+    "(?s)\\{\"@type\":\"Offer\",\"itemOffered\":\\{\"@type\":\"Service\",\"name\":\"(?:Innenraumreinigung detailliert|Familienpaket[^\"]*|Kombi Care[^\"]*)\",\"serviceType\":\"[^\"]*\"\\}\\},?",
+    "",
+    2,
+    1
+   ],
+   [
+    "(?s)\"name\":\"Innenraumreinigung\"",
+    "\"name\":\"Innenreinigung\"",
+    1,
+    1
+   ],
+   [
+    "(?s)\"name\":\"Basic(?:\\s|&nbsp;|\\x{00a0})+Innen(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Außen\"",
+    "\"name\":\"Innen- und Außenreinigung\"",
+    1,
+    1
+   ],
+   [
+    "(?s)\"name\":\"Keramik\\-Pflege\"",
+    "\"name\":\"Keramik-Abo\"",
+    1,
+    1
+   ]
+  ]
+ },
+ "777": {
+  "regeln": [
+   [
+    "(?s)<p class=\"cc-lp__price\"><b><i>ab</i>700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</b>",
+    "<p class=\"cc-lp__price\"><b><span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span></b>",
+    1,
+    1
+   ],
+   [
+    "(?s)(<div class=\"cc-lp__prices\">)",
+    "<div class=\"ccp-wahl\"></div>\n${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)<i>\\+</i>170(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<span class=\"ccp-p\" data-k=\"230\" data-g=\"250\" data-ab=\"1\">ab 230&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)<i>\\+</i>80(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<span class=\"ccp-p\" data-k=\"120\" data-g=\"140\" data-ab=\"1\">ab 120&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-lp__row\"><div><b>Einstieg: Handwäsche \\+ Sprühversiegelung</b>(?:(?!<div class=\"cc-lp__row\").)*?</a></div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)Felgen-Keramik ab 200(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), Scheiben ab 100(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), Lederpflege ab 49(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\.",
+    "Felgen und Scheiben einzeln: Preis nach Fahrzeuggröße auf Anfrage. Lederreinigung +50&nbsp;€.",
+    1,
+    1
+   ],
+   [
+    "(?s)Ab\\-Preise(?:\\s|&nbsp;|\\x{00a0})+für(?:\\s|&nbsp;|\\x{00a0})+PKW(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Kombi\\.(?:\\s|&nbsp;|\\x{00a0})+SUV,(?:\\s|&nbsp;|\\x{00a0})+Van,(?:\\s|&nbsp;|\\x{00a0})+Transporter(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Wohnmobile:(?:\\s|&nbsp;|\\x{00a0})+faires(?:\\s|&nbsp;|\\x{00a0})+Angebot(?:\\s|&nbsp;|\\x{00a0})+nach(?:\\s|&nbsp;|\\x{00a0})+Fotos\\.",
+    "Wähle oben dein Fahrzeug, dann siehst du den passenden Preis. Wohnmobile über 7&nbsp;m nach Absprache.",
+    1,
+    1
+   ],
+   [
+    "(?s)Alle 2 Monate Handwäsche plus Auffrischung mit XPERTCOAT GRAPHENE SPRAY – 79(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) pro Termin.",
+    "Mit dem Keramik-Abo: jeden Monat keramikgerechte Wäsche, alle 3 Monate Booster – 120&nbsp;€ im Monat.",
+    1,
+    1
+   ],
+   [
+    "(?s)Keramik\\-Pflege(?:\\s|&nbsp;|\\x{00a0})+anfragen",
+    "Keramik-Abo anfragen",
+    1,
+    1
+   ],
+   [
+    "(?s)Mit der richtigen Pflege und der Keramik-Pflege alle 2 Monate",
+    "Mit der richtigen Pflege und dem Keramik-Abo",
+    2,
+    1
+   ],
+   [
+    "(?s)Die(?:\\s|&nbsp;|\\x{00a0})+Sprühversiegelung(?:\\s|&nbsp;|\\x{00a0})+mit(?:\\s|&nbsp;|\\x{00a0})+XPERTCOAT(?:\\s|&nbsp;|\\x{00a0})+GRAPHENE(?:\\s|&nbsp;|\\x{00a0})+SPRAY(?:\\s|&nbsp;|\\x{00a0})+ist(?:\\s|&nbsp;|\\x{00a0})+der(?:\\s|&nbsp;|\\x{00a0})+schnelle,(?:\\s|&nbsp;|\\x{00a0})+günstige(?:\\s|&nbsp;|\\x{00a0})+Einstieg(?:\\s|&nbsp;|\\x{00a0})+ohne(?:\\s|&nbsp;|\\x{00a0})+Politur(?:\\s|&nbsp;|\\x{00a0})+–(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+die(?:\\s|&nbsp;|\\x{00a0})+Auffrischung(?:\\s|&nbsp;|\\x{00a0})+einer(?:\\s|&nbsp;|\\x{00a0})+bestehenden(?:\\s|&nbsp;|\\x{00a0})+Keramik\\.",
+    "Die Sprühversiegelung ist bei jeder Außenwäsche (ab 130&nbsp;€) dabei und hält einige Monate – die Keramik schützt für Jahre.",
+    2,
+    1
+   ],
+   [
+    "(?s)\"price\":\"700\"",
+    "\"price\":\"990\"",
+    1,
+    1
+   ],
+   [
+    "(?s)\"minPrice\":\"700\"",
+    "\"minPrice\":\"990\"",
+    1,
+    1
+   ],
+   [
+    "(?s)mit 2-stufiger Politur ab 900 (?:€|\\\\u20ac|&euro;)",
+    "mit 2-stufiger Politur ab 1290 €",
+    1,
+    1
+   ],
+   [
+    "(?s)Felgen \\+170 (?:€|\\\\u20ac|&euro;), Scheiben \\+80 (?:€|\\\\u20ac|&euro;)",
+    "Felgen +230 €, Scheiben +120 €",
+    1,
+    1
+   ],
+   [
+    "(?s)(<em>)ab 245(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}ab 200&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))900(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"1290\" data-g=\"1490\" data-ab=\"1\">ab 1.290&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Keramik-Pflege",
+    "anfragen/?leistung=Abo%3A%20Keramik-Abo%20%281x%2FMonat%29",
+    1,
+    0
+   ]
+  ],
+  "titel": "Keramikversiegelung Westerwald ab 990 € | Carcura",
+  "beschreibung": "Keramikversiegelung im Westerwald mit XPERTCOAT HYBRID, inkl. Handwäsche, Kneten und Politur. Preis nach Fahrzeuggröße. Halle in Walterschen.",
+  "fb_titel": "Keramikversiegelung Westerwald ab 990 €",
+  "fb_beschreibung": "Keramikversiegelung im Westerwald mit XPERTCOAT HYBRID, inkl. Handwäsche, Kneten und Politur. Preis nach Fahrzeuggröße. Halle in Walterschen.",
+  "tw_titel": "Keramikversiegelung Westerwald ab 990 €",
+  "tw_beschreibung": "Keramikversiegelung im Westerwald mit XPERTCOAT HYBRID, inkl. Handwäsche, Kneten und Politur. Preis nach Fahrzeuggröße. Halle in Walterschen."
+ },
+ "779": {
+  "regeln": [
+   [
+    "(?s)(<div class=\"cc-lp__row\">\\s*<div><b>)Schonende Handwäsche(</b><small>)((?:(?!</small>).)*)(</small></div>\\s*<div class=\"cc-lp__row-p\">)((?:(?!</div>).)*)(</div>)",
+    "${1}Außenreinigung${2}${3}${4}<i>ab</i>130&nbsp;€${6}",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    15,
+    1
+   ],
+   [
+    "anfragen/?leistung=Schonende%20Handw%C3%A4sche",
+    "anfragen/?leistung=Au%C3%9Fenreinigung",
+    1,
+    0
+   ]
+  ],
+  "titel": "Scheinwerfer aufbereiten lassen: ab 90 € für beide | Carcura",
+  "beschreibung": "Scheinwerfer polieren in Walterschen: ab 90 € für beide Scheinwerfer, mit UV-Schutzversiegelung. Wieder klare Sicht, auch für den TÜV.",
+  "fb_titel": "Scheinwerfer aufbereiten lassen: ab 90 € für beide",
+  "fb_beschreibung": "Scheinwerfer polieren in Walterschen: ab 90 € für beide Scheinwerfer, mit UV-Schutzversiegelung. Wieder klare Sicht, auch für den TÜV.",
+  "tw_titel": "Scheinwerfer aufbereiten lassen: ab 90 € für beide",
+  "tw_beschreibung": "Scheinwerfer polieren in Walterschen: ab 90 € für beide Scheinwerfer, mit UV-Schutzversiegelung. Wieder klare Sicht, auch für den TÜV."
+ },
+ "780": {
+  "regeln": [
+   [
+    "(?s)<h2 id=\"cc-lp-steps\">Normal oder <span>detailliert\\?</span></h2>(.*?)<ol class=\"cc-lp__steps\">.*?</ol>\\s*<p class=\"cc-lp__note cc-rv\">[^<]*</p>",
+    "<h2 id=\"cc-lp-steps\">Innenreinigung <span>– das ist drin.</span></h2>${1}<ol class=\"cc-lp__steps\">\n<li class=\"cc-rv\">Saugen bis in jede Fuge: Sitze, Teppich, Kofferraum.</li>\n<li class=\"cc-rv\">Armaturen, Mittelkonsole und Lüftungsdüsen.</li>\n<li class=\"cc-rv\">Türverkleidungen, Türtaschen und Gurte.</li>\n<li class=\"cc-rv\">Kunststoffpflege.</li>\n<li class=\"cc-rv\">Scheiben und Spiegel innen.</li>\n<li class=\"cc-rv\">Fußmatten gereinigt.</li>\n<li class=\"cc-rv\">Leichte Flecken im Polster.</li>\n</ol>\n<p class=\"cc-lp__note cc-rv\">Extra dazu: Polster shampoonieren +70&nbsp;€, Tierhaare +40&nbsp;€, Leder +50&nbsp;€, Ozon +50&nbsp;€. Starke Verschmutzung? Schick uns Fotos, wir machen dir ein faires Angebot.</p>",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal:(?:\\s|&nbsp;|\\x{00a0})+für(?:\\s|&nbsp;|\\x{00a0})+gepflegte(?:\\s|&nbsp;|\\x{00a0})+Autos\\.(?:\\s|&nbsp;|\\x{00a0})+Detailliert:(?:\\s|&nbsp;|\\x{00a0})+alles(?:\\s|&nbsp;|\\x{00a0})+aus(?:\\s|&nbsp;|\\x{00a0})+Normal(?:\\s|&nbsp;|\\x{00a0})+plus(?:\\s|&nbsp;|\\x{00a0})+Sitze,(?:\\s|&nbsp;|\\x{00a0})+Polster,(?:\\s|&nbsp;|\\x{00a0})+Ritzen(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Lüftung\\.",
+    "Ein Paket, ein Preis für jeden PKW. Gründlich bis in die Fugen.",
+    1,
+    1
+   ],
+   [
+    "(?s)Ab-Preise für PKW, Kombi und Van \\(z\\.(?:&nbsp;| )B\\. Touran\\) bei normaler Verschmutzung\\.",
+    "Ein Preis für jeden PKW bei normaler Verschmutzung.",
+    1,
+    1
+   ],
+   [
+    "(?s)Was ist der Unterschied zwischen Normal und Detailliert\\?(</summary>\\s*<p>|\",\"acceptedAnswer\":\\{\"@type\":\"Answer\",\"text\":\")Normal umfasst [^<\"]*Einstiegsleisten\\.",
+    "Was ist bei Innenreinigung dabei?${1}}Saugen bis in jede Fuge, Armaturen und Lüftungsdüsen, Türverkleidungen und Gurte, Kunststoffpflege, Scheiben innen, Fußmatten und leichte Flecken im Polster. Polster shampoonieren, Tierhaare, Leder und Ozon gibt es als Zusatz.",
+    2,
+    1
+   ],
+   [
+    "(?s)(<div class=\"cc-lp__row\">\\s*<div><b>)Innenraumreinigung Normal(</b><small>)((?:(?!</small>).)*)(</small></div>\\s*<div class=\"cc-lp__row-p\">)((?:(?!</div>).)*)(</div>)",
+    "${1}Innenreinigung${2}Der ganze Innenraum gründlich gereinigt – ein Preis für jeden PKW.${4}<i>ab</i>180&nbsp;€${6}",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-lp__row\">\\s*<div><b>[^<]*Detailliert[^<]*</b>(?:(?!<div class=\"cc-lp__row\").)*?</a>\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-lp__row\">\\s*<div><b>[^<]*Familienpaket[^<]*</b>(?:(?!<div class=\"cc-lp__row\").)*?</a>\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)(<b>Einzelner Sitz / Fleck</b>(?:(?!<div class=\"cc-lp__row\").)*?<i>ab</i>)49",
+    "${1}}ab 60",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)79((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!</div>).)*?)\\+59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<i>+</i>70${2}${3}nur zusammen mit Innenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!</div>).)*?)\\+29(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<i>+</i>40${2}${3}nur zusammen mit Innenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!</div>).)*?)\\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<i>+</i>50${2}${3}nur zusammen mit Innenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)49((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!</div>).)*?)\\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<i>+</i>50${2}${3}nur zusammen mit Innenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)In(?:\\s|&nbsp;|\\x{00a0})+der(?:\\s|&nbsp;|\\x{00a0})+detaillierten(?:\\s|&nbsp;|\\x{00a0})+Innenreinigung(?:\\s|&nbsp;|\\x{00a0})+schon(?:\\s|&nbsp;|\\x{00a0})+enthalten\\.",
+    "Leder reinigen und pflegen.",
+    1,
+    1
+   ],
+   [
+    "(?s)Tierhaare \\+29(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) · Leder (?:&amp;|&#038;|&) Lenkrad \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) · Innen \\+ außen ab 145(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Tierhaare +40&nbsp;€ · Leder +50&nbsp;€ · Innen + außen ab 270&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Die Innenraumreinigung Normal kostet ab 90(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), die Detaillierte ab 150(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Innenreinigung kostet ab 180&nbsp;€",
+    2,
+    1
+   ],
+   [
+    "(?s)– jeweils für PKW, Kombi und Van bei normaler Verschmutzung",
+    "– ein Preis für jeden PKW bei normaler Verschmutzung",
+    2,
+    1
+   ],
+   [
+    "(?s)Die Tierhaarentfernung kostet einzeln 69(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), zusammen mit einer Innenreinigung nur \\+29(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Die Tierhaarentfernung kostet zusammen mit Innenreinigung +40&nbsp;€",
+    2,
+    1
+   ],
+   [
+    "(?s)Einzeln 59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), zusammen mit einer Innenreinigung nur \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Zusammen mit Innenreinigung kostet sie +50&nbsp;€",
+    2,
+    1
+   ],
+   [
+    "(?s)Zusammen mit einer Innenreinigung kostet sie nur \\+59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Zusammen mit Innenreinigung kostet sie +70&nbsp;€",
+    2,
+    1
+   ],
+   [
+    "(?s)Innenraum Basic ab 80(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) im Monat",
+    "Innen-Abo 130&nbsp;€ im Monat",
+    2,
+    1
+   ],
+   [
+    "(?s)Normal ab 90 (?:€|\\\\u20ac|&euro;), Detailliert ab 150 (?:€|\\\\u20ac|&euro;)\\. Tierhaare \\+29 (?:€|\\\\u20ac|&euro;), Ozon gegen Geruch \\+39 (?:€|\\\\u20ac|&euro;), Polster \\+59 (?:€|\\\\u20ac|&euro;)",
+    "Innenreinigung ab 180 €, ein Preis für jeden PKW. Tierhaare +40 €, Ozon gegen Geruch +50 €, Polster +70 €",
+    2,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    5,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Innenraumreinigung%20Normal",
+    "anfragen/?leistung=Innenreinigung",
+    4,
+    0
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    1,
+    0
+   ]
+  ],
+  "titel": "Auto-Innenreinigung Westerwald: ab 180 € | Carcura Walterschen",
+  "beschreibung": "Auto-Innenreinigung in Walterschen: Innenreinigung ab 180 €, ein Preis für jeden PKW. Tierhaare +40 €, Ozon +50 €, Polster +70 €.",
+  "fb_titel": "Auto-Innenreinigung Westerwald: ab 180 € Walterschen",
+  "fb_beschreibung": "Auto-Innenreinigung in Walterschen: Innenreinigung ab 180 €, ein Preis für jeden PKW. Tierhaare +40 €, Ozon +50 €, Polster +70 €.",
+  "tw_titel": "Auto-Innenreinigung Westerwald: ab 180 € Walterschen",
+  "tw_beschreibung": "Auto-Innenreinigung in Walterschen: Innenreinigung ab 180 €, ein Preis für jeden PKW. Tierhaare +40 €, Ozon +50 €, Polster +70 €."
+ },
+ "781": {
+  "regeln": [
+   [
+    "(?s)(<div class=\"cc-lp__row\">\\s*<div><b>)Innenraumreinigung Normal(</b><small>)((?:(?!</small>).)*)(</small></div>\\s*<div class=\"cc-lp__row-p\">)((?:(?!</div>).)*)(</div>)",
+    "${1}Innenreinigung${2}Der ganze Innenraum gründlich gereinigt.${4}<i>ab</i>180&nbsp;€${6}",
+    1,
+    1
+   ],
+   [
+    "(?s)(<div class=\"cc-lp__row\">\\s*<div><b>)Basic Innen (?:&amp;|&#038;|&) Außen(</b><small>)((?:(?!</small>).)*)(</small></div>\\s*<div class=\"cc-lp__row-p\">)((?:(?!</div>).)*)(</div>)",
+    "${1}Innen- und Außenreinigung${2}Innenreinigung plus Außenwäsche.${4}<i>ab</i>270&nbsp;€${6}",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    3,
+    1
+   ]
+  ],
+  "beschreibung": "Geschenkgutschein für Fahrzeugaufbereitung in Walterschen: Scheinwerfer ab 90 €, Innenreinigung ab 180 €, Keramik oder Wunschbetrag. Per WhatsApp anfragen.",
+  "fb_beschreibung": "Geschenkgutschein für Fahrzeugaufbereitung in Walterschen: Scheinwerfer ab 90 €, Innenreinigung ab 180 €, Keramik oder Wunschbetrag. Per WhatsApp anfragen.",
+  "tw_beschreibung": "Geschenkgutschein für Fahrzeugaufbereitung in Walterschen: Scheinwerfer ab 90 €, Innenreinigung ab 180 €, Keramik oder Wunschbetrag. Per WhatsApp anfragen."
+ },
+ "843": {
+  "regeln": [
+   [
+    "(?s)Fußmatten – detailliert ab 150(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) mit Sitzen, Polstern und Lüftung\\.",
+    "Fußmatten – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    4,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ]
+  ],
+  "beschreibung": "Autoaufbereitung mit Hol- und Bringservice im Westerwald: bis 10 km kostenlos, darüber 2 € pro km. Innenreinigung ab 180 €, Keramik ab 990 €.",
+  "fb_beschreibung": "Autoaufbereitung mit Hol- und Bringservice im Westerwald: bis 10 km kostenlos, darüber 2 € pro km. Innenreinigung ab 180 €, Keramik ab 990 €.",
+  "tw_beschreibung": "Autoaufbereitung mit Hol- und Bringservice im Westerwald: bis 10 km kostenlos, darüber 2 € pro km. Innenreinigung ab 180 €, Keramik ab 990 €."
+ },
+ "1113": {
+  "regeln": [
+   [
+    "(?s)(<p class=\"cc-lp__price\"><b>)<i>ab</i>349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(</b>)",
+    "${1}<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>${2}",
+    1,
+    1
+   ],
+   [
+    "(?s)1-stufige Politur inkl\\. Wäsche und Kneten · 2-stufig ab 549(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "1-stufige Politur inkl. Wäsche und Kneten · 2-stufig nach Fahrzeuggröße",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-lp__row\"><div><b>[^<]*Wachs[^<]*</b>(?:(?!<div class=\"cc-lp__row\").)*?</a></div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s) \\(nach der Politur nur \\+30(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\)",
+    "",
+    2,
+    1
+   ],
+   [
+    "(?s) – jeweils für PKW und Kombi und inklusive",
+    " – je nach Fahrzeuggröße, inklusive",
+    2,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))549(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"750\" data-g=\"890\" data-ab=\"1\">ab 750&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    10,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])549((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "750${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ]
+  ],
+  "titel": "Auto polieren lassen im Westerwald ab 480 € | Carcura",
+  "beschreibung": "Autopolitur in Walterschen bei Altenkirchen: 1-stufig ab 480 €, 2-stufige Lackkorrektur ab 750 €, je nach Fahrzeuggröße. Wäsche und Kneten inklusive.",
+  "fb_titel": "Auto polieren lassen im Westerwald ab 480 €",
+  "fb_beschreibung": "Autopolitur in Walterschen bei Altenkirchen: 1-stufig ab 480 €, 2-stufige Lackkorrektur ab 750 €, je nach Fahrzeuggröße. Wäsche und Kneten inklusive.",
+  "tw_titel": "Auto polieren lassen im Westerwald ab 480 €",
+  "tw_beschreibung": "Autopolitur in Walterschen bei Altenkirchen: 1-stufig ab 480 €, 2-stufige Lackkorrektur ab 750 €, je nach Fahrzeuggröße. Wäsche und Kneten inklusive."
+ },
+ "1114": {
+  "regeln": [
+   [
+    "(?s)Tierhaare \\+29(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Tierhaare +40&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Geruch mit Ozon \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Geruch mit Ozon +50&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)(<b>Ozonbehandlung</b><small>[^<]*?)mit Innenreinigung nur \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(\\.?</small></div><div class=\"cc-lp__row-p\">)<i>ab</i>59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}zusammen mit der Aufbereitung${2}<i>+</i>50&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Ab 229(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) für PKW, Kombi und Van bei normaler Verschmutzung",
+    "ab 270&nbsp;€ für jeden PKW bei normaler Verschmutzung",
+    2,
+    1
+   ],
+   [
+    "(?s)Handwäsche und Schnellversiegelung ab 229 (?:€|\\\\u20ac|&euro;)",
+    "Handwäsche und Sprühversiegelung ab 270 €",
+    1,
+    1
+   ],
+   [
+    "(?s)Ozon(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Tierhaare",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    9,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)([Dd])etaillierte Innenreinigung",
+    "Innenreinigung",
+    4,
+    1
+   ],
+   [
+    "(?s)Schnellversiegelung",
+    "Sprühversiegelung",
+    2,
+    1
+   ],
+   [
+    "anfragen/?leistung=Verkaufs-%20%26%20Leasingr%C3%BCckgabe-Paket",
+    "anfragen/?leistung=Leasingr%C3%BCckgabe%20%26%20Verkauf",
+    4,
+    0
+   ]
+  ],
+  "titel": "Auto vor Leasingrückgabe & Verkauf aufbereiten: ab 270 €",
+  "beschreibung": "Aufbereitung vor Leasingrückgabe oder Verkauf: Innen- und Außenreinigung ab 270 €, ein Preis für jeden PKW. Mit Politur nach Fahrzeuggröße. Walterschen.",
+  "fb_titel": "Auto vor Leasingrückgabe & Verkauf aufbereiten: ab 270 €",
+  "fb_beschreibung": "Aufbereitung vor Leasingrückgabe oder Verkauf: Innen- und Außenreinigung ab 270 €, ein Preis für jeden PKW. Mit Politur nach Fahrzeuggröße. Walterschen.",
+  "tw_titel": "Auto vor Leasingrückgabe & Verkauf aufbereiten: ab 270 €",
+  "tw_beschreibung": "Aufbereitung vor Leasingrückgabe oder Verkauf: Innen- und Außenreinigung ab 270 €, ein Preis für jeden PKW. Mit Politur nach Fahrzeuggröße. Walterschen."
+ },
+ "1115": {
+  "regeln": [],
+  "titel": "Wohnmobil Keramikversiegelung & Aufbereitung Westerwald | Carcura",
+  "beschreibung": "Keramikversiegelung fürs Wohnmobil inkl. Politur ab 1.790 € in Walterschen bei Altenkirchen: Regenstreifen und Schmutz haften schlechter. Reinigung ab 200 €.",
+  "fb_titel": "Wohnmobil Keramikversiegelung & Aufbereitung Westerwald",
+  "fb_beschreibung": "Keramikversiegelung fürs Wohnmobil inkl. Politur ab 1.790 € in Walterschen bei Altenkirchen: Regenstreifen und Schmutz haften schlechter. Reinigung ab 200 €.",
+  "tw_titel": "Wohnmobil Keramikversiegelung & Aufbereitung Westerwald",
+  "tw_beschreibung": "Keramikversiegelung fürs Wohnmobil inkl. Politur ab 1.790 € in Walterschen bei Altenkirchen: Regenstreifen und Schmutz haften schlechter. Reinigung ab 200 €."
+ },
+ "1116": {
+  "regeln": [
+   [
+    "(?s)Golf mit Rauchgeruch: 90(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) \\+ 39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) Ozon = ab 129(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Golf mit Rauchgeruch: 180&nbsp;€ + 50&nbsp;€ Ozon = ab 230&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)(<p class=\"cc-lp__price\"><b>)<i>ab</i>59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}<i>ab</i>ab 230&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Ozon einzeln · mit Innenreinigung ab 129(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) gesamt",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)dann nur 39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) extra",
+    "dann nur 50&nbsp;€ extra",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenreinigung \\+ Ozon ab 129(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Innenreinigung + Ozon ab 230&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Fleck \\+ Geruch ab 119(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Fleck + Geruch ab 140&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Ab-Preise für PKW, Kombi und Van bei normaler Verschmutzung",
+    "Ein Preis für jeden PKW bei normaler Verschmutzung",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)129((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "${1}}ab 230${2}",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)119((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "${1}}ab 140${2}",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!</div>).)*?)mit Innenreinigung \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<i>+</i>50${2}${3}nur mit Innenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!</div>).)*?)mit Innenreinigung \\+29(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<i>+</i>40${2}${3}nur mit Innenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)79((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!</div>).)*?)mit Innenreinigung \\+59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "<i>+</i>70${2}${3}nur mit Innenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-lp__row\">\\s*<div><b>[^<]*Detailliert[^<]*</b>(?:(?!<div class=\"cc-lp__row\").)*?</a>\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)(<div class=\"cc-lp__row\">\\s*<div><b>)Innenraumreinigung Normal(</b><small>)((?:(?!</small>).)*)(</small></div>\\s*<div class=\"cc-lp__row-p\">)((?:(?!</div>).)*)(</div>)",
+    "${1}Innenreinigung${2}Der ganze Innenraum gründlich gereinigt – ein Preis für jeden PKW.${4}<i>ab</i>180&nbsp;€${6}",
+    1,
+    1
+   ],
+   [
+    "(?s)Ab 59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) einzeln, zusammen mit einer Innenreinigung nur \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\. Die Innenreinigung beginnt bei 90(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\.",
+    "Zusammen mit Innenreinigung +50&nbsp;€, also ab 230&nbsp;€ gesamt.",
+    2,
+    1
+   ],
+   [
+    "(?s)Ozonbehandlung ab 59 (?:€|\\\\u20ac|&euro;), Tierhaarentfernung ab 69 (?:€|\\\\u20ac|&euro;), Polster-Tiefenreinigung ab 79 (?:€|\\\\u20ac|&euro;)",
+    "Innenreinigung mit Ozon ab 230 €, Tierhaare +40 €, Polster +70 €",
+    1,
+    1
+   ],
+   [
+    "(?s)(<b>Tierhaare entfernen</b><span>)[^<]*(</span><em>)ab 69(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}Zur Innenreinigung${2}+40&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)(<b>Flecken im Sitz</b><span>[^<]*</span><em>)ab 49(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}ab 60&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Innenraumreinigung%20Normal",
+    "anfragen/?leistung=Innenreinigung",
+    1,
+    0
+   ]
+  ],
+  "titel": "Geruch im Auto entfernen: Innen + Ozon ab 230 € | Westerwald",
+  "beschreibung": "Rauch-, Hunde- oder Essensgeruch im Auto? Innenreinigung mit Ozon ab 230 €, Fleck + Geruch ab 140 €. Carcura in Walterschen.",
+  "fb_titel": "Geruch im Auto entfernen: Innen + Ozon ab 230 € | Westerwald",
+  "fb_beschreibung": "Rauch-, Hunde- oder Essensgeruch im Auto? Innenreinigung mit Ozon ab 230 €, Fleck + Geruch ab 140 €. Carcura in Walterschen.",
+  "tw_titel": "Geruch im Auto entfernen: Innen + Ozon ab 230 € | Westerwald",
+  "tw_beschreibung": "Rauch-, Hunde- oder Essensgeruch im Auto? Innenreinigung mit Ozon ab 230 €, Fleck + Geruch ab 140 €. Carcura in Walterschen."
+ },
+ "1334": {
+  "regeln": [
+   [
+    "(?s)Hunde- und Katzenhaare aus Teppich, Sitzen und Kofferraum: ab 69 (?:€|\\\\u20ac|&euro;), zur Innenreinigung \\+29 (?:€|\\\\u20ac|&euro;), Familienpaket innen und außen mit Tierhaaren ab 169 (?:€|\\\\u20ac|&euro;)",
+    "Hunde- und Katzenhaare aus Teppich, Sitzen und Kofferraum: zur Innenreinigung +40 €, Innen- und Außenreinigung mit Tierhaaren ab 310 €",
+    1,
+    1
+   ],
+   [
+    "(?s)(\\+)29((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</b><span>zur Innenreinigung)",
+    "${1}}40${2}",
+    1,
+    1
+   ],
+   [
+    "(?s)<b>ab 69(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</b><span>Tierhaare einzeln</span>",
+    "<b>ab 220&nbsp;€</b><span>Innenreinigung + Tierhaare</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)<b>ab 169(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</b><span>Familienpaket innen \\+ außen \\+ Tierhaare</span>",
+    "<b>ab 310&nbsp;€</b><span>Innen + außen + Tierhaare</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,])119((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))((?:(?!Golf).){0,200}Golf oder Touran innen mit Tierhaaren: )90(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) \\+ 29(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "ab 220${1}${2}180&nbsp;€ + 40&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Innen \\+ außen \\+ Tierhaare: Familienpaket ab 169(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Innen + außen + Tierhaare: ab 310&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Ozon \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Ozon +50&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>ab</i>)119((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "${1}}ab 220${2}",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-lp__row\"><div><b>Familienpaket</b>(?:(?!<div class=\"cc-lp__row\").)*?</a></div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)(<b>Nur Tierhaare</b>(?:(?!<div class=\"cc-lp__row\").)*?)<i>ab</i>69(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}<i>+</i>40&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Zum(?:\\s|&nbsp;|\\x{00a0})+Beispiel(?:\\s|&nbsp;|\\x{00a0})+nur(?:\\s|&nbsp;|\\x{00a0})+Kofferraum(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Rückbank\\.",
+    "Zusammen mit Innenreinigung, z. B. Kofferraum und Rückbank.",
+    1,
+    1
+   ],
+   [
+    "(?s)detaillierte Innenreinigung plus Handwäsche\\. Tierhaare als Zusatz\\.",
+    "Innen und Außenreinigung, Tierhaare als Zusatz.",
+    1,
+    1
+   ],
+   [
+    "(?s)(<i>\\+</i>)39((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "${1}}50${2}",
+    1,
+    1
+   ],
+   [
+    "(?s)Zusammen mit der Innenreinigung kostet sie \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "Zusammen mit der Innenreinigung kostet sie +50&nbsp;€",
+    2,
+    1
+   ],
+   [
+    "(?s)(Verkaufs- (?:&amp;|&#038;|&) Leasingrückgabe-Paket</a> ?)ab 229(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}ab 270&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)(<b>Flecken im Sitz</b><span>[^<]*</span><em>)ab 49(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}ab 60&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Rauch,(?:\\s|&nbsp;|\\x{00a0})+Hund,(?:\\s|&nbsp;|\\x{00a0})+Essen",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Innenraumreinigung%20Normal",
+    "anfragen/?leistung=Innenreinigung",
+    1,
+    0
+   ]
+  ],
+  "titel": "Tierhaare im Auto entfernen | Westerwald | Carcura",
+  "beschreibung": "Hundehaare aus Teppich, Sitzen und Kofferraum: zur Innenreinigung +40 €, Innenreinigung mit Tierhaaren ab 220 €. Halle in Walterschen.",
+  "fb_titel": "Tierhaare im Auto entfernen | Westerwald",
+  "fb_beschreibung": "Hundehaare aus Teppich, Sitzen und Kofferraum: zur Innenreinigung +40 €, Innenreinigung mit Tierhaaren ab 220 €. Halle in Walterschen.",
+  "tw_titel": "Tierhaare im Auto entfernen | Westerwald",
+  "tw_beschreibung": "Hundehaare aus Teppich, Sitzen und Kofferraum: zur Innenreinigung +40 €, Innenreinigung mit Tierhaaren ab 220 €. Halle in Walterschen."
+ },
+ "1335": {
+  "regeln": [
+   [
+    "(?s)einzelner Sitz ab 49 (?:€|\\\\u20ac|&euro;), alle Sitze und Polster ab 79 (?:€|\\\\u20ac|&euro;), Fleck \\+ Geruch ab 119 (?:€|\\\\u20ac|&euro;), Notfall-Reinigung bei Erbrochenem ab 179 (?:€|\\\\u20ac|&euro;)",
+    "einzelner Sitz ab 60 €, alle Sitze und Polster zur Innenreinigung +70 €, Fleck + Geruch ab 140 €, Notfall-Reinigung bei Erbrochenem ab 200 €",
+    1,
+    1
+   ],
+   [
+    "(?s)<b>ab 79(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)</b><span>alle Sitze (?:&amp;|&#038;|&) Polster</span>",
+    "<b>+70&nbsp;€</b><span>alle Sitze zur Innenreinigung</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(<b>Polster- (?:&amp;|&#038;|&) Sitzreinigung</b>(?:(?!<div class=\"cc-lp__row\").)*?)<i>ab</i>79(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}<i>+</i>70&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Sind mehrere Sitze betroffen, ist die Polster- und Sitzreinigung ab 79(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) meist günstiger.",
+    "Sind mehrere Sitze betroffen, lohnt sich Innenreinigung mit Polsterreinigung (180&nbsp;€ + 70&nbsp;€).",
+    2,
+    1
+   ],
+   [
+    "(?s)die Polster-Tiefenreinigung kostet dann nur \\+59(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "die Polster-Tiefenreinigung kostet dann nur +70&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Lederreinigung und -pflege ab 49(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), zur Innenreinigung \\+39(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;) – in der detaillierten Innenreinigung ist sie schon enthalten",
+    "Lederreinigung und -pflege zur Innenreinigung +50&nbsp;€",
+    2,
+    1
+   ],
+   [
+    "(?s)für \\+40((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "für +40${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])49((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "60${1}",
+    13,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])119((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "140${1}",
+    7,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])179((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "200${1}",
+    8,
+    1
+   ],
+   [
+    "(?s)(<b>Hundehaare</b><span>)[^<]*(</span><em>)ab 69(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)",
+    "${1}Zur Innenreinigung${2}+40&nbsp;€",
+    1,
+    1
+   ],
+   [
+    "(?s)Rauch,(?:\\s|&nbsp;|\\x{00a0})+Hund,(?:\\s|&nbsp;|\\x{00a0})+Essen",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    3,
+    1
+   ]
+  ],
+  "titel": "Autositz reinigen & Flecken entfernen: ab 60 € | Westerwald",
+  "beschreibung": "Fleck im Autositz? Einzelner Sitz ab 60 €, Fleck + Geruch ab 140 €, Notfall bei Erbrochenem ab 200 €. Sprühextraktion in Walterschen.",
+  "fb_titel": "Autositz reinigen & Flecken entfernen: ab 60 € | Westerwald",
+  "fb_beschreibung": "Fleck im Autositz? Einzelner Sitz ab 60 €, Fleck + Geruch ab 140 €, Notfall bei Erbrochenem ab 200 €. Sprühextraktion in Walterschen.",
+  "tw_titel": "Autositz reinigen & Flecken entfernen: ab 60 € | Westerwald",
+  "tw_beschreibung": "Fleck im Autositz? Einzelner Sitz ab 60 €, Fleck + Geruch ab 140 €, Notfall bei Erbrochenem ab 200 €. Sprühextraktion in Walterschen."
+ },
+ "1048": {
+  "regeln": [
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenraum und schonende Handwäsche in einem Termin",
+    "Innenreinigung und Außenwäsche mit Sprühversiegelung in einem Termin",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenreinigung, Fleckenbehandlung und Handwäsche mit Glanz\\.",
+    "Innen und Außenreinigung, Flecken inklusive.",
+    1,
+    1
+   ],
+   [
+    "(?s)Paket(?:\\s|&nbsp;|\\x{00a0})+Basic(?:\\s|&nbsp;|\\x{00a0})+Innen(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Außen",
+    "Paket Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    2,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s) – normal oder detailliert\\.",
+    " – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s) – günstiger als einzeln\\.",
+    ".",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    1,
+    0
+   ],
+   [
+    "anfragen/?leistung=Verkaufs-%20%26%20Leasingr%C3%BCckgabe-Paket",
+    "anfragen/?leistung=Leasingr%C3%BCckgabe%20%26%20Verkauf",
+    1,
+    0
+   ]
+  ],
+  "beschreibung": "Fahrzeugaufbereitung im Westerwald: Innenreinigung ab 180 €, Politur und Keramik in unserer Halle in Walterschen. Hol- & Bringservice, 4,8 ★ bei Google.",
+  "fb_beschreibung": "Fahrzeugaufbereitung im Westerwald: Innenreinigung ab 180 €, Politur und Keramik in unserer Halle in Walterschen. Hol- & Bringservice, 4,8 ★ bei Google.",
+  "tw_beschreibung": "Fahrzeugaufbereitung im Westerwald: Innenreinigung ab 180 €, Politur und Keramik in unserer Halle in Walterschen. Hol- & Bringservice, 4,8 ★ bei Google."
+ },
+ "1117": {
+  "regeln": [
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenraum und schonende Handwäsche in einem Termin",
+    "Innenreinigung und Außenwäsche mit Sprühversiegelung in einem Termin",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    3,
+    1
+   ],
+   [
+    "(?s)Basic Innen und Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s) – normal oder detailliert\\.",
+    " – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)Ozon(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Tierhaare",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s) – günstiger als einzeln\\.",
+    ".",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    4,
+    0
+   ]
+  ],
+  "beschreibung": "Fahrzeugaufbereitung für Altenkirchen: Wir holen dein Auto kostenlos ab und bringen es aufbereitet zurück. Innenreinigung ab 180 €, Politur ab 480 €.",
+  "fb_beschreibung": "Fahrzeugaufbereitung für Altenkirchen: Wir holen dein Auto kostenlos ab und bringen es aufbereitet zurück. Innenreinigung ab 180 €, Politur ab 480 €.",
+  "tw_beschreibung": "Fahrzeugaufbereitung für Altenkirchen: Wir holen dein Auto kostenlos ab und bringen es aufbereitet zurück. Innenreinigung ab 180 €, Politur ab 480 €."
+ },
+ "1259": {
+  "regeln": [
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenraum und schonende Handwäsche in einem Termin",
+    "Innenreinigung und Außenwäsche mit Sprühversiegelung in einem Termin",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    5,
+    1
+   ],
+   [
+    "(?s)Ozon(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Tierhaare",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Sitze,(?:\\s|&nbsp;|\\x{00a0})+Teppiche,(?:\\s|&nbsp;|\\x{00a0})+Cockpit,(?:\\s|&nbsp;|\\x{00a0})+Scheiben,(?:\\s|&nbsp;|\\x{00a0})+Kofferraum\\.",
+    "Sitze, Teppich, Cockpit, Scheiben, Kofferraum – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Hol-%20und%20Bringservice",
+    "anfragen/?leistung=Hol-%20%26%20Bringservice",
+    2,
+    0
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    1,
+    0
+   ]
+  ],
+  "beschreibung": "Autoaufbereitung für Hachenburg und Bad Marienberg: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Wir holen dein Auto ab, Preis vorher.",
+  "fb_beschreibung": "Autoaufbereitung für Hachenburg und Bad Marienberg: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Wir holen dein Auto ab, Preis vorher.",
+  "tw_beschreibung": "Autoaufbereitung für Hachenburg und Bad Marienberg: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Wir holen dein Auto ab, Preis vorher."
+ },
+ "1260": {
+  "regeln": [
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenraum und schonende Handwäsche in einem Termin",
+    "Innenreinigung und Außenwäsche mit Sprühversiegelung in einem Termin",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)Ozon(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Tierhaare",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Sitze,(?:\\s|&nbsp;|\\x{00a0})+Teppiche,(?:\\s|&nbsp;|\\x{00a0})+Cockpit,(?:\\s|&nbsp;|\\x{00a0})+Scheiben,(?:\\s|&nbsp;|\\x{00a0})+Kofferraum\\.",
+    "Sitze, Teppich, Cockpit, Scheiben, Kofferraum – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Hol-%20und%20Bringservice",
+    "anfragen/?leistung=Hol-%20%26%20Bringservice",
+    2,
+    0
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    1,
+    0
+   ]
+  ],
+  "beschreibung": "Autoaufbereitung für Asbach, Buchholz und Windhagen: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Abholung aus Asbach nur ca. 11 €.",
+  "fb_beschreibung": "Autoaufbereitung für Asbach, Buchholz und Windhagen: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Abholung aus Asbach nur ca. 11 €.",
+  "tw_beschreibung": "Autoaufbereitung für Asbach, Buchholz und Windhagen: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Abholung aus Asbach nur ca. 11 €."
+ },
+ "1261": {
+  "regeln": [
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenraum und schonende Handwäsche in einem Termin",
+    "Innenreinigung und Außenwäsche mit Sprühversiegelung in einem Termin",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)Ozon(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Tierhaare",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Sitze,(?:\\s|&nbsp;|\\x{00a0})+Teppiche,(?:\\s|&nbsp;|\\x{00a0})+Cockpit,(?:\\s|&nbsp;|\\x{00a0})+Scheiben,(?:\\s|&nbsp;|\\x{00a0})+Kofferraum\\.",
+    "Sitze, Teppich, Cockpit, Scheiben, Kofferraum – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Hol-%20und%20Bringservice",
+    "anfragen/?leistung=Hol-%20%26%20Bringservice",
+    2,
+    0
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    1,
+    0
+   ]
+  ],
+  "beschreibung": "Autoaufbereitung für Wissen, Hamm (Sieg) und Betzdorf: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Abholung aus Wissen ca. 31 €.",
+  "fb_beschreibung": "Autoaufbereitung für Wissen, Hamm (Sieg) und Betzdorf: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Abholung aus Wissen ca. 31 €.",
+  "tw_beschreibung": "Autoaufbereitung für Wissen, Hamm (Sieg) und Betzdorf: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Abholung aus Wissen ca. 31 €."
+ },
+ "1263": {
+  "regeln": [
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenraum und schonende Handwäsche in einem Termin",
+    "Innenreinigung und Außenwäsche mit Sprühversiegelung in einem Termin",
+    1,
+    1
+   ],
+   [
+    "(?s)Rechenbeispiel: Keramikversiegelung ab 700",
+    "Rechenbeispiel: Keramikversiegelung ab 990",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)Ozon(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Tierhaare",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    5,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Sitze,(?:\\s|&nbsp;|\\x{00a0})+Teppiche,(?:\\s|&nbsp;|\\x{00a0})+Cockpit,(?:\\s|&nbsp;|\\x{00a0})+Scheiben,(?:\\s|&nbsp;|\\x{00a0})+Kofferraum\\.",
+    "Sitze, Teppich, Cockpit, Scheiben, Kofferraum – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Hol-%20und%20Bringservice",
+    "anfragen/?leistung=Hol-%20%26%20Bringservice",
+    2,
+    0
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    1,
+    0
+   ]
+  ],
+  "beschreibung": "Autoaufbereitung für Neuwied, Rengsdorf und Straßenhaus: Keramik ab 990 €, Politur ab 480 €, Innenreinigung ab 180 €. Abholung aus Neuwied ca. 51 €.",
+  "fb_beschreibung": "Autoaufbereitung für Neuwied, Rengsdorf und Straßenhaus: Keramik ab 990 €, Politur ab 480 €, Innenreinigung ab 180 €. Abholung aus Neuwied ca. 51 €.",
+  "tw_beschreibung": "Autoaufbereitung für Neuwied, Rengsdorf und Straßenhaus: Keramik ab 990 €, Politur ab 480 €, Innenreinigung ab 180 €. Abholung aus Neuwied ca. 51 €."
+ },
+ "1864": {
+  "regeln": [
+   [
+    "(?s)Verkaufs\\-(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Leasingrückgabe\\-Paket",
+    "Leasingrückgabe & Verkauf",
+    1,
+    1
+   ],
+   [
+    "(?s)Innenraum und schonende Handwäsche in einem Termin",
+    "Innenreinigung und Außenwäsche mit Sprühversiegelung in einem Termin",
+    1,
+    1
+   ],
+   [
+    "(?s)Basic Innen (?:&amp;|&#038;|&) Außen",
+    "Innen- und Außenreinigung",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal(?:\\s|&nbsp;|\\x{00a0})+oder(?:\\s|&nbsp;|\\x{00a0})+detailliert",
+    "Ein Preis für jeden PKW",
+    1,
+    1
+   ],
+   [
+    "(?s)Normal ab 90(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;), detailliert ab 150(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)\\.",
+    "Innenreinigung ab 180&nbsp;€, ein Preis für jeden PKW.",
+    2,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))349(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?:<i>ab</i>|(?<=>)ab(?:&nbsp;|\\\\u00a0|\\x{00a0}| ))700(?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;)(?=\\s*<)",
+    "<span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span>",
+    2,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])349((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "480${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])700((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "990${1}",
+    3,
+    1
+   ],
+   [
+    "(?s)Ozon(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Tierhaare",
+    "Innenreinigung + Ozon",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])59((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "230${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])90((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "180${1}",
+    6,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])145((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])229((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "270${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(?<![\\d.,+\\-])69((?:&nbsp;|\\\\u00a0|\\x{00a0}| )(?:€|\\\\u20ac|&euro;))",
+    "90${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)Sitze,(?:\\s|&nbsp;|\\x{00a0})+Teppiche,(?:\\s|&nbsp;|\\x{00a0})+Cockpit,(?:\\s|&nbsp;|\\x{00a0})+Scheiben,(?:\\s|&nbsp;|\\x{00a0})+Kofferraum\\.",
+    "Sitze, Teppich, Cockpit, Scheiben, Kofferraum – ein Preis für jeden PKW.",
+    1,
+    1
+   ],
+   [
+    "anfragen/?leistung=Hol-%20und%20Bringservice",
+    "anfragen/?leistung=Hol-%20%26%20Bringservice",
+    2,
+    0
+   ],
+   [
+    "anfragen/?leistung=Basic%20Innen%20%26%20Au%C3%9Fen",
+    "anfragen/?leistung=Innen-%20und%20Au%C3%9Fenreinigung",
+    1,
+    0
+   ]
+  ],
+  "beschreibung": "Autoaufbereitung für Waldbröl und das Oberbergische: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Wir holen dein Auto ab.",
+  "fb_beschreibung": "Autoaufbereitung für Waldbröl und das Oberbergische: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Wir holen dein Auto ab.",
+  "tw_beschreibung": "Autoaufbereitung für Waldbröl und das Oberbergische: Innenreinigung ab 180 €, Politur ab 480 €, Keramik ab 990 €. Wir holen dein Auto ab."
+ },
+ "1062": {
+  "regeln": [
+   [
+    "(?s)<option>Familienpaket \\(innen \\+ außen \\+ Tierhaare\\)</option>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<option>Basic(?:\\s|&nbsp;|\\x{00a0})+Innen(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+Außen</option>",
+    "<option>Innen- und Außenreinigung</option>",
+    1,
+    1
+   ],
+   [
+    "(?s)<option>Außenwäsche(?:\\s|&nbsp;|\\x{00a0})+/(?:\\s|&nbsp;|\\x{00a0})+Wachs</option>",
+    "<option>Außenwäsche</option>",
+    1,
+    1
+   ]
+  ]
+ },
+ "382": {
+  "regeln": [
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"basic\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"basic\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Innen- und Außenreinigung\" data-price=\"270\" data-key=\"basic\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Innen- und Außenreinigung</b><em class=\"cc-rq__badge\">Beliebt</em><small>Innenreinigung plus Außenwäsche mit Sprühversiegelung in einem Termin.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 270 €</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul><li>Saugen bis in jede Fuge: Sitze, Teppich, Kofferraum</li><li>Armaturen, Mittelkonsole und Lüftungsdüsen</li><li>Türverkleidungen, Türtaschen und Gurte</li><li>Handwäsche mit Felgen und Sprühversiegelung</li></ul></details></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"famil\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"innd\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"wax\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"spray\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"kpflege\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"leasing\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"leasing\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Leasingrückgabe &amp; Verkauf\" data-price=\"270\" data-key=\"leasing\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Leasingrückgabe &amp; Verkauf</b><small>Innen und Außenreinigung, Flecken inklusive – bereit für Rückgabe oder Besichtigung.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 270 €</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"womo\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"womo\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Wohnmobil innen und außen\" data-price=\"480\" data-key=\"womo\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Wohnmobil innen und außen</b><small>Preis nach Länge: bis 7&nbsp;m ab 480&nbsp;€, über 7&nbsp;m ab 540&nbsp;€.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 480 €</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"womob\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"womob\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Wohnmobil Handwäsche außen\" data-price=\"200\" data-key=\"womob\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Wohnmobil Handwäsche außen</b><small>Von Hand inklusive Sprühversiegelung, jede Länge.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 200 €</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"inn\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"inn\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Innenreinigung\" data-price=\"180\" data-key=\"inn\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Innenreinigung</b><em class=\"cc-rq__badge\">Beliebt</em><small>Der ganze Innenraum gründlich gereinigt – ein Preis für jeden PKW.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 180 €</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul><li>Saugen bis in jede Fuge: Sitze, Teppich, Kofferraum</li><li>Armaturen, Mittelkonsole und Lüftungsdüsen</li><li>Türverkleidungen, Türtaschen und Gurte</li><li>Kunststoffpflege</li><li>Scheiben und Spiegel innen</li><li>Fußmatten gereinigt</li><li>Leichte Flecken im Polster</li></ul></details></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"sitz\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"sitz\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Einzelner Sitz\" data-price=\"60\" data-key=\"sitz\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Einzelner Sitz / Fleck</b><small>Ein Sitz oder eine Fleckenstelle mit Sprühextraktion.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 60 €</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"polster\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"polster\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Polster- &amp; Sitzreinigung (Tiefenreinigung)\" data-price=\"70\" data-key=\"polster\" data-addon=\"70\" data-base=\"inn basic leasing womo leder\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Polster- &amp; Sitzreinigung (Tiefenreinigung)</b><small>Flecken und Schmutz tief aus Stoffsitzen und Polstern geholt.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>+</i> 70 €</span><span class=\"cc-rq__alt-price is-static\">zur Innenreinigung</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"tier\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"tier\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Tierhaarentfernung\" data-price=\"40\" data-key=\"tier\" data-addon=\"40\" data-base=\"inn basic leasing womo leder\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Tierhaarentfernung</b><small>Hunde- und Katzenhaare aus Teppich, Sitzen und Kofferraum.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>+</i> 40 €</span><span class=\"cc-rq__alt-price is-static\">zur Innenreinigung</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ozon\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"ozon\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Ozonbehandlung\" data-price=\"50\" data-key=\"ozon\" data-addon=\"50\" data-base=\"inn basic leasing womo leder\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Ozonbehandlung</b><small>Gegen Rauch-, Hunde- und Essensgeruch – bis in Polster und Lüftung.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>+</i> 50 €</span><span class=\"cc-rq__alt-price is-static\">zur Innenreinigung</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"leder\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"leder\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Lederreinigung &amp; -pflege\" data-price=\"50\" data-key=\"leder\" data-addon=\"50\" data-base=\"inn basic leasing womo\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Lederreinigung &amp; -pflege</b><small>Ledersitze, Lenkrad und Schaltknauf gereinigt und gepflegt.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>+</i> 50 €</span><span class=\"cc-rq__alt-price is-static\">zur Innenreinigung</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"wash\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"wash\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Außenreinigung\" data-price=\"130\" data-key=\"wash\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Außenreinigung</b><small>Handwäsche von Hand mit Felgen und Sprühversiegelung – ein Preis für jeden PKW.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 130 €</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul><li>Vorwäsche mit Schaum, Handwäsche mit zwei Eimern</li><li>Felgen innen und außen, Reifen, Radschrauben</li><li>Radhausschalen</li><li>Einstiege, Tür- und Kofferraumfalze, Tankdeckel</li><li>Insekten und Teer</li><li>Scheiben außen und Spiegel</li><li>Trocknen mit Tuch und Luft</li><li><b>Sprühversiegelung</b> für Glanz und Schutz</li></ul></details></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"p1\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"p1\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"1-stufige Politur\" data-price=\"480\" data-key=\"p1\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>1-stufige Politur</b><small>Mehr Glanz, weniger Swirls – inklusive Wäsche und Kneten.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><span class=\"ccp-p\" data-k=\"480\" data-g=\"570\" data-w=\"750\" data-ab=\"1\">ab 480&nbsp;€</span></span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"p2\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"p2\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"2-stufige Politur\" data-price=\"750\" data-key=\"p2\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>2-stufige Politur</b><small>Lackkorrektur bei Waschkratzern, Swirls und Hologrammen.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><span class=\"ccp-p\" data-k=\"750\" data-g=\"890\" data-ab=\"1\">ab 750&nbsp;€</span></span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ker\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"ker\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Keramikversiegelung\" data-price=\"990\" data-key=\"ker\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Keramikversiegelung</b><em class=\"cc-rq__badge\">Bester Schutz</em><small>Starker Lackschutz mit Abperleffekt – dein Auto bleibt länger sauber.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><span class=\"ccp-p\" data-k=\"990\" data-g=\"1190\" data-w=\"1790\" data-ab=\"1\">ab 990&nbsp;€</span></span><span class=\"cc-rq__alt-price is-static\">inkl. Wäsche, Kneten und 1‑stufiger Politur</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"felgen\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"felgen\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Felgen-Keramikversiegelung\" data-price=\"230\" data-key=\"felgen\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Felgen-Keramikversiegelung</b><small>Alle Felgen versiegelt – Bremsstaub haftet deutlich schlechter.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><span class=\"ccp-p\" data-k=\"230\" data-g=\"250\" data-ab=\"1\">ab 230&nbsp;€</span></span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"scheiben\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"scheiben\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Scheiben-Keramikversiegelung\" data-price=\"120\" data-key=\"scheiben\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Scheiben-Keramikversiegelung</b><small>Alle Scheiben – Regen perlt ab, bessere Sicht bei Nacht.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><span class=\"ccp-p\" data-k=\"120\" data-g=\"140\" data-ab=\"1\">ab 120&nbsp;€</span></span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"scheinw\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"scheinw\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Scheinwerferaufbereitung\" data-price=\"90\" data-key=\"scheinw\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Scheinwerferaufbereitung</b><small>Beide Scheinwerfer geschliffen, poliert und UV-versiegelt.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\"><i>ab</i> 90 €</span></span></span></label></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)data-price=\"119\"([^>]*data-key=\"fleckgeruch\")",
+    "data-price=\"140\"${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(data-key=\"fleckgeruch\"(?:(?!</label>).)*?<span class=\"cc-rq__price\"><i>ab</i> )119 (?:€|\\\\u20ac|&euro;)",
+    "${1}140 €",
+    1,
+    1
+   ],
+   [
+    "(?s)data-price=\"179\"([^>]*data-key=\"notfall\")",
+    "data-price=\"200\"${1}",
+    1,
+    1
+   ],
+   [
+    "(?s)(data-key=\"notfall\"(?:(?!</label>).)*?<span class=\"cc-rq__price\"><i>ab</i> )179 (?:€|\\\\u20ac|&euro;)",
+    "${1}200 €",
+    1,
+    1
+   ],
+   [
+    "(?s)Günstiger als einzeln \\(79 (?:€|\\\\u20ac|&euro;) \\+ 59 (?:€|\\\\u20ac|&euro;)\\)\\.?\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-kb\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "<div class=\"cc-rq__item\" data-item=\"ab-1\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Abo: Außen-Abo (1x/Monat)\" data-price=\"100\" data-key=\"ab-1\" data-abo=\"1\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Außen-Abo · 1x/Monat</b><small>Jeden Monat Außenreinigung mit Sprühversiegelung.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\">100 €</span><span class=\"cc-rq__unit\">/ Monat</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul></ul><p class=\"cc-rq__det-note\">Ein fester Termin jeden Monat. 12 Monate Mindestlaufzeit.</p></details></div><div class=\"cc-rq__item\" data-item=\"ab-2\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Abo: Innen-Abo (1x/Monat)\" data-price=\"130\" data-key=\"ab-2\" data-abo=\"1\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Innen-Abo · 1x/Monat</b><small>Jeden Monat Innenreinigung.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\">130 €</span><span class=\"cc-rq__unit\">/ Monat</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul></ul><p class=\"cc-rq__det-note\">Ein fester Termin jeden Monat. 12 Monate Mindestlaufzeit.</p></details></div><div class=\"cc-rq__item\" data-item=\"ab-3\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Abo: Innen + Außen-Abo (1x/Monat)\" data-price=\"200\" data-key=\"ab-3\" data-abo=\"1\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Innen + Außen-Abo · 1x/Monat</b><small>Jeden Monat Innen- und Außenreinigung.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\">200 €</span><span class=\"cc-rq__unit\">/ Monat</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul></ul><p class=\"cc-rq__det-note\">Ein fester Termin jeden Monat. 12 Monate Mindestlaufzeit.</p></details></div><div class=\"cc-rq__item\" data-item=\"ab-4\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Abo: Keramik-Abo (1x/Monat)\" data-price=\"120\" data-key=\"ab-4\" data-abo=\"1\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Keramik-Abo · 1x/Monat</b><small>Keramikgerechte Wäsche jeden Monat, Booster alle 3 Monate, Nachkontrolle nach 6 Monaten. Nur für Fahrzeuge mit unserer Keramik.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\">120 €</span><span class=\"cc-rq__unit\">/ Monat</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul></ul><p class=\"cc-rq__det-note\">Ein fester Termin jeden Monat. 12 Monate Mindestlaufzeit.</p></details></div><div class=\"cc-rq__item\" data-item=\"ab-5\"><label class=\"cc-rq__opt\"><input type=\"checkbox\" name=\"leistung\" value=\"Abo: Keramik-Abo + Innen (1x/Monat)\" data-price=\"230\" data-key=\"ab-5\" data-abo=\"1\"><span class=\"cc-rq__row\"><span class=\"cc-rq__mark\" aria-hidden=\"true\"></span><span class=\"cc-rq__row-main\"><b>Keramik-Abo + Innen · 1x/Monat</b><small>Keramik-Abo und dazu jeden Monat Innenreinigung.</small></span><span class=\"cc-rq__row-price\"><span class=\"cc-rq__price\">230 €</span><span class=\"cc-rq__unit\">/ Monat</span></span></span></label><details class=\"cc-rq__det\"><summary>Was ist enthalten?</summary><ul></ul><p class=\"cc-rq__det-note\">Ein fester Termin jeden Monat. 12 Monate Mindestlaufzeit.</p></details></div>",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-kc\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-kp\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-wb\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-wc\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ab1\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ab2\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ab4\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ap1\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ap2\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ap4\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ib1\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ib2\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ib4\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ip1\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ip2\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)<div class=\"cc-rq__item\" data-item=\"ab\\-ip4\">(?:(?!<div class=\"cc-rq__item\").)*?</label>(?:\\s*<details.*?</details>)?\\s*</div>\\s*",
+    "",
+    1,
+    1
+   ],
+   [
+    "(?s)Keramik \\+ 2-stufige Politur = Upgrade fuer 200 (?:€|\\\\u20ac|&euro;) Aufpreis",
+    "Keramik + 2-stufige Politur = Upgrade, Aufpreis nach Fahrzeuggröße",
+    1,
+    1
+   ],
+   [
+    "(?s)Keramik mit 2-stufiger statt 1-stufiger Politur: 200 (?:€|\\\\u20ac|&euro;) Aufpreis\\.",
+    "Keramik mit 2-stufiger statt 1-stufiger Politur: Aufpreis nach Fahrzeuggröße.",
+    1,
+    1
+   ],
+   [
+    "(?s)Keramik mit 2-stufiger Politur \\(Upgrade \\+200 (?:€|\\\\u20ac|&euro;)\\)",
+    "Keramik mit 2-stufiger Politur (Upgrade)",
+    1,
+    1
+   ],
+   [
+    "(?s)Paketangebot Innen und Außen \\(ab 145 (?:€|\\\\u20ac|&euro;)\\)",
+    "Paketangebot Innen und Außen (ab 270 €)",
+    1,
+    1
+   ],
+   [
+    "(?s)<b>ab 145 (?:€|\\\\u20ac|&euro;)</b><s>einzeln ab 159 (?:€|\\\\u20ac|&euro;)</s>",
+    "<b>ab 270 €</b><s>einzeln ab 310 €</s>",
+    1,
+    1
+   ],
+   [
+    "(?s)Paket(?:\\s|&nbsp;|\\x{00a0})+„Basic(?:\\s|&nbsp;|\\x{00a0})+Innen(?:\\s|&nbsp;|\\x{00a0})+(?:&amp;|&#038;|&)(?:\\s|&nbsp;|\\x{00a0})+Außen“(?:\\s|&nbsp;|\\x{00a0})+–(?:\\s|&nbsp;|\\x{00a0})+Innenraum(?:\\s|&nbsp;|\\x{00a0})+und(?:\\s|&nbsp;|\\x{00a0})+schonende(?:\\s|&nbsp;|\\x{00a0})+Handwäsche(?:\\s|&nbsp;|\\x{00a0})+in(?:\\s|&nbsp;|\\x{00a0})+einem(?:\\s|&nbsp;|\\x{00a0})+Termin\\.",
+    "Paket „Innen- und Außenreinigung“ – beides in einem Termin.",
+    1,
+    1
+   ],
+   [
+    "(?s)Ja, Paket für ab 145 (?:€|\\\\u20ac|&euro;) nehmen",
+    "Ja, Paket für ab 270 € nehmen",
+    1,
+    1
+   ],
+   [
+    "(?s)Die Innenraumreinigung Normal gibt es ab 90 (?:€|\\\\u20ac|&euro;), die detaillierte Innenreinigung mit Sitzen, Polstern und Lüftungsdüsen ab 150 (?:€|\\\\u20ac|&euro;)\\. Zusatzleistungen wie Tierhaarentfernung \\(\\+29 (?:€|\\\\u20ac|&euro;)\\), Ozonbehandlung \\(\\+39 (?:€|\\\\u20ac|&euro;)\\) oder Polster-Tiefenreinigung \\(\\+59 (?:€|\\\\u20ac|&euro;)\\) sind zusammen mit einer Innenreinigung günstiger als einzeln\\.",
+    "Innenreinigung gibt es ab 180 € – ein Preis für jeden PKW. Dazu buchbar: Tierhaare (+40 €), Ozon (+50 €), Polster shampoonieren (+70 €).",
+    1,
+    1
+   ],
+   [
+    "(?s)Die 1-stufige Politur kostet ab 349 (?:€|\\\\u20ac|&euro;), die 2-stufige Lackkorrektur ab 549 (?:€|\\\\u20ac|&euro;)\\.",
+    "Die 1-stufige Politur kostet ab 480 €, die 2-stufige Lackkorrektur ab 750 € – je nach Fahrzeuggröße.",
+    1,
+    1
+   ],
+   [
+    "(?s)Die Keramikversiegelung für den Lack gibt es ab 700 (?:€|\\\\u20ac|&euro;) – inklusive Handwäsche, Kneten, 1-stufiger Politur\\. Bis 31\\.12\\.2026 gibt es zusätzlich ein Nanolex-Waschset im Wert von fast 100 (?:€|\\\\u20ac|&euro;) geschenkt\\. Felgen \\(\\+170 (?:€|\\\\u20ac|&euro;)\\) und Scheiben \\(\\+80 (?:€|\\\\u20ac|&euro;)\\) kannst du günstiger mitversiegeln lassen\\.",
+    "Die Keramikversiegelung für den Lack gibt es ab 990 € – inklusive Handwäsche, Kneten, 1-stufiger Politur, je nach Fahrzeuggröße. Felgen (ab 230 €) und Scheiben (ab 120 €) kannst du mitversiegeln lassen.",
+    1,
+    1
+   ],
+   [
+    "(?s)Die Scheinwerferaufbereitung gibt es ab 69 (?:€|\\\\u20ac|&euro;)",
+    "Die Scheinwerferaufbereitung gibt es ab 90 €",
+    1,
+    1
+   ],
+   [
+    "(?s)dann kostet sie nur 39 (?:€|\\\\u20ac|&euro;) Aufpreis",
+    "dann kostet sie nur 50 € Aufpreis",
+    1,
+    1
+   ],
+   [
+    "(?s)Das Verkaufs- (?:&amp;|&#038;|&) Leasingrückgabe-Paket ab 229 (?:€|\\\\u20ac|&euro;) umfasst eine detaillierte Innenreinigung mit Fleckenbehandlung, Kofferraum, Kunststoffpflege und eine Handwäsche mit Schnellversiegelung\\.",
+    "Die Aufbereitung vor Leasingrückgabe oder Verkauf ab 270 € umfasst Innenreinigung mit Fleckenbehandlung, Kofferraum, Kunststoffpflege und eine Handwäsche mit Sprühversiegelung.",
+    1,
+    1
+   ],
+   [
+    "(?s)Die Wohnmobil-Komplettreinigung ab 800 (?:€|\\\\u20ac|&euro;) umfasst",
+    "Die Wohnmobil-Reinigung innen und außen ab 480 € umfasst",
+    1,
+    1
+   ]
+  ]
+ },
+ "311": {
+  "regeln": [],
+  "titel": "Autoaufbereitung Westerwald: Preisliste ab 130 € | Carcura",
+  "beschreibung": "Alle Preise auf einen Blick: Außen ab 130 €, Innen ab 180 €, beides ab 270 €, Scheinwerfer ab 90 €. Politur und Keramik nach Fahrzeuggröße. Halle in Walterschen.",
+  "fb_titel": "Autoaufbereitung Westerwald: Preisliste ab 130 €",
+  "fb_beschreibung": "Alle Preise auf einen Blick: Außen ab 130 €, Innen ab 180 €, beides ab 270 €, Scheinwerfer ab 90 €. Politur und Keramik nach Fahrzeuggröße. Halle in Walterschen.",
+  "tw_titel": "Autoaufbereitung Westerwald: Preisliste ab 130 €",
+  "tw_beschreibung": "Alle Preise auf einen Blick: Außen ab 130 €, Innen ab 180 €, beides ab 270 €, Scheinwerfer ab 90 €. Politur und Keramik nach Fahrzeuggröße. Halle in Walterschen."
+ }
+}

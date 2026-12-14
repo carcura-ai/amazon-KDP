@@ -26,7 +26,7 @@ def laenge(t):
     """Preis nach Länge: zeigt ohne Wahl den kleinsten Ab-Preis, nach Wahl den passenden."""
     if len(set(t)) == 1:
         return ab(t[0])
-    return f'<span class="cw-p" data-l1="{t[0]}" data-l2="{t[1]}" data-l3="{t[2]}">{ab(t[0])}</span>'
+    return f'<span class="cw-p" data-l1="{t[0]}" data-l2="{t[1]}" data-l3="{t[1]}">{ab(t[0])}</span>'
 
 
 def zeile(titel, text, preis, link, track='anfrage', label='Anfragen'):
@@ -37,14 +37,14 @@ def zeile(titel, text, preis, link, track='anfrage', label='Anfragen'):
 # ---------------------------------------------------------------- Preise je Fassung
 if NEU:
     W = {n: t for n, t in WOMO}
-    AUSSEN, IN, IA = W['Handwäsche außen inkl. Sprühversiegelung'], W['Innen komplett'], W['Innen + Außen komplett']
-    POL, KPOL, KER = W['Hochglanzpolitur + Versiegelung'], W['Komplett + Politur'], W['Keramik inkl. Politur']
+    AUSSEN, IN, IA = W['Handwäsche außen inkl. Sprühversiegelung'], W['Innenreinigung'], W['Innen- und Außenreinigung']
+    POL, KPOL, KER = W['Hochglanzpolitur + Versiegelung'], W['Innen, außen + Politur'], W['Keramik inkl. Politur']
     HERO_P, HERO_TXT = ab(KER[0]), f'Keramik inklusive Politur · Reinigung ab {eur(AUSSEN[0])}'
-    HAUPT = 'Wohnmobil innen & außen komplett'
+    HAUPT = 'Wohnmobil innen und außen'
     PREIS_TXT = (f'Die Handwäsche außen kostet ab {AUSSEN[0]} €, innen und außen komplett ab {IA[0]} € '
-                 f'(bis 6 m), Keramik inklusive Politur ab {KER[0]} €. Den Endpreis bestätigen wir nach Länge und Zustand vor dem Termin.')
+                 f'(bis 7 m), Keramik inklusive Politur ab {KER[0]} €. Den Endpreis bestätigen wir nach Länge und Zustand vor dem Termin.')
     zeilen = [
-        zeile('Keramik inklusive Politur', 'Unsere Empfehlung: Wäsche, Kneten, Politur und Keramik auf Lack und GFK. Wird in der Halle aufgetragen und härtet dort aus.', laenge(KER), anfrage('Andere Wünsche')),
+        zeile('Keramik inklusive Politur', 'Unsere Empfehlung: Wäsche, Kneten, Politur und Keramik auf Lack und GFK. Wird drinnen aufgetragen und härtet dort aus.', laenge(KER), anfrage('Andere Wünsche')),
         zeile('Handwäsche außen', 'Von Hand inklusive Dach, Klappen, Felgen und Sprühversiegelung. Ein Preis für jede Länge.', ab(AUSSEN[0]), anfrage('Wohnmobil Handwäsche außen')),
         zeile('Innen komplett', 'Schränke, Schubladen, Küche, Bad, Polster, Böden, Fenster, Rollos und Fahrerhaus.', laenge(IN), anfrage(HAUPT)),
         zeile('Innen &amp; außen komplett', 'Beides an einem Termin – das Paket für den Saisonstart.', laenge(IA), anfrage(HAUPT)),
@@ -56,9 +56,9 @@ if NEU:
     ]
     LACK = f'ab {eur(KER[0])}'
     WAHL = ('<div class="cw-len cc-rv" role="group" aria-label="Länge deines Wohnmobils"><p>Wie lang ist dein Wohnmobil?</p>'
-            '<button type="button" value="1" aria-pressed="false"><b>bis 6 m</b><span>Kastenwagen</span></button>'
-            '<button type="button" value="2" aria-pressed="false"><b>6 bis 7,5 m</b><span>Teilintegriert, Alkoven</span></button>'
-            '<button type="button" value="3" aria-pressed="false"><b>über 7,5 m</b><span>nach Absprache</span></button></div>')
+            '<button type="button" value="1" aria-pressed="false"><b>bis 7 m</b><span>Kastenwagen, Teilintegriert</span></button>'
+            '<button type="button" value="2" aria-pressed="false"><b>über 7 m</b><span>Ort nach Absprache</span></button>'
+            '</div>')
     WEGE = [('Lackschutz', 'Keramik auf Lack und GFK: Schmutz und Regenstreifen haften schlechter, die Wäsche geht schneller.', LACK),
             ('Saisonstart', 'Muffig nach dem Winter, außen Staub und Grünbelag. Wir machen innen und außen alles sauber.', f'ab {eur(IA[0])}'),
             ('Verkauf', 'Für Fotos und Besichtigung zählt der erste Eindruck. Innen komplett, außen poliert.', f'ab {eur(KPOL[0])}')]
@@ -107,7 +107,7 @@ SO_GEHTS = [
     ('2 · Kneten', 'Festsitzender Schmutz und Flugrost werden mit Knete aus dem Lack geholt.'),
     ('3 · Polieren', 'Die matte, kreidende Schicht kommt runter – damit unter der Keramik nichts eingeschlossen wird.'),
     ('4 · Versiegeln', 'Die Keramik tragen wir Fläche für Fläche auf Lack und GFK auf.'),
-    ('5 · Aushärten', 'In unserer Halle, geschützt vor Regen und Staub. Darum dauert eine Keramik mehrere Tage.'),
+    ('5 · Aushärten', 'Drinnen, geschützt vor Regen und Staub. Darum dauert eine Keramik mehrere Tage.'),
     ('6 · Übergabe', 'Wir gehen das Ergebnis mit dir durch und erklären, wie du danach richtig wäschst.'),
 ]
 
@@ -123,10 +123,10 @@ PROBLEME = [
 FAQ = [
     ('Lohnt sich Keramik fürs Wohnmobil?', 'Ja – deshalb haben wir bisher jedes Wohnmobil bei uns keramikversiegelt. Ein Wohnmobil steht viel draußen und hat große Flächen. Schmutz, Regenstreifen und Insekten haften schlechter, die Wäsche geht leichter und Lack und GFK sind vor Sonne geschützt. Vorher polieren wir, damit unter der Versiegelung keine Kratzer und kein Grauschleier eingeschlossen werden.'),
     ('Was kostet eine Wohnmobil-Aufbereitung?', PREIS_TXT),
-    ('Wie groß darf mein Wohnmobil sein?', 'In unsere Halle passen Fahrzeuge bis 4 m Höhe und 7 m Länge. Ist dein Wohnmobil länger, sprich uns vorher an – wir finden eine Lösung.'),
-    ('Wie lange dauert es?', 'Wäsche und Innenreinigung schaffen wir je nach Größe meist an einem Tag. Politur und Keramik brauchen mehrere Tage, weil die Versiegelung in der Halle aushärten muss.'),
+    ('Wie groß darf mein Wohnmobil sein?', 'Wohnmobile bis 7 m machen wir bei uns in Walterschen. Ist dein Wohnmobil länger, sprechen wir den Ort vorher mit dir ab.'),
+    ('Wie lange dauert es?', 'Wäsche und Innenreinigung schaffen wir je nach Größe meist an einem Tag. Politur und Keramik brauchen mehrere Tage, weil die Versiegelung drinnen aushärten muss.'),
     ('Wie wasche ich das Wohnmobil nach der Keramik?', 'Von Hand mit pH-neutralem Shampoo und weichem Schwamm oder mit dem Hochdruckreiniger auf Abstand. Bürstenwaschanlagen und scharfe Reiniger bitte meiden. Bei der Abholung erklären wir dir alles.'),
-    ('Reinigt ihr auch Wohnwagen und Kastenwagen?', 'Ja. Kastenwagen, Teilintegrierte, Alkoven und Wohnwagen machen wir nach Absprache. Schick uns am besten ein paar Fotos.'),
+    ('Reinigt ihr auch Wohnwagen und Kastenwagen?', 'Ja. Kastenwagen, Teilintegrierte, Alkoven und Wohnwagen machen wir nach Absprache. Schreib uns kurz Modell und Länge.'),
     ('Was muss ich vorher tun?', 'Persönliche Sachen und Lebensmittel bitte ausräumen, Toilette und Abwassertank leeren. Den Rest machen wir.'),
     ('Wann ist der beste Zeitpunkt?', 'Vor dem Saisonstart im Frühjahr oder nach dem letzten Urlaub im Herbst, bevor es ins Winterlager geht. Im März und April wollen viele gleichzeitig los – frag früh an.'),
     ('Wo seid ihr?', 'In der Hauptstr. 7, 57632 Walterschen im Westerwald, zwischen Altenkirchen und Weyerbusch. Termine gibt es nach Vereinbarung.'),
@@ -140,7 +140,7 @@ CSS = '''<style id="cw-css">
 .cw-probs li{list-style:none;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,#18181b,#111113)}
 .cw-probs b{display:block;color:#fff;font-size:18px;letter-spacing:-.01em}
 .cw-probs p{margin:8px 0 0!important;color:var(--muted);font-size:15px;line-height:1.65}
-.cw-len{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.cw-len{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
 .cw-len p{grid-column:1/-1;margin:0!important;color:var(--muted);font-size:14px;font-weight:600}
 .cw-len button{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#141417;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .3s var(--ease),background .3s var(--ease)}
 .cw-len button b{font-size:16px}.cw-len button span{color:var(--muted);font-size:12.5px}
@@ -207,9 +207,9 @@ CARCURA · WOHNMOBIL-AUFBEREITUNG · v2.0 ({'05.01.2027, Preise 2027' if NEU els
 <div>
 <p class="cc-lp__kicker">Wohnmobil · Keramik · Walterschen</p>
 <h1 id="cc-lp-title">Keramikversiegelung fürs Wohnmobil. <span>Weniger schrubben, mehr reisen.</span></h1>
-<p class="cc-lp__lead">Alle Wohnmobile, die bisher bei uns waren, haben wir keramikversiegelt – aus gutem Grund: Regenstreifen, Insekten und Schmutz haften deutlich schlechter, Lack und GFK sind vor Sonne geschützt und die Wäsche geht schneller. Dazu Wohnmobil-Aufbereitung innen und außen, alles in unserer Halle bis 4&nbsp;m Höhe.</p>
+<p class="cc-lp__lead">Alle Wohnmobile, die bisher bei uns waren, haben wir keramikversiegelt – aus gutem Grund: Regenstreifen, Insekten und Schmutz haften deutlich schlechter, Lack und GFK sind vor Sonne geschützt und die Wäsche geht schneller. Dazu Wohnmobil-Aufbereitung innen und außen, alles bei uns in Walterschen bei Altenkirchen.</p>
 <p class="cc-lp__price"><b>{HERO_P}</b><span>{HERO_TXT}</span></p>
-<ul class="cc-lp__facts" aria-label="Auf einen Blick"><li>Gewaschen, poliert, versiegelt</li><li>Aushärten in der Halle, nicht auf dem Hof</li><li>Angebot nach Fotos, vor dem Termin</li></ul>
+<ul class="cc-lp__facts" aria-label="Auf einen Blick"><li>Gewaschen, poliert, versiegelt</li><li>Aushärten drinnen, nicht auf dem Hof</li><li>Kostenlose Besichtigung vor dem Termin</li></ul>
 <div class="cc-lp__actions">
 {BTN.format(ort='hero')}
 </div>
@@ -323,12 +323,12 @@ CARCURA · WOHNMOBIL-AUFBEREITUNG · v2.0 ({'05.01.2027, Preise 2027' if NEU els
 <p class="cc-lp__kicker">So läuft es</p>
 <h2 id="cc-lp-ablauf">In vier Schritten <span>zum Termin.</span></h2>
 </div>
-<p class="cc-rv">Kein Besichtigungstermin nötig – ein paar Fotos reichen für ein ehrliches Angebot.</p>
+<p class="cc-rv">Vor dem Termin schauen wir uns dein Wohnmobil kostenlos an, bei uns oder bei dir.</p>
 </div>
 <ol class="cc-lp__steps">
-<li class="cc-rv">Schick uns per WhatsApp Fotos, Modell und Länge – und was du dir wünschst.</li>
-<li class="cc-rv">Du bekommst ein Angebot mit Preis und Termin, meist am selben Tag.</li>
-<li class="cc-rv">Du bringst das Wohnmobil in unsere Halle nach Walterschen.</li>
+<li class="cc-rv">Schreib uns per WhatsApp Modell und Länge – und was du dir wünschst.</li>
+<li class="cc-rv">Wir schauen uns das Wohnmobil an und nennen dir Preis und Termin.</li>
+<li class="cc-rv">Du bringst das Wohnmobil zu uns nach Walterschen bei Altenkirchen.</li>
 <li class="cc-rv">Bei der Abholung gehen wir das Ergebnis gemeinsam durch.</li>
 </ol>
 <p class="cc-lp__note cc-rv">Tipp: Im März und April wollen viele gleichzeitig in die Saison starten. Wer im Winter anfragt, hat die freie Terminwahl.</p>
@@ -354,19 +354,19 @@ CARCURA · WOHNMOBIL-AUFBEREITUNG · v2.0 ({'05.01.2027, Preise 2027' if NEU els
 <p class="cc-lp__kicker">Mehr von Carcura</p>
 <h2 id="cc-lp-more">Passt gut <span>dazu.</span></h2>
 </div>
-<p class="cc-rv">Alles in unserer Halle in Walterschen.</p>
+<p class="cc-rv">Alles bei uns in Walterschen bei Altenkirchen.</p>
 </div>
 <nav class="cc-lp__more cc-rv" aria-label="Weitere Leistungen">
 {mehr_html}<a href="/leistungen/" data-cc-track="intern" data-cc-location="weitere"><div><b>Alle Leistungen &amp; Preise</b><br><span>Auf einen Blick</span></div><em>→</em></a>
 </nav>
-<p class="cc-lp__towns cc-rv">Unsere Halle liegt in Walterschen im Westerwald, zwischen Altenkirchen und Weyerbusch – mehr zur <a href="/fahrzeugaufbereitung-westerwald/">Fahrzeugaufbereitung im Westerwald</a>, zur <a href="/keramikversiegelung/">Keramikversiegelung im Westerwald</a> und für <a href="/fahrzeugaufbereitung-altenkirchen/">Altenkirchen</a>. Zu uns kommen Kundinnen und Kunden unter anderem aus Weyerbusch, Flammersfeld, Hamm (Sieg), Wissen, Hachenburg, Asbach, Puderbach, Dierdorf, Neuwied sowie aus Waldbröl, Windeck, Eitorf und Siegburg. <a href="/leistungen/">Alle Leistungen und Preise</a>.</p>
+<p class="cc-lp__towns cc-rv">Wir sind in Walterschen im Westerwald, zwischen Altenkirchen und Weyerbusch – mehr zur <a href="/fahrzeugaufbereitung-westerwald/">Fahrzeugaufbereitung im Westerwald</a>, zur <a href="/keramikversiegelung/">Keramikversiegelung im Westerwald</a> und für <a href="/fahrzeugaufbereitung-altenkirchen/">Altenkirchen</a>. Zu uns kommen Kundinnen und Kunden unter anderem aus Weyerbusch, Flammersfeld, Hamm (Sieg), Wissen, Hachenburg, Asbach, Puderbach, Dierdorf, Neuwied sowie aus Waldbröl, Windeck, Eitorf und Siegburg. <a href="/leistungen/">Alle Leistungen und Preise</a>.</p>
 </div>
 </section>
 <section class="cc-lp__cta" aria-labelledby="cc-lp-cta">
 <div class="cc-lp__shell cc-lp__cta-grid">
 <div>
 <h2 id="cc-lp-cta">Dein Wohnmobil bereit für die nächste Tour?</h2>
-<p>Fotos und Länge reichen – wir melden uns mit einem fairen Angebot und Termin.</p>
+<p>Modell und Länge reichen – wir melden uns mit einem fairen Angebot und Termin.</p>
 <p class="cc-lp__cta-contact">Carcura GbR · Hauptstr. 7 · 57632 Walterschen · <a href="tel:+491706669516" data-cc-track="anruf" data-cc-location="cta">+49 170 6669516</a></p>
 </div>
 <div class="cc-lp__actions">
@@ -384,5 +384,7 @@ CARCURA · WOHNMOBIL-AUFBEREITUNG · v2.0 ({'05.01.2027, Preise 2027' if NEU els
 <!-- wp:block {{"ref":1062}} /-->
 <!-- wp:block {{"ref":1099}} /-->'''
 
+from bausteine import ohne_komplett, links_fix
+html = links_fix(ohne_komplett(html))
 open(sys.argv[2], 'w', encoding='utf-8').write(html)
 print(sys.argv[2], len(html.encode()), 'Bytes')

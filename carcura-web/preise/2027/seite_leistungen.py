@@ -19,20 +19,16 @@ def zwischen(c, start, ende, neu_):
 # 0) Einleitung
 c = ersetze(c, "Jede Leistung mit Inhalt und Ab-Preis, Zusätze in Kombination günstiger.", "Jede Leistung mit Inhalt und Ab-Preis. Die Aufbereitung kostet bei jedem PKW gleich viel.")
 
-# 1) Preisband oben
-band = f'''<nav class="cc-band" aria-label="Preise im Überblick">
-      <div class="cc-band__grid cc-band__grid--6">
-        <a class="cc-band__item" href="#cc-sv-pakete" data-cc-track="preisband" data-cc-location="aussen"><b><em>{ab(AUSSEN)}</em></b><span>Außen komplett</span><i aria-hidden="true">→</i></a>
-        <a class="cc-band__item" href="#cc-sv-pakete" data-cc-track="preisband" data-cc-location="innen"><b><em>{ab(INNEN)}</em></b><span>Innen komplett</span><i aria-hidden="true">→</i></a>
-        <a class="cc-band__item" href="#cc-sv-pakete" data-cc-track="preisband" data-cc-location="ia"><b><em>{ab(IA)}</em></b><span>Innen &amp; Außen komplett</span><i aria-hidden="true">→</i></a>
-        <a class="cc-band__item" href="#cc-sv-politur" data-cc-track="preisband" data-cc-location="politur"><b><em>{gr(POLITUR1)}</em></b><span>Autopolitur</span><i aria-hidden="true">→</i></a>
-        <a class="cc-band__item" href="#cc-sv-schutz" data-cc-track="preisband" data-cc-location="keramik"><b><em>{gr(KERAMIK)}</em></b><span>Keramik inkl. Politur</span><i aria-hidden="true">→</i></a>
-        <a class="cc-band__item" href="#cc-sv-abos" data-cc-track="preisband" data-cc-location="abo"><b><em>ab {eur(100)}</em></b><span>Pflege-Abo pro Monat</span><i aria-hidden="true">→</i></a>
-      </div>
-      <style>.cc-band .cc-band__grid--6{{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){{.cc-band .cc-band__grid--6{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}</style>
-    </nav>'''
+# 0b) Sprungmarke zur entfernten Empfehlung und Einleitung ohne „Fotos schicken“ / „Halle“ (Nutzer 14.12.2026)
+c = ersetze(c, '<li><a href="#cc-sv-empfohlen">Empfohlen</a></li>', '')
+c = ersetze(c, "Eilig, z.&nbsp;B. Leasingrückgabe? Schick Fotos per WhatsApp – wir sagen dir meist am selben Tag, ob es klappt.",
+            "Eilig, z.&nbsp;B. vor der Leasingrückgabe? Schreib uns per WhatsApp – wir sagen dir meist am selben Tag, ob es klappt.")
+c = ersetze(c, "faires Angebot nach Fotos (<a href=\"/firmenkunde/\">Firmenkunden</a>). In unserer Halle in\n        Walterschen bei",
+            "faires Angebot nach Besichtigung (<a href=\"/firmenkunde/\">Firmenkunden</a>). Bei uns in\n        Walterschen bei")
+
+# 1) Preisband oben: entfernt (Nutzer 14.12.2026)
 i = c.index('<nav class="cc-band"'); j = c.index('</nav>', i) + 6
-c = c[:i] + band + c[j:]
+c = c[:i] + c[j:]
 
 # 2) Empfehlung, Einzelpreise, Abos
 abo_rows = "".join(
@@ -43,56 +39,10 @@ abo_rows = "".join(
     for n, t, p in ABOS)
 
 womo_rows = "".join(f'<tr><td data-label="Leistung" class="cc-sv__name">{n}</td>'
-                    + "".join(f'<td data-label="{l}">{eur(x)}</td>' for l, x in zip(("bis 6 m", "6–7,5 m", "über 7,5 m"), t))
+                    + "".join(f'<td data-label="{l}">{eur(x)}</td>' for l, x in zip(("bis 7 m", "über 7 m"), t))
                     + '</tr>' for n, t in WOMO)
 
-S = f'''<!-- EMPFOHLEN -->
-  <div class="cc-sv__sec" id="cc-sv-empfohlen">
-    <div class="cc-sv__shell">
-      <div class="cc-sv__head">
-        <p class="cc-sv__kicker">Empfohlen</p>
-        <h2>Unsere Empfehlung <span>für den Einstieg.</span></h2>
-        <p class="cc-sv__intro">
-          Wir machen jedes Auto komplett – es gibt keine Basic-Variante. Darunter alle Einzelpreise und Abos.
-        </p>
-      </div>
-
-      <div class="cc-sv__rec">
-        <article class="cc-sv__card cc-sv__card--top">
-          <span class="cc-sv__badge">Am beliebtesten</span>
-          <p class="cc-sv__type">Einmalig · jeder PKW</p>
-          <h3>Innen &amp; Außen komplett</h3>
-          <p>Innenraum bis in jede Fuge und Handwäsche außen mit Sprühversiegelung – in einem Termin, ca. 5 Stunden Handarbeit.</p>
-          <div class="cc-sv__val">
-            <b>{ab(IA)}</b>
-            <a class="cc-sv__btn" href="{anfrage("Innen & Außen komplett")}" data-cc-track="anfrage" data-cc-location="ia-einmalig">Innen &amp; Außen anfragen</a>
-          </div>
-        </article>
-
-        <article class="cc-sv__card">
-          <p class="cc-sv__type">Glanz</p>
-          <h3>Komplett + Politur</h3>
-          <p>Innen &amp; Außen komplett, dazu eine 1-stufige Politur für sichtbar mehr Glanz. Ca. 1,5 Tage.</p>
-          <div class="cc-sv__val">
-            <b>{gr(KOMPLETT_POLITUR)}</b>
-            <a class="cc-sv__btn cc-sv__btn--ghost" href="{anfrage("Komplett + Politur")}" data-cc-track="anfrage" data-cc-location="komplett-politur">Anfragen</a>
-          </div>
-        </article>
-
-        <article class="cc-sv__card">
-          <p class="cc-sv__type">Lackschutz</p>
-          <h3>Keramikversiegelung</h3>
-          <p>XPERTCOAT HYBRID, laut Hersteller bis 5 Jahre. Inkl. Handwäsche, Kneten, 1-stufiger Politur und Nachkontrolle nach 6 Monaten.</p>
-          <div class="cc-sv__val">
-            <b>{gr(KERAMIK)}</b>
-            <a class="cc-sv__btn cc-sv__btn--ghost" href="{anfrage("Keramikversiegelung")}" data-cc-track="anfrage" data-cc-location="keramik">Keramik anfragen</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-
-  <!-- EINZELPREISE -->
+S = f'''  <!-- EINZELPREISE -->
   <div class="cc-sv__sec" id="cc-sv-einzel">
     <div class="cc-sv__shell">
       <div class="cc-sv__head">
@@ -103,14 +53,14 @@ S = f'''<!-- EMPFOHLEN -->
         </p>
       </div>
       <ul class="cc-sv__catnav" aria-label="Kategorien">
-        <li><a href="#cc-sv-pakete"><b>01</b> Aufbereitung – immer komplett</a></li>
+        <li><a href="#cc-sv-pakete"><b>01</b> Reinigung innen und außen</a></li>
         <li><a href="#cc-sv-politur"><b>02</b> Politur &amp; Scheinwerfer</a></li>
         <li><a href="#cc-sv-schutz"><b>03</b> Keramik &amp; Lackschutz</a></li>
         <li><a href="#cc-sv-extras"><b>04</b> Extras zur Innenreinigung</a></li>
         <li><a href="#cc-sv-womo"><b>05</b> Wohnmobil</a></li>
       </ul>
       <div class="cc-sv__cat" id="cc-sv-pakete">
-        <div class="cc-sv__cat-head"><span class="cc-sv__cat-no" aria-hidden="true">01</span><div><h3>Aufbereitung – immer komplett</h3><p>Ein Preis für jeden PKW. Innen und außen zusammen ist günstiger als einzeln. <a href="/auto-innenreinigung/" data-cc-track="intern" data-cc-location="leistungen-innen" style="color:#e8f320;font-weight:700;text-decoration:none;white-space:nowrap">Mehr zur Innenreinigung&nbsp;→</a></p></div></div>
+        <div class="cc-sv__cat-head"><span class="cc-sv__cat-no" aria-hidden="true">01</span><div><h3>Reinigung innen und außen</h3><p>Ein Preis für jeden PKW. Innen und außen zusammen ist günstiger als einzeln. <a href="/auto-innenreinigung/" data-cc-track="intern" data-cc-location="leistungen-innen" style="color:#e8f320;font-weight:700;text-decoration:none;white-space:nowrap">Mehr zur Innenreinigung&nbsp;→</a></p></div></div>
         <div class="cc-sv__single">
 {item("Außen komplett", "Handwäsche von Hand, zum Schluss Sprühversiegelung. Ca. 2 Stunden.", AUSSEN_PUNKTE, "", "Außen komplett", ab(AUSSEN), "pill-aussen")}{item("Innen komplett", "Der ganze Innenraum, gründlich. Ca. 3–4 Stunden.", INNEN_PUNKTE, "Polster shampoonieren, Tierhaare, Leder und Ozon gibt es als Zusatz – siehe Extras.", "Innen komplett", ab(INNEN), "pill-innen")}{item("Innen &amp; Außen komplett", "Beides zusammen in einem Termin. Ca. 5 Stunden Handarbeit.", ["Alles aus Außen komplett", "Alles aus Innen komplett", "Günstiger als einzeln gebucht (310&nbsp;€)"], "Ideal auch vor Verkauf oder Leasingrückgabe. Kratzer entfernt erst eine Politur – dafür gibt es Komplett + Politur.", "Innen & Außen komplett", ab(IA), "pill-ia", "Beliebt")}        </div>
       </div>
@@ -131,11 +81,11 @@ S = f'''<!-- EMPFOHLEN -->
 {item("Polster und Sitze shampoonieren", "Tiefenreinigung im Sprühextraktionsverfahren.", [], "", "Polster-Tiefenreinigung", "+" + eur(POLSTER), "pill-polster")}{item("Tierhaare entfernen", "Aus Teppich, Sitzen und Kofferraum.", [], "", "Tierhaarentfernung", "+" + eur(TIERHAARE), "pill-tier")}{item("Ozon gegen Geruch", "Im geschlossenen Fahrzeug, Lüftung inklusive.", [], "", "Ozonbehandlung", "+" + eur(OZON), "pill-ozon")}{item("Leder reinigen und pflegen", "Sitze, Lenkrad und Schaltknauf.", [], "", "Lederreinigung", "+" + eur(LEDER), "pill-leder")}{item("Lederversiegelung", "Schützt vor Abrieb und Verfärbung.", [], "", "Lederversiegelung", "+" + eur(LEDERVERS), "pill-ledervers")}{item("Einzelner Sitz / Fleck", "Ein Sitz oder eine Fleckenstelle, ohne Innenreinigung.", [], "", "Einzelner Sitz", ab(SITZ), "pill-sitz")}{item("Fleck + Geruch", "Polster-Tiefenreinigung und Ozon, z. B. nach Milch, Kakao oder Hund.", [], "", "Fleck + Geruch", ab(FLECK_GERUCH), "pill-fleckgeruch")}{item("Notfall-Reinigung", "Erbrochenes oder ausgelaufene Getränke, mit Desinfektion und Ozon.", [], "", "Notfall-Reinigung", ab(NOTFALL), "pill-notfall")}{item("Motorraum", "Schonend gereinigt und gepflegt.", [], "", "Motorraum", ab(MOTORRAUM), "pill-motor")}        </div>
       </div>
       <div class="cc-sv__cat" id="cc-sv-womo">
-        <div class="cc-sv__cat-head"><span class="cc-sv__cat-no" aria-hidden="true">05</span><div><h3>Wohnmobil</h3><p>Preis nach Länge. In unsere Halle passen Fahrzeuge bis 4&nbsp;m Höhe und 7&nbsp;m Länge – größere nach Absprache. <a href="/wohnmobil-aufbereitung/" data-cc-track="intern" data-cc-location="leistungen-womo" style="color:#e8f320;font-weight:700;text-decoration:none;white-space:nowrap">Mehr zum Wohnmobil&nbsp;→</a></p></div></div>
+        <div class="cc-sv__cat-head"><span class="cc-sv__cat-no" aria-hidden="true">05</span><div><h3>Wohnmobil</h3><p>Preis nach Länge: bis 7&nbsp;m und über 7&nbsp;m. Über 7&nbsp;m sprechen wir den Ort vorher mit dir ab. <a href="/wohnmobil-aufbereitung/" data-cc-track="intern" data-cc-location="leistungen-womo" style="color:#e8f320;font-weight:700;text-decoration:none;white-space:nowrap">Mehr zum Wohnmobil&nbsp;→</a></p></div></div>
         <div class="cc-sv__tablewrap">
           <table>
             <caption class="cc-sv__sr-only">Wohnmobil-Preise nach Länge</caption>
-            <thead><tr><th scope="col">Leistung</th><th scope="col">bis 6 m</th><th scope="col">6–7,5 m</th><th scope="col">über 7,5 m</th></tr></thead>
+            <thead><tr><th scope="col">Leistung</th><th scope="col">bis 7 m</th><th scope="col">über 7 m</th></tr></thead>
             <tbody>{womo_rows}</tbody>
           </table>
         </div>
@@ -188,7 +138,7 @@ faq = [
  (re.compile(r'(<summary>Was gehört zur Aufbereitung vor der Leasingrückgabe\?</summary>\s*<p class="cc-faq__a">).*?(</p>)', re.S),
   f'Dafür passt Innen &amp; Außen komplett ab {eur(IA)}: Innenraum bis in jede Fuge, Handwäsche und Sprühversiegelung. Flecken behandeln wir auf Wunsch mit der Polster-Tiefenreinigung (+{eur(POLSTER)}). Kratzer und Dellen beseitigt das nicht – dafür gibt es Komplett + Politur.'),
  (re.compile(r'(<summary>Reinigt ihr auch Wohnmobile\?</summary>\s*<p class="cc-faq__a">).*?(</p>)', re.S),
-  f'Ja. Innen &amp; Außen komplett kostet ab {eur(WOMO[2][1][0])} (bis 6&nbsp;m), die Handwäsche mit Sprühversiegelung {eur(200)}. Wohnmobile bis 4&nbsp;m Höhe und 7&nbsp;m Länge passen in unsere Halle. Alle Preise nach Länge stehen oben in der Tabelle.'),
+  f'Ja. Innen &amp; Außen komplett kostet ab {eur(WOMO[2][1][0])} (bis 7&nbsp;m), die Handwäsche mit Sprühversiegelung {eur(200)}. Über 7&nbsp;m sprechen wir den Ort vorher mit dir ab. Alle Preise nach Länge stehen oben in der Tabelle.'),
  (re.compile(r'(<summary>Gibt es bei den Pflege-Abos eine Mindestlaufzeit\?</summary>\s*<p class="cc-faq__a">).*?(</p>)', re.S),
   f'Ja, 12 Monate, danach monatlich kündbar. In der Tabelle findest du neben dem Monatspreis auch den Gesamtbetrag über die Mindestlaufzeit – beim Innen + Außen-Abo sind das zum Beispiel {eur(2400)}. Mehr als einen Termin im Monat planen wir individuell als <a href="/firmenkunde/">Firmen- oder Flottentarif</a>.'),
 ]
@@ -205,5 +155,5 @@ c = farbskript_fix(c)
 c = ersetze_jsonld(c, "ItemList", itemlist_jsonld(SERVICES))
 c = ersetze_jsonld(c, "FAQPage", faq_aus_html(c))
 
-open(neu, "w", encoding="utf-8").write(c)
+open(neu, "w", encoding="utf-8").write(links_fix(ohne_komplett(c)))
 print("ok", len(c))
