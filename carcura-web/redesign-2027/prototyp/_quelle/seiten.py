@@ -2,7 +2,8 @@
 Preise ausschließlich aus PREISE-V5.txt (über build.P)."""
 from build import (page, doc, pagehead, klasse_bar, klasse, prow, plist, price, ba, reviews, REVIEWS, REVIEWS_KER, faq_live,
                    steps, close, related, bullets, prices_section, img, words, wa, ICON, LEGAL, INCL_AUSSEN, INCL_INNEN,
-                   IMG, U, TEL, TEL_TXT, MAIL, ADDR, HOURS, LIVE, ORTE, PAGES, href, escape, stars, BFA_IMG, BFA_ALT, BFA_URL)
+                   IMG, U, TEL, TEL_TXT, MAIL, ADDR, HOURS, LIVE, ORTE, PAGES, href, escape, stars, BFA_IMG, BFA_ALT, BFA_URL,
+                   spec, SPEC_CARCURA, reviews_band, anfrage_form)
 
 WA_DEFAULT = "Hallo Carcura, ich möchte einen Termin anfragen."
 KER_FIX = {
@@ -28,15 +29,17 @@ def start():
 <section class="hero"><div class="wrap hero__grid">
 <div class="hero__copy">
 <h1 class="words">{words("Mehr als nur sauber.")}<span class="sr-only"> Fahrzeugaufbereitung im Westerwald</span></h1>
-<p style="margin:0;font-weight:650;font-size:var(--fs-l)">Fahrzeugaufbereitung im Westerwald</p>
-<p class="lead">Innen, außen, Politur, Keramik. Von Hand in Walterschen bei Altenkirchen. Auf Wunsch holen wir dein Auto ab.</p>
+<p class="hero__claim"><strong>Wir sind Alex und Richy.</strong> Wir machen nur Fahrzeugpflege: innen, außen, Politur, Keramik. Von Hand, in Walterschen bei Altenkirchen. Keine Waschstraße, keine Reparaturen, nur Pflege.</p>
 <ul class="hero__facts">
-<li>Innen- und Außenreinigung {price("ia")}</li><li>Keramik {price("ker")}</li><li><strong>Abholung bis 10 km gratis</strong></li></ul>
-<div class="btn-row"><a class="btn btn--y" href="{wa(WA_DEFAULT)}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage senden</a><a class="btn btn--ghost" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
-<p class="note" style="margin:0">{stars()} 4,8 aus 19 Google-Bewertungen <span class="check">Zahl live prüfen</span></p>
+<li>Innen- und Außenreinigung {price("ia")}</li><li>Keramik {price("ker")}</li></ul>
+<div class="btn-row"><a class="btn btn--y" href="anfragen.html">Termin anfragen</a><a class="btn" href="{wa("Hallo Carcura, ich möchte mein Auto ansehen lassen. Fahrzeug: ")}">Auto ansehen lassen</a></div>
+<p class="hero__more">Oder direkt: <a href="{wa(WA_DEFAULT)}">WhatsApp</a> · <a href="tel:{TEL}">{TEL_TXT}</a></p>
 </div>
+<div class="hero__side">
 <div class="hero__media hero__media--solo">
 <figure class="frame frame--tall light drift" style="margin:0">{img("team", eager=True)}<a class="frame__badge" href="{BFA_URL}" rel="noopener" target="_blank"><img src="{BFA_IMG}" alt="{escape(BFA_ALT)}" width="240" height="527" decoding="async"></a><figcaption>Alex und Richy, Inhaber. Jedes Auto machen wir selbst.</figcaption></figure>
+</div>
+{spec(SPEC_CARCURA)}
 </div>
 </div></section>
 
@@ -48,27 +51,28 @@ def start():
 <p style="margin-top:20px"><a class="link" href="leistungen.html">Alle Leistungen, Extras und Abos</a></p>
 </div></section>
 
-<section class="section paper" aria-labelledby="ba-h"><div class="wrap ba-grid">
+<section class="section paper" aria-labelledby="st-h"><div class="wrap">
+<div class="section-head"><h2 id="st-h">So läuft’s.</h2></div>
+{steps([("Anfrage", "Per WhatsApp, Telefon oder Formular. Wir melden uns meist am selben Tag."),
+        ("Wir schauen uns dein Auto an", "Du kommst vorbei, oder wir kommen zu dir."),
+        ("Fester Preis vor dem Termin", "Du weißt vorher, was es kostet. Keine Überraschung bei der Übergabe."),
+        ("Aufbereitung und Übergabe", "Von Hand in Walterschen. Bis 10 km holen und bringen wir gratis.")])}
+</div></section>
+
+<section class="section" aria-labelledby="ba-h"><div class="wrap ba-grid">
 <div>{ba("m2_v", "m2_n", "Vorher und nachher: Front eines BMW M2 G87")}</div>
 <div><h2 id="ba-h">Echte Kundenautos. Keine Symbolbilder.</h2>
 <p class="lead">Zieh am Regler: Das ist dieselbe Front eines BMW M2 G87 vor und nach der Wäsche. Alle Bilder auf dieser Seite zeigen Autos unserer Kunden.</p>
-<div class="btn-row" style="margin-top:24px"><a class="btn btn--ink" href="galerie.html">Zur Galerie</a><a class="btn" href="https://www.instagram.com/_carcura_/" rel="noopener">Mehr auf Instagram</a></div></div>
+<div class="btn-row" style="margin-top:24px"><a class="btn btn--y" href="galerie.html">Zur Galerie</a><a class="btn" href="https://www.instagram.com/_carcura_/" rel="noopener">Mehr auf Instagram</a></div></div>
 </div></section>
 
-<section class="section" aria-labelledby="st-h"><div class="wrap">
-<div class="section-head"><h2 id="st-h">In drei Schritten zum sauberen Auto.</h2></div>
-{steps([("Kontakt aufnehmen", "Per WhatsApp, Telefon oder Formular. Wir schauen uns dein Auto an, bei uns oder bei dir, und nennen dir den festen Preis."),
-        ("Termin ausmachen", "Meist in 1–2 Wochen, auch abends und samstags. Bis 10 km holen wir kostenlos ab."),
-        ("Gepflegt zurück", "Bezahlt wird bei der Übergabe, mit Karte oder auf Rechnung. Ab 500 € mit 50 % Anzahlung.")])}
-</div></section>
+{reviews_band()}
 
-{reviews()}
-
-<section class="section paper" aria-labelledby="abo-h"><div class="wrap split">
-<div class="section-head" style="margin:0"><h2 id="abo-h">Einmal im Monat gepflegt.</h2><p class="lead">Mit dem Abo bleibt dein Auto in Form, und der Termin geht schneller. Start mit einer normalen Aufbereitung, danach monatlich.</p>
-<a class="link" href="leistungen.html#abos">Abos und Bedingungen</a></div>
-{plist([prow("Außen-Abo", "abo_a", suffix="<small>/Monat</small>", cta=False), prow("Innen-Abo", "abo_i", suffix="<small>/Monat</small>", cta=False),
-        prow("Innen- und Außen-Abo", "abo_ia", suffix="<small>/Monat</small>", cta=False), prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Nur für Autos mit Keramik: keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle einmal im Jahr.", cta=False)])}
+<section class="section paper" aria-labelledby="hu-h"><div class="wrap stance">
+<div class="stance__pics"><figure class="frame" style="margin:0">{img("alex", sizes="(min-width: 900px) 22vw, 45vw")}<figcaption>Alex</figcaption></figure><figure class="frame" style="margin:0">{img("richy", sizes="(min-width: 900px) 22vw, 45vw")}<figcaption>Richy</figcaption></figure></div>
+<div><h2 id="hu-h">Nur Fahrzeugpflege. Von Hand. Zu zweit.</h2>
+<p class="lead">Carcura sind wir beide. Wir nehmen nur so viele Autos an, wie wir selbst sorgfältig schaffen, und jedes geht durch unsere Hände. Was wir nicht richtig können, bieten wir nicht an.</p>
+<p style="margin-top:20px"><a class="link" href="ueber-uns.html">Mehr über uns</a></p></div>
 </div></section>
 
 <section class="section" aria-labelledby="ort-h"><div class="wrap split">
@@ -81,10 +85,28 @@ def start():
 <p class="note">Karte bewusst als Link statt eingebetteter Karte: lädt nichts von Google, bevor du klickst.</p></div>
 </div></section>
 
+<section class="section paper" aria-labelledby="abo-h"><div class="wrap split">
+<div class="section-head" style="margin:0"><h2 id="abo-h">Einmal im Monat gepflegt.</h2><p class="lead">Mit dem Abo bleibt dein Auto in Form, und der Termin geht schneller. Start mit einer normalen Aufbereitung, danach monatlich.</p>
+<a class="link" href="leistungen.html#abos">Abos und Bedingungen</a></div>
+{plist([prow("Außen-Abo", "abo_a", suffix="<small>/Monat</small>", cta=False), prow("Innen-Abo", "abo_i", suffix="<small>/Monat</small>", cta=False),
+        prow("Innen- und Außen-Abo", "abo_ia", suffix="<small>/Monat</small>", cta=False), prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Nur für Autos mit Keramik: keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle einmal im Jahr.", cta=False)])}
+</div></section>
+
+<section class="section" aria-labelledby="gs-h" style="padding-bottom:0"><div class="wrap"><div class="teaser">
+<div><h2 id="gs-h">Autopflege verschenken.</h2><p>Wertgutschein oder eine Leistung, zum Beispiel Innenreinigung {price("innen")}.</p></div>
+<a class="btn btn--y" href="gutschein.html">Zum Gutschein</a></div></div></section>
+
 {faq_live("home", drop=("☰",), fix={
-        "Was kostet eine Aufbereitung bei euch?": "Außenreinigung ab 130 €, Innenreinigung ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur ab 480 €, Keramik ab 990 € (große Autos und Wohnmobile mehr). Dein Angebot bekommst du vorher, am schnellsten mit 2–3 Kontakt per WhatsApp.",
+        "Was kostet eine Aufbereitung bei euch?": "Außenreinigung ab 130 €, Innenreinigung ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur ab 480 €, Keramik ab 990 € (große Autos und Wohnmobile mehr). Den festen Preis nennen wir dir vor dem Termin, nachdem wir uns dein Auto angesehen haben, bei uns oder bei dir.",
         "Muss ich mein Auto nach Walterschen bringen?": "Nein. Im Umkreis von 10 km holen wir kostenlos ab, weiter entfernt für 2 € pro zusätzlichem Kilometer."}, title="Häufige Fragen.")}
-{close()}"""
+
+<section class="section paper" aria-labelledby="af-h"><div class="wrap split" style="align-items:start">
+<div><h2 id="af-h">Kurz anfragen.</h2>
+<p class="lead">Drei Angaben reichen. Wir melden uns meist am selben Tag und schauen uns dein Auto an, bei uns oder bei dir.</p>
+<div class="btn-row" style="margin-top:24px"><a class="btn btn--y" href="{wa(WA_DEFAULT)}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn btn--ink" href="tel:{TEL}">{ICON["tel"]}Anrufen</a></div>
+<p class="note" style="margin-top:16px">{ADDR}<br>{HOURS}</p></div>
+<div>{anfrage_form("s")}</div>
+</div></section>"""
     return doc("start", "Fahrzeugaufbereitung Westerwald mit Abholung | Carcura", "Carcura: Fahrzeugaufbereitung von Hand in Walterschen bei Altenkirchen. Innenreinigung, Politur, Keramik. Abholung bis 10 km kostenlos.", body, trust=True)
 
 
@@ -121,7 +143,7 @@ def leistungen():
                 ("Keramik-Abo (außen, keramikgerecht + Booster)", "abo_k", "–", "1,75 Std."), ("Keramik-Abo + Innen", "abo_ki", "–", "4,25 Std.")]
     abo_tbl = "".join(f'<tr><th scope="row">{n}</th><td class="n">{price(k)}</td><td class="n">{e}</td><td class="n">{t}</td></tr>' for n, k, e, t in abo_rows)
     body = f"""
-{pagehead("Leistungen &amp; Preise", "Leistungen und Preise. Gründlich, nicht halb.", "Jede Aufbereitung bei uns ist gründlich: Wäsche, Innenraum, Politur, Keramik. Wähl dein Fahrzeug, dann siehst du deinen Ab-Preis.", aside=f'<div class="callout"><h3>Unsicher, was dein Auto braucht?</h3><p class="muted">Schreib oder ruf an. Wir sagen dir auch, wenn die günstigere Leistung reicht.</p><a class="btn btn--y" href="{wa("Hallo Carcura, ich brauche eine Beratung für mein Auto.")}">{ICON["wa"]}Kontakt per WhatsApp</a></div>', ctas=False)}
+{pagehead("Leistungen &amp; Preise", "Leistungen und Preise. Gründlich, nicht halb.", "Jede Aufbereitung bei uns ist gründlich: Wäsche, Innenraum, Politur, Keramik. Wähl dein Fahrzeug, dann siehst du deinen Ab-Preis.", aside=spec([("Preise", "ab, bei normaler Verschmutzung"), ("Fester Preis", "vor dem Termin"), ("Besichtigung", "bei uns oder bei dir"), ("Umsatzsteuer", "keine, § 19 UStG"), ("Anzahlung", "50 % ab 500 €"), ("Gültig ab", "05.01.2027")], "Preise", "Datenblatt 2027") + f'<p class="muted" style="margin:0">Unsicher, was dein Auto braucht? Wir sagen dir auch, wenn die günstigere Leistung reicht. <a class="link" href="{wa("Hallo Carcura, ich brauche eine Beratung für mein Auto.")}">Kontakt per WhatsApp</a></p>', ctas=False)}
 {klasse_bar()}
 <section class="section paper" aria-labelledby="g1"><div class="wrap">
 <div class="pgroup"><div class="pgroup__head"><h2 id="g1">Aufbereitung</h2><p class="note">Ein Preis für jeden PKW</p></div>{plist(a)}</div>
@@ -139,7 +161,7 @@ def leistungen():
 <div><h2 id="bah">Der Unterschied liegt im Detail.</h2><p class="lead">Sitzrahmen und Fußraum, vorher und nachher. Genau die Stellen, die eine schnelle Wäsche übersieht.</p></div>
 <div>{ba("sitz_v", "sitz_n", "Vorher und nachher: Sitzrahmen und Fußraum")}</div></div></section>
 <section class="section paper" aria-labelledby="st"><div class="wrap"><div class="section-head"><h2 id="st">Vier Schritte zum gepflegten Auto.</h2></div>
-{steps([("Fahrzeug zeigen", "2–3 Kontakt per WhatsApp oder über das Formular."), ("Empfehlung bekommen", "Wir sagen dir, was nötig ist, mit Preis."), ("Termin ausmachen", "Meist in 1–2 Wochen, auch abends und samstags."), ("Sauber abholen", "Oder wir bringen es dir. Bezahlt wird bei Übergabe.")])}
+{steps([("Anfrage senden", "Per WhatsApp, Telefon oder über das Formular."), ("Empfehlung bekommen", "Wir sagen dir, was nötig ist, mit Preis."), ("Termin ausmachen", "Meist in 1–2 Wochen, auch abends und samstags."), ("Sauber abholen", "Oder wir bringen es dir. Bezahlt wird bei Übergabe.")])}
 </div></section>
 {faq_live("leistungen", pick=["Was kostet eine Autoaufbereitung", "Wie lange hält eine Keramik", "Reinigt ihr auch Wohnmobile", "Gibt es bei den Pflege-Abos", "Wie bekomme ich einen Termin"], fix={
         "Was kostet eine Autoaufbereitung": "Außenreinigung ab 130 €, Innenreinigung ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur und Keramik richten sich nach der Größe: Politur ab 480 € (groß 570 €), Keramik ab 990 € (groß 1.190 €). Den verbindlichen Preis nennen wir dir vor dem Termin, nachdem wir uns dein Auto angesehen haben.",
@@ -302,29 +324,18 @@ def firmenkunde():
 # ================================================================= Anfragen
 @page("anfragen", "Anfragen", "Kernseiten", "voll")
 def anfragen():
-    opts = ["Innenreinigung", "Außenreinigung", "Innen- und Außenreinigung", "Politur", "Keramikversiegelung", "Wohnmobil",
-            "Flecken, Tierhaare oder Geruch", "Händler oder Firma", "Gutschein", "Etwas anderes"]
-    ch = "".join(f'<label class="choice"><input type="radio" name="leistung" value="{escape(o)}"><span>{o}</span></label>' for o in opts)
     body = f"""
 <section class="pagehead"><div class="wrap">
 <p class="crumbs"><a href="start.html">Start</a> / Anfragen</p>
+<div class="pagehead__grid"><div>
 <h1 class="words">{words("Anfrage in einer Minute.")}</h1>
 <p class="lead">Sag uns kurz, worum es geht. Wir melden uns meist am selben Tag, schauen uns dein Auto an und nennen dir den festen Preis vor dem Termin.</p>
-<div class="btn-row" style="margin-top:24px"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte einen Termin anfragen.")}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div>
-</div></section>
+<div class="btn-row" style="margin-top:24px"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte einen Termin anfragen.")}">{ICON["wa"]}Kontakt per WhatsApp</a><a class="btn" href="tel:{TEL}">{ICON["tel"]}{TEL_TXT}</a></div></div>
+<div class="pagehead__aside">{spec([("Antwort", "meist am selben Tag"), ("Besichtigung", "bei uns oder bei dir"), ("Preis", "fest, vor dem Termin"), ("Abholung", "bis 10 km gratis"), ("Termine", "abends und samstags")], "So läuft’s", "Ablauf")}</div>
+</div></div></section>
 <section class="section paper" aria-labelledby="fo-h"><div class="wrap">
 <h2 id="fo-h" style="margin-bottom:var(--s-5)">Oder hier eintragen.</h2>
-<form class="form" data-proto novalidate>
-<fieldset><legend>Worum geht es?</legend><div class="choices">{ch}</div></fieldset>
-<div class="grid-2">
-<div class="field" data-req="Bitte gib deinen Namen an."><label for="a-name">Name</label><input class="input" id="a-name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
-<div class="field" data-req="Bitte gib eine Nummer für Rückruf oder WhatsApp an."><label for="a-tel">Telefon oder WhatsApp</label><input class="input" id="a-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
-</div>
-<div class="field"><label for="a-msg">Fahrzeug und Wunsch <span class="hint">(optional)</span></label><textarea class="textarea" id="a-msg" name="msg" rows="3" placeholder="z. B. VW Golf, Hundehaare im Kofferraum, gern abholen"></textarea></div>
-<p class="note">Wir nutzen deine Angaben nur für diese Anfrage. <a href="datenschutz.html">Datenschutz</a></p>
-<div><button class="btn btn--ink" type="submit">Anfrage senden</button></div>
-</form>
-<div class="form-done" tabindex="-1" hidden><b>Danke, deine Anfrage ist da.</b> Wir melden uns meist noch am selben Tag. (Prototyp: Es wurde nichts gesendet.)</div>
+{anfrage_form("a")}
 </div></section>
 <section class="section" aria-labelledby="ab-h"><div class="wrap">
 <div class="section-head"><h2 id="ab-h">So geht es weiter.</h2></div>
@@ -354,7 +365,7 @@ def wohnmobil():
 <p class="lead">Regenstreifen, Insekten und Schmutz haften schlechter, Lack und GFK sind vor Sonne geschützt, die Wäsche geht schneller. Gewaschen, poliert und versiegelt in Walterschen bei Altenkirchen.</p>
 <div style="display:grid;gap:20px;margin-top:28px"><div class="from">{price("ker")}<small>Keramik inklusive Politur</small></div>
 <div class="btn-row"><a class="btn btn--y" href="{wa("Hallo Carcura, ich möchte ein Angebot für mein Wohnmobil. Länge: ")}">{ICON["wa"]}Angebot per WhatsApp</a><a class="btn" href="anfragen.html">Anfrage-Formular</a></div></div></div>
-<div class="pagehead__aside"><div class="callout"><h3>Wie groß darf es sein?</h3><p class="muted">Bis 4 m Höhe und 7 m Länge arbeiten wir drinnen, geschützt vor Wetter. Bei längeren Fahrzeugen sprechen wir den Ort vorher mit dir ab.</p></div></div>
+<div class="pagehead__aside">{spec([("Längen", "bis 7,5 m · über 7,5 m"), ("Drinnen bis", "4 m Höhe, 7 m Länge"), ("Längere Fahrzeuge", "Ort nach Absprache"), ("Keramik", "inklusive Politur"), ("Besichtigung", "bei uns oder bei dir")], "Wohnmobil", "Datenblatt 2027")}</div>
 </div></div></section>
 <section class="section paper" id="preise" aria-labelledby="wp-h"><div class="wrap">
 <div class="section-head"><h2 id="wp-h">Preise nach Länge.</h2><p class="lead">Ab-Preise bei normaler Verschmutzung. Dein Angebot bekommst du nach Länge und Zustand, vor dem Termin.</p></div>

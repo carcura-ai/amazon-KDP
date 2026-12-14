@@ -42,18 +42,19 @@
 
   /* Schrift */
   --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --wide: 118%;            /* font-stretch Überschriften und Preise */
+  --wide: 86%;             /* font-stretch h3, Preise, Fakten: leicht schmal */
+  --display: 72%;          /* font-stretch h1/h2: schwer, schmal, Versalien (Achse wdth 62–125) */
   --fs-xs: 0.8125rem;      /* 13 */
   --fs-s: 0.9375rem;       /* 15 */
   --fs-m: 1.0625rem;       /* 17 – Fließtext */
   --fs-l: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
   --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --fs-h2: clamp(1.75rem, 1.25rem + 2.2vw, 3rem);
-  --fs-h1: clamp(2.375rem, 1.35rem + 4.4vw, 5rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  --fs-h1: clamp(2.75rem, 1.4rem + 5.6vw, 6.25rem);
   --fs-price: clamp(1.5rem, 1.25rem + 1vw, 2rem);
   --lh-body: 1.55;
-  --lh-tight: 1.06;
-  --track-display: -0.025em;
+  --lh-tight: 0.94;          /* Versal-Headlines, schmal */
+  --track-display: 0.005em;
   --measure: 66ch;
 
   /* Abstand (4er-Raster) */

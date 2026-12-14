@@ -406,6 +406,58 @@ def close(title="Schreib uns kurz. Du bekommst ein faires Angebot.", text="Per W
 </div></section>"""
 
 
+def spec(rows, title="Carcura", stamp="Datenblatt 2027"):
+    """Datenblatt: Label links, Wert rechts. Nur belegte Werte eintragen."""
+    dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
+    return f'<div class="spec"><p class="spec__head"><b>{title}</b><span>{stamp}</span></p><dl>{dl}</dl></div>'
+
+
+SPEC_CARCURA = [
+    ("Standort", "Walterschen bei Altenkirchen"),
+    ("Inhaber", "Alex &amp; Richy"),
+    ("Verband", "Mitglied BFA 2027"),
+    ("Google", '4,8 ★ <span class="check">Zahl live prüfen</span>'),
+    ("Abholung", "bis 10 km gratis"),
+    ("Termine", "abends und samstags"),
+]
+
+# Echte Google-Zitate (wie REVIEWS / REVIEWS_KER), je mit Leistungs-Etikett
+REVIEWS_BAND = [
+    ("Innenraum", REVIEWS[0]), ("Politur + Keramik", REVIEWS[1]), ("Innen + außen", REVIEWS[2]),
+    ("Keramik", REVIEWS_KER[1]), ("Hol- und Bringservice", REVIEWS[3]), ("Keramik", REVIEWS_KER[2]),
+]
+
+
+def reviews_band(items=REVIEWS_BAND, title="Was Kunden sagen."):
+    li = "".join(f'<li><span class="rtag">{escape(tag)}</span>{stars()}<blockquote><p>„{escape(t)}“</p></blockquote><cite>{escape(c)}</cite></li>' for tag, (t, c) in items)
+    return f"""<section class="section" aria-labelledby="rb-h"><div class="wrap">
+<div class="rband__head"><h2 id="rb-h">{title}</h2>
+<p class="rband__meta">{stars()} 4,8 von 5 · 19 Bewertungen bei Google <span class="check">Zahl live prüfen</span> <a class="link" href="https://www.google.com/search?q=Carcura+Walterschen+Bewertungen" rel="noopener">Alle bei Google</a></p></div>
+<ul class="rband" tabindex="0" aria-label="Google-Bewertungen, seitlich scrollen">{li}</ul>
+<p class="note" style="margin:0">Wörtlich übernommen, nur mit „…“ gekürzt.</p>
+</div></section>"""
+
+
+ANFRAGE_OPTS = ["Innenreinigung", "Außenreinigung", "Innen- und Außenreinigung", "Politur", "Keramikversiegelung", "Wohnmobil",
+                "Flecken, Tierhaare oder Geruch", "Händler oder Firma", "Gutschein", "Etwas anderes"]
+
+
+def anfrage_form(p="a", opts=ANFRAGE_OPTS):
+    """Kurzes Anfrageformular: Worum geht es, Name, Telefon, optional Fahrzeug/Wunsch. Prototyp: sendet nichts."""
+    ch = "".join(f'<label class="choice"><input type="radio" name="leistung" value="{escape(o)}"><span>{o}</span></label>' for o in opts)
+    return f"""<form class="form" data-proto novalidate>
+<fieldset><legend>Worum geht es?</legend><div class="choices">{ch}</div></fieldset>
+<div class="grid-2">
+<div class="field" data-req="Bitte gib deinen Namen an."><label for="{p}-name">Name</label><input class="input" id="{p}-name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+<div class="field" data-req="Bitte gib eine Nummer für Rückruf oder WhatsApp an."><label for="{p}-tel">Telefon oder WhatsApp</label><input class="input" id="{p}-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
+</div>
+<div class="field"><label for="{p}-msg">Fahrzeug und Wunsch <span class="hint">(optional)</span></label><textarea class="textarea" id="{p}-msg" name="msg" rows="3" placeholder="z. B. VW Golf, Hundehaare im Kofferraum, gern abholen …"></textarea></div>
+<p class="note">Wir nutzen deine Angaben nur für diese Anfrage. <a href="datenschutz.html">Datenschutz</a></p>
+<div><button class="btn btn--ink" type="submit">Anfrage senden</button></div>
+</form>
+<div class="form-done" tabindex="-1" hidden><b>Danke, deine Anfrage ist da.</b> Wir melden uns meist noch am selben Tag. (Prototyp: Es wurde nichts gesendet.)</div>"""
+
+
 def pagehead(crumb, h1, lead, aside="", media=None, from_key=None, from_fixed=None, from_label="", ctas=True, wa_text=None):
     fr = ""
     if from_key or from_fixed:
