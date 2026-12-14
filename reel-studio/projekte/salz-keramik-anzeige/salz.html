@@ -13,6 +13,7 @@
    Formular-Karte in Stories deckt 64–92 % der Höhe ab → alle Inhalte zwischen y 269 (14 %) und y 1150 (60 %), darunter nur Boden.
    Aussagen: Salz bleibt im Winter lange auf dem Lack; im Frühling stumpfe Stellen, Flecken, Rost am Steinschlag (nur dort, wo der Lack verletzt ist);
    Keramik: Wasser perlt ab, Salz und Dreck finden kaum Halt (nicht „verhindert“). Preis ab 700 € in der Anzeige bis 31.12.2026 (Website-Preis gilt bis 04.01.2027). */
+const FASSUNG = new URLSearchParams(location.search).get('f') || 'A', B = FASSUNG === 'B';   // B: echte Physik + Filmlook (Test 14.12.)
 const W = 1080, H = 1920, DAUER = 35.0, OBEN = 269, UNTEN = 1150;
 // Zeiten = Wortanfänge aus ausgabe/stimme.woerter.json
 const T = { ey: 0, du: .52, warte: 1.04, kurz: 1.36, das: 2.0, schlimm: 2.52, salz: 4.0, bleibt: 4.8, winter: 5.2, wochen: 5.6, lack: 6.6,
@@ -251,6 +252,86 @@ function salzPrall(t, a) {
   }
 }
 
+// ---------- Fassung B: kleine Physik (Schwerkraft, Aufprall, Abrollen an der Karosserie), einmal vorausberechnet ----------
+const PHY = (() => {
+  // Oberkante des Autos in Bildkoordinaten (Keramik-Szene: cx 540, cy 860, Maßstab .82)
+  const P = [[45, 240], [62, 176], [120, 158], [250, 136], [330, 90], [430, 66], [520, 68], [600, 76], [660, 108], [702, 134], [860, 148], [940, 174], [975, 236]]
+    .map(([a, b]) => [540 + (a - 500) * .82, 860 + (b - 250) * .82]);
+  const X0 = P[0][0], X1 = P[P.length - 1][0], BODEN = 922;
+  const ober = X => { for (let i = 0; i < P.length - 1; i++) if (X <= P[i + 1][0]) { const [a, b] = P[i], [c, d] = P[i + 1]; return [b + (d - b) * (X - a) / (c - a), (d - b) / (c - a)]; } return [P[P.length - 1][1], 0]; };
+  const R = rng(11), G = 2600, DT = 1 / 240, FPS = 30, t0 = T.perlt - .05, t1 = T.ach + .6;
+  const teile = [];
+  for (let i = 0; i < 30; i++) teile.push({ typ: 'w', start: T.perlt + R() * 1.7, x: 240 + R() * 620, y: 240 + R() * 60, vx: 0, vy: 900 + R() * 300, r: 7 + R() * 6 });
+  for (let i = 0; i < 24; i++) teile.push({ typ: 's', start: T.salz2 + R() * 1.1, x: 40 + R() * 70, y: 900, vx: 450 + R() * 300, vy: -(1000 + R() * 250), r: 5 + R() * 3 });
+  teile.forEach(q => { q.on = q.weg = q.auf = false; q.rot = R() * 6; });
+  const bilder = [], treffer = [], spritzer = [];
+  let t = t0, naechstes = t0;
+  while (t <= t1) {
+    for (const q of teile) {
+      if (q.weg) continue;
+      if (!q.on) { if (t < q.start) continue; q.on = true; }
+      q.vy += G * DT; q.x += q.vx * DT; q.y += q.vy * DT; q.rot += q.vx * DT * .03;
+      q.auf = false;
+      if (q.x > X0 && q.x < X1 && q.y < BODEN) {
+        const [fy, m] = ober(q.x);
+        if (q.y + q.r > fy) {
+          if (q.y - fy > 30) { q.x = q.vx > 0 ? X0 - q.r : X1 + q.r; q.vx *= -.4; }   // seitlich gegen die Flanke
+          else {
+            const nl = Math.hypot(m, 1), nx = m / nl, ny = -1 / nl;                     // Normale nach außen
+            q.y = fy - q.r; q.auf = true;
+            const vn = q.vx * nx + q.vy * ny;
+            if (vn < 0) {
+              const e = q.typ === 's' ? .45 : 0, mu = q.typ === 's' ? .04 : 0;           // Keramik: kaum Reibung, auch Salz rutscht
+              if (-vn > 250) treffer.push({ t: +t.toFixed(3), typ: q.typ, e: +Math.min(1, -vn / 1800).toFixed(2) });
+              q.vx -= (1 + e) * vn * nx; q.vy -= (1 + e) * vn * ny;
+              const tx = -ny, ty = nx, vt = q.vx * tx + q.vy * ty; q.vx -= mu * vt * tx; q.vy -= mu * vt * ty;
+            }
+            q.vx += (q.x < 540 ? -1 : 1) * (q.typ === 'w' ? 520 : 900) * DT;           // Keramik: Perlen und Salz laufen auch vom flachen Dach ab
+          }
+        }
+      }
+      if (q.y + q.r > BODEN) {
+        if (q.typ === 'w' || Math.abs(q.vy) < 220) { treffer.push({ t: +t.toFixed(3), typ: q.typ + 'b', e: +Math.min(1, q.vy / 2200).toFixed(2) }); spritzer.push({ t, x: q.x, typ: q.typ }); q.weg = true; }
+        else { q.y = BODEN - q.r; q.vy *= -.35; q.vx *= .7; }
+      }
+      if (q.x < -60 || q.x > W + 60) q.weg = true;
+    }
+    t += DT;
+    if (t >= naechstes) { bilder.push(teile.filter(q => q.on && !q.weg).map(q => [q.typ, q.x, q.y, q.r, q.vx, q.vy, q.rot, q.auf])); naechstes += 1 / FPS; }
+  }
+  return { bilder, treffer, spritzer, t0, FPS };
+})();
+window.TREFFER = PHY.treffer;
+function physik(t, a) {
+  if (a <= 0) return;
+  const i = Math.round((t - PHY.t0) * PHY.FPS); if (i < 0 || i >= PHY.bilder.length) return;
+  x.save(); x.globalAlpha = a;
+  for (const [typ, px, py, r, vx, vy, rot, auf] of PHY.bilder[i]) {
+    if (typ === 'w') {
+      const v = Math.hypot(vx, vy);
+      if (!auf && v > 700) { x.strokeStyle = 'rgba(190,220,255,.65)'; x.lineWidth = r * .45; x.lineCap = 'round'; x.beginPath(); x.moveTo(px - vx * .018, py - vy * .018); x.lineTo(px, py); x.stroke(); }
+      const g = x.createRadialGradient(px - r * .35, py - r * .35, 1, px, py, r); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.4, 'rgba(170,210,255,.55)'); g.addColorStop(1, 'rgba(90,150,230,.35)');
+      x.fillStyle = g; x.beginPath(); x.ellipse(px, py, auf ? r * 1.1 : r * .85, auf ? r * .85 : r * 1.05, 0, 0, Math.PI * 2); x.fill();
+    } else { x.save(); x.translate(px, py); x.rotate(rot); x.fillStyle = '#f1f0ea'; x.fillRect(-r, -r, 2 * r, 2 * r); x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(-r, -r, 2 * r, 2); x.restore(); }
+  }
+  for (const sp of PHY.spritzer) {                                               // kleine Spritzer am Boden
+    const v = (t - sp.t) / .3; if (v < 0 || v > 1) continue;
+    x.strokeStyle = sp.typ === 'w' ? `rgba(190,220,255,${.6 * (1 - v)})` : `rgba(240,240,232,${.5 * (1 - v)})`; x.lineWidth = 2;
+    x.beginPath(); x.ellipse(sp.x, 924, 6 + 22 * eo(v), 2 + 5 * eo(v), 0, 0, Math.PI * 2); x.stroke();
+  }
+  x.restore();
+}
+// Filmlook (Fassung B): weiches Nachleuchten heller Stellen + Filmkorn mit 12 Bildern/s
+const KORN = Array.from({ length: 4 }, (_, k) => textur(540, 960, (g, w, h) => {
+  const d = g.createImageData(w, h), rr = rng(40 + k);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (rr() - .5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0);
+}));
+function filmlook(t) {
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = .2; x.filter = 'blur(16px)'; x.drawImage(c, 0, 0); x.restore();
+  x.save(); x.globalCompositeOperation = 'overlay'; x.globalAlpha = .22; x.drawImage(KORN[Math.floor(t * 12) % 4], 0, 0, W, H); x.restore();
+}
+
 // ---------- Angebot ----------
 const LOGO = new Image(); LOGO.src = '../../brand/logo_weiss.png';
 function logo(cy, b, a) { if (a <= 0 || !LOGO.naturalWidth) return; const h = b * LOGO.naturalHeight / LOGO.naturalWidth; x.save(); x.globalAlpha = a; x.drawImage(LOGO, (W - b) / 2, cy - h / 2, b, h); x.restore(); }
@@ -291,7 +372,7 @@ function angebot(t) {
 function render(t) {
   const s = stimmung(t);
   hintergrund(t, s);
-  const drift = Math.sin(t * .5) * 6;
+  const drift = B && t >= T.keramik - .2 ? 0 : Math.sin(t * .5) * 6;   // B: Auto steht still, damit die Physik exakt auf der Karosserie liegt
   // Szene 1: Hook „Ey, du!“ knallt rein (Bild wackelt kurz), dann „Warte kurz.“, dann die Drohung in Rot
   const s1 = sichtbar(t, -1, T.salz + .3, .01, .4);
   if (s1 > 0) {
@@ -356,7 +437,7 @@ function render(t) {
     wort('KERAMIKVERSIEGELUNG', W / 2, 340 + (1 - v) * 30, { size: 66, w: 800, col: GELB, a: s5 * v, glow: 22 });
     chip(t, T.perlt, 'Wasser perlt ab', 460, true, s5);
     chip(t, T.salz2, 'Salz & Dreck finden kaum Halt', 560, true, s5);
-    regen(t, s5); salzPrall(t, s5);
+    if (B) physik(t, s5); else { regen(t, s5); salzPrall(t, s5); }
   }
   // Szene 6 (geflüstert): dein Auto glänzt in der Mitte, die anderen links/rechts sind dreckig
   const s6 = sichtbar(t, T.ach - .1, T.komm + .1, .4, .35);
@@ -381,6 +462,7 @@ function render(t) {
   const hinweis = Math.max(sichtbar(t, T.fruehling, T.und, .3, .3), sichtbar(t, T.keramik, T.komm, .3, .3));
   wort('Animation, vereinfachte Darstellung', W / 2, 1135, { size: 24, w: 400, col: 'rgba(255,255,255,.55)', a: hinweis });
   vignette();
+  if (B) filmlook(t);
   if (window.ZONEN) karte();
 }
 // Schablone der Formular-Karte (64–92 % Höhe, 16,5–83,5 % Breite) + Linien 14 % / 60 %

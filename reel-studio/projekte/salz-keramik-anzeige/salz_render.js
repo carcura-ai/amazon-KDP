@@ -12,10 +12,12 @@ const path = require('path');
   const FPS = 30;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + path.resolve(__dirname, 'salz.html'));
+  await p.goto('file://' + path.resolve(__dirname, 'salz.html') + (process.env.FASSUNG ? '?f=' + process.env.FASSUNG : ''));   // FASSUNG=B → Physik + Filmlook
   await p.waitForFunction('window.bereit === true', null, { timeout: 60000 });
   if (!(await p.evaluate('window.schriftOk'))) { console.error('Poppins nicht geladen – Abbruch'); process.exit(1); }
   const fehler = []; p.on('pageerror', e => fehler.push(e.message));
+  const tr = await p.evaluate('window.TREFFER || null');   // Aufprall-Zeiten der Physik für den Ton (Fassung B)
+  if (tr && process.env.FASSUNG === 'B') fs.writeFileSync(path.join(__dirname, 'ausgabe', 'treffer.json'), JSON.stringify(tr));
   if (modus === 'quadrat') {
     await p.setViewportSize({ width: 1080, height: 1080 });
     await p.evaluate(() => window.quadrat());

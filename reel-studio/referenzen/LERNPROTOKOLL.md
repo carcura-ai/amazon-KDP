@@ -131,3 +131,14 @@ Fuers Format: Serien-Zaehler „Tag x/30“ + Halbzeit-Moment als Community-Anke
 - Aufbau: oben Illustration (Pixel-Maskottchen, Papier-Hintergrund), unten Sprecher; Erklär-Teile als Vollbild-Grafik, Sprecher kehrt für Beispiel und CTA zurück.
 - Untertitel: 2–3 Wörter, Versalien, Wort-Highlight. Titelkarte „Claude lernt offiziell jedes YouTube-Video 🤯“ in den ersten 4 s.
 - CTA: Kommentar-Stichwort („LERNEN“) → automatische DM. Übertragbar auf Carcura: „Schreib PREIS“ → Preisliste per DM (nur mit eingerichteter Auto-Antwort).
+
+## 14.12.2026 – Dg5gpBPT869 („7 free GitHub repos that turn Claude into a motion designer“, the.aiplugin)
+- 56 s, Listen-Reel mit Zähler-Punkten oben (●●●○○○○) und großer Nummer „01–07“, je Karte Name + Repo + eine Kennzahl (99, 124, 244), Schluss „save this“ mit allen Icons.
+- Genannt: Lemo-Opuscar (99 Filmstile), video-shotcraft (124–150 Einstellungs-Rezepte), Blender MCP, Manim, pixelfx, librosa (Beat-Erkennung), React Three Rapier (Physik).
+- Sicherheitsprüfung: lemo-opuscar und video-shotcraft = FAIL (Uploader, Token aus Umgebung, Kindprozesse) → **nicht installiert, nichts ausgeführt**, nur Texte gelesen.
+- Übernommen in die Salz-Keramik-Anzeige als **Fassung B** (`salz.html?f=B`, `FASSUNG=B node salz_render.js …`, `FASSUNG=B python3 salz_ton.py`), noch nicht gerendert:
+  1. Eigene kleine Physik (Idee Rapier, ohne Bibliothek): Regentropfen fallen, landen, rollen an der Karosserie ab, tropfen auf den Boden; Salz prallt ab und rutscht von der Keramik.
+  2. Töne genau auf den Aufprall (Regel S2/S4 aus video-shotcraft): Zeiten kommen aus `ausgabe/treffer.json`, zwei Klangvarianten im Wechsel, Wiederholungen leiser.
+  3. Filmlook (Idee Lemo-Opuscar): weiches Nachleuchten heller Stellen + Filmkorn mit 12 Bildern/s.
+- librosa (Beat-Raster per Least-Squares-Fit statt tempo-Wert) nur nötig, wenn fremde Musik genutzt wird; eigene Musik kennt ihre Beats schon.
+- Gestaltungsregeln aus video-shotcraft → `reel-producer/references/regie-regeln.md` („Aus video-shotcraft gelernt“).

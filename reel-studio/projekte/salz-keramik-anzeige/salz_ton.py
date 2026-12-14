@@ -1,6 +1,7 @@
 """Musik und Effekte für die Salz-Keramik-Anzeige „Ey, du!“ (35 s), selbst erzeugt (Klangbausteine aus keramik-story/ton.py), plus Stimme.
 Aufruf: python3 salz_ton.py → ausgabe/salz_ton.wav (−14 LUFS, Musik unter der Stimme abgesenkt)"""
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -64,10 +65,24 @@ lege(fx, aufschlag()[:int(.8 * SR)] * huelle(int(.8 * SR), .001, .4), t("rost"),
 lege(fx, fehlerton(), t("lackierer"), -8)
 lege(fx, whoosh(.9, 2000, 12000), t("keramikversiegelung") - .1, -8)
 lege(fx, glitzer(), t("keramikversiegelung") + .9, -7)
-for d in (0, .25, .5, .7, .95, 1.2):
-    lege(fx, tropf(), t("perlt") + .45 + d, -7)
-for d in (0, .3, .55):
-    lege(fx, klick(), t("salz") + .25 + d, -10)
+B = os.environ.get("FASSUNG") == "B" and (AUS / "treffer.json").exists()
+if B:  # Fassung B: Töne genau auf die Aufpralle der Physik, zwei Varianten im Wechsel, Wiederholungen leiser
+    def hoeher(k, f):
+        return np.interp(np.arange(0, len(k), f), np.arange(len(k)), k)
+    VAR = {"w": (tropf(), hoeher(tropf(), 1.18)), "s": (klick(), hoeher(klick(), .82)), "wb": (platsch(), hoeher(platsch(), 1.3))}
+    BASIS = {"w": -9, "s": -12, "wb": -19}
+    letzte, zaehler = {}, {}
+    for h in json.load(open(AUS / "treffer.json")):
+        typ = h["typ"]
+        if typ not in VAR or h["t"] - letzte.get(typ, -9) < .05:
+            continue
+        k = zaehler.get(typ, 0); zaehler[typ] = k + 1; letzte[typ] = h["t"]
+        lege(fx, VAR[typ][k % 2], h["t"], BASIS[typ] - min(8, .35 * k) + 6 * (h["e"] - .5))
+else:
+    for d in (0, .25, .5, .7, .95, 1.2):
+        lege(fx, tropf(), t("perlt") + .45 + d, -7)
+    for d in (0, .3, .55):
+        lege(fx, klick(), t("salz") + .25 + d, -10)
 lege(fx, whoosh(.5, 300, 2500), t("ach") - .25, -14)                       # Flüstern: leiser Übergang
 lege(fx, glitzer(), t("glänzt") + .1, -9)
 lege(fx, whoosh(.5, 500, 4000), t("andere") - .1, -13)
@@ -89,5 +104,5 @@ kette = (f"[2]aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo,
          "[m][sc]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[md];"
          f"[1]volume=0.4[f];[v][md][f]amix=inputs=3:normalize=0,atrim=0:{DAUER},loudnorm=I=-14:TP=-1.5:LRA=9[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(AUS / "salz_musik.wav"), "-i", str(AUS / "salz_effekte.wav"), "-i", str(AUS / "stimme.mp3"),
-                "-filter_complex", kette, "-map", "[a]", "-ar", "48000", str(AUS / "salz_ton.wav")], check=True)
-print("salz_ton.wav fertig")
+                "-filter_complex", kette, "-map", "[a]", "-ar", "48000", str(AUS / ("salz_ton_b.wav" if B else "salz_ton.wav"))], check=True)
+print(("salz_ton_b.wav" if B else "salz_ton.wav") + " fertig")

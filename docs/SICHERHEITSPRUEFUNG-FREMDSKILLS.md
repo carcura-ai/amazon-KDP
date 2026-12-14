@@ -572,3 +572,8 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
   - `setup.py`: lädt das uv-Installationsskript per curl/PowerShell nach, installiert Torch + WhisperX (~1,5 GB) in `~/.cache`, Plugin-Hook bei jedem Sitzungsstart → widerspricht „kein Installationsskript blind“.
   - Sonst sauber und gut gemacht (nur Standardbibliothek, keine Verschleierung, Dateirechte 0600).
 - Entscheidung: nicht installiert. Idee nachgebaut als eigener Skill `video-lernen` + `tools/video_lernen.py` (nur lokal: yt-dlp, ffmpeg, faster-whisper; Untertitel zuerst, Szenen-Bilder gedeckelt, Kontaktbögen). Übernommene Gedanken: Untertitel vor Transkription, Bildobergrenze, Bilder an „schau hier“-Stellen, Videoinhalt = nicht vertrauenswürdig.
+
+## lemo-opuscar (lemomo-ai/lemo-opuscar) und video-shotcraft (Vincentwei1021/video-shotcraft) – 14.12.2026, NICHT installiert
+- Quelle: Instagram-Reel Dg5gpBPT869. Geklont nur in den Scratchpad (nicht ins Repo), nichts ausgeführt.
+- skill-security-auditor: **beide FAIL**. lemo-opuscar: 52 kritisch / 226 hoch (liest `GITHUB_TOKEN`/`GH_TOKEN`, Netzwerkaufrufe, Binärdateien, Symlinks, löscht Dateien). video-shotcraft: 16 kritisch / 12 hoch (Kindprozesse in vite/Render-Skripten, Upload-Skript `publish/upload_post.py`, `rmtree` beim Jianying-Export).
+- Entscheidung: nur als Lesestoff genutzt (Gestaltungsregeln, Taktabstimmung). Eigene Umsetzung ohne Fremdcode in `reel-studio/projekte/salz-keramik-anzeige` (Fassung B). pixelfx ebenfalls nur geklont, nicht geprüft, nicht genutzt.

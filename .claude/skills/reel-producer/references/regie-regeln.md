@@ -83,3 +83,13 @@ oben ~13 % Profilzeile, darunter „Nachricht senden …“ und „Anzeige“.
 - Regel: Stimme vor und nach `loudnorm` mit `aresample=48000` auf die Rate der Musik bringen.
 - Pflicht vor jeder Lieferung: das **fertige MP4** komplett transkribieren (faster-whisper) und mit dem Sprechertext vergleichen,
   besonders die letzten Sätze (Preis, Datum, CTA). Nie nur die Stimmdatei prüfen.
+
+## Aus video-shotcraft gelernt (14.12.2026, nur Wissen, Repo nicht installiert)
+- Wichtige Info und Logo nach dem Landen **mindestens 1 s stehen lassen**, bevor es weitergeht.
+- Tempo aus Beschleunigung, nicht aus Dauer-Schnelligkeit; Gruppenbewegung mit Physik-Bild (Fallen, Abprallen), am Ende 0,5 s Pause.
+- Im Zweifel langsamer: Hauptbewegung eines Motivs ≥ 3 s.
+- Ganzes Bild auf den Takt bewegen (Wackeln, Blitz) **höchstens 3-mal pro Video**, sonst nur einzelne Elemente.
+- Glanz-/Lichtstreifen sparsam: pro Einstellung höchstens einmal, nur auf dem Hauptmotiv.
+- Zum Einstieg **ein** Hauptmotiv mit vollständiger Bewegung statt vieler gleichzeitig.
+- Ton: Geräusch zur Bewegung vor Deko-Sound; Wiederholungen mit zwei Varianten im Wechsel und abnehmender Lautstärke; Effekte erst festlegen, wenn das Bild fertig ist, bei jeder Zeitänderung neu setzen.
+- Vor Lieferung selbst Standbilder prüfen (nie dem Nutzer die erste Kontrolle überlassen).
