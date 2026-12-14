@@ -119,3 +119,8 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - 14.12.2026 Suchanfragen-Prüfung (letzte 7 Tage, 195 Begriffe): Google ca. 6,72 € / 16 Klicks (davon 5,50 € / 10 Klicks in 24615401728, Rest Altkampagnen vor Pause). Conversions nicht abgefragt.
   38 PHRASE-Negative zu 24615401728: Waschanlage/-box/-straße, SB, Marken und Wettbewerber (mr wash, prowash, best wash, glanzwerk, glossgarage, dico, car finish, lackaffen), groupon, rasierschaum, testsieger, polierset, mirka, „beste lackpolitur“, „welche ist die beste“, tevlyne, smart repair, karosseriewerkstatt, waschbär, restaurieren, staubsaugen, „auto saugen“, eisstrahlen, Orte außerhalb 45 km (köln, koblenz, mayen, euskirchen, gummersbach, meinerzhagen, frechen).
   Gute Begriffe mit Klick: „tiefe kratzer entfernen auto kosten“, „auto innen und außen aufbereiten kosten“, „fahrzeugaufbereitung in der nähe“, „wohnwagen aufbereitung in der nähe“, „wohnmobil reinigung in der nähe“, „auto polieren siegen“, „motorwäsche auto kosten“, „professionelle autoreinigung in der nähe“.
+
+## 14.12.2026 – Politur + Keramik gestoppt (Wunsch Alex)
+- Kampagne 52574522459607 pausiert (Status PAUSED geprüft). Stand letzte 7 Tage: 17,06 €.
+- Grund: In Instagram-Stories verdeckt die Formular-Karte („WAS SOLL GEMACHT WERDEN?“, 64–92 % der Höhe) Texte und Auto im Stickman-Video. Regel verschärft (CLAUDE.md, regie-regeln.md): Inhalte nur 14–60 %, vor Freigabe Standbilder mit eingezeichneter Karte.
+- Prüftermine 15.12., 20.12. und 02.01. aus dem Abo-Kalender entfernt. Nächster Schritt: neue Anzeigen-Idee von Alex, gemeinsam animieren.

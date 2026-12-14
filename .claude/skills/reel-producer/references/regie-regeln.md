@@ -66,6 +66,12 @@ oben ~13 % Profilzeile, darunter „Nachricht senden …“ und „Anzeige“.
 - **Kein eigener CTA-Knopf im Video** („ANGEBOT ANFORDERN“): In Stories gibt es diesen Button nicht, die Formularkarte ist der CTA.
   Sprechertext neutral: „Tipp unten auf deine Antwort“ bzw. „Tipp unten und sichere dir deinen Termin“ – passt zu Feed-Button und Story-Karte.
 - Die erste Formularfrage ist Teil der Anzeige: kurz, in Großbuchstaben lesbar, max. 3 Antworten (Text ≤ 20 Zeichen).
+- **Nachmessung 14.12.2026 (Screenshot Alex, Anzeige Stickman „Politur + Keramik“ verdeckt):** Karte = **64–92 % Höhe, 16,5–83,5 % Breite**
+  (1080×1920: x 178–902, y 1230–1770). Oben zusätzlich bis ~10 % Profilzeile und Meta-Hinweis „In Kürze siehst du mehr Werbung …“.
+  Fehler damals: Schriftzug unten bei ~74 % und Auto bei 55–65 % → von der Karte verdeckt. Anzeige wurde deshalb gestoppt.
+- **Pflicht-Prüfschritt vor Freigabe:** 3 Standbilder (Anfang, Mitte, Endkarte) mit halbtransparent eingezeichneter Karte
+  (weißes Rechteck, schwarzer Kopf) und Linien bei 14 % / 60 % rendern und dem Nutzer zeigen. Ohne diesen Schritt keine Anzeige hochladen.
+- Gilt auch für Chat-Anzeigen mit Antippfragen und für Videos, die später als Anzeige laufen könnten: im Zweifel immer so gestalten.
 - Endkarte: Logo + Ort oben (14–35 %), Nutzen-Satz (35–55 %), Pfeil nach unten auf die Karte bei ~58 %.
 - **Story mit Link-Sticker (Nutzer, 12.12.2026):** Der Link kommt als Sticker in die Story, nicht in die Bio. Zone **y 1450–1650 (75–86 %) das ganze Video frei** halten,
   darüber „Hier tippen ↓“. Sprechertext „Tipp unten auf den Link …“, nie „Link in der Bio“ bei Story-Videos.

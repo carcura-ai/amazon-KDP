@@ -79,6 +79,11 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
   ausdrücklichen Wunsch als Zusatz-Standort aufnehmen.
 - Nachrichten-Anzeigen: Button „Nachricht senden“ oder „WhatsApp-Nachricht
   senden“, nie „Jetzt buchen“. Begrüßung mit Antippfragen hinterlegen.
+- **Formular-/Chat-Karte in Stories (Nutzer, 14.12.2026, verbindlich für jedes Anzeigen-Video):** Instagram legt die erste
+  Formularfrage bzw. die Antippfragen als weiße Karte über **64–92 % der Höhe und 16–84 % der Breite** (1080×1920: y 1230–1770).
+  Oben ~10 % Profilzeile/Hinweise. Alles Wichtige (Text, Untertitel, Auto, Preis, Endkarte) nur zwischen **14 % und 60 %**,
+  darunter nur Hintergrund. Kein eigener CTA-Knopf im Video. Vor jeder Freigabe 3 Standbilder **mit eingezeichneter Karte**
+  zeigen (`reel-producer/references/regie-regeln.md`, Regel „Formular-Karte in Stories“). Gilt sinngemäß für alle Hochformat-Videos.
 - Platzierungen: Feeds und Instagram Stories; Facebook Reels und Marketplace
   nur nach Test, da dort viele Fehlklicks entstehen.
 - Budget erhöhen nur nach Freigabe des Nutzers.

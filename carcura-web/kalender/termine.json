@@ -189,29 +189,6 @@
     "text": "Claude vergleicht Google-Profil-Zahlen Feb/März mit dem Ausgangswert aus carcura-web/verzeichnisse/EINTRAEGE.md."
   },
   {
-    "uid": "carcura-politur-anzeige-check-20261215",
-    "start": "2026-12-15T18:00",
-    "minuten": 60,
-    "alarm": false,
-    "titel": "Carcura: Politur+Keramik-Anzeige erste Auswertung (Claude)",
-    "text": "Claude prüft Kosten, Formular-Anfragen und Qualität der Leads der Instagram-Anzeige."
-  },
-  {
-    "uid": "carcura-politur-anzeige-entscheid-20261220",
-    "start": "2026-12-20T18:00",
-    "minuten": 60,
-    "titel": "Carcura: Entscheidung Budget Politur-Anzeige ab 25.12.",
-    "text": "Claude legt die Zahlen vor; du gibst frei, ob das Budget vom 25.12. bis 02.01. auf 10 € pro Tag steigt."
-  },
-  {
-    "uid": "carcura-politur-anzeige-ende-20270102",
-    "start": "2027-01-02T18:00",
-    "minuten": 60,
-    "alarm": false,
-    "titel": "Carcura: Politur+Keramik-Anzeige endet (Claude)",
-    "text": "Die Kampagne endet automatisch um 23:59 Uhr; Claude wertet danach aus."
-  },
-  {
     "uid": "carcura-auftrag-010-20261212",
     "start": "2026-12-12T18:00",
     "minuten": 180,
