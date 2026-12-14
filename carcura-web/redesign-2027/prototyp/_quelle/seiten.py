@@ -24,7 +24,7 @@ def start():
     ]
     rows = "".join(f'<a class="path" href="{href(s)}"><h3>{t}</h3><p>{d}</p>{price(k)}</a>' for s, t, d, k in paths)
     rows += f'<a class="path" href="wohnmobil-aufbereitung.html"><h3>Wohnmobil</h3><p>Preise nach Länge, Keramik inklusive Politur</p>{price(fixed="200 €")}</a>'
-    rows += f'<a class="path" href="firmenkunde.html"><h3>Händler &amp; Firmen</h3><p>Verkaufsfertig vom Hof, ab 10 Autos im Monat 10 % zurück</p>{price(fixed="100 €")}</a>'
+    rows += f'<a class="path" href="firmenkunde.html"><h3>Händler &amp; Firmen</h3><p>Verkaufsfertig vom Hof, Preise nach Absprache</p>{price(fixed="Individuell", ab=False)}</a>'
     body = f"""
 <section class="hero"><div class="wrap hero__grid">
 <div class="hero__copy">
@@ -89,7 +89,7 @@ def start():
 <div class="section-head" style="margin:0"><h2 id="abo-h">Einmal im Monat gepflegt.</h2><p class="lead">Mit dem Abo bleibt dein Auto in Form, und der Termin geht schneller. Start mit einer normalen Aufbereitung, danach monatlich.</p>
 <a class="link" href="leistungen.html#abos">Abos und Bedingungen</a></div>
 {plist([prow("Außen-Abo", "abo_a", suffix="<small>/Monat</small>", cta=False), prow("Innen-Abo", "abo_i", suffix="<small>/Monat</small>", cta=False),
-        prow("Innen- und Außen-Abo", "abo_ia", suffix="<small>/Monat</small>", cta=False), prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Nur für Autos mit Keramik: keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle einmal im Jahr.", cta=False)])}
+        prow("Innen- und Außen-Abo", "abo_ia", suffix="<small>/Monat</small>", cta=False), prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Nur für Autos mit Keramik: keramikgerechte Wäsche, Booster alle 3 Monate, Nachkontrolle nach 6 Monaten.", cta=False)])}
 </div></section>
 
 <section class="section" aria-labelledby="gs-h" style="padding-bottom:0"><div class="wrap"><div class="teaser">
@@ -116,7 +116,7 @@ def leistungen():
     a = [
         prow("Außenreinigung", "aussen", desc="Von der Vorwäsche bis zur Sprühversiegelung (12 Monate Haltbarkeit), inklusive Felgen und Falzen.", incl=INCL_AUSSEN),
         prow("Innenreinigung", "innen", link="auto-innenreinigung", desc="Ersetzt „Innen Normal“ und „Innen Detailliert“: Wir machen den Innenraum immer ganz.", incl=INCL_INNEN),
-        prow("Innen- und Außenreinigung", "ia", desc="Beides an einem Termin.", incl=INCL_INNEN + INCL_AUSSEN, tag="Beliebt"),
+        prow("Innen- und Außenreinigung", "ia", desc="Beides an einem Termin. Ideal vor <a href=\"leasingrueckgabe-aufbereitung.html\">Leasingrückgabe</a> oder Verkauf.", incl=INCL_INNEN + INCL_AUSSEN, tag="Beliebt"),
         prow("Innen, außen + Politur", "kpol", desc="Innen- und Außenreinigung, dazu Maschinenpolitur am ganzen Lack.", tag="Neu"),
         prow("Scheinwerfer aufbereiten", "scheinw", link="scheinwerfer-aufbereiten", desc="Beide Scheinwerfer: anschleifen, klar polieren, UV-Schutz."),
     ]
@@ -151,10 +151,10 @@ def leistungen():
 <div class="pgroup"><div class="pgroup__head"><h2 id="g3">Extras</h2><p class="note">Zusätze gelten zusammen mit einer Innenreinigung</p></div>{plist(c)}</div>
 <div class="pgroup" id="abos"><div class="pgroup__head"><h2 id="g4">Abos, einmal im Monat</h2><p class="note">Wohnmobil-Abo auf Anfrage</p></div>
 <div class="tbl-wrap"><table class="tbl"><caption class="sr-only">Abo-Preise im Vergleich</caption><thead><tr><th scope="col">Abo (1 Termin pro Monat)</th><th scope="col" class="n">Preis / Monat</th><th scope="col" class="n">Einzeln</th><th scope="col" class="n">Zeit bei gepflegtem Auto</th></tr></thead><tbody>{abo_tbl}</tbody></table></div>
-<ul class="bullets" style="margin-top:20px"><li>Start mit einer normalen Aufbereitung zum Einzelpreis.</li><li>Mindestlaufzeit 3 Monate, danach monatlich kündbar, direkt über „Verträge hier kündigen“.</li><li>Termin bis 24 Stunden vorher verschiebbar. Keramik-Abo nur für Autos mit Keramik: Booster alle 3 Monate, Nachkontrolle einmal im Jahr.</li></ul>
+<ul class="bullets" style="margin-top:20px"><li>Start mit einer normalen Aufbereitung zum Einzelpreis.</li><li>Mindestlaufzeit 12 Monate, danach monatlich kündbar, direkt über „Verträge hier kündigen“.</li><li>Termin bis 24 Stunden vorher verschiebbar. Keramik-Abo nur für Autos mit Keramik: Booster alle 3 Monate, Nachkontrolle nach 6 Monaten.</li></ul>
 </div>
 <div class="pgroup"><div class="pgroup__head"><h2 id="g5">Für Händler und Firmen</h2></div>
-<div class="callout"><p>Innen + Außen ohne Politur ab <b>100 €</b>, mit Politur ab <b>200 €</b>. Ab 10 Fahrzeugen im Monat 10 % Gutschrift. Firmenarbeiten 65 € pro Stunde.</p><a class="link" href="firmenkunde.html">Konditionen für Händler &amp; Firmen</a></div></div>
+<div class="callout"><p>Für Autohändler, Werkstätten und Fuhrparks machen wir individuelle Preise, abhängig von Menge, Leistung und Abholung.</p><a class="link" href="firmenkunde.html">Konditionen für Händler &amp; Firmen</a></div></div>
 <p class="legal">{LEGAL}</p>
 </div></section>
 <section class="section" aria-labelledby="bah"><div class="wrap ba-grid">
@@ -167,7 +167,7 @@ def leistungen():
         "Was kostet eine Autoaufbereitung": "Außenreinigung ab 130 €, Innenreinigung ab 180 €, innen und außen ab 270 €, jeweils für jeden PKW. Politur und Keramik richten sich nach der Größe: Politur ab 480 € (groß 570 €), Keramik ab 990 € (groß 1.190 €). Den verbindlichen Preis nennen wir dir vor dem Termin, nachdem wir uns dein Auto angesehen haben.",
         "Wie lange hält eine Keramik": "Laut Hersteller bis zu 5 Jahre oder 70.000 km, je nach Pflege und Nutzung. Mit Handwäsche und dem Keramik-Abo holst du das Maximum heraus.",
         "Reinigt ihr auch Wohnmobile": "Ja. Die Preise richten sich nach der Länge: Handwäsche außen 200 €, Innen- und Außenreinigung ab 480 €, Keramik inklusive Politur ab 1.790 €. Alles auf der Seite Wohnmobil.",
-        "Gibt es bei den Pflege-Abos": "Ja, 3 Monate. Danach kannst du monatlich kündigen, ganz einfach über den Button „Verträge hier kündigen“ unten auf jeder Seite."})}
+        "Gibt es bei den Pflege-Abos": "Ja, 12 Monate. Danach kannst du monatlich kündigen, ganz einfach über den Button „Verträge hier kündigen“ unten auf jeder Seite."})}
 {close()}"""
     return doc("leistungen", "Leistungen & Preise 2027: Autoaufbereitung Westerwald | Carcura", "Alle Preise für Autoaufbereitung im Westerwald: Außen ab 130 €, Innen ab 180 €, Politur ab 480 €, Keramik ab 990 €. Nach Fahrzeuggröße.", body)
 
@@ -181,7 +181,7 @@ def keramik():
         prow("+ Felgen-Keramik", "felgker", desc="XPERTCOAT WHEEL, alle vier Felgen. Bis 750 °C, bis 3 Jahre laut Hersteller."),
         prow("+ Scheiben-Keramik", "scheibker", desc="Alle Scheiben. Regen perlt ab, bessere Sicht bei Nacht."),
         prow("+ Leder versiegeln", "lederversieg", desc="XPERTCOAT LEATHER nach der Lederreinigung: schützt vor Flecken, Abrieb und UV."),
-        prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Keramikgerechte Wäsche einmal im Monat, Booster alle 3 Monate, Nachkontrolle einmal im Jahr."),
+        prow("Keramik-Abo", "abo_k", suffix="<small>/Monat</small>", desc="Keramikgerechte Wäsche einmal im Monat, Booster alle 3 Monate, Nachkontrolle nach 6 Monaten."),
     ]
     body = f"""
 {pagehead('<a href="leistungen.html">Leistungen</a> / Keramikversiegelung', "Keramikversiegelung mit offenen Karten.", "XPERTCOAT HYBRID: eine Schicht, bis zu 5 Jahre Standzeit laut Hersteller. Vorher polieren wir, ausgehärtet wird in Walterschen bei Altenkirchen.", media="politur", from_key="ker", from_label="inkl. Wäsche, Kneten und 1-stufiger Politur", wa_text="Hallo Carcura, ich interessiere mich für eine Keramikversiegelung.")}
@@ -214,7 +214,7 @@ def keramik():
 <div><h2 id="p-h">Damit die Keramik lange hält.</h2><p class="lead">Zur Übergabe bekommst du eine Pflegeanleitung.</p></div>
 {bullets(["<b>Richtig waschen.</b> Von Hand mit Shampoo für versiegelte Lacke, Zwei-Eimer-Prinzip, keine Waschanlage mit Bürsten.",
           "<b>Keramik-Abo.</b> Einmal im Monat keramikgerechte Wäsche, Booster alle 3 Monate.",
-          "<b>Nachkontrolle.</b> Wir prüfen Abperleffekt, Glanz und Kanten, kostenlos."])}
+          "<b>Nachkontrolle nach 6 Monaten.</b> Wir prüfen Abperleffekt, Glanz und Kanten, kostenlos."])}
 </div></section>
 {reviews(REVIEWS_KER)}
 {faq_live("keramikversiegelung", drop=("☰",), fix=KER_FIX, paper=True, title="Keramik – ehrlich beantwortet.")}
@@ -272,20 +272,19 @@ def galerie():
 @page("firmenkunde", "Händler & Firmen", "Kernseiten", "voll")
 def firmenkunde():
     rows = [
-        prow("Innen + Außen ohne Politur", fixed="100 €", desc="Verkaufsaufbereitung: Handwäsche mit Felgen, Innenreinigung mit Sitzen, Kunststoff und Scheiben. Fester Umfang, Tierhaare und starke Flecken extra.", req="Guten Tag, wir sind Autohändler und interessieren uns für die Händlerkonditionen."),
-        prow("Innen + Außen mit Politur", fixed="200 €", desc="Wie oben, dazu 1-stufige Maschinenpolitur gegen Waschkratzer und matten Lack.", req="Guten Tag, wir sind Autohändler und interessieren uns für die Händlerkonditionen."),
-        prow("Mengenbonus", fixed="10 %", ab=False, desc="Ab 10 Fahrzeugen im Kalendermonat: 10 % des Monatsumsatzes als Gutschrift auf die nächste Rechnung, wenn alle Rechnungen des Monats bezahlt sind.", cta=False),
-        prow("Firmenarbeiten nach Stunde", fixed="65 €", ab=False, suffix="<small>/Std.</small>", desc="Fuhrparkpflege, Transporter, Sonderfälle. Auf Wunsch im festen Rhythmus mit Abholung am Standort.", req="Guten Tag, wir möchten Fahrzeuge unserer Firma pflegen lassen."),
+        prow("Verkaufsaufbereitung ohne Politur", fixed="Individuell", ab=False, desc="Handwäsche mit Felgen, Innenreinigung mit Sitzen, Kunststoff und Scheiben. Fester Umfang, Tierhaare und starke Flecken extra.", req="Guten Tag, wir sind Autohändler und interessieren uns für die Händlerkonditionen."),
+        prow("Verkaufsaufbereitung mit Politur", fixed="Individuell", ab=False, desc="Wie oben, dazu 1-stufige Maschinenpolitur gegen Waschkratzer und matten Lack.", req="Guten Tag, wir sind Autohändler und interessieren uns für die Händlerkonditionen."),
+        prow("Fuhrpark und Firmenwagen", fixed="Individuell", ab=False, desc="Fuhrparkpflege, Transporter, Sonderfälle. Auf Wunsch im festen Rhythmus mit Abholung am Standort.", req="Guten Tag, wir möchten Fahrzeuge unserer Firma pflegen lassen."),
     ]
     body = f"""
-{pagehead("Händler &amp; Firmen", "Verkaufsfertig vom Hof.", "Wir bereiten Gebrauchtwagen, Inzahlungnahmen und Leasingrückläufer auf: mit festem Ansprechpartner, Terminfenstern und klaren Händlerpreisen.", media="e300", ctas=False)}
+{pagehead("Händler &amp; Firmen", "Verkaufsfertig vom Hof.", "Wir bereiten Gebrauchtwagen, Inzahlungnahmen und Leasingrückläufer auf: mit festem Ansprechpartner, Terminfenstern und Preisen, die zu Ihrer Menge passen.", media="e300", ctas=False)}
 <section class="section--tight section" style="padding-top:40px"><div class="wrap"><div class="btn-row"><a class="btn btn--y" href="tel:{TEL}">{ICON["tel"]}Jetzt anrufen</a><a class="btn" href="{wa("Guten Tag, wir sind Autohändler und möchten ein Fahrzeug zur Probe aufbereiten lassen.")}">{ICON["wa"]}Per WhatsApp</a><a class="btn btn--ghost" href="#gespraech">Gespräch vereinbaren</a></div>
 <dl class="facts facts--3" style="margin-top:40px"><div><dt>Fester Kontakt</dt><dd>Direkt mit den Gründern, kein Callcenter</dd></div><div><dt>Abholung vom Hof</dt><dd>Und verkaufsfertig zurück</dd></div><div><dt>Westerwald &amp; Rhein-Sieg</dt><dd>Walterschen bei Altenkirchen</dd></div></dl>
 </div></section>
 <section class="section paper" id="preise" aria-labelledby="k-h"><div class="wrap">
-<div class="section-head"><h2 id="k-h">Händlerpreise 2027.</h2><p class="lead">Ein Preis pro Fahrzeug, egal ob Polo oder SUV. Am besten starten Sie mit einem Probefahrzeug.</p></div>
+<div class="section-head"><h2 id="k-h">Konditionen für Händler.</h2><p class="lead">Ihren Preis machen wir individuell, je nach Fahrzeugen pro Monat, Leistung und Abholung. Am besten starten Sie mit einem Probefahrzeug.</p></div>
 {plist(rows)}
-<p class="legal">Endpreise. Als Kleinunternehmer nach § 19 UStG weisen wir keine Umsatzsteuer aus. Gültig ab 05.01.2027. Für Einzelaufträge Ihrer Kunden gelten die normalen <a href="leistungen.html">Preise</a>.</p>
+<p class="legal">Als Kleinunternehmer nach § 19 UStG weisen wir keine Umsatzsteuer aus. Für Einzelaufträge Ihrer Kunden gelten die normalen <a href="leistungen.html">Preise</a>.</p>
 </div></section>
 <section class="section" aria-labelledby="v-h"><div class="wrap split">
 <div><h2 id="v-h">Fahrzeuge, die sich verkaufen lassen.</h2><p class="lead">Der erste Eindruck verkauft, im Inserat und auf dem Hof. Wir bereiten auf, Ihr Team verkauft.</p></div>
@@ -318,7 +317,7 @@ def firmenkunde():
 <div class="form-done" tabindex="-1" hidden><b>Danke, Ihre Anfrage ist angekommen.</b> Wir rufen Sie zurück. (Prototyp: Es wurde nichts gesendet.)</div>
 </div></section>
 {close("Ihr nächstes Fahrzeug. Verkaufsfertig.", "Anruf oder WhatsApp genügt. Auch für Fuhrparks und Firmenflotten.", "Guten Tag, wir sind Autohändler und möchten mehr über die Händlerkonditionen erfahren.")}"""
-    return doc("firmenkunde", "Fahrzeugaufbereitung für Autohändler im Westerwald | Carcura", "Händlerpreise 2027: Innen + Außen 100 €, mit Politur 200 €, ab 10 Autos 10 % Gutschrift. Abholung vom Hof.", body)
+    return doc("firmenkunde", "Fahrzeugaufbereitung für Autohändler im Westerwald | Carcura", "Fahrzeugaufbereitung für Autohändler und Fuhrparks: Verkaufsaufbereitung, Leasingrückläufer, Abholung vom Hof. Individuelle Konditionen.", body)
 
 
 # ================================================================= Anfragen
@@ -435,7 +434,7 @@ def innen():
                        "Bekommt ihr Hundehaare": "Ja, mit Spezialbürsten für Teppich und Polster und dem Tornador für Ritzen und Nähte. Zusammen mit der Innenreinigung kostet das +40 €. Gegen Hundegeruch hilft zusätzlich die Ozonbehandlung.",
                        "Was hilft gegen Rauch": "Die Ozonbehandlung: Das Gerät arbeitet im geschlossenen Fahrzeug und zersetzt Geruchsmoleküle in Polstern, Dachhimmel, Teppich und Lüftung. Zur Innenreinigung +50 €, dabei entfernen wir auch die Ursache.",
                        "Bekommt ihr Flecken aus den Sitzen": "Wir behandeln Flecken vor und reinigen Stoffsitze per Sprühextraktion, das Schmutzwasser wird direkt abgesaugt. Zur Innenreinigung +70 €.",
-                       "Gibt es die Innenreinigung auch regelmäßig": "Ja, als Innen-Abo für 130 € im Monat, einmal im Monat. Mindestlaufzeit 3 Monate, danach monatlich kündbar."},
+                       "Gibt es die Innenreinigung auch regelmäßig": "Ja, als Innen-Abo für 130 € im Monat, einmal im Monat. Mindestlaufzeit 12 Monate, danach monatlich kündbar."},
                    rel=[("tierhaare-auto-entfernen", "Tierhaare", "Hundehaare raus, auch die feinen", "tier"), ("geruch-im-auto-entfernen", "Geruch entfernen", "Ozon statt Duftbaum", "ozon"), ("autositz-reinigen-flecken", "Fleck im Sitz", "Sprühextraktion", "sitz")],
                    ba_pair=("sitz_v", "sitz_n", "Vorher und nachher: Sitzrahmen", "Sauber bis in die Fugen.", "Keine Symbolbilder: Diese Bilder zeigen Autos unserer Kunden."),
                    close_t="Wieder gerne einsteigen.")
@@ -753,7 +752,7 @@ def abo():
     blocks = [b.split(": ", 1) for b in LIVE["abo"]]
     blocks = [(t, x) for t, x in blocks if t in ("h2", "p", "li") and not x.startswith("RECHTLICHES")]
     return legal_page("abo-bedingungen", "Abo-Bedingungen | Carcura", "Abo-Bedingungen", blocks,
-                      "Live-Text vom 19.10.2026 (Mindestlaufzeit dort 12 Monate). Für die Abos 2027 mit 3 Monaten Mindestlaufzeit muss der Text angepasst werden: offen, zu bestätigen.")
+                      "Live-Text vom 19.10.2026. Mindestlaufzeit 12 Monate wie bisher; Preise und Leistungen der Abos 2027 werden vor Livegang eingesetzt.")
 
 
 @page("kuendigen", "Vertrag kündigen", "Rechtliches", "vorlage")

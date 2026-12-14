@@ -37,3 +37,10 @@ Der Nutzer will den kompletten Relaunch jetzt als ansehbare Vorschau hier im Cha
 
 ## Ablage
 carcura-web/redesign-2027/{marketing,design,technik,prototyp}/ – Berichte als Markdown, Deutsch, knapp, mit Quellen.
+
+## Entscheidungen des Nutzers, 14.12.2026
+- Händlerpreise nicht öffentlich: auf der Website nur „Individuell“, Konditionen im Gespräch.
+- Abo-Mindestlaufzeit 12 Monate, danach monatlich kündbar.
+- Keramik-Nachkontrolle nach 6 Monaten.
+- Leasingrückgabe-Paket (229 €) gestrichen. Die Seite /leasingrueckgabe-aufbereitung/ bleibt als Keyword-Seite (Normalpreise), Link aus Leistungen.
+- Wohnmobil: zwei Längen, bis 7 m / über 7 m; keine Hallenmaße nennen. Google: 20 Bewertungen.
