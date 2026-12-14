@@ -292,7 +292,7 @@ html { scrollbar-color: var(--line-strong) var(--ink); }
 .prow__desc { grid-column: 1 / -1; margin: 0; color: var(--paper-muted); font-size: var(--fs-s); max-width: 60ch; }
 .plist--dark .prow__desc { color: var(--muted); }
 .prow__price { text-align: right; white-space: nowrap; }
-.price { display: inline-flex; align-items: baseline; gap: 6px; }
+.price { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; flex-shrink: 0; }
 .price small { font-size: var(--fs-s); color: var(--paper-muted); font-weight: 500; }
 .plist--dark .price small, .dark .price small { color: var(--muted); }
 .price b { font-size: var(--fs-price); font-weight: 750; font-stretch: var(--wide); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
