@@ -1,317 +1,307 @@
 [
  {
-  "wort": "„Lohnt",
+  "wort": "Ey,",
   "von": 0.0,
   "bis": 0.32
  },
  {
-  "wort": "sich",
-  "von": 0.36,
-  "bis": 0.48
+  "wort": "du!",
+  "von": 0.4,
+  "bis": 0.72
  },
  {
-  "wort": "im",
-  "von": 0.56,
-  "bis": 0.64
- },
- {
-  "wort": "Winter",
-  "von": 0.8,
-  "bis": 0.96
- },
- {
-  "wort": "doch",
+  "wort": "Warte",
   "von": 1.04,
-  "bis": 1.12
+  "bis": 1.28
  },
  {
-  "wort": "eh",
-  "von": 1.2,
-  "bis": 1.36
+  "wort": "kurz.",
+  "von": 1.36,
+  "bis": 1.84
  },
  {
-  "wort": "nicht.“",
-  "von": 1.4,
-  "bis": 1.76
+  "wort": "Das",
+  "von": 2.0,
+  "bis": 2.16
  },
  {
-  "wort": "Genau",
-  "von": 2.24,
-  "bis": 2.56
+  "wort": "kann",
+  "von": 2.213,
+  "bis": 2.32
  },
  {
-  "wort": "das",
-  "von": 2.72,
+  "wort": "dir",
+  "von": 2.4,
+  "bis": 2.48
+ },
+ {
+  "wort": "Schlimmeres",
+  "von": 2.52,
   "bis": 2.96
  },
  {
-  "wort": "denken",
+  "wort": "ersparen.",
   "von": 3.04,
-  "bis": 3.36
+  "bis": 3.76
  },
  {
-  "wort": "die",
-  "von": 3.44,
-  "bis": 3.52
+  "wort": "Streusalz",
+  "von": 4.0,
+  "bis": 4.64
  },
  {
-  "wort": "meisten.",
-  "von": 3.56,
-  "bis": 4.16
+  "wort": "bleibt",
+  "von": 4.72,
+  "bis": 4.96
  },
  {
-  "wort": "Und",
-  "von": 4.32,
-  "bis": 4.48
+  "wort": "im",
+  "von": 5.0,
+  "bis": 5.04
  },
  {
-  "wort": "genau",
-  "von": 4.6,
-  "bis": 4.8
+  "wort": "Winter",
+  "von": 5.12,
+  "bis": 5.44
  },
  {
-  "wort": "dann",
-  "von": 4.96,
-  "bis": 5.2
- },
- {
-  "wort": "sitzt",
-  "von": 5.36,
-  "bis": 5.56
- },
- {
-  "wort": "das",
+  "wort": "wochenlang",
   "von": 5.6,
-  "bis": 5.76
- },
- {
-  "wort": "Salz",
-  "von": 5.88,
-  "bis": 6.16
- },
- {
-  "wort": "am",
-  "von": 6.28,
-  "bis": 6.4
- },
- {
-  "wort": "längsten",
-  "von": 6.453,
-  "bis": 6.8
+  "bis": 6.24
  },
  {
   "wort": "auf",
-  "von": 6.88,
-  "bis": 6.96
+  "von": 6.32,
+  "bis": 6.4
  },
  {
   "wort": "dem",
-  "von": 7.04,
-  "bis": 7.12
+  "von": 6.48,
+  "bis": 6.56
  },
  {
   "wort": "Lack.",
-  "von": 7.2,
-  "bis": 7.6
+  "von": 6.64,
+  "bis": 6.88
  },
  {
   "wort": "Im",
-  "von": 7.76,
-  "bis": 7.84
+  "von": 7.2,
+  "bis": 7.28
  },
  {
   "wort": "Frühling",
-  "von": 7.92,
-  "bis": 8.24
+  "von": 7.36,
+  "bis": 7.68
  },
  {
   "wort": "siehst",
-  "von": 8.32,
-  "bis": 8.48
+  "von": 7.76,
+  "bis": 7.92
  },
  {
   "wort": "du's:",
+  "von": 8.0,
+  "bis": 8.4
+ },
+ {
+  "wort": "stumpfe",
   "von": 8.56,
   "bis": 8.88
  },
  {
-  "wort": "stumpfe",
-  "von": 9.2,
-  "bis": 9.52
- },
- {
   "wort": "Stellen,",
-  "von": 9.6,
-  "bis": 10.24
+  "von": 8.96,
+  "bis": 9.6
  },
  {
   "wort": "Flecken,",
-  "von": 10.32,
-  "bis": 11.04
+  "von": 9.64,
+  "bis": 10.32
  },
  {
   "wort": "Rost",
-  "von": 11.08,
-  "bis": 11.36
+  "von": 10.4,
+  "bis": 10.72
  },
  {
   "wort": "am",
-  "von": 11.44,
-  "bis": 11.52
+  "von": 10.8,
+  "bis": 10.88
  },
  {
   "wort": "Steinschlag.",
-  "von": 11.6,
-  "bis": 12.44
+  "von": 10.96,
+  "bis": 11.8
  },
  {
-  "wort": "Das",
+  "wort": "Und",
+  "von": 12.0,
+  "bis": 12.16
+ },
+ {
+  "wort": "Rost",
+  "von": 12.24,
+  "bis": 12.56
+ },
+ {
+  "wort": "poliert",
   "von": 12.64,
-  "bis": 12.88
+  "bis": 13.04
  },
  {
-  "wort": "hätte",
-  "von": 12.92,
-  "bis": 13.12
+  "wort": "keiner",
+  "von": 13.12,
+  "bis": 13.36
  },
  {
-  "wort": "nicht",
-  "von": 13.173,
-  "bis": 13.28
- },
- {
-  "wort": "sein",
-  "von": 13.36,
+  "wort": "mehr",
+  "von": 13.4,
   "bis": 13.52
  },
  {
-  "wort": "müssen.",
-  "von": 13.6,
+  "wort": "weg.",
+  "von": 13.64,
   "bis": 13.92
  },
  {
-  "wort": "Mit",
-  "von": 14.32,
+  "wort": "Der",
+  "von": 14.08,
+  "bis": 14.24
+ },
+ {
+  "wort": "muss",
+  "von": 14.28,
   "bis": 14.48
  },
  {
-  "wort": "Keramikversiegelung",
+  "wort": "zum",
   "von": 14.52,
-  "bis": 15.6
+  "bis": 14.64
+ },
+ {
+  "wort": "Lackierer.",
+  "von": 14.68,
+  "bis": 15.2
+ },
+ {
+  "wort": "Mit",
+  "von": 15.6,
+  "bis": 15.68
+ },
+ {
+  "wort": "Keramikversiegelung",
+  "von": 15.76,
+  "bis": 16.88
  },
  {
   "wort": "perlt",
-  "von": 15.68,
-  "bis": 16.0
+  "von": 16.96,
+  "bis": 17.28
  },
  {
   "wort": "Wasser",
-  "von": 16.04,
-  "bis": 16.32
+  "von": 17.32,
+  "bis": 17.6
  },
  {
   "wort": "ab.",
-  "von": 16.44,
-  "bis": 16.72
+  "von": 17.72,
+  "bis": 18.0
  },
  {
   "wort": "Salz",
-  "von": 16.88,
-  "bis": 17.2
+  "von": 18.16,
+  "bis": 18.48
  },
  {
   "wort": "und",
-  "von": 17.28,
-  "bis": 17.36
+  "von": 18.56,
+  "bis": 18.64
  },
  {
   "wort": "Dreck",
-  "von": 17.4,
-  "bis": 17.68
+  "von": 18.68,
+  "bis": 18.96
  },
  {
   "wort": "finden",
-  "von": 17.8,
-  "bis": 18.08
+  "von": 19.04,
+  "bis": 19.36
  },
  {
   "wort": "kaum",
-  "von": 18.16,
-  "bis": 18.4
+  "von": 19.44,
+  "bis": 19.68
  },
  {
   "wort": "Halt.",
-  "von": 18.44,
-  "bis": 18.92
+  "von": 19.76,
+  "bis": 20.32
  },
  {
   "wort": "Ab",
-  "von": 19.12,
-  "bis": 19.28
+  "von": 20.4,
+  "bis": 20.56
  },
  {
   "wort": "siebenhundert",
-  "von": 19.36,
-  "bis": 19.84
- },
- {
-  "wort": "Euro.",
-  "von": 20.0,
-  "bis": 20.48
- },
- {
-  "wort": "Nur",
   "von": 20.64,
-  "bis": 20.8
- },
- {
-  "wort": "noch",
-  "von": 20.88,
-  "bis": 20.96
- },
- {
-  "wort": "bis",
-  "von": 21.04,
   "bis": 21.12
  },
  {
-  "wort": "zum",
+  "wort": "Euro.",
   "von": 21.2,
-  "bis": 21.36
+  "bis": 21.84
  },
  {
-  "wort": "vierten",
-  "von": 21.44,
-  "bis": 21.76
+  "wort": "Nur",
+  "von": 21.88,
+  "bis": 22.0
+ },
+ {
+  "wort": "noch",
+  "von": 22.08,
+  "bis": 22.16
+ },
+ {
+  "wort": "bis",
+  "von": 22.24,
+  "bis": 22.4
+ },
+ {
+  "wort": "Anfang",
+  "von": 22.48,
+  "bis": 22.72
  },
  {
   "wort": "Januar.",
-  "von": 21.84,
-  "bis": 22.44
+  "von": 22.8,
+  "bis": 23.4
  },
  {
   "wort": "Tipp",
-  "von": 22.64,
-  "bis": 22.88
+  "von": 23.6,
+  "bis": 23.84
  },
  {
   "wort": "unten",
-  "von": 23.04,
-  "bis": 23.28
+  "von": 24.0,
+  "bis": 24.32
  },
  {
   "wort": "auf",
-  "von": 23.36,
-  "bis": 23.44
+  "von": 24.4,
+  "bis": 24.48
  },
  {
   "wort": "deine",
-  "von": 23.52,
-  "bis": 23.68
+  "von": 24.52,
+  "bis": 24.64
  },
  {
   "wort": "Antwort.",
-  "von": 23.76,
-  "bis": 24.48
+  "von": 24.72,
+  "bis": 25.44
  }
 ]

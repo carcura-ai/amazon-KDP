@@ -1,4 +1,4 @@
-"""Musik und Effekte für die Salz-Keramik-Anzeige (26,5 s), selbst erzeugt (Klangbausteine aus keramik-story/ton.py), plus Stimme.
+"""Musik und Effekte für die Salz-Keramik-Anzeige „Ey, du!“ (27 s), selbst erzeugt (Klangbausteine aus keramik-story/ton.py), plus Stimme.
 Aufruf: python3 salz_ton.py → ausgabe/salz_ton.wav (−14 LUFS, Musik unter der Stimme abgesenkt)"""
 import json
 import subprocess
@@ -13,7 +13,7 @@ SR = 48000
 RNG = np.random.default_rng(7)
 q = (HIER.parent / "keramik-story" / "ton.py").read_text(encoding="utf-8")
 exec(compile(q[q.index("def tt("):q.index("# ---------- Musik ----------")], "ton.py", "exec"))
-DAUER = 26.5
+DAUER = 27.0
 N = int(DAUER * SR) + SR
 W = {}
 for w in json.load(open(AUS / "stimme.woerter.json", encoding="utf-8")):
@@ -29,7 +29,7 @@ lege(musik, flaeche([41, 48, 53, 56], 5.0, hell=900), 7.6, -7)          # Frühl
 z = 4.3
 while z < 12.4:
     lege(musik, herz(), z, -14 + 6 * (z - 4.3) / 8); z += .8
-lege(musik, herz(), t("das", 2) - .05, -4)                                  # ein lauter Herzschlag in der Stille
+lege(musik, herz(), t("und") - .05, -4)                                     # lauter Herzschlag auf „Rost poliert keiner mehr weg“
 lege(musik, riser(1.2), t("mit") - 1.15, -6)
 TAKT = 2.4
 AKK = [[48, 55, 60, 64], [43, 50, 55, 59], [45, 52, 57, 60], [41, 48, 53, 57]]
@@ -50,21 +50,24 @@ musik = hall(musik * aus, 2.4, .3)
 
 fx = np.zeros(N)
 lege(fx, regen(2.0) * .5, 0, -14)                                          # Winterluft
-lege(fx, salz(), .2, -6)
-lege(fx, pop(), t("meisten") , -9)
-lege(fx, whoosh(.5, 600, 6000), t("und") - .1, -10)                         # Lupe geht auf
-for w in ("längsten", "lack"):
-    if w in W: lege(fx, salz(), t(w) - .05, -9)
+lege(fx, aufschlag(), 0, -2)                                               # „EY,“ knallt rein
+kurz = int(.7 * SR); lege(fx, aufschlag()[:kurz] * huelle(kurz, .001, .3), t("du"), -4)
+lege(fx, whoosh(.4, 800, 6000), t("warte") - .12, -10)
+lege(fx, fehlerton(), t("schlimmeres"), -9)
+lege(fx, whoosh(.5, 600, 6000), t("streusalz") + .1, -10)                   # Lupe geht auf
+for w in ("streusalz", "wochenlang", "lack"):
+    lege(fx, salz(), t(w) - .05, -9)
 lege(fx, whoosh(.7, 300, 3000), t("im", 1) - .3, -10)
 lege(fx, fehlerton(), t("stumpfe"), -8)
 lege(fx, fehlerton(), t("flecken"), -8)
 lege(fx, aufschlag()[:int(.8 * SR)] * huelle(int(.8 * SR), .001, .4), t("rost"), -8)
+lege(fx, fehlerton(), t("lackierer"), -8)
 lege(fx, whoosh(.9, 2000, 12000), t("keramikversiegelung") - .1, -8)
 lege(fx, glitzer(), t("keramikversiegelung") + .9, -7)
 for d in (0, .25, .5, .7, .95, 1.2):
     lege(fx, tropf(), t("perlt") + .45 + d, -7)
 for d in (0, .3, .55):
-    lege(fx, klick(), t("salz", 1) + .25 + d, -10)
+    lege(fx, klick(), t("salz") + .25 + d, -10)
 lege(fx, aufschlag(), t("ab", 1), -3)
 lege(fx, pop(), t("nur"), -6)
 lege(fx, whoosh(.6), t("tipp") - .2, -10)

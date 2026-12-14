@@ -9,17 +9,15 @@
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script>
-/* Meta-Anzeige „Die Ausrede“ (Keramik, Winter, alte Preise bis 04.01.2027), 9:16, 26,5 s, Stimme „Alexander“ (ElevenLabs).
+/* Meta-Anzeige „Ey, du!“ (Fassung 2) (Keramik, Winter, alte Preise bis 04.01.2027), 9:16, 26,5 s, Stimme „Alexander“ (ElevenLabs).
    Formular-Karte in Stories deckt 64–92 % der Höhe ab → alle Inhalte zwischen y 269 (14 %) und y 1150 (60 %), darunter nur Boden.
    Aussagen: Salz bleibt im Winter lange auf dem Lack; im Frühling stumpfe Stellen, Flecken, Rost am Steinschlag (nur dort, wo der Lack verletzt ist);
    Keramik: Wasser perlt ab, Salz und Dreck finden kaum Halt (nicht „verhindert“). Preis ab 700 € gilt bis 04.01.2027 (Website-Preis bis Umstellung 05.01.). */
-const W = 1080, H = 1920, DAUER = 26.5, OBEN = 269, UNTEN = 1150;
+const W = 1080, H = 1920, DAUER = 27.0, OBEN = 269, UNTEN = 1150;
 // Zeiten = Wortanfänge aus ausgabe/stimme.woerter.json
-const T = { zitat: 0, meisten: 2.24, salz: 4.32, salzW: 5.88, laengsten: 6.45, lack: 7.2, fruehling: 7.76, stumpf: 9.2, flecken: 10.32, rost: 11.08,
-  stein: 11.6, nicht: 12.64, keramik: 14.32, kerW: 14.52, perlt: 15.68, salz2: 16.88, halt: 18.44, preis: 19.12, euro: 20.0, frist: 20.64,
-  januar: 21.84, tipp: 22.64 };
-const ZITAT1 = [['„Lohnt', 0], ['sich', .36], ['im', .56], ['Winter', .8]], ZITAT2 = [['doch', 1.04], ['eh', 1.2], ['nicht.“', 1.4]];
-const MEISTEN = [['Genau', 2.24], ['das', 2.72], ['denken', 3.04], ['die', 3.44], ['meisten.', 3.56]];
+const T = { ey: 0, du: .4, warte: 1.04, kurz: 1.36, das: 2.0, schlimm: 2.52, salz: 4.0, bleibt: 4.72, winter: 5.12, wochen: 5.6, lack: 6.64,
+  fruehling: 7.2, stumpf: 8.56, flecken: 9.64, rost: 10.4, stein: 10.96, und: 12.0, lackierer: 14.68, keramik: 15.6, kerW: 15.76, perlt: 16.96,
+  salz2: 18.16, halt: 19.76, preis: 20.4, euro: 21.2, frist: 21.88, januar: 22.8, tipp: 23.6 };
 const GELB = '#E8F320', ROT = '#FF5A4F', WEISS = '#F4F5F7', GRAU = '#A9ADB5';
 const c = document.getElementById('c'), x = c.getContext('2d');
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -36,7 +34,7 @@ function textur(w, h, fn) { const o = document.createElement('canvas'); o.width 
 
 // ---------- Stimmung: Winter (kalt) → Frühling (warm) → Schuld (dunkel) → Keramik (gelbes Licht) ----------
 function stimmung(t) {
-  const fr = p(t, T.fruehling, T.fruehling + 1.2), dunkel = sichtbar(t, T.nicht - .2, T.keramik + .1, .5, .25), ker = p(t, T.keramik, T.keramik + .8);
+  const fr = p(t, T.fruehling, T.fruehling + 1.2), dunkel = sichtbar(t, T.und - .2, T.keramik + .1, .5, .25), ker = p(t, T.keramik, T.keramik + .8);
   return { fr, dunkel, ker };
 }
 const R1 = rng(3);
@@ -192,8 +190,8 @@ function lupe(t, a) {
 }
 // Monats-Zähler über der Lupe: Dez → Jan → Feb → Mär
 function monate(t) {
-  const a = sichtbar(t, T.salzW - .2, T.fruehling + 1.4, .3, .4); if (a <= 0) return;
-  const M = ['DEZ', 'JAN', 'FEB', 'MÄR'], zeiten = [T.salzW - .2, T.laengsten, T.lack, T.fruehling];
+  const a = sichtbar(t, T.salz + .1, T.fruehling + 1.4, .3, .4); if (a <= 0) return;
+  const M = ['DEZ', 'JAN', 'FEB', 'MÄR'], zeiten = [T.salz + .1, T.winter, T.wochen + .3, T.fruehling];
   let i = 0; zeiten.forEach((z, k) => { if (t >= z) i = k; });
   const v = eo5(p(t, zeiten[i], zeiten[i] + .3));
   x.save(); x.globalAlpha = a;
@@ -214,7 +212,7 @@ function chip(t, t0, s, y, gut, b = 1) {
   x.strokeStyle = '#0a0a0b'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath();
   if (gut) { x.moveTo(X + 32, y + 1); x.lineTo(X + 40, y + 9); x.lineTo(X + 53, y - 8); } else { x.moveTo(X + 34, y - 8); x.lineTo(X + 50, y + 8); x.moveTo(X + 50, y - 8); x.lineTo(X + 34, y + 8); }
   x.stroke();
-  wort(s, X + 78, y + 14, { size, w: 700, align: 'left' });
+  wort(s, X + 78, y + 14, { size, w: 700, align: 'left', a: cl(v * 2.5) * b });
   x.restore();
 }
 
@@ -275,12 +273,12 @@ function angebot(t) {
     x.save(); x.globalAlpha = a * cl(v3 * 2.5); x.translate(W / 2, 880); x.scale(lerp(.7, 1, e), lerp(.7, 1, e));
     const puls = 1 + .03 * Math.sin((t - T.januar) * 6) * p(t, T.januar, T.januar + .3) * (1 - p(t, T.tipp, T.tipp + .5));
     x.scale(puls, puls); x.fillStyle = GELB; roundRect(-w / 2, -48, w, 96, 48); x.fill();
-    wort(s, 0, 15, { size: 44, w: 700, col: '#0A0A0B' }); x.restore();
+    wort(s, 0, 15, { size: 44, w: 700, col: '#0A0A0B', a: a * cl(v3 * 2.5) }); x.restore();
   }
   // Hinweis auf die Karte darunter
   const v4 = p(t, T.tipp, T.tipp + .4);
   if (v4 > 0) {
-    zeile(t, [['Tipp', T.tipp], ['unten', T.tipp + .4], ['auf', T.tipp + .72], ['deine', T.tipp + .88], ['Antwort', T.tipp + 1.12]], 1010, { size: 46, w: 700 });
+    zeile(t, [['Tipp', T.tipp], ['unten', T.tipp + .4], ['auf', T.tipp + .8], ['deine', T.tipp + .92], ['Antwort', T.tipp + 1.12]], 1010, { size: 46, w: 700 });
     const b = Math.sin(t * 5) * 10 * p(t, T.tipp + .4, T.tipp + .8);
     x.save(); x.globalAlpha = a * eo(v4); x.strokeStyle = GELB; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round';
     x.beginPath(); x.moveTo(540, 1050 + b); x.lineTo(540, 1110 + b); x.moveTo(512, 1084 + b); x.lineTo(540, 1112 + b); x.lineTo(568, 1084 + b); x.stroke(); x.restore();
@@ -292,17 +290,21 @@ function render(t) {
   const s = stimmung(t);
   hintergrund(t, s);
   const drift = Math.sin(t * .5) * 6;
-  // Szene 1: das Zitat (Sprechblase), Auto müde, Salzkruste wächst
-  const s1 = sichtbar(t, -1, T.salz + .5, .01, .5);
+  // Szene 1: Hook „Ey, du!“ knallt rein (Bild wackelt kurz), dann „Warte kurz.“, dann die Drohung in Rot
+  const s1 = sichtbar(t, -1, T.salz + .3, .01, .4);
   if (s1 > 0) {
-    const bl = eo5(p(t, 0, .35)), zu = eio(p(t, T.salz, T.salz + .5));
-    const bw = lerp(800, 60, zu), bh = lerp(210, 60, zu), by = lerp(440, 600, zu);
-    x.save(); x.globalAlpha = s1 * bl; x.fillStyle = 'rgba(255,255,255,.1)'; x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 3;
-    roundRect(W / 2 - bw / 2, by - bh / 2, bw, bh, bh / 2); x.fill(); x.stroke();
-    x.beginPath(); x.moveTo(W / 2 - 30, by + bh / 2 - 1); x.lineTo(W / 2 + 10, by + bh / 2 + 36); x.lineTo(W / 2 + 20, by + bh / 2 - 1); x.fill(); x.restore();
-    if (zu < .3) { const za = s1 * (1 - zu * 3.3);
-      zeile(t, ZITAT1, 428, { size: 62, w: 600, it: true, a: za }); zeile(t, ZITAT2, 506, { size: 62, w: 600, it: true, a: za, hl: { 'nicht.“': GELB } }); }
-    zeile(t, MEISTEN, 650, { size: 50, w: 400, col: GRAU, a: s1 * (1 - zu) });
+    const rueck = eio(p(t, T.warte - .1, T.warte + .35));                   // „EY, DU!“ rückt nach oben und wird kleiner
+    const zy = lerp(500, 380, rueck), zs = lerp(1, .62, rueck);
+    const wack = (1 - p(t, 0, .3)) + (1 - p(t, T.du, T.du + .3)) * (t >= T.du ? 1 : 0);
+    x.save(); x.translate(W / 2 + Math.sin(t * 90) * 14 * wack, zy + Math.cos(t * 77) * 10 * wack); x.scale(zs, zs);
+    const b1 = breite('EY,', 180, 800), b2 = breite('DU!', 180, 800), gap = 40, X0 = -(b1 + gap + b2) / 2;
+    const v1 = p(t, 0, .22), v2 = p(t, T.du, T.du + .22);
+    wort('EY,', X0 + b1 / 2, 0, { size: 180, w: 800, a: s1 * cl(v1 * 3), sc: lerp(1.7, 1, eo5(v1)) });
+    wort('DU!', X0 + b1 + gap + b2 / 2, 0, { size: 180, w: 800, col: GELB, a: s1 * cl(v2 * 3), sc: lerp(1.7, 1, eo5(v2)), glow: 30 });
+    x.restore();
+    zeile(t, [['Warte', T.warte], ['kurz.', T.kurz]], 520, { size: 84, w: 800, a: s1 });
+    zeile(t, [['Das', T.das], ['kann', T.das + .21], ['dir', T.das + .4]], 610, { size: 50, w: 400, col: GRAU, a: s1 });
+    zeile(t, [['Schlimmeres', T.schlimm], ['ersparen.', T.schlimm + .52]], 672, { size: 50, w: 700, a: s1, hl: { 'Schlimmeres': ROT } });
   }
   // Auto: Winter (Kruste wächst) → in der Lupe nah → später sauber im Keramik-Licht
   const autoA = Math.max(sichtbar(t, -1, T.salz + .9, .01, .5), sichtbar(t, T.keramik - .1, T.preis + .4, .5, .5));
@@ -310,30 +312,40 @@ function render(t) {
   auto(t, { cx: 540 + drift, cy: 860, sc: .82, a: autoA, kruste: ker ? 0 : lerp(.12, .42, eo(p(t, 0, T.salz + .8))),
     glanz: ker ? eo(p(t, T.kerW, T.kerW + 1.2)) : 0, gelbX: ker ? p(t, T.kerW, T.kerW + 1.1) * 1.1 - .05 : -1,
     augen: ker ? eo(p(t, T.kerW + .6, T.kerW + 1.2)) : 0 });
+  // Vorschau auf die Folge: roter Rostpunkt an der Tür pulsiert ab „Schlimmeres“
+  const rv = sichtbar(t, T.schlimm, T.salz + .8, .25, .4);
+  if (rv > 0) {
+    const rx = 540 + drift + 120 * .82, ry = 860 - 45 * .82, pu = .5 + .5 * Math.sin(t * 9);
+    x.save(); x.globalAlpha = rv; const g = x.createRadialGradient(rx, ry, 2, rx, ry, 46 + 14 * pu);
+    g.addColorStop(0, 'rgba(255,90,40,.95)'); g.addColorStop(.35, 'rgba(190,70,30,.6)'); g.addColorStop(1, 'rgba(160,60,30,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(rx, ry, 60 + 14 * pu, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = `rgba(255,90,79,${.5 + .5 * pu})`; x.lineWidth = 4; x.beginPath(); x.arc(rx, ry, 30 + 26 * eo(p(t, T.schlimm, T.schlimm + .5)), 0, Math.PI * 2); x.stroke();
+    x.restore();
+  }
   // Szene 2 + 3: Lupe, Monate, Frühlings-Schäden
-  const lupA = sichtbar(t, T.salz + .2, T.nicht + .3, .5, .5);
+  const lupA = sichtbar(t, T.salz + .2, T.und + .3, .5, .5);
   if (lupA > 0) {
     const e = eo(p(t, T.salz + .2, T.salz + .8)); x.save(); x.translate(LX, LY); x.scale(lerp(.3, 1, e), lerp(.3, 1, e)); x.translate(-LX, -LY); lupe(t, lupA); x.restore();
   }
   monate(t);
   const s2 = sichtbar(t, T.salz, T.fruehling, .3, .3);
-  if (s2 > 0) zeile(t, [['Salz', T.salzW], ['bleibt', T.laengsten], ['auf', T.lack - .12], ['dem', T.lack - .05], ['Lack.', T.lack]], 330, { size: 58, w: 800, a: s2, hl: { 'Salz': '#CFE2FF' } });
-  const s3 = sichtbar(t, T.fruehling, T.nicht + .1, .3, .35);
+  if (s2 > 0) zeile(t, [['Streusalz', T.salz], ['bleibt', T.bleibt], ['wochenlang.', T.wochen]], 330, { size: 54, w: 800, a: s2, hl: { 'Streusalz': '#CFE2FF' } });
+  const s3 = sichtbar(t, T.fruehling, T.und + .1, .3, .35);
   if (s3 > 0) {
     zeile(t, [['Im', T.fruehling], ['Frühling:', T.fruehling + .16]], 330, { size: 58, w: 800, a: s3, hl: { 'Frühling:': '#F0D9A8' } });
     // Schaden-Chips wechseln mit dem gesprochenen Wort (alter Chip fällt nach oben weg, neuer springt ein)
     const CH = [[T.stumpf, 'Stumpfe Stellen'], [T.flecken, 'Flecken'], [T.rost, 'Rost am Steinschlag']];
     CH.forEach(([t0, txt], k) => {
-      const weg = k < 2 ? eo(p(t, CH[k + 1][0] - .05, CH[k + 1][0] + .2)) : 0; if (weg >= 1) return;
-      x.save(); x.translate(0, -weg * 40); chip(t, t0, txt, 1050, false, s3 * (1 - weg)); x.restore();
+      const weg = k < 2 ? eo(p(t, CH[k + 1][0] - .12, CH[k + 1][0] + .02)) : 0; if (weg >= 1) return;
+      x.save(); x.translate(0, -weg * 40); chip(t, t0, txt, 1050, false, s3 * Math.pow(1 - weg, 3)); x.restore();
     });
   }
-  // Szene 4: Schuld
-  const s4 = sichtbar(t, T.nicht - .05, T.keramik + .05, .4, .3);
+  // Szene 4: Folge – Rost lässt sich nicht wegpolieren, der muss zum Lackierer
+  const s4 = sichtbar(t, T.und - .05, T.keramik + .05, .4, .3);
   if (s4 > 0) {
-    const e = eo(p(t, T.nicht - .05, T.nicht + 1.4));
-    wort('Das hätte nicht', W / 2, 690, { size: 76, w: 800, a: s4 * cl(e * 1.6), sc: lerp(.94, 1, e) });
-    wort('sein müssen.', W / 2, 790, { size: 76, w: 800, col: ROT, a: s4 * p(t, T.nicht + .9, T.nicht + 1.2), sc: lerp(.94, 1, e) });
+    zeile(t, [['Rost', 12.24], ['poliert', 12.64]], 620, { size: 84, w: 800, a: s4, hl: { 'Rost': ROT } });
+    zeile(t, [['keiner', 13.12], ['mehr', 13.4], ['weg.', 13.64]], 720, { size: 84, w: 800, a: s4 });
+    chip(t, 14.08, 'Der muss zum Lackierer.', 850, false, s4);
   }
   // Szene 5: Keramik
   const s5 = sichtbar(t, T.keramik, T.preis + .1, .3, .35);
@@ -345,7 +357,7 @@ function render(t) {
     regen(t, s5); salzPrall(t, s5);
   }
   angebot(t);
-  const hinweis = Math.max(sichtbar(t, T.fruehling, T.nicht, .3, .3), sichtbar(t, T.keramik, T.preis, .3, .3));
+  const hinweis = Math.max(sichtbar(t, T.fruehling, T.und, .3, .3), sichtbar(t, T.keramik, T.preis, .3, .3));
   wort('Animation, vereinfachte Darstellung', W / 2, 1135, { size: 24, w: 400, col: 'rgba(255,255,255,.55)', a: hinweis });
   vignette();
   if (window.ZONEN) karte();
