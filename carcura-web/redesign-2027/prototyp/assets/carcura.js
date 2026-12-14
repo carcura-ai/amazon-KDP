@@ -51,6 +51,7 @@
   let state = fromUrl();
   try { state = state || JSON.parse(localStorage.getItem(KEY)); } catch (_) { /* privat */ }
   state = state && LABEL[state.k] ? state : { k: 'km', l: '1' };
+  if (document.body.dataset.forceK) state = { ...state, k: document.body.dataset.forceK };
 
   const valueFor = (el) => {
     if (state.k === 'wm') { const v = (el.dataset.wm || '').split('|'); return v.length > 1 ? v[+state.l - 1] : v[0]; }
