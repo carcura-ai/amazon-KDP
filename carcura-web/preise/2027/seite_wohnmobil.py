@@ -11,7 +11,7 @@ from bausteine import WOMO, INNEN, OZON, TIERHAARE, KERAMIK, eur
 JAHR = sys.argv[1]
 NEU = JAHR == '2027'
 WA = 'https://wa.me/491706669516?text=' + quote(
-    'Hallo Carcura, ich interessiere mich für eine Wohnmobil-Aufbereitung.\nModell: \nLänge: \nGewünscht: ')
+    'Hallo Carcura, ich interessiere mich für eine Keramikversiegelung bzw. Aufbereitung für mein Wohnmobil.\nModell: \nLänge: \nBaujahr: ')
 
 
 def anfrage(leistung):
@@ -39,55 +39,77 @@ if NEU:
     W = {n: t for n, t in WOMO}
     AUSSEN, IN, IA = W['Handwäsche außen inkl. Sprühversiegelung'], W['Innen komplett'], W['Innen + Außen komplett']
     POL, KPOL, KER = W['Hochglanzpolitur + Versiegelung'], W['Komplett + Politur'], W['Keramik inkl. Politur']
-    START, START_TXT = AUSSEN[0], f'Handwäsche außen · innen &amp; außen komplett ab {eur(IA[0])}'
+    HERO_P, HERO_TXT = ab(KER[0]), f'Keramik inklusive Politur · Reinigung ab {eur(AUSSEN[0])}'
     HAUPT = 'Wohnmobil innen & außen komplett'
     PREIS_TXT = (f'Die Handwäsche außen kostet ab {AUSSEN[0]} €, innen und außen komplett ab {IA[0]} € '
                  f'(bis 6 m), Keramik inklusive Politur ab {KER[0]} €. Den Endpreis bestätigen wir nach Länge und Zustand vor dem Termin.')
     zeilen = [
+        zeile('Keramik inklusive Politur', 'Unsere Empfehlung: Wäsche, Kneten, Politur und Keramik auf Lack und GFK. Wird in der Halle aufgetragen und härtet dort aus.', laenge(KER), anfrage('Andere Wünsche')),
         zeile('Handwäsche außen', 'Von Hand inklusive Dach, Klappen, Felgen und Sprühversiegelung. Ein Preis für jede Länge.', ab(AUSSEN[0]), anfrage('Wohnmobil Handwäsche außen')),
         zeile('Innen komplett', 'Schränke, Schubladen, Küche, Bad, Polster, Böden, Fenster, Rollos und Fahrerhaus.', laenge(IN), anfrage(HAUPT)),
         zeile('Innen &amp; außen komplett', 'Beides an einem Termin – das Paket für den Saisonstart.', laenge(IA), anfrage(HAUPT)),
         zeile('Politur + Versiegelung', 'Matte, kreidende Wände bekommen ihren Glanz zurück, danach versiegelt.', laenge(POL), anfrage('Andere Wünsche')),
         zeile('Komplett + Politur', 'Innen komplett und außen poliert – ideal vor dem Verkauf.', laenge(KPOL), anfrage('Andere Wünsche')),
-        zeile('Keramik inklusive Politur', 'Langer Schutz für Lack und GFK. Wird in der Halle aufgetragen und härtet dort aus.', laenge(KER), anfrage('Andere Wünsche')),
         zeile('Ozonbehandlung', 'Gegen Geruch in Polstern und Lüftung, zusammen mit der Innenreinigung.', f'<i>+</i>{eur(OZON)}', '/geruch-im-auto-entfernen/', 'intern', 'Mehr dazu'),
         zeile('Tierhaare', 'Hunde- und Katzenhaare aus Teppich und Polstern, zusammen mit der Innenreinigung.', f'<i>+</i>{eur(TIERHAARE)}', anfrage(HAUPT)),
         zeile('Andere Wünsche', 'Wohnwagen, Transporter oder nur einzelne Bereiche – nach Absprache.', 'individuell', anfrage('Andere Wünsche')),
     ]
+    LACK = f'ab {eur(KER[0])}'
     WAHL = ('<div class="cw-len cc-rv" role="group" aria-label="Länge deines Wohnmobils"><p>Wie lang ist dein Wohnmobil?</p>'
             '<button type="button" value="1" aria-pressed="false"><b>bis 6 m</b><span>Kastenwagen</span></button>'
             '<button type="button" value="2" aria-pressed="false"><b>6 bis 7,5 m</b><span>Teilintegriert, Alkoven</span></button>'
             '<button type="button" value="3" aria-pressed="false"><b>über 7,5 m</b><span>nach Absprache</span></button></div>')
-    WEGE = [('Saisonstart', 'Muffig nach dem Winter, außen Staub und Grünbelag. Wir machen innen und außen alles sauber.', f'ab {eur(IA[0])}'),
-            ('Verkauf', 'Für Fotos und Besichtigung zählt der erste Eindruck. Innen komplett, außen poliert.', f'ab {eur(KPOL[0])}'),
-            ('Lackschutz', 'Keramik auf Lack und GFK: Schmutz und Regenstreifen haften schlechter, die Wäsche geht schneller.', f'ab {eur(KER[0])}')]
+    WEGE = [('Lackschutz', 'Keramik auf Lack und GFK: Schmutz und Regenstreifen haften schlechter, die Wäsche geht schneller.', LACK),
+            ('Saisonstart', 'Muffig nach dem Winter, außen Staub und Grünbelag. Wir machen innen und außen alles sauber.', f'ab {eur(IA[0])}'),
+            ('Verkauf', 'Für Fotos und Besichtigung zählt der erste Eindruck. Innen komplett, außen poliert.', f'ab {eur(KPOL[0])}')]
+
     MEHR = [('/geruch-im-auto-entfernen/', 'Geruch entfernen', 'Ozon und Tierhaare', f'ab {eur(INNEN + OZON)}'),
             ('/auto-innenreinigung/', 'Auto-Innenreinigung', 'Ein Preis für jeden PKW', f'ab {eur(INNEN)}'),
             ('/keramikversiegelung/', 'Keramikversiegelung', 'Inklusive Politur', f'ab {eur(KERAMIK[0])}')]
     ANGEBOTE = [('Wohnmobil Handwäsche außen', AUSSEN[0]), ('Wohnmobil innen komplett', IN[0]), ('Wohnmobil innen und außen komplett', IA[0]),
                 ('Wohnmobil Politur und Versiegelung', POL[0]), ('Wohnmobil komplett mit Politur', KPOL[0]), ('Wohnmobil Keramikversiegelung inklusive Politur', KER[0])]
 else:
-    START, START_TXT = 245, f'Innen &amp; außen Basic · Komplettreinigung ab {eur(800)}'
+    HERO_P, HERO_TXT = 'nach Fotos', f'Keramik inklusive Politur · Reinigung ab {eur(245)}'
     HAUPT = 'Wohnmobil-Komplettreinigung'
     PREIS_TXT = ('Innen und außen Basic beginnt bei 245 €, die Komplettreinigung bis zur letzten Schublade bei 800 €. '
                  'Politur und Keramik rechnen wir nach Fotos. Den Endpreis bestätigen wir nach Länge und Zustand vor dem Termin.')
     zeilen = [
+        zeile('Keramikversiegelung inklusive Politur', 'Unsere Empfehlung: Wäsche, Kneten, Politur und Keramik auf Lack und GFK – Angebot nach Fotos.', 'nach Fotos', WA, 'whatsapp', 'Fotos schicken'),
         zeile('Wohnmobil-Komplettreinigung', 'Innen bis zur letzten Schublade, außen von Hand inklusive Dach.', ab(800), anfrage(HAUPT)),
         zeile('Wohnmobil Basic innen &amp; außen', 'Innen gesaugt und gewischt, Fahrerhaus wie beim PKW, außen Handwäsche – ohne Schränke, Küche und Bad im Detail.', ab(245), anfrage('Wohnmobil Basic')),
         zeile('Politur fürs Wohnmobil', 'Matte, kreidende Wände bekommen ihren Glanz zurück. Angebot nach Fotos.', 'nach Fotos', WA, 'whatsapp', 'Fotos schicken'),
-        zeile('Keramik fürs Wohnmobil', 'Langer Schutz für Lack und GFK. Wird in der Halle aufgetragen und härtet dort aus.', 'nach Fotos', WA, 'whatsapp', 'Fotos schicken'),
         zeile('Ozonbehandlung', 'Gegen Geruch in Polstern und Lüftung – ideal nach dem Winterlager.', ab(59), '/geruch-im-auto-entfernen/', 'intern', 'Mehr dazu'),
         zeile('Tierhaarentfernung', 'Hunde- und Katzenhaare aus Teppich und Polstern.', ab(69), anfrage('Tierhaarentfernung')),
         zeile('Andere Wünsche', 'Wohnwagen, Transporter oder nur einzelne Bereiche – nach Absprache.', 'individuell', anfrage('Andere Wünsche')),
     ]
     WAHL = ''
-    WEGE = [('Saisonstart', 'Muffig nach dem Winter, außen Staub und Grünbelag. Wir machen innen und außen alles sauber.', f'ab {eur(245)}'),
-            ('Verkauf', 'Für Fotos und Besichtigung zählt der erste Eindruck. Bis zur letzten Schublade sauber.', f'ab {eur(800)}'),
-            ('Lackschutz', 'Keramik auf Lack und GFK: Schmutz und Regenstreifen haften schlechter, die Wäsche geht schneller.', 'nach Fotos')]
+    LACK = 'nach Fotos'
+    WEGE = [('Lackschutz', 'Keramik auf Lack und GFK: Schmutz und Regenstreifen haften schlechter, die Wäsche geht schneller.', LACK),
+            ('Saisonstart', 'Muffig nach dem Winter, außen Staub und Grünbelag. Wir machen innen und außen alles sauber.', f'ab {eur(245)}'),
+            ('Verkauf', 'Für Fotos und Besichtigung zählt der erste Eindruck. Bis zur letzten Schublade sauber.', f'ab {eur(800)}')]
+
     MEHR = [('/geruch-im-auto-entfernen/', 'Geruch entfernen', 'Ozon und Tierhaare', f'ab {eur(59)}'),
             ('/auto-innenreinigung/', 'Auto-Innenreinigung', 'Normal oder detailliert', f'ab {eur(90)}'),
             ('/keramikversiegelung/', 'Keramikversiegelung', 'Inklusive Politur', f'ab {eur(700)}')]
     ANGEBOTE = [('Wohnmobil Basic innen und außen', 245), ('Wohnmobil-Komplettreinigung', 800)]
+
+VORTEILE = [
+    ('Regenstreifen haften kaum', 'Die schwarzen Streifen unter Fenstern, Leisten und Dachkanten finden schlechter Halt und lassen sich meist einfach abwaschen.'),
+    ('Wäsche geht schneller', 'Wasser perlt ab und nimmt den Schmutz mit. Weniger schrubben, weniger Zeit auf der Leiter.'),
+    ('Schutz vor Sonne', 'Die Versiegelung schützt Lack und GFK vor UV-Licht. Die Wände kreiden und vergilben langsamer.'),
+    ('Insekten lösen sich leichter', 'Mücken, Baumharz und Vogelkot gehen nach dem Urlaub leichter ab – ohne Kratzen.'),
+    ('Werterhalt', 'Glänzende Wände ohne Streifen. Beim Verkauf oder bei der Rückgabe zählt der erste Eindruck.'),
+    ('Schonend für Dichtungen', 'Weil sich Schmutz leichter löst, brauchst du keine scharfen Reiniger, die Gummi und Acrylfenster angreifen.'),
+]
+
+SO_GEHTS = [
+    ('1 · Waschen', 'Handwäsche inklusive Dach. Regenstreifen, Insekten und Grünbelag kommen runter.'),
+    ('2 · Kneten', 'Festsitzender Schmutz und Flugrost werden mit Knete aus dem Lack geholt.'),
+    ('3 · Polieren', 'Die matte, kreidende Schicht kommt runter – damit unter der Keramik nichts eingeschlossen wird.'),
+    ('4 · Versiegeln', 'Die Keramik tragen wir Fläche für Fläche auf Lack und GFK auf.'),
+    ('5 · Aushärten', 'In unserer Halle, geschützt vor Regen und Staub. Darum dauert eine Keramik mehrere Tage.'),
+    ('6 · Übergabe', 'Wir gehen das Ergebnis mit dir durch und erklären, wie du danach richtig wäschst.'),
+]
 
 PROBLEME = [
     ('Schwarze Regenstreifen', 'Unter Fenstern, Leisten und Dachkanten. Wir lösen sie von Hand – mit Keramik kommen sie deutlich langsamer wieder.'),
@@ -99,10 +121,11 @@ PROBLEME = [
 ]
 
 FAQ = [
+    ('Lohnt sich Keramik fürs Wohnmobil?', 'Ja – deshalb haben wir bisher jedes Wohnmobil bei uns keramikversiegelt. Ein Wohnmobil steht viel draußen und hat große Flächen. Schmutz, Regenstreifen und Insekten haften schlechter, die Wäsche geht leichter und Lack und GFK sind vor Sonne geschützt. Vorher polieren wir, damit unter der Versiegelung keine Kratzer und kein Grauschleier eingeschlossen werden.'),
     ('Was kostet eine Wohnmobil-Aufbereitung?', PREIS_TXT),
     ('Wie groß darf mein Wohnmobil sein?', 'In unsere Halle passen Fahrzeuge bis 4 m Höhe und 7 m Länge. Ist dein Wohnmobil länger, sprich uns vorher an – wir finden eine Lösung.'),
-    ('Lohnt sich Keramik fürs Wohnmobil?', 'Wenn es viel draußen steht, ja. Schmutz, Regenstreifen und Insekten haften schlechter und die Wäsche geht leichter. Vorher polieren wir, damit unter der Versiegelung keine Kratzer und kein Grauschleier eingeschlossen werden.'),
     ('Wie lange dauert es?', 'Wäsche und Innenreinigung schaffen wir je nach Größe meist an einem Tag. Politur und Keramik brauchen mehrere Tage, weil die Versiegelung in der Halle aushärten muss.'),
+    ('Wie wasche ich das Wohnmobil nach der Keramik?', 'Von Hand mit pH-neutralem Shampoo und weichem Schwamm oder mit dem Hochdruckreiniger auf Abstand. Bürstenwaschanlagen und scharfe Reiniger bitte meiden. Bei der Abholung erklären wir dir alles.'),
     ('Reinigt ihr auch Wohnwagen und Kastenwagen?', 'Ja. Kastenwagen, Teilintegrierte, Alkoven und Wohnwagen machen wir nach Absprache. Schick uns am besten ein paar Fotos.'),
     ('Was muss ich vorher tun?', 'Persönliche Sachen und Lebensmittel bitte ausräumen, Toilette und Abwassertank leeren. Den Rest machen wir.'),
     ('Wann ist der beste Zeitpunkt?', 'Vor dem Saisonstart im Frühjahr oder nach dem letzten Urlaub im Herbst, bevor es ins Winterlager geht. Im März und April wollen viele gleichzeitig los – frag früh an.'),
@@ -123,6 +146,7 @@ CSS = '''<style id="cw-css">
 .cw-len button b{font-size:16px}.cw-len button span{color:var(--muted);font-size:12.5px}
 .cw-len button[aria-pressed="true"]{border-color:var(--y);background:rgba(232,243,32,.1)}
 .cw-len button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.cw-probs--hell li{background:#fff;border-color:rgba(9,9,10,.14)}.cw-probs--hell b{color:var(--ink)}.cw-probs--hell p{color:#55565c}
 @media(max-width:780px){.cw-probs{grid-template-columns:1fr}.cw-len{grid-template-columns:1fr}.cw-len button{grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px}}
 </style>'''
 
@@ -142,12 +166,14 @@ def h(s):
 faq_html = ''.join(f'<details><summary>{q}</summary><p>{h(a)}</p></details>' for q, a in FAQ)
 wege_html = ''.join(f'<a href="#preise" data-cc-track="intern" data-cc-location="wege"><div><b>{t}</b><br><span>{x}</span></div><em>{p}</em></a>' for t, x, p in WEGE)
 mehr_html = ''.join(f'<a href="{u}" data-cc-track="intern" data-cc-location="weitere"><div><b>{t}</b><br><span>{x}</span></div><em>{p}</em></a>' for u, t, x, p in MEHR)
+vort_html = ''.join(f'<li class="cc-rv"><b>{t}</b><p>{x}</p></li>' for t, x in VORTEILE)
+so_html = ''.join(f'<li class="cc-rv"><b>{t}</b><p>{x}</p></li>' for t, x in SO_GEHTS)
 prob_html = ''.join(f'<li class="cc-rv"><b>{t}</b><p>{x}</p></li>' for t, x in PROBLEME)
 
 service = {
-    "@context": "https://schema.org", "@type": "Service", "name": "Wohnmobil-Aufbereitung", "serviceType": "Wohnmobil-Aufbereitung",
+    "@context": "https://schema.org", "@type": "Service", "name": "Wohnmobil-Keramikversiegelung und Aufbereitung", "serviceType": "Keramikversiegelung für Wohnmobile",
     "url": "https://carcura.info/wohnmobil-aufbereitung/",
-    "description": "Wohnmobil-Aufbereitung im Westerwald: Handwäsche inklusive Dach, Innenreinigung mit Küche und Bad, Politur und Keramikversiegelung in der Halle in Walterschen.",
+    "description": "Keramikversiegelung und Aufbereitung für Wohnmobile im Westerwald: Wäsche inklusive Dach, Politur, Keramik auf Lack und GFK, Innenreinigung mit Küche und Bad – in der Halle in Walterschen.",
     "provider": {"@id": "https://carcura.info/#business"},
     "areaServed": [{"@type": "City", "name": o} for o in ORTE] + [{"@type": "AdministrativeArea", "name": "Westerwald"}],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Wohnmobil-Aufbereitung", "itemListElement": [
@@ -166,7 +192,7 @@ def ld(o):
     return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + '</script>'
 
 
-BTN = (f'<a class="cc-lp__btn" href="{WA}" target="_blank" rel="noopener" data-cc-track="whatsapp" data-cc-location="{{ort}}">Fotos per WhatsApp schicken <span aria-hidden="true">→</span></a>\n'
+BTN = (f'<a class="cc-lp__btn" href="{WA}" target="_blank" rel="noopener" data-cc-track="whatsapp" data-cc-location="{{ort}}">Keramik-Angebot per WhatsApp <span aria-hidden="true">→</span></a>\n'
        f'<a class="cc-lp__btn cc-lp__btn--ghost" href="{anfrage(HAUPT)}" data-cc-track="anfrage" data-cc-location="{{ort}}">Anfrage-Formular</a>')
 
 html = f'''<!-- wp:block {{"ref":1111}} /-->
@@ -179,16 +205,46 @@ CARCURA · WOHNMOBIL-AUFBEREITUNG · v2.0 ({'05.01.2027, Preise 2027' if NEU els
 <section class="cc-lp__hero" aria-labelledby="cc-lp-title">
 <div class="cc-lp__shell cc-lp__hero-grid">
 <div>
-<p class="cc-lp__kicker">Wohnmobil &amp; Wohnwagen · Walterschen</p>
-<h1 id="cc-lp-title">Wohnmobil-Aufbereitung im Westerwald. <span>Sauber in die Saison.</span></h1>
-<p class="cc-lp__lead">Wir reinigen, polieren und versiegeln dein Wohnmobil in unserer Halle in Walterschen – vom Dach bis zum Kühlschrank, ohne Regen und ohne Zeitdruck. Platz für Fahrzeuge bis 4&nbsp;m Höhe.</p>
-<p class="cc-lp__price"><b>{ab(START)}</b><span>{START_TXT}</span></p>
-<ul class="cc-lp__facts" aria-label="Auf einen Blick"><li>In der Halle, nicht auf dem Hof</li><li>Dach, Wände und Klappen von Hand</li><li>Angebot nach Fotos, vor dem Termin</li></ul>
+<p class="cc-lp__kicker">Wohnmobil · Keramik · Walterschen</p>
+<h1 id="cc-lp-title">Keramikversiegelung fürs Wohnmobil. <span>Weniger schrubben, mehr reisen.</span></h1>
+<p class="cc-lp__lead">Alle Wohnmobile, die bisher bei uns waren, haben wir keramikversiegelt – aus gutem Grund: Regenstreifen, Insekten und Schmutz haften deutlich schlechter, Lack und GFK sind vor Sonne geschützt und die Wäsche geht schneller. Dazu Wohnmobil-Aufbereitung innen und außen, alles in unserer Halle bis 4&nbsp;m Höhe.</p>
+<p class="cc-lp__price"><b>{HERO_P}</b><span>{HERO_TXT}</span></p>
+<ul class="cc-lp__facts" aria-label="Auf einen Blick"><li>Gewaschen, poliert, versiegelt</li><li>Aushärten in der Halle, nicht auf dem Hof</li><li>Angebot nach Fotos, vor dem Termin</li></ul>
 <div class="cc-lp__actions">
 {BTN.format(ort='hero')}
 </div>
 </div>
-<div class="cc-lp__stage cc-rv" aria-hidden="true"><span class="cc-lp__stage-ring"></span><b>{eur(START)}</b><p>ab – Länge und Zustand schauen wir uns vorher auf Fotos an. So weißt du vor dem Termin, was es kostet.</p><ol><li>Saisonstart</li><li>Verkauf</li><li>Lackschutz</li></ol></div>
+<div class="cc-lp__stage cc-rv" aria-hidden="true"><span class="cc-lp__stage-ring"></span><b>Keramik</b><p>Lack und GFK geschützt: Regenstreifen und Schmutz haften schlechter, die Wäsche geht schneller.</p><ol><li>Waschen und kneten</li><li>Polieren</li><li>Versiegeln und aushärten</li></ol></div>
+</div>
+</section>
+
+<section class="cc-lp__sec cc-lp__sec--paper" aria-labelledby="cc-lp-warum">
+<div class="cc-lp__shell">
+<div class="cc-lp__head">
+<div class="cc-rv">
+<p class="cc-lp__kicker">Warum Keramik?</p>
+<h2 id="cc-lp-warum">Darum versiegeln wir <span>jedes Wohnmobil.</span></h2>
+</div>
+<p class="cc-rv">Ein Wohnmobil steht viel draußen und hat riesige Flächen. Genau da zahlt sich eine Keramikversiegelung am meisten aus.</p>
+</div>
+<ul class="cw-probs cw-probs--hell">
+{vort_html}
+</ul>
+</div>
+</section>
+
+<section class="cc-lp__sec" aria-labelledby="cc-lp-so">
+<div class="cc-lp__shell">
+<div class="cc-lp__head">
+<div class="cc-rv">
+<p class="cc-lp__kicker">So versiegeln wir</p>
+<h2 id="cc-lp-so">In sechs Schritten <span>zum Schutz.</span></h2>
+</div>
+<p class="cc-rv">Keramik ist nur so gut wie die Vorarbeit. Darum waschen, kneten und polieren wir vorher gründlich.</p>
+</div>
+<ul class="cw-probs">
+{so_html}
+</ul>
 </div>
 </section>
 
