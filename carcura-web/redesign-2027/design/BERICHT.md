@@ -153,7 +153,7 @@ Das Leitmotiv ist die Lampe, mit der in der Halle der Lack geprüft wird. Gelb t
 | Preise | nur v5-Werte. Kein „inkl. MwSt.“, kein Waschset, keine alten Pakete. Überall „ab“, Kleinunternehmer-Hinweis nach § 19 UStG. |
 | Bewertungen | nur wörtliche Google-Zitate ohne Namen. Wertung „4,8 aus 19“ mit Vermerk „Zahl live prüfen“. |
 | web-design-guidelines | sauber: Skip-Link, Fokus sichtbar, Labels und autocomplete, kein `transition: all`, Bilder mit Maßen und alt, `color-scheme`, `theme-color`, safe-area, Font-Preload, Zoom nicht gesperrt |
-| behoben in dieser Runde | Fokusring der Felder zu schwach (components.css:372, jetzt 2 px Outline); Wunschtermin ohne `autocomplete="off"`; Preis brach mobil um (components.css:211); Wohnmobil-Tabelle mobil nur noch mit gewählter Länge (components.css:251); Trenner der Vertrauensleiste mobil |
+| behoben in dieser Runde | Fokusring der Felder zu schwach (components.css:371, jetzt 2 px Outline); Wunschtermin ohne `autocomplete="off"`; Preis brach mobil um (components.css:211); Wohnmobil-Tabelle mobil nur noch mit gewählter Länge (components.css:251); Trenner der Vertrauensleiste mobil |
 | bewusste Abweichungen | Drift-Schleife ohne Pause-Knopf: nur 4,5 % Zoom, rein dekorativ, bei reduzierter Bewegung aus. Title Case und „2. Person, kein Ich“ gelten nicht fürs Deutsche. Carcura spricht als „wir“. |
 | Kontaktbogen | `/tmp/claude-0/s/235984469826/scratchpad/kontaktbogen-prototyp.png`, Einzelaufnahmen in `/tmp/claude-0/s/235984469826/scratchpad/proto/` |
 
