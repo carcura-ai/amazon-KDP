@@ -124,3 +124,12 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - Kampagne 52574522459607 pausiert (Status PAUSED geprüft). Stand letzte 7 Tage: 17,06 €.
 - Grund: In Instagram-Stories verdeckt die Formular-Karte („WAS SOLL GEMACHT WERDEN?“, 64–92 % der Höhe) Texte und Auto im Stickman-Video. Regel verschärft (CLAUDE.md, regie-regeln.md): Inhalte nur 14–60 %, vor Freigabe Standbilder mit eingezeichneter Karte.
 - Prüftermine 15.12., 20.12. und 02.01. aus dem Abo-Kalender entfernt. Nächster Schritt: neue Anzeigen-Idee von Alex, gemeinsam animieren.
+
+## 14.12.2026 – Keramik-Salz-Anzeige „Ey, du!“ live (Freigabe Alex: „lade hoch, 7 € bis 25.12., Alter ab 26“)
+- Kampagne **52575169133407** „Carcura | Keramik Salz | Formular | 45 km | bis 25.12.“ (Leads) ·
+  Gruppe **52575169164407** (Kopie der Politur-Keramik-Gruppe: nur Instagram Feed + Stories, 45 km, Wohnort, **26–65+**, Advantage-Zielgruppe aus, **7 €/Tag**, Ende **25.12.2026 23:59**) ·
+  Formular **1652536306670848** „Carcura Keramik Salz 12-26“ (höhere Absicht; Keramikversiegelung / Handwäsche / Erst beraten lassen, Auto, Vorname, Telefon; Abschluss öffnet WhatsApp) ·
+  Video **1471691258451199** (35 s, Stimme Alexander mit Flüster-Teil; Quelle carcura.info, Medien 2060/2061 danach gelöscht) ·
+  Anzeige **52575169210407** „Keramik Salz | Ey du 35s | Text A“, Button „Angebot anfordern“ (GET_QUOTE), Text mit „ab 700 € – nur noch bis zum 31.12.2026“, „Sprecherstimme KI-generiert“, „Animation, vereinfachte Darstellung“.
+- Max. ca. 84 € (12 Tage × 7 €). Prüfung 18.12. 18 Uhr (send_later + Abo-Kalender), Ende 25.12. automatisch.
+- Offen: Gilt „ab 700 €“ auch, wenn bis 31.12. gebucht und später ausgeführt wird? (Alex klären, bevor Leads beantwortet werden.)
