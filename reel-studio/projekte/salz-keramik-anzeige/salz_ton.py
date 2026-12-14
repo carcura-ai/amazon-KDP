@@ -1,4 +1,4 @@
-"""Musik und Effekte für die Salz-Keramik-Anzeige „Ey, du!“ (27 s), selbst erzeugt (Klangbausteine aus keramik-story/ton.py), plus Stimme.
+"""Musik und Effekte für die Salz-Keramik-Anzeige „Ey, du!“ (36 s), selbst erzeugt (Klangbausteine aus keramik-story/ton.py), plus Stimme.
 Aufruf: python3 salz_ton.py → ausgabe/salz_ton.wav (−14 LUFS, Musik unter der Stimme abgesenkt)"""
 import json
 import subprocess
@@ -13,7 +13,7 @@ SR = 48000
 RNG = np.random.default_rng(7)
 q = (HIER.parent / "keramik-story" / "ton.py").read_text(encoding="utf-8")
 exec(compile(q[q.index("def tt("):q.index("# ---------- Musik ----------")], "ton.py", "exec"))
-DAUER = 27.0
+DAUER = 36.0
 N = int(DAUER * SR) + SR
 W = {}
 for w in json.load(open(AUS / "stimme.woerter.json", encoding="utf-8")):
@@ -68,7 +68,12 @@ for d in (0, .25, .5, .7, .95, 1.2):
     lege(fx, tropf(), t("perlt") + .45 + d, -7)
 for d in (0, .3, .55):
     lege(fx, klick(), t("salz") + .25 + d, -10)
-lege(fx, aufschlag(), t("ab", 1), -3)
+lege(fx, whoosh(.5, 300, 2500), t("ach") - .25, -14)                       # Flüstern: leiser Übergang
+lege(fx, glitzer(), t("glänzt") + .1, -9)
+lege(fx, whoosh(.5, 500, 4000), t("andere") - .1, -13)
+lege(fx, pop(), t("waschen"), -9)
+lege(fx, aufschlag(), t("carcura"), -4)
+lege(fx, pop(), t("ab", 1), -6)
 lege(fx, pop(), t("nur"), -6)
 lege(fx, whoosh(.6), t("tipp") - .2, -10)
 lege(fx, pop(), t("antwort"), -7)
@@ -78,7 +83,8 @@ for name, sig in (("salz_musik.wav", musik), ("salz_effekte.wav", fx)):
     sig = sig / (np.max(np.abs(sig)) + 1e-9) * .89
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(AUS / name)],
                    input=sig.astype(np.float32).tobytes(), check=True)
-kette = ("[2]aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2,asplit=2[v][sc];[0]volume=0.22[m];"
+FL = (t("ach") - .1, t("also") - .05)                                       # geflüsterte Stelle +6 dB
+kette = (f"[2]aformat=channel_layouts=stereo,volume=2:enable='between(t,{FL[0]:.2f},{FL[1]:.2f})',loudnorm=I=-16:TP=-2,asplit=2[v][sc];[0]volume=0.22[m];"
          "[m][sc]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[md];"
          f"[1]volume=0.4[f];[v][md][f]amix=inputs=3:normalize=0,atrim=0:{DAUER},loudnorm=I=-14:TP=-1.5:LRA=9[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(AUS / "salz_musik.wav"), "-i", str(AUS / "salz_effekte.wav"), "-i", str(AUS / "stimme.mp3"),
