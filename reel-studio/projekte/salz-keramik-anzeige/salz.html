@@ -13,12 +13,12 @@
    Formular-Karte in Stories deckt 64–92 % der Höhe ab → alle Inhalte zwischen y 269 (14 %) und y 1150 (60 %), darunter nur Boden.
    Aussagen: Salz bleibt im Winter lange auf dem Lack; im Frühling stumpfe Stellen, Flecken, Rost am Steinschlag (nur dort, wo der Lack verletzt ist);
    Keramik: Wasser perlt ab, Salz und Dreck finden kaum Halt (nicht „verhindert“). Preis ab 700 € in der Anzeige bis 31.12.2026 (Website-Preis gilt bis 04.01.2027). */
-const W = 1080, H = 1920, DAUER = 36.0, OBEN = 269, UNTEN = 1150;
+const W = 1080, H = 1920, DAUER = 35.0, OBEN = 269, UNTEN = 1150;
 // Zeiten = Wortanfänge aus ausgabe/stimme.woerter.json
-const T = { ey: 0, du: .48, warte: 1.12, kurz: 1.52, das: 2.08, schlimm: 2.6, salz: 4.16, bleibt: 4.96, winter: 5.36, wochen: 5.76, lack: 6.8,
-  fruehling: 7.44, stumpf: 8.88, flecken: 9.88, rost: 10.72, stein: 11.28, und: 12.32, lackierer: 15.16, keramik: 16.16, kerW: 16.56, perlt: 17.76,
-  salz2: 19.04, halt: 20.68, ach: 21.36, dein: 22.04, glaenzt: 22.64, andere: 23.4, dreckig: 24.08, waschen: 25.04, komm: 27.55, carcura: 28.08,
-  preis: 28.88, euro: 29.68, frist: 30.32, datum: 31.12, tipp: 32.68 };
+const T = { ey: 0, du: .52, warte: 1.04, kurz: 1.36, das: 2.0, schlimm: 2.52, salz: 4.0, bleibt: 4.8, winter: 5.2, wochen: 5.6, lack: 6.6,
+  fruehling: 7.12, stumpf: 8.56, flecken: 9.56, rost: 10.32, stein: 10.88, und: 11.92, lackierer: 14.56, keramik: 15.52, kerW: 15.88, perlt: 17.04,
+  salz2: 18.24, halt: 19.8, ach: 20.48, dein: 21.12, glaenzt: 21.76, andere: 22.53, dreckig: 23.24, waschen: 24.32, komm: 26.48, carcura: 27.2,
+  preis: 28.0, euro: 28.8, frist: 29.4, datum: 30.16, tipp: 31.76 };
 const GELB = '#E8F320', ROT = '#FF5A4F', WEISS = '#F4F5F7', GRAU = '#A9ADB5';
 const c = document.getElementById('c'), x = c.getContext('2d');
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -280,7 +280,7 @@ function angebot(t) {
   // Hinweis auf die Karte darunter
   const v4 = p(t, T.tipp, T.tipp + .4);
   if (v4 > 0) {
-    zeile(t, [['Tipp', T.tipp], ['unten', T.tipp + .36], ['auf', T.tipp + .76], ['deine', T.tipp + .88], ['Antwort', T.tipp + 1.08]], 1010, { size: 46, w: 700 });
+    zeile(t, [['Tipp', T.tipp], ['unten', T.tipp + .24], ['auf', T.tipp + .56], ['deine', T.tipp + .76], ['Antwort', T.tipp + .96]], 1010, { size: 46, w: 700 });
     const b = Math.sin(t * 5) * 10 * p(t, T.tipp + .4, T.tipp + .8);
     x.save(); x.globalAlpha = a * eo(v4); x.strokeStyle = GELB; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round';
     x.beginPath(); x.moveTo(540, 1050 + b); x.lineTo(540, 1110 + b); x.moveTo(512, 1084 + b); x.lineTo(540, 1112 + b); x.lineTo(568, 1084 + b); x.stroke(); x.restore();
@@ -345,9 +345,9 @@ function render(t) {
   // Szene 4: Folge – Rost lässt sich nicht wegpolieren, der muss zum Lackierer
   const s4 = sichtbar(t, T.und - .05, T.keramik + .05, .4, .3);
   if (s4 > 0) {
-    zeile(t, [['Rost', 12.56], ['poliert', 13.04]], 620, { size: 84, w: 800, a: s4, hl: { 'Rost': ROT } });
-    zeile(t, [['keiner', 13.52], ['mehr', 13.84], ['weg.', 14.0]], 720, { size: 84, w: 800, a: s4 });
-    chip(t, 14.56, 'Der muss zum Lackierer.', 850, false, s4);
+    zeile(t, [['Rost', 12.16], ['poliert', 12.56]], 620, { size: 84, w: 800, a: s4, hl: { 'Rost': ROT } });
+    zeile(t, [['keiner', 12.96], ['mehr', 13.31], ['weg.', 13.44]], 720, { size: 84, w: 800, a: s4 });
+    chip(t, 14.0, 'Der muss zum Lackierer.', 850, false, s4);
   }
   // Szene 5: Keramik
   const s5 = sichtbar(t, T.keramik, T.ach + .1, .3, .35);
@@ -373,7 +373,7 @@ function render(t) {
       x.save(); x.globalAlpha = s6; x.translate(fx, fy); x.fillStyle = '#fff'; x.shadowColor = GELB; x.shadowBlur = 16;
       x.beginPath(); x.moveTo(0, -r); x.lineTo(r * .18, 0); x.lineTo(0, r); x.lineTo(-r * .18, 0); x.closePath(); x.moveTo(-r, 0); x.lineTo(0, r * .18); x.lineTo(r, 0); x.lineTo(0, -r * .18); x.closePath(); x.fill(); x.restore();
     }
-    zeile(t, [['Dein', T.dein], ['Auto', T.dein + .28], ['glänzt.', T.glaenzt]], 450, { size: 66, w: 800, a: s6, hl: { 'glänzt.': GELB } });
+    zeile(t, [['Dein', T.dein], ['Auto', T.dein + .24], ['glänzt.', T.glaenzt]], 450, { size: 66, w: 800, a: s6, hl: { 'glänzt.': GELB } });
     zeile(t, [['Die', T.andere], ['anderen:', T.andere + .2], ['dreckig.', T.dreckig]], 540, { size: 48, w: 600, col: GRAU, a: s6, hl: { 'dreckig.': '#C49A6C' } });
     chip(t, T.waschen, 'Waschen geht viel leichter', 1050, true, s6);
   }

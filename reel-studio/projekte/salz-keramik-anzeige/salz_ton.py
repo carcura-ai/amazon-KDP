@@ -1,4 +1,4 @@
-"""Musik und Effekte für die Salz-Keramik-Anzeige „Ey, du!“ (36 s), selbst erzeugt (Klangbausteine aus keramik-story/ton.py), plus Stimme.
+"""Musik und Effekte für die Salz-Keramik-Anzeige „Ey, du!“ (35 s), selbst erzeugt (Klangbausteine aus keramik-story/ton.py), plus Stimme.
 Aufruf: python3 salz_ton.py → ausgabe/salz_ton.wav (−14 LUFS, Musik unter der Stimme abgesenkt)"""
 import json
 import subprocess
@@ -13,7 +13,7 @@ SR = 48000
 RNG = np.random.default_rng(7)
 q = (HIER.parent / "keramik-story" / "ton.py").read_text(encoding="utf-8")
 exec(compile(q[q.index("def tt("):q.index("# ---------- Musik ----------")], "ton.py", "exec"))
-DAUER = 36.0
+DAUER = 35.0
 N = int(DAUER * SR) + SR
 W = {}
 for w in json.load(open(AUS / "stimme.woerter.json", encoding="utf-8")):

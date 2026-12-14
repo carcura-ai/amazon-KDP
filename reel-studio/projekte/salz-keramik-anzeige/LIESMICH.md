@@ -1,6 +1,6 @@
 # Salz-Keramik-Anzeige „Ey, du!“ (Fassung 3, 14.12.2026)
 
-Meta-Anzeige 9:16, 36 s, Ziel Instant-Formular. Keramikversiegelung **ab 700 €** (alter Website-Preis, gilt auf der Website bis 04.01.2027; ab 05.01. ab 990 €).
+Meta-Anzeige 9:16, 35 s, Ziel Instant-Formular. Keramikversiegelung **ab 700 €** (alter Website-Preis, gilt auf der Website bis 04.01.2027; ab 05.01. ab 990 €).
 In der Anzeige auf Wunsch von Alex: **„nur noch bis zum 31.12.“** → **Anzeige muss am 31.12.2026 um 23:59 enden.**
 
 ## Bauen
@@ -17,7 +17,7 @@ Wortzeiten in `salz.html` (Objekt `T`) stammen aus `stimme.woerter.json`. Bei ne
 - Neue Folge-Szene: „Rost poliert keiner mehr weg. Der muss zum Lackierer.“
 
 ## Änderungen Fassung 3 (Rückmeldung Alex)
-- Datum wird wieder gesprochen: „Nur noch bis zum einunddreißigsten Dezember“ (Transkription geprüft: „31. Dezember“).
+- Datum gesprochen als „Nur noch bis zum einunddreißigsten Zwölften“ (Wunsch Alex; Transkription geprüft: „31.12.“).
 - „Mit einer Keramikversiegelung …“.
 - Geflüstert (ElevenLabs-Tag `[whispers]`, im Mix +6 dB): „Ach, und dein Auto glänzt, während andere dreckig sind. Weil das Waschen viel einfacher geht.“ Danach normal: „Also komm zu Carcura.“
 - „Aber nur bei Carcura“ bewusst weggelassen: Alleinstellungsbehauptung, andere Betriebe bieten Keramik auch an (Irreführungsrisiko nach UWG).
