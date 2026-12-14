@@ -60,3 +60,31 @@ Aufwand grob 4–6 Arbeitstage Claude + 2 Stunden Alex (Fotos, Freigaben).
 - Google-Bewertungszahl uneinheitlich (18/19/20) – auf eine Quelle mit Datum umstellen.
 - Abholkosten auf Ortsseiten falsch gerechnet (Asbach, Wissen, Neuwied).
 - Kündigungsseite ohne H1; Bestätigung ungetestet.
+
+## Entscheidung Plugins/CRM (Nutzer, 14.12.2026)
+Ab dem neuen Jahr laufen Anfragen nur noch über die eigene Software: Carcura Manager plus WhatsApp-Bot (carcura-assistent, Endpunkt `/lead`).
+
+**Heutige Kette (geprüft im Code):** Formular → `POST /wp-json/ccrr/v1/lead` (Plugin Revenue Recovery) → mu-plugin `carcura-assistent-bridge.php` → Assistent `/lead` → WhatsApp an Alex und Richy und `pushLead` in den Manager.
+**Risiko:** Die Bridge hängt an der Route des Revenue-Plugins. Wird Revenue abgeschaltet, kommt keine Anfrage mehr beim Bot an.
+
+**Umsetzung in Phase 2:**
+1. Ein schlankes Plugin „carcura-anfrage“ mit eigener Route.
+   - Schutz: Honeypot, Drosselung pro IP, Einwilligungshinweis.
+   - Die Route schickt direkt an `/lead` (Header `X-Carcura-Secret`, Secret nur in wp-config, nie im Repo).
+   - E-Mail über Mail-Relay als Absicherung.
+2. Die Formulare (Anfragen, Händler, Kurzanfrage) zeigen auf die neue Route. Probe-Anfrage → kommt sie per WhatsApp und im Manager an? Erst dann weiter.
+3. Alte Daten:
+   - Leads und Kunden aus CRM Suite, Suite v2 und Revenue exportieren und in den Manager übernehmen. Was nicht gebraucht wird, löschen (DSGVO).
+   - Danach die Plugins deaktivieren, 2 Wochen beobachten, dann löschen.
+
+| Plugin | Entscheidung |
+|---|---|
+| CRM Suite 4.2, Suite v2 2.0, Revenue Recovery 4.8 | weg, nach Datenexport |
+| Lead-Alarm 1.2 (Telegram) | weg, ersetzt durch den WhatsApp-Bot. Der WA-Klick-Zähler wird vom Assistenten nicht genutzt (geprüft); Klicks misst GA4 |
+| Newsletter & Rabatt (inaktiv) | löschen |
+| Firmenkunden Portal 1.5 | **offen**: Nutzt der Händler den Zugang? |
+| Verträge kündigen 1.0 | **bleibt** (Kündigungsbutton, § 312k BGB). Zu prüfen ist, ob er Daten aus CRM Suite liest |
+| Treuekarte, Mail-Relay, Carcura Preise | bleiben |
+| Contact Form 7 | weg, wenn keine Seite es nutzt |
+| Maintenance, Image Hub | deaktivieren |
+**Offen:** Wo liegen heute die Abo-Verträge (CRM Suite?) und kann der Manager sie führen? Vor dem Abschalten klären, sonst gehen laufende Abos verloren.
