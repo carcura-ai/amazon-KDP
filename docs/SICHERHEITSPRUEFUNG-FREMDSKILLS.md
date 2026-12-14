@@ -555,3 +555,11 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - Auditor auf `cli-anything-plugin/`: WARN, 0 kritisch, 6 hoch – alle erklärbar (pip install von click/pytest im Setup- und Testskript, Bash-Aufrufe im Prüfskript, SKILL.md-Struktur). Keine Netz-Uploads, kein Verschleiern gefunden.
 - Kern = Befehl `/cli-anything <Programm-Quellcode>`: baut per Python/Click eine Kommandozeile für ein Programm. Wirkt nur bei Programmen mit Quellcode oder API, die im Container laufen.
 - Status: wartet auf Freigabe von Alex, welcher Umfang installiert wird. Kein `npx skills add`, kein `setup-cli-anything.sh` blind.
+
+## Emil Kowalski Skills + „Interaction Design“ – 14.12.2026 (Redesign 2027, Agent 2)
+- Suche: skills.sh-API blockiert („Vercel Security Checkpoint“) → Suche über GitHub-REST. Treffer: `emilkowalski/skills` (MIT, ~65.000 Sterne, Herausgeber = Autor selbst, Commit 8660ace, 13.12.2026) und `wshobson/agents` → `plugins/ui-design/skills/interaction-design` (MIT, Commit 36715e2, 12.12.2026). Kopien/Spiegel (z. B. `marcsotocastro-jpg/...emilkowalski-skills`, `hanpage-ai/...`) verworfen; `rastian/interaction-design-skills` ohne Lizenz → nicht genommen.
+- Geprüft per `git clone --depth 1` in Scratchpad, kein `npx`.
+- **emil-design-eng** (1 Datei, 678 Zeilen) und **review-animations** (SKILL.md + STANDARDS.md): Scanner PASS (0 kritisch, 0 hoch, 0 Info), vollständig gelesen. Nur Anleitungstext, keine Skripte, keine nachgeladenen Anweisungen, keine versteckten Kommentare. Links (aiforui.dev, easing.dev) sind reine Lesetipps. → **installiert** nach `.claude/skills/<name>/` mit HERKUNFT.md.
+- **interaction-design**: Scanner PASS (0/0/0). SKILL.md (320 Zeilen) vollständig gelesen → **installiert, nur SKILL.md**. `references/` (3 Dateien, ~1.450 Zeilen Framer-Motion/GSAP-Beispiele) nicht übernommen, da nicht vollständig gelesen und nicht gebraucht.
+- Nicht übernommen aus emilkowalski/skills: übrige 20 Skills (u. a. `animate-expo` mit `npx expo install`, `fix-layout-shift` mit `npm i -D playwright`) – nicht benötigt.
+- Inhaltlicher Vorrang: Bei Widerspruch gelten emil-design-eng/review-animations (kein `ease-in` für UI, reduced motion = sanfter statt null) vor interaction-design (empfiehlt ease-in fürs Ausblenden und „alles auf 0,01 ms“).
