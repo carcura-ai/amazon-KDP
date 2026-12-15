@@ -112,6 +112,8 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
 
 ## Zahlungen und Bargeld (vom Nutzer festgelegt, 10.12.2026)
 
+- **Keine Rechnungen mit PayPal** (Nutzer, 15.12.2026): Auf Rechnungen nur Überweisung (IBAN), nie PayPal-Link/-QR-Code.
+  Vor dem Versenden jede Lexware-Rechnung als PDF prüfen (`pdftotext … | grep -i paypal` muss leer sein).
 - Kartenzahlung läuft über **Flatpay**. Bezahlte Aufträge im Auftragsbuch mit Zahlungsart markieren (Karte/Flatpay, bar, Rechnung).
 - **Bargeld, das Alex meldet, ist privat** → ohne Rückfrage in `privat/bargeld-privat.md` eintragen (in .gitignore, nie committen).
   Ausnahme: „Kunde hat bar gegeben, wir zahlen es ein“ → Geschäftseinnahme, ins Auftragsbuch.
