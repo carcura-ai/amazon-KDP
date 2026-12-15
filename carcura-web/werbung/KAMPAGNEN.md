@@ -140,3 +140,9 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   Pflichtfragen Leistung, **Zeitraum** (Dezember/Januar/Februar+), Auto (Freitext), **Kontaktweg** (WhatsApp/Anruf), Vorname, Telefon.
   Budget aufgeteilt, Gesamt weiter 7 €/Tag: **Instagram 4 €** (52575169164407), **Facebook 3 €**. Vergleich am 18.12.: Antwortquote je Plattform.
   Hinweis: Formulartext verspricht „melden sich innerhalb von 24 Stunden“ – einhalten oder Formular neu anlegen.
+- 15.12.2026 23:30 **Weihnachtspause Google** (geplante Aufgabe): Kampagne 24615401728 pausiert (Windsor bestätigt),
+  24368404785 und 24490421919 weiter pausiert. Neustart Google 02.01.
+  **Dezember-Ausgaben 01.–15.12.** (Windsor-Cache, letzter Tag evtl. unvollständig): Google 69,58 € (24,22 + 14,15 + 31,21),
+  Meta 84,56 € (Formular 35 km 19,25 + Keramik 34,52 + Gutschein 7,31 + Politur+Keramik 17,31 + Salz IG 2,95 + Salz FB 3,22)
+  → **gesamt 154,14 €** (Ziel ca. 200 €). Meta-Gruppen 52570635994407/52570680200007 enden per Enddatum 15.12. 23:59.
+  Weiter aktiv mit eigenem Enddatum (von Alex freigegeben): Gutschein (bis 23.12.), Politur + Keramik (bis 02.01.), Keramik Salz (bis 25.12.).
