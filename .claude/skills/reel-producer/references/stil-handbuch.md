@@ -100,3 +100,5 @@ Platzierung: neben dem Gesicht, nie darueber; Groesse 220–320 px; erscheint ex
 - 79 s ohne Schnitt, Sprecher frontal, 202 Wörter/Min, −14 LUFS. Hook mit Autorität aus fremdem Feld („Der Regisseur von Findet Nemo hat eine Regel …“).
 - Aufbau: Regel → Bedeutung → Beispiel aus fremder Branche (Physio: „erster Termin 60 Min., 40 davon nur Fragen“) → Aufgabe für den Zuschauer. CTA „Kommentiere STORY“.
 - Für Carcura als Schreibregel übernommen (siehe regie-regeln.md „2 + 2 statt 4“).
+- DhBYLz3oBG6 (17.12.2026, „Same Claude. The direction“): billig wirkende KI-Animationen fehlt Regie, nicht Prompt-Länge. Vier Entscheidungen vor Bild 1 –
+  Bewegung (Disney-Prinzipien: Ease, Ausholen, Nachschwingen), Licht (ein heller Punkt), Kamera (Start/Ende/Grund), Ton (jede Bewegung hörbar, eine Stille). Umgesetzt in `projekte/keramik-700-anzeige`.

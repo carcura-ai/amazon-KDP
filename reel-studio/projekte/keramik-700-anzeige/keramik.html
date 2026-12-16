@@ -9,18 +9,19 @@
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script>
-/* Meta-Anzeige „700 € – klingt viel?“ (Keramik, Winter, Frist 31.12.2026), 9:16, 31 s, Stimme „Alexander“ (ElevenLabs).
+/* Meta-Anzeige „700 € – klingt viel?“ (Keramik, Winter, Frist 31.12.2026), 9:16, 31,5 s, Stimme „Alexander“ (ElevenLabs).
    Formular-Karte in Stories deckt 64–92 % der Höhe ab → alle Inhalte zwischen y 269 (14 %) und y 1150 (60 %), darunter nur Boden.
    Aussagen: Salz und Dreck greifen ungeschützten Lack an, er wird stumpf; am Steinschlag kommt Salz ans Blech (nur dort, wo der Lack verletzt ist).
    Kosten (Recherche 16.12.2026): Smart Repair bis ca. 300 € je Stelle, Neulackierung bis ca. 800 € je Bauteil; Wertverlust ohne Zahl.
-   Keramik: Salz und Dreck perlen ab, Waschen leichter, Glanz bleibt (nicht „verhindert Rost“). Preis ab 700 € bis 31.12.2026. */
-const W = 1080, H = 1920, DAUER = 31.0, OBEN = 269, UNTEN = 1150;
+   Keramik: Salz und Dreck perlen ab, Waschen leichter, Glanz bleibt (nicht „verhindert Rost“). Preis ab 700 € bis 31.12.2026.
+   Regie nach Referenz DhBYLz3oBG6 (17.12.): Bewegung mit Ausholen/Nachschwingen, ein heller Punkt je Einstellung (fokus), Kamera mit Start/Ende/Grund je Szene, Stille vor „Mit Keramik“. */
+const W = 1080, H = 1920, DAUER = 31.5, OBEN = 269, UNTEN = 1150;
 // Zeiten = Wortanfänge aus ausgabe/stimme.woerter.json
 const T = { fuer: 1.16, eine: 1.27, kerW: 1.53, klingt: 2.89, viel: 3.25, warte: 3.75, kurz: 4.15, im: 4.85, winter: 5.0, greifen: 5.44,
   salz: 5.80, dreck: 6.31, lack: 7.69, erst: 8.42, stumpf: 9.0, dann: 9.65, stein: 10.38, salzB: 11.58, blech: 12.20,
   ausb: 12.85, bis1: 13.71, d300: 13.93, euro1: 14.51, stelle: 15.02, neu: 15.58, bis2: 16.51, d800: 16.80, bauteil: 17.82,
-  mit: 18.62, keramik: 18.84, perlt: 19.42, salz2: 19.78, waschen: 21.02, glanz: 22.25,
-  komm: 23.24, carcura: 23.93, preis: 24.76, euro: 25.45, frist: 26.0, datum: 26.55, tipp: 27.96 };
+  mit: 19.12, keramik: 19.34, perlt: 19.92, salz2: 20.28, waschen: 21.52, glanz: 22.75,
+  komm: 23.74, carcura: 24.43, preis: 25.26, euro: 25.95, frist: 26.5, datum: 27.05, tipp: 28.46 };
 const GELB = '#E8F320', ROT = '#FF5A4F', WEISS = '#F4F5F7', GRAU = '#A9ADB5';
 const c = document.getElementById('c'), x = c.getContext('2d');
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -64,8 +65,17 @@ function hintergrund(t, s) {
   }
   x.globalAlpha = 1;
 }
-function vignette() {
-  const v = x.createRadialGradient(W / 2, 760, 380, W / 2, 760, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)');
+// Licht: genau ein heller Punkt je Einstellung, der Rest fällt ab (Referenz: „your eye goes to the brightest spot“)
+const FOKUS = () => [[0, 540, 500, 300], [T.klingt, 540, 620, 360], [T.im + .2, 540, 720, 330], [T.ausb, 540, 480, 300], [T.neu, 540, 830, 300],
+  [T.mit, 540, 820, 380], [T.komm + .3, 540, 600, 360], [T.tipp, 540, 760, 400]];
+function fokus(t) {
+  const K = FOKUS(); let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++;
+  if (i === K.length - 1) return K[i].slice(1);
+  const v = eio(p(t, K[i + 1][0] - .35, K[i + 1][0] + .25)); return [1, 2, 3].map(j => lerp(K[i][j], K[i + 1][j], v));
+}
+function vignette(t) {
+  const [fx, fy, fr] = fokus(t);
+  const v = x.createRadialGradient(fx, fy, fr, fx, fy, fr + 900); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.78)');
   x.fillStyle = v; x.fillRect(0, 0, W, H);
 }
 
@@ -103,9 +113,9 @@ const KRUSTE = textur(1000, 330, (g, w, h) => {
   for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(230,228,220,${.15 + R2() * .35})`; g.lineWidth = 1 + R2() * 2; const x0 = R2() * w, y0 = h * .45 + R2() * h * .55; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (R2() - .5) * 8, y0 - 8 - R2() * 26); g.stroke(); }
 });
 function auto(t, o) {
-  const { cx = 540, cy = 860, sc = .82, a = 1, kruste = 0, glanz = 0, gelbX = -1, augen = 0 } = o;
+  const { cx = 540, cy = 860, sc = .82, a = 1, kruste = 0, glanz = 0, gelbX = -1, augen = 0, neig = 0 } = o;
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; x.translate(cx, cy); x.scale(sc, sc); x.translate(-500, -250);
+  x.save(); x.globalAlpha = a; x.translate(cx, cy + 74 * sc); x.rotate(neig); x.translate(0, -74 * sc); x.scale(sc, sc); x.translate(-500, -250);
   // Schatten
   const sh = x.createRadialGradient(510, 326, 10, 510, 326, 520); sh.addColorStop(0, 'rgba(0,0,0,.6)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
   x.fillStyle = sh; x.beginPath(); x.ellipse(510, 326, 520, 34, 0, 0, Math.PI * 2); x.fill();
@@ -237,15 +247,20 @@ function salzPrall(t, a) {
 }
 
 // ---------- Kosten: Zahl zählt schnell hoch und schlägt rot ein ----------
-function kosten(t, a, label, tl, wert, t0, t1, einheit, te, y) {
+// Federn: nach einem Stopp schwingt es gedämpft nach (Referenz: „the parts keep moving after the body stops“)
+const nach = (t, t0, k = 6, w = 14) => t < t0 ? 0 : Math.exp(-(t - t0) * k) * Math.cos((t - t0) * w);
+function kosten(t, a, label, tl, wert, t0, t1, einheit, te, y, dim = 1) {
+  a *= dim;
   wort(label, W / 2, y, { size: 46, w: 700, a: a * eo(p(t, tl - .05, tl + .3)) });
   const v = p(t, t0 - .25, t0 + .05); if (v <= 0) return;
   const z = Math.round(wert * eo5(p(t, t0 - .05, t1)) / 10) * 10, wack = (1 - p(t, t1, t1 + .3)) * (t >= t1 ? 1 : 0);
-  x.save(); x.globalAlpha = a * cl(v * 2); x.translate(Math.sin(t * 90) * 10 * wack, 0);
+  const hol = Math.sin(Math.PI * p(t, t0 - .25, t0 + .05)) * 16;                 // holt kurz nach unten aus, bevor die Zahl hochzählt
+  const sc = 1 + .14 * nach(t, t1);                                             // Einschlag: kurz zu groß, federt zurück
+  x.save(); x.globalAlpha = a * cl(v * 2); x.translate(W / 2 + Math.sin(t * 90) * 10 * wack, y + 110 + hol); x.scale(sc, sc); x.translate(-W / 2, -(y + 110));
   x.font = '600 58px Poppins'; const bb = x.measureText('bis ').width; x.font = '800 150px Poppins'; const zb = x.measureText(z + ' €').width;
   const X = W / 2 - (bb + zb) / 2; x.textAlign = 'left';
   x.fillStyle = GRAU; x.font = '600 58px Poppins'; x.fillText('bis ', X, y + 150);
-  x.fillStyle = ROT; x.shadowColor = 'rgba(255,90,79,.5)'; x.shadowBlur = 30; x.font = '800 150px Poppins'; x.fillText(z + ' €', X + bb, y + 150); x.restore();
+  x.fillStyle = ROT; x.shadowColor = 'rgba(255,90,79,.5)'; x.shadowBlur = 30 * dim; x.font = '800 150px Poppins'; x.fillText(z + ' €', X + bb, y + 150); x.restore();
   wort(einheit, W / 2, y + 210, { size: 40, w: 600, col: GRAU, a: a * eo(p(t, te - .05, te + .3)) });
 }
 
@@ -254,8 +269,8 @@ const LOGO = new Image(); LOGO.src = '../../brand/logo_weiss.png';
 function logo(cy, b, a) { if (a <= 0 || !LOGO.naturalWidth) return; const h = b * LOGO.naturalHeight / LOGO.naturalWidth; x.save(); x.globalAlpha = a; x.drawImage(LOGO, (W - b) / 2, cy - h / 2, b, h); x.restore(); }
 function angebot(t) {
   const a = sichtbar(t, T.komm - .1, DAUER + 1, .35, .1); if (a <= 0) return;
-  const lv = eo5(p(t, T.komm - .1, T.carcura + .3)), hoch = eio(p(t, T.preis - .35, T.preis + .15));   // groß in der Mitte, dann nach oben
-  logo(lerp(600, 345, hoch), lerp(lerp(380, 520, lv), 300, hoch), a * lv);
+  const pl = p(t, T.komm - .1, T.carcura + .3), lv = eback(pl), hoch = eio(p(t, T.preis - .35, T.preis + .15));   // groß in der Mitte, dann nach oben
+  logo(lerp(600, 345, hoch), lerp(lerp(380, 520, lv), 300, hoch), a * cl(pl * 2.5));   // Logo schießt kurz über und setzt sich
   const v1 = eo5(p(t, T.preis + .12, T.preis + .5));
   wort('Keramikversiegelung', W / 2, 500 + (1 - v1) * 30, { size: 58, w: 700, a: a * v1 });
   // Preis zählt hoch, schnell dann langsam
@@ -285,57 +300,67 @@ function angebot(t) {
   }
 }
 
+// ---------- Kamera: je Szene Start, Ende und Grund (Zoom um einen Punkt, der Punkt bleibt stehen) ----------
+function kamera(fy, z, fn) { x.save(); x.translate(540, fy); x.scale(z, z); x.translate(-540, -fy); fn(); x.restore(); }
+
 // ---------- Ablauf ----------
 function render(t) {
   const s = stimmung(t);
   hintergrund(t, s);
-  const drift = Math.sin(t * .5) * 6;
-  // Szene 1: „700 €“ knallt rein, „Klingt viel?“, „Warte kurz.“ – darunter das Auto im Schnee
-  auto(t, { cx: 540 + drift, cy: 960, sc: .7, a: sichtbar(t, -1, T.im + .5, .01, .45), kruste: lerp(.15, .45, eo(p(t, 0, T.im + .5))) });
-  const s1 = sichtbar(t, -1, T.im + .25, .01, .35);
-  if (s1 > 0) {
-    const rueck = eio(p(t, T.warte - .4, T.warte - .05)), v = p(t, -.12, .12), wack = 1 - p(t, .05, .45);
-    x.save(); x.translate(W / 2 + Math.sin(t * 90) * 14 * wack, lerp(520, 400, rueck) + Math.cos(t * 77) * 10 * wack); x.scale(lerp(1, .6, rueck), lerp(1, .6, rueck));
-    wort('700 €', 0, 0, { size: 230, w: 800, col: GELB, a: s1 * cl(v * 3), sc: lerp(1.6, 1, eo5(v)), glow: 34 });
-    x.restore();
-    zeile(t, [['für', T.fuer], ['eine', T.eine], ['Keramikversiegelung', T.kerW]], lerp(620, 470, rueck), { size: lerp(48, 40, rueck), w: 600, col: GRAU, a: s1 });
-    zeile(t, [['Klingt', T.klingt], ['viel?', T.viel]], lerp(730, 570, rueck), { size: lerp(72, 56, rueck), w: 800, a: s1, hl: { 'viel?': ROT } });
-    zeile(t, [['Warte', T.warte], ['kurz.', T.kurz]], 690, { size: 96, w: 800, a: s1 });
-  }
-  // Szene 2 + 3: Lupe auf den Lack (Salz, Dreck, stumpf, Steinschlag, Rost)
+  // Szene 1 – Kamera: nah am Preis → zieht auf, damit das Auto ins Bild kommt → fährt aufs Auto zu (dort geht es weiter)
+  const k1 = eio(p(t, 0, T.klingt)), k2 = eio(p(t, T.kurz, T.im + .3));
+  kamera(lerp(lerp(520, 700, k1), 960, k2), lerp(1.12, 1, k1) * lerp(1, 1.18, k2), () => {
+    const fahrt = eo(p(t, .15, 1.5)), d = t - 1.5;                            // Auto rollt rein, bremst, Karosserie nickt nach
+    const neig = d < 0 ? .03 * p(t, 1.0, 1.5) : .03 * nach(t, 1.5, 4, 10);
+    auto(t, { cx: lerp(-480, 540, fahrt), cy: 960, sc: .7, a: sichtbar(t, -1, T.im + .5, .01, .45), kruste: lerp(.15, .45, eo(p(t, 0, T.im + .5))), neig });
+    const s1 = sichtbar(t, -1, T.im + .25, .01, .35);
+    if (s1 > 0) {
+      const rueck = eio(p(t, T.warte - .4, T.warte - .05)), v = p(t, -.12, .14), wack = 1 - p(t, .05, .45);
+      x.save(); x.translate(W / 2 + Math.sin(t * 90) * 14 * wack, lerp(520, 400, rueck) + Math.cos(t * 77) * 10 * wack); x.scale(lerp(1, .6, rueck), lerp(1, .6, rueck));
+      wort('700 €', 0, 0, { size: 230, w: 800, col: GELB, a: s1 * cl(v * 3), sc: lerp(1.6, 1, eback(v)), glow: 34 * (1 - .5 * rueck) });
+      x.restore();
+      zeile(t, [['für', T.fuer], ['eine', T.eine], ['Keramikversiegelung', T.kerW]], lerp(620, 470, rueck), { size: lerp(48, 40, rueck), w: 600, col: GRAU, a: s1 });
+      zeile(t, [['Klingt', T.klingt], ['viel?', T.viel]], lerp(730, 570, rueck), { size: lerp(72, 56, rueck), w: 800, a: s1 * lerp(1, .7, p(t, T.warte, T.warte + .3)), hl: { 'viel?': ROT } });
+      zeile(t, [['Warte', T.warte], ['kurz.', T.kurz]], 690, { size: 96, w: 800, a: s1 });
+    }
+  });
+  // Szene 2 + 3 – Kamera: schiebt langsam in den Lack hinein (Spannung), Steinschlag stößt sie an
   const lupA = sichtbar(t, T.im - .1, T.ausb + .2, .5, .4);
-  if (lupA > 0) {
-    const e = eo(p(t, T.im - .1, T.im + .5)), sw = (1 - p(t, T.stein, T.stein + .3)) * (t >= T.stein ? 1 : 0);
-    x.save(); x.translate(LX + Math.sin(t * 80) * 12 * sw, LY + lerp(200, 0, e)); x.scale(lerp(.3, 1, e), lerp(.3, 1, e)); x.translate(-LX, -LY); lupe(t, lupA); x.restore();
-  }
-  const s2 = sichtbar(t, T.im, T.dann + .1, .3, .3);
-  if (s2 > 0) {
-    zeile(t, [['Im', T.im], ['Winter:', T.winter]], 310, { size: 40, w: 600, col: GRAU, a: s2 });
-    zeile(t, [['Salz', T.salz], ['+', T.dreck - .15], ['Dreck', T.dreck]], 388, { size: 66, w: 800, a: s2, hl: { 'Salz': '#CFE2FF', 'Dreck': '#C49A6C' } });
-  }
-  const s3 = sichtbar(t, T.dann, T.ausb + .1, .3, .3);
-  if (s3 > 0) zeile(t, [['Steinschlag', T.stein], ['+', T.salzB - .12], ['Salz', T.salzB], ['=', T.blech - .15], ['Rost', T.blech]], 375, { size: 56, w: 800, a: s3, hl: { 'Rost': ROT } });
-  const sc = sichtbar(t, T.stumpf - .1, T.ausb + .1, .3, .3);
-  if (sc > 0) {
-    const CH = [[T.stumpf, 'Lack wird stumpf'], [T.blech, 'Salz kommt ans Blech']];
-    CH.forEach(([t0, txt], k) => {
-      const weg = k < 1 ? eo(p(t, CH[k + 1][0] - .12, CH[k + 1][0] + .02)) : 0; if (weg >= 1) return;
-      x.save(); x.translate(0, -weg * 40); chip(t, t0, txt, 1050, false, sc * Math.pow(1 - weg, 3)); x.restore();
-    });
-  }
-  // Szene 4: was das kostet
-  const s4 = sichtbar(t, T.ausb - .1, T.keramik + .25, .3, .35);
-  if (s4 > 0) {
-    kosten(t, s4, 'Ausbessern', T.ausb, 300, T.d300, T.euro1 + .1, 'pro Stelle', T.stelle, 330);
+  kamera(720, lerp(1, 1.06, p(t, T.im, T.ausb)), () => {
+    if (lupA > 0) {
+      const e = eback(p(t, T.im - .1, T.im + .55)), sw = (1 - p(t, T.stein, T.stein + .35)) * (t >= T.stein ? 1 : 0);
+      const hol = Math.sin(Math.PI * p(t, T.stein - .18, T.stein)) * 8;          // weicht vor dem Einschlag kurz zurück
+      x.save(); x.translate(LX + Math.sin(t * 80) * 12 * sw, LY + lerp(200, 0, cl(e)) - hol); x.scale(lerp(.3, 1, e), lerp(.3, 1, e)); x.translate(-LX, -LY); lupe(t, lupA); x.restore();
+    }
+    const s2 = sichtbar(t, T.im, T.dann + .1, .3, .3);
+    if (s2 > 0) {
+      zeile(t, [['Im', T.im], ['Winter:', T.winter]], 310, { size: 40, w: 600, col: GRAU, a: s2 });
+      zeile(t, [['Salz', T.salz], ['+', T.dreck - .15], ['Dreck', T.dreck]], 388, { size: 66, w: 800, a: s2, hl: { 'Salz': '#CFE2FF', 'Dreck': '#C49A6C' } });
+    }
+    const s3 = sichtbar(t, T.dann, T.ausb + .1, .3, .3);
+    if (s3 > 0) zeile(t, [['Steinschlag', T.stein], ['+', T.salzB - .12], ['Salz', T.salzB], ['=', T.blech - .15], ['Rost', T.blech]], 375, { size: 56, w: 800, a: s3, hl: { 'Rost': ROT } });
+    const sc = sichtbar(t, T.stumpf - .1, T.ausb + .1, .3, .3);
+    if (sc > 0) {
+      const CH = [[T.stumpf, 'Lack wird stumpf'], [T.blech, 'Salz kommt ans Blech']];
+      CH.forEach(([t0, txt], k) => {
+        const weg = k < 1 ? eo(p(t, CH[k + 1][0] - .12, CH[k + 1][0] + .02)) : 0; if (weg >= 1) return;
+        x.save(); x.translate(0, -weg * 40); chip(t, t0, txt, 1050, false, sc * Math.pow(1 - weg, 3)); x.restore();
+      });
+    }
+  });
+  // Szene 4 – Kamera: neigt von 300 € nach unten zu 800 € (die Liste wird schlimmer); 300 € tritt ins Dunkel zurück
+  const s4 = sichtbar(t, T.ausb - .1, T.mit, .3, .4);
+  if (s4 > 0) kamera(lerp(480, 830, eio(p(t, T.neu - .2, T.neu + .5))), 1.06, () => {
+    kosten(t, s4, 'Ausbessern', T.ausb, 300, T.d300, T.euro1 + .1, 'pro Stelle', T.stelle, 330, 1 - .55 * p(t, T.d800 - .2, T.d800 + .3));
     kosten(t, s4, 'Neu lackieren', T.neu, 800, T.d800, T.d800 + .7, 'pro Bauteil', T.bauteil, 680);
     chip(t, T.bauteil - .25, 'Dazu: Wertverlust beim Verkauf', 1050, false, s4);
-  }
-  // Szene 5: Keramik – Auto glänzt, Salz und Dreck perlen ab
-  const s5 = sichtbar(t, T.mit - .05, T.komm + .05, .3, .35);
-  if (s5 > 0) {
+  });
+  // Szene 5 – nach der Stille: Kamera nah am Auto → zieht auf, bis der ganze Wagen glänzt
+  const s5 = sichtbar(t, T.mit - .05, T.komm + .05, .25, .35);
+  if (s5 > 0) kamera(860, lerp(1.05, 1, eio(p(t, T.mit, T.glanz))), () => {
     auto(t, { cx: 540, cy: 860, sc: .82, a: s5, glanz: eo(p(t, T.keramik, T.keramik + 1.2)), gelbX: p(t, T.keramik, T.keramik + 1.1) * 1.1 - .05,
-      augen: eo(p(t, T.keramik + .6, T.keramik + 1.2)) });
-    zeile(t, [['Mit', T.mit], ['KERAMIK', T.keramik]], 350, { size: 74, w: 800, a: s5, hl: { 'KERAMIK': GELB } });
+      augen: eo(p(t, T.keramik + .6, T.keramik + 1.2)), neig: -.012 * nach(t, T.keramik + 1.1, 5, 12) });
+    zeile(t, [['Mit', T.mit], ['KERAMIK', T.keramik]], 362, { size: 74, w: 800, a: s5, hl: { 'KERAMIK': GELB } });
     chip(t, T.perlt, 'Salz & Dreck perlen ab', 460, true, s5);
     chip(t, T.waschen, 'Waschen geht leichter', 560, true, s5);
     chip(t, T.glanz, 'Der Glanz bleibt', 1050, true, s5);
@@ -346,11 +371,12 @@ function render(t) {
       x.save(); x.globalAlpha = s5; x.translate(fx, fy); x.fillStyle = '#fff'; x.shadowColor = GELB; x.shadowBlur = 16;
       x.beginPath(); x.moveTo(0, -r); x.lineTo(r * .18, 0); x.lineTo(0, r); x.lineTo(-r * .18, 0); x.closePath(); x.moveTo(-r, 0); x.lineTo(0, r * .18); x.lineTo(r, 0); x.lineTo(0, -r * .18); x.closePath(); x.fill(); x.restore();
     }
-  }
-  angebot(t);
+  });
+  // Szene 6 – Kamera: fährt ruhig auf den Preis zu (Abschluss)
+  kamera(650, lerp(1, 1.04, eio(p(t, T.komm, DAUER))), () => angebot(t));
   const hinweis = Math.max(sichtbar(t, T.im, T.ausb, .3, .3), sichtbar(t, T.mit, T.komm, .3, .3));
   wort('Animation, vereinfachte Darstellung', W / 2, 1135, { size: 24, w: 400, col: 'rgba(255,255,255,.55)', a: hinweis });
-  vignette();
+  vignette(t);
   if (window.ZONEN) karte();
 }
 // Schablone der Formular-Karte (64–92 % Höhe, 16,5–83,5 % Breite) + Linien 14 % / 60 %

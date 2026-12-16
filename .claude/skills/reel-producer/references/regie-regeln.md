@@ -93,3 +93,12 @@ oben ~13 % Profilzeile, darunter „Nachricht senden …“ und „Anzeige“.
 - Zum Einstieg **ein** Hauptmotiv mit vollständiger Bewegung statt vieler gleichzeitig.
 - Ton: Geräusch zur Bewegung vor Deko-Sound; Wiederholungen mit zwei Varianten im Wechsel und abnehmender Lautstärke; Effekte erst festlegen, wenn das Bild fertig ist, bei jeder Zeitänderung neu setzen.
 - Vor Lieferung selbst Standbilder prüfen (nie dem Nutzer die erste Kontrolle überlassen).
+
+## Regel „Regie vor dem ersten Bild“ (Nutzer am 17.12.2026, nach Referenz DhBYLz3oBG6)
+Vor jeder Animation diese vier Punkte je Szene festlegen (im Code als Kommentar notieren), sonst wählt man überall die sichere, langweilige Lösung:
+1. **Bewegung:** Ein- und Ausfedern, nie gleichförmig. Vor großen Sprüngen kurz ausholen (Zahl taucht ab, bevor sie hochzählt; Lupe weicht vor dem Einschlag zurück).
+   Nach dem Stopp schwingen Teile nach (Auto nickt nach dem Bremsen, Zahl/Logo schießen kurz über und setzen sich).
+2. **Licht:** genau ein heller Punkt je Einstellung, der Rest fällt ab. Der Lichtfokus wandert mit dem Thema; was nicht mehr dran ist, wird dunkler (300 € tritt zurück, wenn 800 € kommt).
+3. **Kamera:** je Szene Startpunkt, Endpunkt und Grund (aufziehen = Zusammenhang zeigen, heranfahren = ins Detail, Neigen = „es wird schlimmer“). Inhalte bleiben auch im Zoom zwischen 14 % und 60 %.
+4. **Ton:** jede große Bewegung hat ein Geräusch. **Eine** Stelle bekommt Stille (0,5–0,7 s, Musik und Effekte aus), direkt vor der Wende, danach ein Einschlag.
+Prüfen: einmal ohne Ton ansehen (versteht man es?), einmal nur hören (trägt der Ton?).
