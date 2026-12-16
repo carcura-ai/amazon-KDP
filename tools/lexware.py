@@ -2,7 +2,9 @@
 """Kompakte Lexware-Abfragen (Schlüssel injiziert der Proxy, nie im Code).
   lexware.py offen | bezahlt | alle          Rechnungen als Kurztabelle
   lexware.py ausgaben                        Ausgabenbelege nach Kategorie
-  lexware.py upload <pdf> [<pdf> ...]        PDFs als Beleg hochladen
+  lexware.py upload <pdf> [<pdf> ...]        PDFs als Beleg hochladen (nur AUSGABEN: Lexware legt Uploads
+                                             als Ausgabe an. Flatpay-/Kartenbelege sind Einnahmen -> nicht
+                                             hochladen, Alex erfasst sie in der App als „Einnahme“)
   lexware.py positionen                      Rechnungspositionen (ohne Storno), ohne Kundennamen
 """
 import json, subprocess, sys, time, collections

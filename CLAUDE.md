@@ -114,6 +114,8 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
 
 - **Keine Rechnungen mit PayPal** (Nutzer, 15.12.2026): Auf Rechnungen nur Überweisung (IBAN), nie PayPal-Link/-QR-Code.
   Vor dem Versenden jede Lexware-Rechnung als PDF prüfen (`pdftotext … | grep -i paypal` muss leer sein).
+- **Flatpay-/Kartenbelege sind Einnahmen** (Fehler 10.12.2026: per `lexware.py upload` als Ausgabe gelandet). Nie über `upload`
+  hochladen; Alex erfasst sie in der Lexware-App als Belegtyp „Einnahme“. Nach jedem Upload Belegtyp in Lexware prüfen.
 - Kartenzahlung läuft über **Flatpay**. Bezahlte Aufträge im Auftragsbuch mit Zahlungsart markieren (Karte/Flatpay, bar, Rechnung).
 - **Bargeld, das Alex meldet, ist privat** → ohne Rückfrage in `privat/bargeld-privat.md` eintragen (in .gitignore, nie committen).
   Ausnahme: „Kunde hat bar gegeben, wir zahlen es ein“ → Geschäftseinnahme, ins Auftragsbuch.
