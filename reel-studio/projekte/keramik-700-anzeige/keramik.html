@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>700 € – Keramik-Anzeige</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,600&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#07080A}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Meta-Anzeige „700 € – klingt viel?“ (Keramik, Winter, Frist 31.12.2026), 9:16, 31 s, Stimme „Alexander“ (ElevenLabs).
+   Formular-Karte in Stories deckt 64–92 % der Höhe ab → alle Inhalte zwischen y 269 (14 %) und y 1150 (60 %), darunter nur Boden.
+   Aussagen: Salz und Dreck greifen ungeschützten Lack an, er wird stumpf; am Steinschlag kommt Salz ans Blech (nur dort, wo der Lack verletzt ist).
+   Kosten (Recherche 16.12.2026): Smart Repair bis ca. 300 € je Stelle, Neulackierung bis ca. 800 € je Bauteil; Wertverlust ohne Zahl.
+   Keramik: Salz und Dreck perlen ab, Waschen leichter, Glanz bleibt (nicht „verhindert Rost“). Preis ab 700 € bis 31.12.2026. */
+const W = 1080, H = 1920, DAUER = 31.0, OBEN = 269, UNTEN = 1150;
+// Zeiten = Wortanfänge aus ausgabe/stimme.woerter.json
+const T = { fuer: 1.16, eine: 1.27, kerW: 1.53, klingt: 2.89, viel: 3.25, warte: 3.75, kurz: 4.15, im: 4.85, winter: 5.0, greifen: 5.44,
+  salz: 5.80, dreck: 6.31, lack: 7.69, erst: 8.42, stumpf: 9.0, dann: 9.65, stein: 10.38, salzB: 11.58, blech: 12.20,
+  ausb: 12.85, bis1: 13.71, d300: 13.93, euro1: 14.51, stelle: 15.02, neu: 15.58, bis2: 16.51, d800: 16.80, bauteil: 17.82,
+  mit: 18.62, keramik: 18.84, perlt: 19.42, salz2: 19.78, waschen: 21.02, glanz: 22.25,
+  komm: 23.24, carcura: 23.93, preis: 24.76, euro: 25.45, frist: 26.0, datum: 26.55, tipp: 27.96 };
+const GELB = '#E8F320', ROT = '#FF5A4F', WEISS = '#F4F5F7', GRAU = '#A9ADB5';
+const c = document.getElementById('c'), x = c.getContext('2d');
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const p = (t, a, b) => b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a));
+const eo = v => 1 - Math.pow(1 - v, 3);                       // schnell, dann langsam
+const eo5 = v => 1 - Math.pow(1 - v, 5);
+const eio = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+const eback = v => { const k = 1.4; return 1 + (k + 1) * Math.pow(v - 1, 3) + k * Math.pow(v - 1, 2); };
+const lerp = (a, b, v) => a + (b - a) * v;
+const mix = (a, b, v) => a.map((q, i) => Math.round(lerp(q, b[i], v)));
+const sichtbar = (t, a, b, ein = .3, aus = .3) => Math.min(p(t, a, a + ein), 1 - p(t, b - aus, b));
+function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; let r = Math.imul(s ^ s >>> 15, 1 | s); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+function textur(w, h, fn) { const o = document.createElement('canvas'); o.width = w; o.height = h; fn(o.getContext('2d'), w, h); return o; }
+
+// ---------- Stimmung: Winter (kalt) → Kosten (dunkel) → Keramik (gelbes Licht) ----------
+function stimmung(t) {
+  return { dunkel: sichtbar(t, T.ausb - .3, T.keramik + .1, .5, .25), ker: p(t, T.keramik, T.keramik + .8) };
+}
+const R1 = rng(3);
+const FLOCKEN = Array.from({ length: 140 }, () => ({ x: R1() * W, y: R1() * H, r: 1.2 + R1() * 3.8, v: 40 + R1() * 90, w: R1() * 6.3, z: R1() }));
+function hintergrund(t, s) {
+  const oben = mix(mix([16, 24, 38], [14, 8, 10], s.dunkel), [10, 10, 9], s.ker * .6), unten = mix([5, 7, 12], [6, 6, 5], s.ker);
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgb(${oben})`); g.addColorStop(.62, `rgb(${unten})`); g.addColorStop(1, '#030304');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // ein Licht: Laterne oben mittig, kalt → Carcura-Gelb
+  const lc = mix([200, 222, 255], [232, 243, 32], s.ker);
+  const stark = (.2 + .06 * Math.sin(t * 1.7)) * (1 - .75 * s.dunkel) * (1 + .5 * s.ker);
+  x.save(); x.globalCompositeOperation = 'lighter';
+  const kegel = x.createLinearGradient(0, 150, 0, 1010); kegel.addColorStop(0, `rgba(${lc},${stark})`); kegel.addColorStop(1, `rgba(${lc},0)`);
+  x.fillStyle = kegel; x.beginPath(); x.moveTo(470, 150); x.lineTo(610, 150); x.lineTo(1000, 1010); x.lineTo(80, 1010); x.closePath(); x.fill();
+  const hof = x.createRadialGradient(540, 150, 0, 540, 150, 260); hof.addColorStop(0, `rgba(${lc},${stark * 1.6})`); hof.addColorStop(1, `rgba(${lc},0)`);
+  x.fillStyle = hof; x.fillRect(200, 0, 680, 420); x.restore();
+  const bg = x.createLinearGradient(0, 1000, 0, 1240); bg.addColorStop(0, `rgba(${lc},${.10 * (1 - s.dunkel)})`); bg.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = bg; x.fillRect(0, 1000, W, 240);
+  x.fillStyle = `rgba(${lc},${.25 * (1 - s.dunkel)})`; x.fillRect(80, 1000, 920, 2);
+  // Schnee bis zur Keramik, bei den Kosten gedämpft
+  const sa = (1 - s.ker) * (1 - .7 * s.dunkel);
+  if (sa > 0) for (const f of FLOCKEN) {
+    const y = (f.y + t * f.v) % (H * .62), xx = (f.x + Math.sin(t * .8 + f.w) * 26 + W) % W;
+    x.globalAlpha = sa * (.25 + .55 * f.z); x.fillStyle = '#fff'; x.beginPath(); x.arc(xx, y + 120, f.r, 0, Math.PI * 2); x.fill();
+  }
+  x.globalAlpha = 1;
+}
+function vignette() {
+  const v = x.createRadialGradient(W / 2, 760, 380, W / 2, 760, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)');
+  x.fillStyle = v; x.fillRect(0, 0, W, H);
+}
+
+// ---------- Text ----------
+function wort(s, cx, y, o = {}) {
+  const { size = 56, w = 700, col = WEISS, a = 1, sc = 1, glow = 0, it = false, align = 'center' } = o;
+  if (a <= 0) return 0;
+  x.save(); x.globalAlpha = a; x.translate(cx, y); x.scale(sc, sc); x.font = `${it ? 'italic ' : ''}${w} ${size}px Poppins`;
+  x.fillStyle = col; x.textAlign = align; x.textBaseline = 'alphabetic'; if (glow) { x.shadowColor = col; x.shadowBlur = glow; }
+  x.fillText(s, 0, 0); x.restore(); return 1;
+}
+function breite(s, size, w, it) { x.save(); x.font = `${it ? 'italic ' : ''}${w} ${size}px Poppins`; const b = x.measureText(s).width; x.restore(); return b; }
+// Wort-für-Wort-Zeile: jedes Wort fällt zum gesprochenen Zeitpunkt aus der Unschärfe nach oben ein (schnell, dann ruhig)
+function zeile(t, woerter, y, o = {}) {
+  const { size = 56, w = 700, col = WEISS, it = false, a = 1, hl = {} } = o;
+  const abst = size * .3, bs = woerter.map(([q]) => breite(q, size, w, it));
+  let X = W / 2 - (bs.reduce((s, b) => s + b, 0) + abst * (woerter.length - 1)) / 2;
+  woerter.forEach(([q, t0], i) => {
+    const v = p(t, t0 - .04, t0 + .32), e = eo5(v);
+    wort(q, X, y + (1 - e) * 34, { size, w, col: hl[q] || col, a: a * cl(v * 2.2), it, align: 'left', glow: hl[q] ? 18 : 0 });
+    X += bs[i] + abst;
+  });
+}
+
+// ---------- Auto (gefüllte Silhouette, lokale Box 1000 × 330, Boden bei y 324) ----------
+function karosse() {
+  x.beginPath(); x.moveTo(70, 250); x.lineTo(45, 240); x.quadraticCurveTo(28, 200, 62, 176); x.quadraticCurveTo(120, 150, 250, 136);
+  x.bezierCurveTo(330, 82, 430, 62, 520, 68); x.bezierCurveTo(600, 74, 660, 108, 702, 134);
+  x.quadraticCurveTo(860, 148, 940, 174); x.quadraticCurveTo(988, 196, 975, 236); x.lineTo(958, 250); x.lineTo(864, 250);
+  x.arc(790, 250, 74, 0, Math.PI, true); x.lineTo(304, 250); x.arc(230, 250, 74, 0, Math.PI, true); x.lineTo(70, 250); x.closePath();
+}
+const R2 = rng(21);
+const KRUSTE = textur(1000, 330, (g, w, h) => {
+  for (let i = 0; i < 5200; i++) { const yy = h - Math.pow(R2(), 1.6) * h; g.fillStyle = `rgba(${236 + R2() * 19},${236 + R2() * 19},${230 + R2() * 25},${.25 + R2() * .6})`; g.fillRect(R2() * w, yy, 1 + R2() * 3, 1 + R2() * 3); }
+  for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(230,228,220,${.15 + R2() * .35})`; g.lineWidth = 1 + R2() * 2; const x0 = R2() * w, y0 = h * .45 + R2() * h * .55; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (R2() - .5) * 8, y0 - 8 - R2() * 26); g.stroke(); }
+});
+function auto(t, o) {
+  const { cx = 540, cy = 860, sc = .82, a = 1, kruste = 0, glanz = 0, gelbX = -1, augen = 0 } = o;
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.translate(cx, cy); x.scale(sc, sc); x.translate(-500, -250);
+  // Schatten
+  const sh = x.createRadialGradient(510, 326, 10, 510, 326, 520); sh.addColorStop(0, 'rgba(0,0,0,.6)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = sh; x.beginPath(); x.ellipse(510, 326, 520, 34, 0, 0, Math.PI * 2); x.fill();
+  // Lack
+  karosse();
+  const lg = x.createLinearGradient(0, 60, 0, 260); lg.addColorStop(0, `rgb(${mix([62, 68, 80], [70, 76, 90], glanz)})`); lg.addColorStop(.45, `rgb(${mix([34, 37, 44], [28, 31, 38], glanz)})`); lg.addColorStop(1, '#121317');
+  x.fillStyle = lg; x.fill();
+  x.save(); karosse(); x.clip();
+  // Reflexlinie (wird mit Glanz kräftiger)
+  x.strokeStyle = `rgba(255,255,255,${.16 + .5 * glanz})`; x.lineWidth = 5; x.beginPath(); x.moveTo(80, 188); x.quadraticCurveTo(500, 168, 950, 196); x.stroke();
+  // Salzkruste von unten
+  if (kruste > 0) { const hh = 330 * kruste; x.globalAlpha = a * cl(kruste * 1.6); x.drawImage(KRUSTE, 0, 330 - hh, 1000, hh, 0, 330 - hh, 1000, hh); x.globalAlpha = a; }
+  // gelbe Keramik-Schicht wischt von links nach rechts
+  if (gelbX > -1) {
+    const gx = gelbX * 1100 - 50;
+    const gg = x.createLinearGradient(gx - 140, 0, gx + 20, 0); gg.addColorStop(0, 'rgba(232,243,32,0)'); gg.addColorStop(.8, 'rgba(232,243,32,.55)'); gg.addColorStop(1, 'rgba(255,255,220,.95)');
+    x.fillStyle = gg; x.fillRect(gx - 140, 0, 160, 330);
+  }
+  x.restore();
+  // Fenster
+  x.beginPath(); x.moveTo(300, 140); x.bezierCurveTo(360, 98, 440, 84, 520, 86); x.bezierCurveTo(580, 90, 625, 112, 650, 136); x.closePath();
+  const fg = x.createLinearGradient(300, 86, 650, 140); fg.addColorStop(0, '#0b0d12'); fg.addColorStop(.5, `rgba(120,140,170,${.25 + .25 * glanz})`); fg.addColorStop(1, '#0b0d12');
+  x.fillStyle = fg; x.fill();
+  x.strokeStyle = 'rgba(0,0,0,.6)'; x.lineWidth = 6; x.beginPath(); x.moveTo(470, 86); x.lineTo(468, 140); x.stroke();
+  // Scheinwerfer als „Augen“: müde (halb zu) → wach
+  const offen = lerp(.25, 1, augen);
+  x.save(); x.translate(948, 192); x.fillStyle = `rgba(255,250,225,${.55 + .4 * augen})`; x.shadowColor = 'rgba(255,250,220,.9)'; x.shadowBlur = 14 + 20 * augen;
+  x.beginPath(); x.ellipse(0, 0, 22, 13 * offen, -.25, 0, Math.PI * 2); x.fill(); x.restore();
+  x.fillStyle = 'rgba(255,70,60,.85)'; x.beginPath(); x.ellipse(60, 196, 10, 7, 0, 0, Math.PI * 2); x.fill();
+  // Räder
+  for (const rx of [230, 790]) {
+    x.fillStyle = '#0a0a0c'; x.beginPath(); x.arc(rx, 250, 66, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = `rgba(200,205,215,${.5 + .4 * glanz})`; x.lineWidth = 6; x.beginPath(); x.arc(rx, 250, 36, 0, Math.PI * 2); x.stroke();
+    if (kruste > 0) { x.fillStyle = `rgba(235,233,226,${.5 * kruste})`; x.beginPath(); x.arc(rx, 250, 66, .1, Math.PI - .1); x.fill(); }
+  }
+  x.restore();
+}
+
+// ---------- Lupe auf den Lack (Nahaufnahme): Salz + Dreck → stumpf → Steinschlag → Rost ----------
+const LX = 540, LY = 720, LR = 270;
+const R3 = rng(77);
+const KRISTALLE = Array.from({ length: 150 }, () => ({ x: (R3() - .5) * 2 * LR, y: (R3() - .5) * 2 * LR, s: 5 + R3() * 13, r: R3() * 1.6, t: R3(), d: R3() < .35 }));
+const MATT = textur(2 * LR, 2 * LR, (g, w, h) => { for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(220,220,214,${R3() * .22})`; g.fillRect(R3() * w, R3() * h, 2, 2); } });
+function lupe(t, a) {
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a;
+  x.beginPath(); x.arc(LX, LY, LR, 0, Math.PI * 2); x.clip();
+  const lg = x.createLinearGradient(LX - LR, LY - LR, LX + LR, LY + LR); lg.addColorStop(0, '#2b3442'); lg.addColorStop(.5, '#1a2029'); lg.addColorStop(1, '#10141a');
+  x.fillStyle = lg; x.fillRect(LX - LR, LY - LR, 2 * LR, 2 * LR);
+  x.globalCompositeOperation = 'lighter'; const sp = x.createLinearGradient(LX - LR, LY + 80, LX + LR, LY - 120);
+  const glanzRest = 1 - .8 * p(t, T.stumpf - .1, T.stumpf + .5);
+  sp.addColorStop(.35, 'rgba(255,255,255,0)'); sp.addColorStop(.5, `rgba(200,220,255,${.22 * glanzRest})`); sp.addColorStop(.65, 'rgba(255,255,255,0)');
+  x.fillStyle = sp; x.fillRect(LX - LR, LY - LR, 2 * LR, 2 * LR); x.globalCompositeOperation = 'source-over';
+  // Salzkristalle (weiß) ab „Salz“, Dreckpunkte (braun) ab „Dreck“
+  const mS = eo(p(t, T.salz - .1, T.lack + .3)), mD = eo(p(t, T.dreck - .1, T.lack + .5));
+  for (const k of KRISTALLE) {
+    if (k.t > (k.d ? mD : mS)) continue;
+    x.save(); x.translate(LX + k.x, LY + k.y); x.rotate(k.r); x.globalAlpha = a * .9;
+    if (k.d) { x.fillStyle = 'rgba(120,92,60,.85)'; x.beginPath(); x.arc(0, 0, k.s * .45, 0, Math.PI * 2); x.fill(); }
+    else { x.fillStyle = '#f3f2ec'; x.fillRect(-k.s / 2, -k.s / 2, k.s, k.s); x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(-k.s / 2, -k.s / 2, k.s, 2.2); }
+    x.restore();
+  }
+  const st = eo(p(t, T.stumpf, T.stumpf + .6)); if (st > 0) { x.globalAlpha = a * st; x.drawImage(MATT, LX - LR, LY - LR); }
+  // Steinschlag: Lack platzt ab (Blitz + graue Macke), dann frisst sich Rost von dort aus
+  const cx = LX + 70, cy = LY + 60;
+  if (t >= T.stein) {
+    const ro = p(t, T.salzB, T.blech + .7);
+    if (ro > 0) {
+      x.globalAlpha = a * cl(ro * 3);
+      const halo = x.createRadialGradient(cx, cy, 6, cx, cy, 20 + 80 * eo(ro)); halo.addColorStop(0, 'rgba(170,74,24,.95)'); halo.addColorStop(.6, 'rgba(150,70,30,.55)'); halo.addColorStop(1, 'rgba(120,60,30,0)');
+      x.fillStyle = halo; x.beginPath(); x.arc(cx, cy, 20 + 80 * eo(ro), 0, Math.PI * 2); x.fill();
+    }
+    x.globalAlpha = a; x.fillStyle = '#9aa0a8'; x.beginPath(); x.moveTo(cx - 16, cy - 6); x.lineTo(cx - 4, cy - 15); x.lineTo(cx + 14, cy - 8); x.lineTo(cx + 12, cy + 10); x.lineTo(cx - 10, cy + 13); x.closePath(); x.fill();
+    if (ro > 0) { x.globalAlpha = a * cl(ro * 2); x.fillStyle = 'rgba(120,50,20,.9)'; x.beginPath(); x.arc(cx, cy, 6 + 4 * ro, 0, Math.PI * 2); x.fill(); }
+    const bl = 1 - p(t, T.stein, T.stein + .35);
+    if (bl > 0) { x.globalAlpha = a * bl; const f = x.createRadialGradient(cx, cy, 0, cx, cy, 160); f.addColorStop(0, 'rgba(255,255,255,.95)'); f.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = f; x.fillRect(cx - 160, cy - 160, 320, 320); }
+  }
+  x.restore();
+  x.save(); x.globalAlpha = a; x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 6; x.beginPath(); x.arc(LX, LY, LR, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 18; x.beginPath(); x.arc(LX, LY, LR + 14, 0, Math.PI * 2); x.stroke(); x.restore();
+}
+function roundRect(X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+function chip(t, t0, s, y, gut, b = 1) {
+  const v = p(t, t0 - .05, t0 + .4); if (v <= 0) return;
+  const e = eback(v), size = 40, tb = breite(s, size, 700), w = tb + 110, X = W / 2 - w / 2;
+  x.save(); x.globalAlpha = cl(v * 2.5) * b; x.translate(W / 2, y); x.scale(lerp(.6, 1, e), lerp(.6, 1, e)); x.translate(-W / 2, -y);
+  x.fillStyle = gut ? 'rgba(232,243,32,.14)' : 'rgba(255,90,79,.16)'; roundRect(X, y - 40, w, 80, 40); x.fill();
+  x.strokeStyle = gut ? 'rgba(232,243,32,.7)' : 'rgba(255,90,79,.75)'; x.lineWidth = 3; x.stroke();
+  x.fillStyle = gut ? GELB : ROT; x.beginPath(); x.arc(X + 42, y, 20, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#0a0a0b'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath();
+  if (gut) { x.moveTo(X + 32, y + 1); x.lineTo(X + 40, y + 9); x.lineTo(X + 53, y - 8); } else { x.moveTo(X + 34, y - 8); x.lineTo(X + 50, y + 8); x.moveTo(X + 50, y - 8); x.lineTo(X + 34, y + 8); }
+  x.stroke();
+  wort(s, X + 78, y + 14, { size, w: 700, align: 'left', a: cl(v * 2.5) * b });
+  x.restore();
+}
+
+// ---------- Keramik: Regen perlt ab, Salz prallt ab ----------
+const R4 = rng(5);
+const REGEN = Array.from({ length: 26 }, () => ({ x: 150 + R4() * 780, d: R4() * 1.6, s: 7 + R4() * 7 }));
+const KOERNER = Array.from({ length: 22 }, () => ({ d: R4() * 1.1, y: 640 + R4() * 200, v: .8 + R4() * .6 }));
+function dachY(X) { // Oberkante des Autos (Szene Keramik: cx 540, cy 860, sc .82) – genähert
+  const lx = (X - 540) / .82 + 500; const u = cl((lx - 250) / 700);
+  return 860 + (lerp(lerp(136, 68, cl(u * 2.2)), 174, cl((u - .5) * 2)) - 250) * .82;
+}
+function regen(t, a) {
+  if (a <= 0 || t < T.perlt) return;
+  for (const r of REGEN) {
+    const ta = T.perlt + r.d, tf = ta + .45; if (t < ta) continue;
+    const yd = dachY(r.x) - r.s;
+    x.save(); x.globalAlpha = a;
+    if (t < tf) { const v = p(t, ta, tf); x.strokeStyle = 'rgba(190,220,255,.7)'; x.lineWidth = 3; const yy = lerp(300, yd, v * v); x.beginPath(); x.moveTo(r.x, yy - 26); x.lineTo(r.x, yy); x.stroke(); }
+    else { // Perle bildet sich und rollt seitlich ab
+      const v = t - tf, dir = r.x < 540 ? -1 : 1, xx = r.x + dir * 260 * v * v, yy = dachY(xx) - r.s + (Math.abs(xx - 540) > 380 ? (v - .8) * 900 * cl(v - .8) : 0);
+      const g = x.createRadialGradient(xx - r.s * .35, yy - r.s * .35, 1, xx, yy, r.s); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.4, 'rgba(170,210,255,.55)'); g.addColorStop(1, 'rgba(90,150,230,.35)');
+      x.fillStyle = g; x.beginPath(); x.ellipse(xx, yy, r.s, r.s * .9, 0, 0, Math.PI * 2); x.fill();
+    }
+    x.restore();
+  }
+}
+function salzPrall(t, a) {
+  if (a <= 0 || t < T.salz2) return;
+  for (const k of KOERNER) {
+    const t0 = T.salz2 + k.d, v = t - t0; if (v < 0) continue;
+    const ziel = 160, xx = -20 + v * 900 * k.v, getroffen = xx > ziel;
+    const X = getroffen ? ziel - (xx - ziel) * .55 : xx, Y = k.y + (getroffen ? -(xx - ziel) * .35 + (xx - ziel) * (xx - ziel) * .0012 : 0);
+    if (X < -40 || Y > 1000) continue;
+    x.save(); x.globalAlpha = a * .9; x.translate(X, Y); x.rotate(v * 8); x.fillStyle = '#f1f0ea'; x.fillRect(-6, -6, 12, 12); x.restore();
+  }
+}
+
+// ---------- Kosten: Zahl zählt schnell hoch und schlägt rot ein ----------
+function kosten(t, a, label, tl, wert, t0, t1, einheit, te, y) {
+  wort(label, W / 2, y, { size: 46, w: 700, a: a * eo(p(t, tl - .05, tl + .3)) });
+  const v = p(t, t0 - .25, t0 + .05); if (v <= 0) return;
+  const z = Math.round(wert * eo5(p(t, t0 - .05, t1)) / 10) * 10, wack = (1 - p(t, t1, t1 + .3)) * (t >= t1 ? 1 : 0);
+  x.save(); x.globalAlpha = a * cl(v * 2); x.translate(Math.sin(t * 90) * 10 * wack, 0);
+  x.font = '600 58px Poppins'; const bb = x.measureText('bis ').width; x.font = '800 150px Poppins'; const zb = x.measureText(z + ' €').width;
+  const X = W / 2 - (bb + zb) / 2; x.textAlign = 'left';
+  x.fillStyle = GRAU; x.font = '600 58px Poppins'; x.fillText('bis ', X, y + 150);
+  x.fillStyle = ROT; x.shadowColor = 'rgba(255,90,79,.5)'; x.shadowBlur = 30; x.font = '800 150px Poppins'; x.fillText(z + ' €', X + bb, y + 150); x.restore();
+  wort(einheit, W / 2, y + 210, { size: 40, w: 600, col: GRAU, a: a * eo(p(t, te - .05, te + .3)) });
+}
+
+// ---------- Angebot ----------
+const LOGO = new Image(); LOGO.src = '../../brand/logo_weiss.png';
+function logo(cy, b, a) { if (a <= 0 || !LOGO.naturalWidth) return; const h = b * LOGO.naturalHeight / LOGO.naturalWidth; x.save(); x.globalAlpha = a; x.drawImage(LOGO, (W - b) / 2, cy - h / 2, b, h); x.restore(); }
+function angebot(t) {
+  const a = sichtbar(t, T.komm - .1, DAUER + 1, .35, .1); if (a <= 0) return;
+  const lv = eo5(p(t, T.komm - .1, T.carcura + .3)), hoch = eio(p(t, T.preis - .35, T.preis + .15));   // groß in der Mitte, dann nach oben
+  logo(lerp(600, 345, hoch), lerp(lerp(380, 520, lv), 300, hoch), a * lv);
+  const v1 = eo5(p(t, T.preis + .12, T.preis + .5));
+  wort('Keramikversiegelung', W / 2, 500 + (1 - v1) * 30, { size: 58, w: 700, a: a * v1 });
+  // Preis zählt hoch, schnell dann langsam
+  const z = Math.round(700 * eo5(p(t, T.preis + .15, T.euro + .35))), v2 = p(t, T.preis + .15, T.preis + .4);
+  if (v2 > 0) {
+    x.save(); x.globalAlpha = a * cl(v2 * 2); x.font = '600 60px Poppins'; const ab = x.measureText('ab ').width; x.font = '800 190px Poppins'; const zb = x.measureText(z + ' €').width;
+    const X = W / 2 - (ab + zb) / 2; x.fillStyle = GRAU; x.font = '600 60px Poppins'; x.textAlign = 'left'; x.fillText('ab ', X, 700);
+    x.fillStyle = GELB; x.shadowColor = 'rgba(232,243,32,.45)'; x.shadowBlur = 30; x.font = '800 190px Poppins'; x.fillText(z + ' €', X + ab, 700); x.restore();
+  }
+  wort('inkl. Handwäsche, Kneten und Politur', W / 2, 778, { size: 36, w: 400, col: GRAU, a: a * eo(p(t, T.euro, T.euro + .4)) });
+  // Frist-Pille
+  const v3 = p(t, T.frist, T.frist + .45);
+  if (v3 > 0) {
+    const e = eback(v3), s = 'Preis gilt nur bis 31.12.2026', tb = breite(s, 44, 700), w = tb + 80;
+    x.save(); x.globalAlpha = a * cl(v3 * 2.5); x.translate(W / 2, 880); x.scale(lerp(.7, 1, e), lerp(.7, 1, e));
+    const puls = 1 + .03 * Math.sin((t - T.datum) * 6) * p(t, T.datum, T.datum + .3) * (1 - p(t, T.tipp, T.tipp + .5));
+    x.scale(puls, puls); x.fillStyle = GELB; roundRect(-w / 2, -48, w, 96, 48); x.fill();
+    wort(s, 0, 15, { size: 44, w: 700, col: '#0A0A0B', a: a * cl(v3 * 2.5) }); x.restore();
+  }
+  // Hinweis auf die Karte darunter
+  const v4 = p(t, T.tipp, T.tipp + .4);
+  if (v4 > 0) {
+    zeile(t, [['Tipp', T.tipp], ['unten', T.tipp + .24], ['auf', T.tipp + .56], ['deine', T.tipp + .76], ['Antwort', T.tipp + .96]], 1010, { size: 46, w: 700 });
+    const b = Math.sin(t * 5) * 10 * p(t, T.tipp + .4, T.tipp + .8);
+    x.save(); x.globalAlpha = a * eo(v4); x.strokeStyle = GELB; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(540, 1050 + b); x.lineTo(540, 1110 + b); x.moveTo(512, 1084 + b); x.lineTo(540, 1112 + b); x.lineTo(568, 1084 + b); x.stroke(); x.restore();
+  }
+}
+
+// ---------- Ablauf ----------
+function render(t) {
+  const s = stimmung(t);
+  hintergrund(t, s);
+  const drift = Math.sin(t * .5) * 6;
+  // Szene 1: „700 €“ knallt rein, „Klingt viel?“, „Warte kurz.“ – darunter das Auto im Schnee
+  auto(t, { cx: 540 + drift, cy: 960, sc: .7, a: sichtbar(t, -1, T.im + .5, .01, .45), kruste: lerp(.15, .45, eo(p(t, 0, T.im + .5))) });
+  const s1 = sichtbar(t, -1, T.im + .25, .01, .35);
+  if (s1 > 0) {
+    const rueck = eio(p(t, T.warte - .4, T.warte - .05)), v = p(t, -.12, .12), wack = 1 - p(t, .05, .45);
+    x.save(); x.translate(W / 2 + Math.sin(t * 90) * 14 * wack, lerp(520, 400, rueck) + Math.cos(t * 77) * 10 * wack); x.scale(lerp(1, .6, rueck), lerp(1, .6, rueck));
+    wort('700 €', 0, 0, { size: 230, w: 800, col: GELB, a: s1 * cl(v * 3), sc: lerp(1.6, 1, eo5(v)), glow: 34 });
+    x.restore();
+    zeile(t, [['für', T.fuer], ['eine', T.eine], ['Keramikversiegelung', T.kerW]], lerp(620, 470, rueck), { size: lerp(48, 40, rueck), w: 600, col: GRAU, a: s1 });
+    zeile(t, [['Klingt', T.klingt], ['viel?', T.viel]], lerp(730, 570, rueck), { size: lerp(72, 56, rueck), w: 800, a: s1, hl: { 'viel?': ROT } });
+    zeile(t, [['Warte', T.warte], ['kurz.', T.kurz]], 690, { size: 96, w: 800, a: s1 });
+  }
+  // Szene 2 + 3: Lupe auf den Lack (Salz, Dreck, stumpf, Steinschlag, Rost)
+  const lupA = sichtbar(t, T.im - .1, T.ausb + .2, .5, .4);
+  if (lupA > 0) {
+    const e = eo(p(t, T.im - .1, T.im + .5)), sw = (1 - p(t, T.stein, T.stein + .3)) * (t >= T.stein ? 1 : 0);
+    x.save(); x.translate(LX + Math.sin(t * 80) * 12 * sw, LY + lerp(200, 0, e)); x.scale(lerp(.3, 1, e), lerp(.3, 1, e)); x.translate(-LX, -LY); lupe(t, lupA); x.restore();
+  }
+  const s2 = sichtbar(t, T.im, T.dann + .1, .3, .3);
+  if (s2 > 0) {
+    zeile(t, [['Im', T.im], ['Winter:', T.winter]], 310, { size: 40, w: 600, col: GRAU, a: s2 });
+    zeile(t, [['Salz', T.salz], ['+', T.dreck - .15], ['Dreck', T.dreck]], 388, { size: 66, w: 800, a: s2, hl: { 'Salz': '#CFE2FF', 'Dreck': '#C49A6C' } });
+  }
+  const s3 = sichtbar(t, T.dann, T.ausb + .1, .3, .3);
+  if (s3 > 0) zeile(t, [['Steinschlag', T.stein], ['+', T.salzB - .12], ['Salz', T.salzB], ['=', T.blech - .15], ['Rost', T.blech]], 375, { size: 56, w: 800, a: s3, hl: { 'Rost': ROT } });
+  const sc = sichtbar(t, T.stumpf - .1, T.ausb + .1, .3, .3);
+  if (sc > 0) {
+    const CH = [[T.stumpf, 'Lack wird stumpf'], [T.blech, 'Salz kommt ans Blech']];
+    CH.forEach(([t0, txt], k) => {
+      const weg = k < 1 ? eo(p(t, CH[k + 1][0] - .12, CH[k + 1][0] + .02)) : 0; if (weg >= 1) return;
+      x.save(); x.translate(0, -weg * 40); chip(t, t0, txt, 1050, false, sc * Math.pow(1 - weg, 3)); x.restore();
+    });
+  }
+  // Szene 4: was das kostet
+  const s4 = sichtbar(t, T.ausb - .1, T.keramik + .25, .3, .35);
+  if (s4 > 0) {
+    kosten(t, s4, 'Ausbessern', T.ausb, 300, T.d300, T.euro1 + .1, 'pro Stelle', T.stelle, 330);
+    kosten(t, s4, 'Neu lackieren', T.neu, 800, T.d800, T.d800 + .7, 'pro Bauteil', T.bauteil, 680);
+    chip(t, T.bauteil - .25, 'Dazu: Wertverlust beim Verkauf', 1050, false, s4);
+  }
+  // Szene 5: Keramik – Auto glänzt, Salz und Dreck perlen ab
+  const s5 = sichtbar(t, T.mit - .05, T.komm + .05, .3, .35);
+  if (s5 > 0) {
+    auto(t, { cx: 540, cy: 860, sc: .82, a: s5, glanz: eo(p(t, T.keramik, T.keramik + 1.2)), gelbX: p(t, T.keramik, T.keramik + 1.1) * 1.1 - .05,
+      augen: eo(p(t, T.keramik + .6, T.keramik + 1.2)) });
+    zeile(t, [['Mit', T.mit], ['KERAMIK', T.keramik]], 350, { size: 74, w: 800, a: s5, hl: { 'KERAMIK': GELB } });
+    chip(t, T.perlt, 'Salz & Dreck perlen ab', 460, true, s5);
+    chip(t, T.waschen, 'Waschen geht leichter', 560, true, s5);
+    chip(t, T.glanz, 'Der Glanz bleibt', 1050, true, s5);
+    regen(t, s5); salzPrall(t, s5);
+    const gf = p(t, T.glanz, T.glanz + .3);
+    if (gf > 0) for (let k = 0; k < 5; k++) {
+      const ph = (t * 1.3 + k * .37) % 1, fx = 330 + k * 105, fy = 780 + Math.sin(k * 2.1) * 30, r = 28 * Math.sin(ph * Math.PI) * gf;
+      x.save(); x.globalAlpha = s5; x.translate(fx, fy); x.fillStyle = '#fff'; x.shadowColor = GELB; x.shadowBlur = 16;
+      x.beginPath(); x.moveTo(0, -r); x.lineTo(r * .18, 0); x.lineTo(0, r); x.lineTo(-r * .18, 0); x.closePath(); x.moveTo(-r, 0); x.lineTo(0, r * .18); x.lineTo(r, 0); x.lineTo(0, -r * .18); x.closePath(); x.fill(); x.restore();
+    }
+  }
+  angebot(t);
+  const hinweis = Math.max(sichtbar(t, T.im, T.ausb, .3, .3), sichtbar(t, T.mit, T.komm, .3, .3));
+  wort('Animation, vereinfachte Darstellung', W / 2, 1135, { size: 24, w: 400, col: 'rgba(255,255,255,.55)', a: hinweis });
+  vignette();
+  if (window.ZONEN) karte();
+}
+// Schablone der Formular-Karte (64–92 % Höhe, 16,5–83,5 % Breite) + Linien 14 % / 60 %
+function karte() {
+  x.save(); x.fillStyle = 'rgba(255,255,255,.82)'; roundRect(178, 1230, 724, 540, 40); x.fill();
+  x.fillStyle = 'rgba(0,0,0,.9)'; x.fillRect(178, 1230, 724, 110); wort('WAS SOLL GEMACHT WERDEN?', 540, 1302, { size: 40, w: 700 });
+  for (let i = 0; i < 3; i++) { x.fillStyle = 'rgba(225,230,236,1)'; roundRect(238, 1370 + i * 120, 604, 90, 30); x.fill(); }
+  x.fillStyle = 'rgba(255,0,0,.18)'; x.fillRect(0, 0, W, OBEN);
+  x.strokeStyle = 'rgba(255,0,0,.8)'; x.lineWidth = 3; x.setLineDash([16, 10]);
+  x.beginPath(); x.moveTo(0, OBEN); x.lineTo(W, OBEN); x.moveTo(0, UNTEN); x.lineTo(W, UNTEN); x.stroke(); x.restore();
+}
+window.render = render; window.DAUER = DAUER;
+Promise.all(['400', '600', '700', '800'].map(w => document.fonts.load(`${w} 40px Poppins`)).concat([document.fonts.load('italic 600 40px Poppins')]))
+  .then(() => new Promise(r => LOGO.complete ? r() : (LOGO.onload = LOGO.onerror = r)))
+  .then(() => {
+    window.schriftOk = document.fonts.check('700 40px Poppins'); window.bereit = true;
+    if (navigator.webdriver) return;
+    const q = new URLSearchParams(location.search).get('t');
+    if (q !== null) { render(parseFloat(q)); return; }
+    const t0 = performance.now(); (function lauf() { render(((performance.now() - t0) / 1000) % DAUER); requestAnimationFrame(lauf); })();
+  });
+</script>
+</body>
+</html>

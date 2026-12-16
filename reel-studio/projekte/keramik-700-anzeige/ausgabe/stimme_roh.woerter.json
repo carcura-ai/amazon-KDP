@@ -1,0 +1,372 @@
+[
+ {
+  "wort": "Siebenhundert",
+  "von": 0.0,
+  "bis": 0.72
+ },
+ {
+  "wort": "Euro",
+  "von": 0.88,
+  "bis": 1.2
+ },
+ {
+  "wort": "für",
+  "von": 1.28,
+  "bis": 1.36
+ },
+ {
+  "wort": "eine",
+  "von": 1.4,
+  "bis": 1.6
+ },
+ {
+  "wort": "Keramikversiegelung?",
+  "von": 1.68,
+  "bis": 2.96
+ },
+ {
+  "wort": "Klingt",
+  "von": 3.28,
+  "bis": 3.6
+ },
+ {
+  "wort": "viel.",
+  "von": 3.68,
+  "bis": 4.0
+ },
+ {
+  "wort": "Warte",
+  "von": 4.48,
+  "bis": 4.8
+ },
+ {
+  "wort": "kurz.",
+  "von": 4.92,
+  "bis": 5.48
+ },
+ {
+  "wort": "Im",
+  "von": 5.76,
+  "bis": 5.84
+ },
+ {
+  "wort": "Winter",
+  "von": 5.92,
+  "bis": 6.32
+ },
+ {
+  "wort": "greifen",
+  "von": 6.4,
+  "bis": 6.72
+ },
+ {
+  "wort": "Salz",
+  "von": 6.8,
+  "bis": 7.12
+ },
+ {
+  "wort": "und",
+  "von": 7.2,
+  "bis": 7.28
+ },
+ {
+  "wort": "Dreck",
+  "von": 7.36,
+  "bis": 7.6
+ },
+ {
+  "wort": "jeden",
+  "von": 7.76,
+  "bis": 8.08
+ },
+ {
+  "wort": "ungeschützten",
+  "von": 8.16,
+  "bis": 8.8
+ },
+ {
+  "wort": "Lack",
+  "von": 8.88,
+  "bis": 9.04
+ },
+ {
+  "wort": "an.",
+  "von": 9.12,
+  "bis": 9.48
+ },
+ {
+  "wort": "Erst",
+  "von": 9.68,
+  "bis": 9.92
+ },
+ {
+  "wort": "wird",
+  "von": 10.0,
+  "bis": 10.08
+ },
+ {
+  "wort": "er",
+  "von": 10.16,
+  "bis": 10.24
+ },
+ {
+  "wort": "stumpf.",
+  "von": 10.32,
+  "bis": 10.88
+ },
+ {
+  "wort": "Dann",
+  "von": 11.04,
+  "bis": 11.28
+ },
+ {
+  "wort": "reicht",
+  "von": 11.36,
+  "bis": 11.6
+ },
+ {
+  "wort": "ein",
+  "von": 11.68,
+  "bis": 11.76
+ },
+ {
+  "wort": "Steinschlag,",
+  "von": 11.84,
+  "bis": 12.72
+ },
+ {
+  "wort": "und",
+  "von": 12.76,
+  "bis": 12.8
+ },
+ {
+  "wort": "das",
+  "von": 12.92,
+  "bis": 13.04
+ },
+ {
+  "wort": "Salz",
+  "von": 13.16,
+  "bis": 13.36
+ },
+ {
+  "wort": "kommt",
+  "von": 13.44,
+  "bis": 13.6
+ },
+ {
+  "wort": "ans",
+  "von": 13.68,
+  "bis": 13.76
+ },
+ {
+  "wort": "Blech.",
+  "von": 13.84,
+  "bis": 14.36
+ },
+ {
+  "wort": "Ausbessern:",
+  "von": 14.56,
+  "bis": 15.28
+ },
+ {
+  "wort": "bis",
+  "von": 15.52,
+  "bis": 15.68
+ },
+ {
+  "wort": "dreihundert",
+  "von": 15.76,
+  "bis": 16.24
+ },
+ {
+  "wort": "Euro",
+  "von": 16.4,
+  "bis": 16.64
+ },
+ {
+  "wort": "pro",
+  "von": 16.72,
+  "bis": 16.88
+ },
+ {
+  "wort": "Stelle.",
+  "von": 16.96,
+  "bis": 17.36
+ },
+ {
+  "wort": "Neu",
+  "von": 17.76,
+  "bis": 17.92
+ },
+ {
+  "wort": "lackieren:",
+  "von": 17.96,
+  "bis": 18.56
+ },
+ {
+  "wort": "bis",
+  "von": 18.8,
+  "bis": 18.96
+ },
+ {
+  "wort": "achthundert,",
+  "von": 19.12,
+  "bis": 19.92
+ },
+ {
+  "wort": "pro",
+  "von": 20.04,
+  "bis": 20.16
+ },
+ {
+  "wort": "Bauteil.",
+  "von": 20.24,
+  "bis": 20.92
+ },
+ {
+  "wort": "Mit",
+  "von": 21.12,
+  "bis": 21.28
+ },
+ {
+  "wort": "Keramik",
+  "von": 21.36,
+  "bis": 21.92
+ },
+ {
+  "wort": "perlen",
+  "von": 22.0,
+  "bis": 22.32
+ },
+ {
+  "wort": "Salz",
+  "von": 22.4,
+  "bis": 22.72
+ },
+ {
+  "wort": "und",
+  "von": 22.76,
+  "bis": 22.8
+ },
+ {
+  "wort": "Dreck",
+  "von": 22.88,
+  "bis": 23.12
+ },
+ {
+  "wort": "ab.",
+  "von": 23.2,
+  "bis": 23.6
+ },
+ {
+  "wort": "Waschen",
+  "von": 23.76,
+  "bis": 24.08
+ },
+ {
+  "wort": "geht",
+  "von": 24.12,
+  "bis": 24.24
+ },
+ {
+  "wort": "leichter,",
+  "von": 24.32,
+  "bis": 24.88
+ },
+ {
+  "wort": "der",
+  "von": 24.96,
+  "bis": 25.04
+ },
+ {
+  "wort": "Glanz",
+  "von": 25.12,
+  "bis": 25.44
+ },
+ {
+  "wort": "bleibt.",
+  "von": 25.52,
+  "bis": 26.16
+ },
+ {
+  "wort": "Keramik",
+  "von": 26.2,
+  "bis": 26.72
+ },
+ {
+  "wort": "bei",
+  "von": 26.8,
+  "bis": 26.88
+ },
+ {
+  "wort": "Carcura,",
+  "von": 26.96,
+  "bis": 27.76
+ },
+ {
+  "wort": "ab",
+  "von": 27.88,
+  "bis": 28.0
+ },
+ {
+  "wort": "siebenhundert",
+  "von": 28.08,
+  "bis": 28.48
+ },
+ {
+  "wort": "Euro.",
+  "von": 28.64,
+  "bis": 29.2
+ },
+ {
+  "wort": "Nur",
+  "von": 29.24,
+  "bis": 29.36
+ },
+ {
+  "wort": "bis",
+  "von": 29.44,
+  "bis": 29.52
+ },
+ {
+  "wort": "zum",
+  "von": 29.56,
+  "bis": 29.76
+ },
+ {
+  "wort": "einunddreißigsten",
+  "von": 29.84,
+  "bis": 30.48
+ },
+ {
+  "wort": "Zwölften.",
+  "von": 30.56,
+  "bis": 31.36
+ },
+ {
+  "wort": "Tipp",
+  "von": 31.4,
+  "bis": 31.6
+ },
+ {
+  "wort": "unten",
+  "von": 31.76,
+  "bis": 32.08
+ },
+ {
+  "wort": "auf",
+  "von": 32.16,
+  "bis": 32.24
+ },
+ {
+  "wort": "deine",
+  "von": 32.32,
+  "bis": 32.48
+ },
+ {
+  "wort": "Antwort.",
+  "von": 32.56,
+  "bis": 33.28
+ }
+]
