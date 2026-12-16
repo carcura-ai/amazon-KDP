@@ -146,3 +146,12 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
   Meta 84,56 € (Formular 35 km 19,25 + Keramik 34,52 + Gutschein 7,31 + Politur+Keramik 17,31 + Salz IG 2,95 + Salz FB 3,22)
   → **gesamt 154,14 €** (Ziel ca. 200 €). Meta-Gruppen 52570635994407/52570680200007 enden per Enddatum 15.12. 23:59.
   Weiter aktiv mit eigenem Enddatum (von Alex freigegeben): Gutschein (bis 23.12.), Politur + Keramik (bis 02.01.), Keramik Salz (bis 25.12.).
+
+## 16.12.2026 – Video getauscht: „700 € – klingt viel?“ (Auftrag Alex: „nimm das Video und mach die Werbung wie vorher“)
+- Salz-Anzeigen 52575169210407 (IG) und 52575169392207 (FB) pausiert (10,76 €, 0 Leads, Ø 4–5 s Wiedergabe).
+- Gleiche Kampagne 52575169133407 und Gruppen weiterverwendet (keine neue Lernphase): IG 4 €/Tag (52575169164407, Formular 1652536306670848),
+  FB 3 €/Tag (52575169353207, Formular streng 1197681659270787), 45 km, ab 26. **Ende beider Gruppen auf 31.12.2026 23:59 verlängert.**
+- Video **2226348978317669** (31,5 s, Fassung 2, `reel-studio/projekte/keramik-700-anzeige`; WP-Medien 2076/2077 danach gelöscht).
+- Neue Anzeigen **52575680220207** (IG) und **52575680262807** (FB), Button „Angebot anfordern“, Text mit Reparaturkosten (bis 300 €/Stelle, bis 800 €/Bauteil, als übliche Spannen gekennzeichnet),
+  „ab 700 € – nur bis zum 31.12.2026“, „Sprecherstimme KI-generiert. Animation, vereinfachte Darstellung.“
+- Max. ca. 105 € (15 Tage × 7 €). Abbruchregel: 50 € ohne Anfrage → Angebot/Video tauschen.
