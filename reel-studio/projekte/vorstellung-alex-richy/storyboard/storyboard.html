@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Storyboard</title>
+<style>
+  /* Use the brand's own font for the whole board. */
+  @font-face { font-family: Brand; src: url("fonts/Satoshi-Medium.woff2"); font-weight: 400; }
+  @font-face { font-family: Brand; src: url("fonts/ClashDisplay-Semibold.woff2"); font-weight: 600 700; }
+  * { box-sizing: border-box; } html, body { margin: 0; background: #0B0B10; color: #f2f2f4; font-family: Brand, system-ui, sans-serif; }
+  .board { width: 1920px; padding: 40px 30px; } h1 { margin: 0 0 6px; font-size: 42px; font-weight: 600; letter-spacing: -1.2px; } h1 span { color: #8a8a94; font-weight: 400; }
+  .sub { font-size: 18px; color: #b9b9c1; margin-bottom: 26px; max-width: 1700px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(4, 450px); gap: 30px 26px; }
+  .frame { position: relative; width: 450px; height: 420px; border-radius: 10px; overflow: hidden; background: #111; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .num { position: absolute; left: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #000; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+  .hl { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-weight: 600; font-size: 24px; letter-spacing: -0.8px; }
+  .t { font-size: 13px; color: #7d7d87; margin-top: 10px; } .b { font-size: 19px; font-weight: 600; margin: 2px 0 4px; }
+  .vo { margin-top: 6px; font-size: 14.5px; color: #8BA5FD; } .d { font-size: 14.5px; color: #b9b9c1; line-height: 1.45; }
+  .mv { margin-top: 7px; font-size: 13.5px; color: #F5D04E; line-height: 1.4; } .tr { margin-top: 7px; font-size: 13.5px; color: #1FE39A; line-height: 1.4; }
+</style></head><body>
+<div class="board"><h1>Carcura <span>· Vorstellung Alex &amp; Richy · 26 s · 9:16</span></h1>
+  <div class="sub">Nur echte Fotos, KI-Stimme (gekennzeichnet). Ein Licht, Filmkorn, Tiefenfahrt durch Fotos. Untertitel Wort für Wort, ein Wort pro Satz im gelben Kasten. Alles Wichtige zwischen 14 % und 60 % der Höhe (darunter liegt die Chat-Karte). Blau = Stimme, gelb = Bewegung, grün = Übergang.</div>
+  <div class="grid" id="g"></div></div>
+<script>
+// [time, frame image (or ''), field colour, headline on the frame, title, VO line, description, motion, transition]
+const S = [
+  ['0,0–1,8 s','frames/1.jpg','#111','','Hook: Vorher → Nachher','(noch keine Stimme, nur ein harter Schlag)','Tankklappe, echtes Vorher-Foto, Etikett „Vorher“.','Kamera drückt langsam rein. Bei 0,9 s fährt ein heller Lichtbalken von oben nach unten und lässt das saubere Nachher-Foto zurück. Etikett springt auf „Nachher“.','Der Lichtbalken wird zur dünnen Linie, die Linie öffnet sich wie ein Vorhang zum Teamfoto.'],
+  ['1,8–5,6 s','frames/2.jpg','#111','Das sind Alex und Richy.','Ihr zwei','„Das sind Alex und Richy. Carcura, aus Walterschen.“','Teamfoto als 2,5D-Tiefenfahrt: ihr scharf, Halle weich im Hintergrund.','Kamera fährt langsam auf euch zu, Hintergrund wandert langsamer (Tiefe). Namen erscheinen Wort für Wort, „Richy“ im gelben Kasten. Kleine Ortsmarke „Walterschen“.','Kamera fährt in die dunkle Lücke zwischen euch, das Dunkel füllt das Bild.'],
+  ['5,6–8,6 s','frames/3.jpg','#111','Egal, was du fährst.','Die Halle','„Egal, was du fährst: Wir kümmern uns drum.“','BMW M2 in eurer Halle.','Aus dem Dunkel taucht das Auto auf, ein Lichtstreifen wandert über die Motorhaube (das eine Licht des Films).','Der Lichtstreifen bleibt als Kante stehen und wird zum Rand des ersten Leistungs-Bildes.'],
+  ['8,6–12,0 s','frames/4.jpg','#111','Politur.','Leistungen 1','„Innenraum. Handwäsche. Politur. Keramik.“','Vier echte Fotos: Cockpit, Schaum-Vorwäsche, Polierer, Abperl-Effekt.','Bei jedem Wort ein neues Bild, Wort im gelben Kasten. Das runde Polierpad dreht sich und wird zum Wassertropfen der Keramik.','Ein Tropfen fällt und reißt das Bild nach unten weg (Schnitt im Takt).'],
+  ['12,0–16,4 s','frames/5.jpg','#111','Tierhaare. Flecken. Gerüche.','Leistungen 2','„Tierhaare, Flecken, Gerüche. Leasingrückgabe. Sogar Wohnmobile.“','Innenraum vorher, dann weißer Lack mit Glanz, dann Halle.','Schneller: drei Wörter stapeln sich, ein Reißschwenk (einziger im Film) zur Leasingrückgabe. „Sogar Wohnmobile“ groß, mit kleinem Augenzwinkern-Ton.','Bild wird dunkel und weich, eine Chat-Blase steigt auf.'],
+  ['16,4–19,6 s','frames/6.jpg','#0B0B10','Schreib uns einfach.','Der Chat','„Du brauchst etwas davon? Schreib uns einfach.“','Dunkler Grund, darauf eine Chat-Blase.','„Hi, ich hab da was …“ tippt sich Buchstabe für Buchstabe ein, mit Tipp-Geräusch.','Antwort-Blase in Carcura-Gelb schiebt die erste nach oben.'],
+  ['19,6–23,2 s','frames/7.jpg','#0B0B10','Wir finden einen Weg.','Die Antwort','„Wir finden einen Weg. Für dich und dein Auto.“','Gelbe Antwort-Blase: „Wir finden einen Weg.“','Hinter den Blasen blendet das Teamfoto wieder ein, Kamera zieht diesmal langsam zurück (Kreis schließt sich).','Blasen lösen sich auf, Logo baut sich in der Mitte zusammen.'],
+  ['23,2–26,0 s','frames/8.jpg','#0B0B10','Carcura','Ende','(Stille, nur Musik klingt aus)','Logo, darunter klein „Walterschen · 45 km Umkreis“, euer Foto weich dahinter.','Ein Lichtstreifen läuft einmal über das Logo. Kamera steht ruhig.','Ende. Unterer Bereich bleibt frei für die Chat-Karte von Instagram.'],
+];
+document.getElementById('g').innerHTML = S.map(([t, img, bg, hl, b, vo, d, mv, tr], i) => `<div><div class="frame" style="background:${bg}"><div class="num">${i + 1}</div>${img ? `<img src="${img}">` : ''}${hl ? `<div class="hl">${hl}</div>` : ''}</div>
+  <div class="t">${t}</div><div class="b">${b}</div>${vo ? `<div class="vo">${vo}</div>` : ''}<div class="d">${d}</div>${mv ? `<div class="mv">${mv}</div>` : ''}<div class="tr">→ ${tr}</div></div>`).join('');
+</script></body></html>

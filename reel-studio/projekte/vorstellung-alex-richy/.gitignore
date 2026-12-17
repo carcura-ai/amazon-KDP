@@ -3,3 +3,6 @@ ausgabe/*.wav
 ausgabe/*.mp4
 ausgabe/treffer.json
 ausgabe/*.jpg
+storyboard/frames/
+storyboard/fonts/
+storyboard/*.png
