@@ -64,6 +64,7 @@ lege(fx, glitzer(), t("keramik") + .1, -9)                                 # Iri
 lege(fx, whoosh(.35, 1500, 12000), t("leasingrückgabe") - .2, -7)          # der eine Reißschwenk
 lege(fx, pop(), t("leasingrückgabe"), -9)
 lege(fx, aufschlag()[:int(.8 * SR)] * huelle(int(.8 * SR), .001, .4), t("wohnmobile"), -7)
+lege(fx, pop(), t("wohnmobile") + .3, -9)                                  # Anhänger
 lege(fx, whoosh(.5, 300, 3000), CHAT - .15, -11)                           # Wechsel in den Chat
 for k in range(9):                                                         # Tippen
     lege(fx, klick(), CHAT + .35 + k * .13 + RNG.uniform(-.02, .02), -17)

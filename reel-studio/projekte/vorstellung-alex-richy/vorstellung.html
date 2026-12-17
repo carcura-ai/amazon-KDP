@@ -32,7 +32,7 @@ const BILD = {}, NAMEN = {
   m2V: 'carcura-bmw-m2-halle-walterschen-hd_vorne.png', m2H: 'carcura-bmw-m2-halle-walterschen-hd_hinten.jpg',
   cockpit: 'carcura-innenreinigung-cockpit-hd.jpg', schaum: 'carcura-ford-schaum-vorwaesche.jpg', politur: 'carcura-politur-schwarzer-lack-hd.jpg',
   perl: 'carcura-keramik-abperleffekt-hd.jpg', boden: 'img_1693.jpg', weiss: 'carcura-weisser-lack-halle-glanz.jpg',
-  spiegel: 'carcura-schwarzer-lack-spiegelung-hd.jpg', logo: '../../brand/logo_weiss.png' };
+  spiegel: 'carcura-schwarzer-lack-spiegelung-hd.jpg', m2schaum: 'carcura-m2-handwaesche-schaum.jpg', wohnmobil: 'carcura-wohnmobil-glanz.jpg', anh: 'carcura-anhaenger-halle.jpg', logo: '../../brand/logo_weiss.png' };
 const laden = Object.entries(NAMEN).map(([k, f]) => new Promise(r => { const im = new Image(); im.onload = () => { BILD[k] = im; r(); }; im.onerror = r; im.src = f.startsWith('..') ? f : 'img/' + f; }));
 
 // Bild füllend zeichnen: Punkt (fx, fy) des Bildes liegt in (cx, cy), Maßstab s × „füllend“
@@ -141,8 +141,8 @@ function halle(t) {
 
 // ---------- 4/5 · Leistungen ----------
 const LEIST = () => [
-  [T.innen, 'cockpit', 'Innenraum', .5, .5], [T.hand, 'schaum', 'Handwäsche', .5, .55], [T.politur, 'politur', 'Politur', .42, .3], [T.keramik, 'perl', 'Keramik', .5, .45],
-  [T.tier, 'boden', 'Tierhaare', .5, .6], [T.leasing, 'weiss', 'Leasingrückgabe', .5, .5], [T.sogar, 'spiegel', 'Wohnmobile', .5, .5]];
+  [T.innen, 'cockpit', 'Innenraum', .5, .5], [T.hand, 'm2schaum', 'Handwäsche', .42, .6], [T.politur, 'politur', 'Politur', .42, .3], [T.keramik, 'perl', 'Keramik', .5, .45],
+  [T.tier, 'boden', 'Tierhaare', .5, .6], [T.leasing, 'weiss', 'Leasingrückgabe', .5, .5], [T.sogar, 'wohnmobil', 'Wohnmobile', .42, .5], [T.wohn + .3, 'anh', 'Wohnmobile', .45, .6]];
 function leistBild(i, t, s0 = 1.14) { const [t0, k, , fx, fy] = LEIST()[i]; const s = lerp(s0, 1.02, eo3(p(t, t0, t0 + 1.4))); cover(BILD[k], s, fx, fy, W / 2, 760); }
 function leistungen(t) {
   const L = LEIST(); let i = 0; while (i < L.length - 1 && t >= L[i + 1][0] - .12) i++;
@@ -165,7 +165,8 @@ function leistungen(t) {
   if (i <= 3) kasten(L[i][2], L[i][0], t, y, { size: 118 });
   if (i === 4) { kasten('Tierhaare', T.tier, t, y - 10, { size: 96 }); kasten('Flecken', T.flecken, t, y + 130, { size: 96 }); kasten('Gerüche', T.geruch, t, y + 270, { size: 96 }); }
   if (i === 5) kasten('Leasingrückgabe', T.leasing, t, y, { size: 92 });
-  if (i === 6) { zeile(t, [['Sogar', T.sogar]], y - 120, { size: 60, w: 600 }); kasten('Wohnmobile', T.wohn, t, y + 20, { size: 112 }); }
+  if (i === 7) kasten('& Anhänger', T.wohn + .35, t, y + 175, { size: 72 });
+  if (i >= 6) { zeile(t, [['Sogar', T.sogar]], y - 120, { size: 60, w: 600 }); kasten('Wohnmobile', T.wohn, t, y + 20, { size: 112 }); }
 }
 
 // ---------- 6/7 · Chat ----------
