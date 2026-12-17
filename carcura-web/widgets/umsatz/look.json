@@ -1,0 +1,8 @@
+{"level": 2, "use": "office", "core": "Umsatz dieses Monats in Euro, Jahresumsatz, Verlauf der letzten Monate gegen 1.300 € Fixkosten", "asked": "", "theme": false, "build": "digest",
+ "things": ["Kassenbon", "Tachometer", "Rechnungsblock", "Kontoauszug", "Tankanzeige", "Messbecher"],
+ "ideas": [
+  {"name": "Kassenbon", "body": "weißer Bonstreifen mit Zackenkante unten auf dunklem Grund, Summe groß", "holds": "Bonsumme = Monatsumsatz, Zeilen = Monate", "detail": "keine Artikel, keine Kunden", "own": false, "ground": "#16181D #F4F5F7 #E8F320 #0F1114", "type": "default", "rows": "Monat links, Betrag rechts, Ziffern gleich breit", "fit": 3, "calm": false},
+  {"name": "Fixkosten-Tank", "body": "senkrechter Tank in Carcura-Gelb füllt sich bis zur Linie 1.300 €", "holds": "Füllstand = Monatsumsatz, Linie = Fixkosten", "detail": "nur dieser Monat", "own": false, "ground": "#16181D #E8F320 #F4F5F7 #0F1114", "type": "default", "rows": "Jahr und Vormonat unter dem Tank", "fit": 4, "calm": false},
+  {"name": "Säulen gegen Linie", "body": "dunkle Karte, Summe groß in Weiß, gelbe Säulen der Monate mit gestrichelter Fixkostenlinie", "holds": "Hero = Monat, Säulen = Verlauf, Linie = 1.300 €", "detail": "keine Achsenbeschriftung außer Monatskürzel", "own": false, "ground": "#16181D #E8F320 #F4F5F7 #0F1114", "type": "default", "rows": "Monat und Betrag in einer Zeile", "fit": 5, "calm": false},
+  {"name": "Ruhige Zahl", "body": "weiße Karte, schwarze Ziffern, ein grauer Balken zur Fixkostengrenze", "holds": "Zahl = Monat, Balken = Anteil an 1.300 €", "detail": "kein Verlauf im Kleinen", "own": false, "ground": "#FFFFFF #16181D #8A8F98 #16181D", "type": "default", "rows": "Monat und Betrag", "fit": 4, "calm": true}
+ ]}

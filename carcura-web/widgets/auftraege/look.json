@@ -1,0 +1,8 @@
+{"level": 2, "use": "office", "core": "which car is next: car, service, day and time; then the following orders with date", "asked": "", "theme": false, "build": "meeting",
+ "things": ["job ticket on the dashboard", "date tile of a wall calendar", "parking bay number painted on the floor", "key tag with a number", "lift in the hall", "polishing pad"],
+ "ideas": [
+  {"name": "Date tile", "body": "a yellow tear-off calendar tile at the left holds the day of the next order; car name big beside it", "holds": "tile = weekday and day number, text = car, service, time", "detail": "no tear lines, no rings", "own": false, "ground": "#121419, #1B1E25, #E8F320, #F4F5F7, dark twin #121419", "type": "default", "rows": "date column at left, car bold, service gray", "fit": 5, "calm": false},
+  {"name": "Key tag", "body": "a rounded key tag shape in yellow with the days until the next car", "holds": "tag = days left, text = car and service", "detail": "no ring, no key", "own": false, "ground": "#0F1114, #E8F320, #F4F5F7", "type": "rounded", "rows": "tag number then car", "fit": 3, "calm": false},
+  {"name": "Bay floor", "body": "a dark floor with a painted yellow bay line; the next car stands in the bay as text", "holds": "bay = next order, lines below = the queue", "detail": "no car drawing", "own": false, "ground": "#16181C, #E8F320, #2A2E36", "type": "default", "rows": "time then car", "fit": 3, "calm": false},
+  {"name": "Plain card", "body": "white card, black ink, gray meta, one yellow-green dot for the next order", "holds": "first row bold = next car", "detail": "no shapes", "own": false, "ground": "#FFFFFF, #1C1C1E", "type": "default", "rows": "date, car, service", "fit": 4, "calm": true}
+ ]}

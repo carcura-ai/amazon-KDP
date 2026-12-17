@@ -1,0 +1,8 @@
+# Nur Quellen committen: keine Umsatzdaten, Kalender-Kopien oder Vorschauen
+*
+!.gitignore
+!*/
+!*/widget.js
+!*/widget.json
+!*/look.json
+!*/task.txt
