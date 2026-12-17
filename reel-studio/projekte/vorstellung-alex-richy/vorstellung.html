@@ -1,0 +1,265 @@
+<!doctype html>
+<!-- Carcura · Vorstellung Alex & Richy · 1080×1920 · nur echte Fotos.
+     Seitenvertrag: window.render(t), window.DAUER, window.bereit, window.schriftOk. ?t=… zeigt ein Standbild. -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script>
+const W = 1080, H = 1920, cv = document.getElementById('c'), x = cv.getContext('2d');
+const GELB = '#E8F320', DUNKEL = '#09090A', WEISS = '#F4F5F7', GRAU = '#A9ADB5';
+// Sicherer Bereich (Formular-/Chat-Karte von Instagram ab 64 % der Höhe)
+const OBEN = 269, UNTEN = 1150;
+
+// ---------- Zeiten: Hook 1,8 s, dann Stimme (Wortzeiten + V) ----------
+const V = 1.8;
+const T = { das: 0, alex: .56, richy: 1.16, carcura: 1.92, walt: 3.08, egal: 4.0, faehrst: 4.76, wir: 5.44, drum: 6.28,
+  innen: 6.96, hand: 7.92, politur: 8.72, keramik: 9.52, tier: 10.40, flecken: 11.32, geruch: 12.04, leasing: 12.80,
+  sogar: 14.0, wohn: 14.32, du: 15.36, davon: 16.13, schreib: 16.76, einfach: 17.20, wir2: 17.96, weg: 18.80, fuer: 19.44, auto: 20.48, ende: 21.08 };
+for (const k in T) T[k] += V;
+const DAUER = T.ende + 3.1;
+// Szenengrenzen
+const S = { team: 1.62, halle: T.egal - .22, leist: T.innen - .12, leist2: T.tier - .1, chat: T.du - .25, antwort: T.wir2 - .1, logo: T.ende + .1 };
+
+// ---------- Hilfen ----------
+const cl = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k, p = (t, a, b) => cl((t - a) / (b - a));
+const eo3 = k => 1 - Math.pow(1 - cl(k), 3), eo5 = k => 1 - Math.pow(1 - cl(k), 5), eio = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const eoExp = k => (k = cl(k)) >= 1 ? 1 : 1 - Math.pow(2, -9 * k);
+function rng(s) { return () => (s = (s * 16807) % 2147483647, (s - 1) / 2147483646); }
+
+const BILD = {}, NAMEN = {
+  tankV: 'carcura-tankklappe-vorher.jpg', tankN: 'carcura-tankklappe-nachher-ausgerichtet.jpg',
+  team: 'carcura-team-alexander-richy.jpg', teamV: 'carcura-team-alexander-richy_vorne.png', teamH: 'carcura-team-alexander-richy_hinten.jpg',
+  m2V: 'carcura-bmw-m2-halle-walterschen-hd_vorne.png', m2H: 'carcura-bmw-m2-halle-walterschen-hd_hinten.jpg',
+  cockpit: 'carcura-innenreinigung-cockpit-hd.jpg', schaum: 'carcura-ford-schaum-vorwaesche.jpg', politur: 'carcura-politur-schwarzer-lack-hd.jpg',
+  perl: 'carcura-keramik-abperleffekt-hd.jpg', boden: 'img_1693.jpg', weiss: 'carcura-weisser-lack-halle-glanz.jpg',
+  spiegel: 'carcura-schwarzer-lack-spiegelung-hd.jpg', logo: '../../brand/logo_weiss.png' };
+const laden = Object.entries(NAMEN).map(([k, f]) => new Promise(r => { const im = new Image(); im.onload = () => { BILD[k] = im; r(); }; im.onerror = r; im.src = f.startsWith('..') ? f : 'img/' + f; }));
+
+// Bild füllend zeichnen: Punkt (fx, fy) des Bildes liegt in (cx, cy), Maßstab s × „füllend“
+function cover(im, s = 1, fx = .5, fy = .5, cx = W / 2, cy = H / 2, o = {}) {
+  if (!im) return;
+  const b = Math.max(W / im.naturalWidth, H / im.naturalHeight) * s, w = im.naturalWidth * b, h = im.naturalHeight * b;
+  let X = cx - fx * w, Y = cy - fy * h;
+  if (!o.frei) { X = Math.min(0, Math.max(W - w, X)); Y = Math.min(0, Math.max(H - h, Y)); }
+  x.drawImage(im, X, Y, w, h); return { X, Y, w, h };
+}
+function mitFilter(f, fn) { x.save(); x.filter = f; fn(); x.restore(); }
+
+// ---------- Text ----------
+function wort(s, cx, y, o = {}) {
+  const { size = 64, w = 700, col = WEISS, a = 1, align = 'center', blur = 0 } = o;
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a; if (blur > .3) x.filter = `blur(${blur}px)`;
+  x.font = `${w} ${size}px Poppins`; x.textAlign = align; x.textBaseline = 'alphabetic';
+  x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 24; x.fillStyle = col; x.fillText(s, cx, y); x.restore();
+}
+function breite(s, size, w) { x.save(); x.font = `${w} ${size}px Poppins`; const b = x.measureText(s).width; x.restore(); return b; }
+// Wort für Wort: aus der Unschärfe nach oben, schnell, dann ruhig. hl: Wort im gelben Kasten
+function zeile(t, woerter, y, o = {}) {
+  const { size = 62, w = 700, a = 1, hl = null } = o, abst = size * .28, bs = woerter.map(([q]) => breite(q, size, w));
+  let X = W / 2 - (bs.reduce((s, b) => s + b, 0) + abst * (woerter.length - 1)) / 2;
+  woerter.forEach(([q, t0], i) => {
+    const v = p(t, t0 - .05, t0 + .38), e = eo5(v), al = a * cl(v * 2);
+    if (q === hl && al > 0) { x.save(); x.globalAlpha = al; x.fillStyle = GELB; const pad = size * .16; x.fillRect(X - pad, y - size * .86 + (1 - e) * 28, bs[i] + pad * 2, size * 1.1); x.restore(); }
+    wort(q, X, y + (1 - e) * 28, { size, w, a: al, align: 'left', col: q === hl ? DUNKEL : WEISS, blur: (1 - e) * 10 });
+    X += bs[i] + abst;
+  });
+}
+// Großes Schlagwort im gelben Kasten (Leistungen)
+function kasten(s, t0, t, y, o = {}) {
+  const { size = 118, raus = 99 } = o, v = p(t, t0 - .06, t0 + .3), e = eo5(v), aus = p(t, raus - .12, raus);
+  const a = cl(v * 2) * (1 - aus); if (a <= 0) return;
+  const b = breite(s, size, 800), pad = size * .22, k = 1 - e;
+  x.save(); x.globalAlpha = a; x.translate(W / 2, y + k * 30 - aus * 26);
+  x.fillStyle = GELB; const bw = (b + pad * 2) * lerp(.0, 1, eo3(p(t, t0 - .06, t0 + .2)));
+  x.fillRect(-bw / 2, -size * .9, bw, size * 1.16); x.restore();
+  wort(s, W / 2, y + k * 30 - aus * 26, { size, w: 800, col: DUNKEL, a: a * cl(p(t, t0, t0 + .16) * 1.4), blur: k * 8 });
+}
+
+// ---------- Licht, Korn, Vignette ----------
+let KORN; function macheKorn() { KORN = []; const r = rng(7); for (let n = 0; n < 6; n++) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 20; } g.putImageData(d, 0, 0); KORN.push(c); } }
+function korn(t) { const c = KORN[Math.floor(t * 24) % KORN.length]; x.save(); x.globalCompositeOperation = 'overlay'; x.fillStyle = x.createPattern(c, 'repeat'); x.fillRect(0, 0, W, H); x.restore(); }
+function vignette(fy = 700, r = 520, st = .72) { const v = x.createRadialGradient(W / 2, fy, r, W / 2, fy, r + 950); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${st})`); x.fillStyle = v; x.fillRect(0, 0, W, H); }
+function unten(a = .85) { const g = x.createLinearGradient(0, 820, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.35, `rgba(0,0,0,${a * .7})`); g.addColorStop(1, `rgba(0,0,0,${a})`); x.fillStyle = g; x.fillRect(0, 820, W, H - 820); }
+// Lichtstreifen (das eine Licht): diagonal, weich, additiv
+function streifen(k, a = .55, breiteS = 260, winkel = -.5) {
+  if (k <= 0 || k >= 1) return; const lx = lerp(-700, W + 700, k);
+  x.save(); x.globalCompositeOperation = 'screen'; x.translate(lx, H / 2); x.rotate(winkel);
+  const g = x.createLinearGradient(-breiteS, 0, breiteS, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(-breiteS, -H * 1.5, breiteS * 2, H * 3); x.restore();
+}
+
+// ---------- 1 · Hook: Vorher → Nachher ----------
+function hook(t) {
+  const s = lerp(1.12, 1.24, eo3(p(t, 0, 1.8))), fx = .42, fy = .62;
+  const wy = lerp(-120, H + 120, eio(p(t, .62, 1.22)));            // Lichtbalken von oben nach unten
+  cover(BILD.tankV, s, fx, fy);
+  x.save(); x.beginPath(); x.rect(0, 0, W, wy); x.clip(); cover(BILD.tankN, s, fx, fy); x.restore();
+  if (wy > -100 && wy < H + 100) {   // der Balken selbst
+    const g = x.createLinearGradient(0, wy - 90, 0, wy + 90); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = g; x.fillRect(0, wy - 90, W, 180); x.restore();
+    x.save(); x.fillStyle = 'rgba(255,255,255,.95)'; x.fillRect(0, wy - 3, W, 6); x.restore();
+  }
+  vignette(1100, 480, .6);
+  // Etikett Vorher / Nachher (oben, im sicheren Bereich)
+  const nach = t > .95, e = eo5(p(t, .05, .4)), e2 = eo5(p(t, .95, 1.25));
+  const txt = nach ? 'Nachher' : 'Vorher', sz = 78, b = breite(txt, sz, 800), pad = 26, y = 380;
+  x.save(); x.globalAlpha = nach ? e2 : e; x.fillStyle = nach ? GELB : 'rgba(9,9,10,.82)'; x.fillRect(W / 2 - b / 2 - pad, y - sz * .9, b + pad * 2, sz * 1.18); x.restore();
+  wort(txt, W / 2, y + (1 - (nach ? e2 : e)) * 20, { size: sz, w: 800, col: nach ? DUNKEL : WEISS, a: nach ? e2 : e, blur: (1 - (nach ? e2 : e)) * 8 });
+}
+
+// ---------- 2 · Ihr zwei (2,5D-Tiefenfahrt) ----------
+function team(t, auf = 0) {
+  // auf: 0 = Fahrt hin (Szene 2), 1 = zurück (Szene 7/8)
+  const k = auf ? 1 - eo3(p(t, S.antwort, DAUER)) : eoExp(p(t, S.team, S.halle + .4));
+  const fg = lerp(1.0, 1.13, k), bg = lerp(1.0, 1.04, k), drift = lerp(14, -14, k);
+  mitFilter('blur(18px) brightness(.55)', () => cover(BILD.teamH, 1.1 * bg, .5, .45, W / 2 + drift * .4, 820));
+  // Vordergrund: Breite füllend, Köpfe im sicheren Bereich
+  const im = BILD.teamV, b = W / im.naturalWidth * 1.02 * fg, w = im.naturalWidth * b, h = im.naturalHeight * b;
+  const fx = .5, fy = .32, cx = W / 2 + drift, cy = 640;
+  x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 60; x.drawImage(im, cx - fx * w, cy - fy * h, w, h); x.restore();
+  // ein Licht von oben rechts
+  const l = x.createRadialGradient(780, 260, 40, 780, 260, 900); l.addColorStop(0, 'rgba(255,250,235,.16)'); l.addColorStop(1, 'rgba(255,250,235,0)');
+  x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = l; x.fillRect(0, 0, W, H); x.restore();
+  return { cx, cy, w, h, fx, fy };
+}
+
+// ---------- 3 · Halle mit M2 ----------
+function halle(t) {
+  const k = eoExp(p(t, S.halle, S.leist + .3)), fg = lerp(1.05, 1.16, k), bg = lerp(1.02, 1.06, k);
+  mitFilter('blur(10px) brightness(.7)', () => cover(BILD.m2H, bg, .5, .45));
+  const im = BILD.m2V, b = Math.max(W / im.naturalWidth, H / im.naturalHeight) * fg, w = im.naturalWidth * b, h = im.naturalHeight * b, X = W / 2 - .5 * w, Y = 760 - .32 * h;
+  // Auto + Lichtstreifen nur auf dem Lack (über eigene Ebene)
+  const ebene = halle.e || (halle.e = Object.assign(document.createElement('canvas'), { width: W, height: H })), g = ebene.getContext('2d');
+  g.clearRect(0, 0, W, H); g.drawImage(im, X, Y, w, h); g.globalCompositeOperation = 'source-atop';
+  const sk = eio(p(t, T.wir - .1, T.drum + .6)), lx = lerp(-500, W + 500, sk);
+  if (sk > 0 && sk < 1) { const gr = g.createLinearGradient(lx - 220, 0, lx + 220, 300); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  g.globalCompositeOperation = 'source-over';
+  x.drawImage(ebene, 0, 0);
+}
+
+// ---------- 4/5 · Leistungen ----------
+const LEIST = () => [
+  [T.innen, 'cockpit', 'Innenraum', .5, .5], [T.hand, 'schaum', 'Handwäsche', .5, .55], [T.politur, 'politur', 'Politur', .42, .3], [T.keramik, 'perl', 'Keramik', .5, .45],
+  [T.tier, 'boden', 'Tierhaare', .5, .6], [T.leasing, 'weiss', 'Leasingrückgabe', .5, .5], [T.sogar, 'spiegel', 'Wohnmobile', .5, .5]];
+function leistBild(i, t, s0 = 1.14) { const [t0, k, , fx, fy] = LEIST()[i]; const s = lerp(s0, 1.02, eo3(p(t, t0, t0 + 1.4))); cover(BILD[k], s, fx, fy, W / 2, 760); }
+function leistungen(t) {
+  const L = LEIST(); let i = 0; while (i < L.length - 1 && t >= L[i + 1][0] - .12) i++;
+  const [t0] = L[i];
+  if (i === 3) {           // Polierpad → Kreis → Keramik-Tropfen (Kreisblende vom Pad aus)
+    leistBild(2, t); const r = lerp(40, 1500, eio(p(t, t0 - .12, t0 + .32)));
+    x.save(); x.beginPath(); x.arc(430, 600, r, 0, Math.PI * 2); x.clip(); leistBild(3, t); x.restore();
+  } else if (i === 5) {    // der eine Reißschwenk
+    const k = eio(p(t, t0 - .12, t0 + .2));
+    if (k < 1) { mitFilter(`blur(${Math.sin(k * Math.PI) * 26}px)`, () => { x.save(); x.translate(-k * W, 0); leistBild(4, t); x.translate(W, 0); leistBild(5, t); x.restore(); }); }
+    else leistBild(5, t);
+  } else if (i > 0) {      // Schnitt im Takt: neues Bild schiebt sich von unten mit kurzer Unschärfe
+    const k = eo5(p(t, t0 - .12, t0 + .16));
+    if (k < 1) { leistBild(i - 1, t); mitFilter(`blur(${(1 - k) * 18}px)`, () => { x.save(); x.translate(0, (1 - k) * 420); x.globalAlpha = cl(k * 3); leistBild(i, t); x.restore(); }); }
+    else leistBild(i, t);
+  } else leistBild(0, t);
+  vignette(760, 440, .7);
+  // Schlagworte
+  const y = 420;
+  if (i <= 3) kasten(L[i][2], L[i][0], t, y, { size: 118 });
+  if (i === 4) { kasten('Tierhaare', T.tier, t, y - 10, { size: 96 }); kasten('Flecken', T.flecken, t, y + 130, { size: 96 }); kasten('Gerüche', T.geruch, t, y + 270, { size: 96 }); }
+  if (i === 5) kasten('Leasingrückgabe', T.leasing, t, y, { size: 92 });
+  if (i === 6) { zeile(t, [['Sogar', T.sogar]], y - 120, { size: 60, w: 600 }); kasten('Wohnmobile', T.wohn, t, y + 20, { size: 112 }); }
+}
+
+// ---------- 6/7 · Chat ----------
+function blase(text, xL, y, o = {}) {
+  const { size = 50, gelb = false, a = 1, rechts = false, maxW = 760, sc = 1 } = o; if (a <= 0) return 0;
+  x.save(); x.font = `500 ${size}px Poppins`; const b = Math.min(maxW, x.measureText(text || ' ').width) + 64, h = size + 58;
+  const X = rechts ? W - xL - b : xL; x.globalAlpha = a; x.translate(X + (rechts ? b : 0), y + h); x.scale(sc, sc); x.translate(-(X + (rechts ? b : 0)), -(y + h));
+  x.fillStyle = gelb ? GELB : 'rgba(255,255,255,.96)'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40; x.beginPath(); x.roundRect(X, y, b, h, 40); x.fill();
+  x.shadowBlur = 0; x.fillStyle = DUNKEL; x.textBaseline = 'middle'; x.fillText(text, X + 32, y + h / 2 + 2); x.restore(); return h;
+}
+function chat(t) {
+  // Hintergrund: Halle weich, dunkel, ruhige Drift
+  mitFilter('blur(22px) brightness(.38)', () => cover(BILD.teamH, lerp(1.15, 1.22, p(t, S.chat, S.logo)), .5, .45));
+  const hoch = eio(p(t, T.wir2 - .05, T.wir2 + .4)) * 150;                // Antwort schiebt die Frage nach oben
+  const tipp = 'Hi, ich hab da was …', n = Math.round(tipp.length * p(t, S.chat + .3, T.davon + .3));
+  const e1 = eo5(p(t, S.chat, S.chat + .35));
+  const y1 = 600 - hoch;
+  blase(tipp.slice(0, Math.max(1, n)) + (n < tipp.length && Math.floor(t * 4) % 2 ? '|' : ''), 120, y1 + (1 - e1) * 60, { a: e1, sc: lerp(.9, 1, e1) });
+  // gesendet: kleines Häkchen bei „Schreib“
+  const g = p(t, T.schreib, T.schreib + .25); if (g > 0) wort('✓✓', W - 205, y1 + 140, { size: 34, w: 700, col: GELB, a: g * (1 - p(t, S.logo - .3, S.logo)) });
+  const e2 = eo5(p(t, T.wir2 - .05, T.wir2 + .4));
+  blase('Wir finden einen Weg.', 120, 640 + (1 - e2) * 60, { gelb: true, rechts: true, a: e2, sc: lerp(.9, 1, e2), size: 54 });
+  // Überschrift
+  zeile(t, [['Du', T.du], ['brauchst', T.du + .16], ['etwas', T.du + .48], ['davon?', T.davon]], 380, { size: 66 });
+}
+
+// ---------- 8 · Logo ----------
+function logoEnde(t) {
+  team(t, 1);
+  x.save(); x.fillStyle = `rgba(9,9,10,${.62 * eo3(p(t, S.logo - .2, S.logo + .6))})`; x.fillRect(0, 0, W, H); x.restore();
+  const im = BILD.logo, e = eoExp(p(t, S.logo, S.logo + 1.1)); if (!im) return;
+  const bw = lerp(640, 720, e), bh = bw * im.naturalHeight / im.naturalWidth, cy = 640;
+  x.save(); x.globalAlpha = cl(e * 1.6); if (e < .99) x.filter = `blur(${(1 - e) * 14}px)`; x.drawImage(im, W / 2 - bw / 2, cy - bh / 2 + (1 - e) * 30, bw, bh); x.restore();
+  // Lichtstreifen einmal über das Logo (nur auf dem Logo)
+  const sk = p(t, S.logo + 1.0, S.logo + 1.9);
+  if (sk > 0 && sk < 1) { const c = logoEnde.c || (logoEnde.c = Object.assign(document.createElement('canvas'), { width: W, height: H })), g = c.getContext('2d');
+    g.clearRect(0, 0, W, H); g.drawImage(im, W / 2 - bw / 2, cy - bh / 2, bw, bh); g.globalCompositeOperation = 'source-atop'; const lx = lerp(150, 930, eio(sk));
+    const gr = g.createLinearGradient(lx - 90, 0, lx + 90, 0); gr.addColorStop(0, 'rgba(232,243,32,0)'); gr.addColorStop(.5, 'rgba(232,243,32,.95)'); gr.addColorStop(1, 'rgba(232,243,32,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; x.drawImage(c, 0, 0); }
+  zeile(t, [['Walterschen', S.logo + .9], ['·', S.logo + 1.0], ['45', S.logo + 1.1], ['km', S.logo + 1.15], ['Umkreis', S.logo + 1.2]], cy + bh / 2 + 110, { size: 44, w: 500 });
+}
+
+// ---------- Untertitel (Wort für Wort, über den Szenen 2, 3, 7) ----------
+function untertitel(t) {
+  const y = 1080, o = { size: 60 };
+  if (t < S.halle - .05) zeile(t, [['Das', T.das], ['sind', T.das + .28], ['Alex', T.alex], ['und', T.richy - .12], ['Richy.', T.richy]], y - 84, { ...o, hl: 'Richy.', a: 1 - p(t, S.halle - .3, S.halle - .05) });
+  if (t > T.carcura - .1 && t < S.halle - .05) zeile(t, [['Carcura,', T.carcura], ['aus', T.walt - .16], ['Walterschen.', T.walt]], y + 6, { ...o, size: 52, w: 600, a: 1 - p(t, S.halle - .3, S.halle - .05) });
+  if (t >= S.halle - .1 && t < S.leist) { const a = p(t, S.halle - .1, S.halle + .1) * (1 - p(t, S.leist - .2, S.leist));
+    zeile(t, [['Egal,', T.egal], ['was', T.egal + .4], ['du', T.faehrst - .12], ['fährst:', T.faehrst]], y - 84, { ...o, a });
+    zeile(t, [['Wir', T.wir], ['kümmern', T.wir + .32], ['uns', T.drum - .2], ['drum.', T.drum]], y + 6, { ...o, a, hl: 'drum.' }); }
+  if (t >= S.chat && t < S.antwort + .2) zeile(t, [['Schreib', T.schreib], ['uns', T.schreib + .28], ['einfach.', T.einfach]], y, { ...o, hl: 'einfach.', a: 1 - p(t, T.wir2 - .2, T.wir2 + .1) });
+  if (t >= S.antwort) zeile(t, [['Für', T.fuer], ['dich', T.fuer + .19], ['und', T.auto - .48], ['dein', T.auto - .24], ['Auto.', T.auto]], y, { ...o, hl: 'Auto.', a: 1 - p(t, S.logo - .1, S.logo + .3) });
+}
+
+// ---------- Bild zusammensetzen ----------
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = DUNKEL; x.fillRect(0, 0, W, H);
+  if (t < S.team + .35) hook(t);
+  if (t >= S.team && t < S.halle + .35) {
+    // Vorhang: der Lichtbalken wird zur Linie in der Mitte, die sich zum Teamfoto öffnet
+    const k = eio(p(t, S.team, S.team + .45));
+    x.save(); x.beginPath(); x.rect(0, H / 2 - k * H / 2 - 2, W, k * H + 4); x.clip();
+    if (t < S.halle) { team(t); unten(.7); }
+    else {                       // Fahrt in die dunkle Lücke zwischen euch → Halle taucht auf
+      const z = eio(p(t, S.halle - .25, S.halle + .35));
+      x.save(); x.translate(W / 2, 760); x.scale(1 + z * 3.2, 1 + z * 3.2); x.translate(-W / 2, -760); team(t); x.restore();
+      x.save(); x.globalAlpha = cl(z * 1.6); x.fillStyle = DUNKEL; x.fillRect(0, 0, W, H); x.restore();
+    }
+    x.restore();
+    if (k < 1 && k > 0) { x.save(); x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(0, H / 2 - k * H / 2 - 3, W, 6); x.fillRect(0, H / 2 + k * H / 2 - 3, W, 6); x.restore(); }
+  }
+  if (t >= S.halle && t < S.leist + .2) {
+    const a = eo3(p(t, S.halle + .05, S.halle + .55));
+    x.save(); x.globalAlpha = a; halle(t); unten(.75); vignette(760, 460, .6); x.restore();
+    if (t > S.leist - .15) { const k = eio(p(t, S.leist - .15, S.leist + .2)); x.save(); x.beginPath(); x.rect(W - k * W, 0, k * W, H); x.clip(); leistungen(t); x.restore();   // Kante des Lichtstreifens wird Bildrand
+      x.save(); x.fillStyle = 'rgba(255,255,255,.85)'; x.fillRect(W - k * W - 3, 0, 6, H); x.restore(); }
+  }
+  if (t >= S.leist + .2 && t < S.chat + .4) {
+    leistungen(t);
+    if (t > S.chat - .3) { const k = eo3(p(t, S.chat - .3, S.chat + .4)); x.save(); x.globalAlpha = k; chat(t); x.restore(); }
+  }
+  if (t >= S.chat + .4 && t < S.logo + .6) chat(t);
+  if (t >= S.logo - .2) { x.save(); x.globalAlpha = eo3(p(t, S.logo - .2, S.logo + .6)); logoEnde(t); x.restore(); }
+  untertitel(t);
+  vignette(700, 640, .35); korn(t);
+  if (window.ZONEN) { x.save(); x.strokeStyle = 'rgba(255,0,0,.9)'; x.lineWidth = 4; x.setLineDash([18, 12]);
+    x.beginPath(); x.moveTo(0, OBEN); x.lineTo(W, OBEN); x.moveTo(0, UNTEN); x.lineTo(W, UNTEN); x.stroke();
+    x.setLineDash([]); x.fillStyle = 'rgba(255,255,255,.93)'; x.beginPath(); x.roundRect(W * .16, H * .64, W * .68, H * .28, 34); x.fill();
+    x.fillStyle = '#444'; x.font = '600 34px Poppins'; x.textAlign = 'center'; x.fillText('Formular-/Chat-Karte', W / 2, H * .78); x.restore(); }
+}
+window.DAUER = DAUER; window.render = render;
+window.bereit = false;
+Promise.all([...laden, document.fonts.load('800 100px Poppins'), document.fonts.load('500 40px Poppins')]).then(() => {
+  window.schriftOk = document.fonts.check('800 100px Poppins'); macheKorn(); window.bereit = true;
+  const q = new URLSearchParams(location.search); if (q.has('t')) render(parseFloat(q.get('t')));
+  else if (!navigator.webdriver) (function tick(n) { render((n / 1000) % DAUER); requestAnimationFrame(tick); })(0);
+});
+</script></body></html>

@@ -6,7 +6,7 @@
  },
  {
   "wort": "sind",
-  "von": 0.32,
+  "von": 0.28,
   "bis": 0.48
  },
  {
@@ -21,192 +21,192 @@
  },
  {
   "wort": "Ritschi.",
-  "von": 1.2,
-  "bis": 1.68
+  "von": 1.16,
+  "bis": 1.76
  },
  {
-  "wort": "Karr-Kurra,",
-  "von": 2.0,
-  "bis": 2.88
+  "wort": "Karkura,",
+  "von": 1.92,
+  "bis": 2.8
  },
  {
   "wort": "aus",
-  "von": 3.0,
-  "bis": 3.12
+  "von": 2.92,
+  "bis": 3.04
  },
  {
   "wort": "Walterschen.",
-  "von": 3.16,
-  "bis": 3.96
+  "von": 3.08,
+  "bis": 3.8
  },
  {
   "wort": "Egal,",
-  "von": 4.16,
-  "bis": 4.52
+  "von": 4.0,
+  "bis": 4.36
  },
  {
   "wort": "was",
-  "von": 4.56,
-  "bis": 4.72
+  "von": 4.4,
+  "bis": 4.56
  },
  {
   "wort": "du",
-  "von": 4.8,
-  "bis": 4.88
+  "von": 4.64,
+  "bis": 4.72
  },
  {
   "wort": "fährst:",
-  "von": 4.92,
-  "bis": 5.52
+  "von": 4.76,
+  "bis": 5.36
  },
  {
   "wort": "Wir",
-  "von": 5.6,
-  "bis": 5.84
+  "von": 5.44,
+  "bis": 5.68
  },
  {
   "wort": "kümmern",
-  "von": 5.88,
-  "bis": 6.16
+  "von": 5.76,
+  "bis": 6.0
  },
  {
   "wort": "uns",
-  "von": 6.24,
-  "bis": 6.32
+  "von": 6.08,
+  "bis": 6.24
  },
  {
   "wort": "drum.",
-  "von": 6.4,
-  "bis": 6.88
+  "von": 6.28,
+  "bis": 6.76
  },
  {
   "wort": "Innenraum.",
-  "von": 7.12,
-  "bis": 7.92
+  "von": 6.96,
+  "bis": 7.76
  },
  {
   "wort": "Handwäsche.",
-  "von": 8.08,
-  "bis": 8.76
+  "von": 7.92,
+  "bis": 8.6
  },
  {
   "wort": "Politur.",
-  "von": 8.88,
-  "bis": 9.6
+  "von": 8.72,
+  "bis": 9.4
  },
  {
   "wort": "Keramik.",
-  "von": 9.68,
-  "bis": 10.44
+  "von": 9.52,
+  "bis": 10.28
  },
  {
   "wort": "Tierhaare,",
-  "von": 10.56,
-  "bis": 11.36
+  "von": 10.4,
+  "bis": 11.28
  },
  {
   "wort": "Flecken,",
-  "von": 11.44,
-  "bis": 12.08
+  "von": 11.32,
+  "bis": 11.92
  },
  {
   "wort": "Gerüche.",
-  "von": 12.2,
-  "bis": 12.8
+  "von": 12.04,
+  "bis": 12.64
  },
  {
   "wort": "Leasingrückgabe.",
-  "von": 12.96,
-  "bis": 14.0
+  "von": 12.8,
+  "bis": 13.84
  },
  {
   "wort": "Sogar",
-  "von": 14.16,
-  "bis": 14.48
+  "von": 14.0,
+  "bis": 14.24
  },
  {
   "wort": "Wohnmobile.",
-  "von": 14.56,
-  "bis": 15.36
+  "von": 14.32,
+  "bis": 15.2
  },
  {
   "wort": "Du",
-  "von": 15.52,
-  "bis": 15.68
+  "von": 15.36,
+  "bis": 15.44
  },
  {
   "wort": "brauchst",
-  "von": 15.76,
-  "bis": 16.0
+  "von": 15.52,
+  "bis": 15.76
  },
  {
   "wort": "etwas",
-  "von": 16.08,
-  "bis": 16.24
+  "von": 15.84,
+  "bis": 16.08
  },
  {
   "wort": "davon?",
-  "von": 16.32,
-  "bis": 16.96
+  "von": 16.133,
+  "bis": 16.72
  },
  {
   "wort": "Schreib",
-  "von": 17.04,
-  "bis": 17.28
+  "von": 16.76,
+  "bis": 16.96
  },
  {
   "wort": "uns",
-  "von": 17.36,
-  "bis": 17.44
+  "von": 17.04,
+  "bis": 17.12
  },
  {
   "wort": "einfach.",
-  "von": 17.52,
-  "bis": 18.16
+  "von": 17.2,
+  "bis": 17.84
  },
  {
   "wort": "Wir",
-  "von": 18.28,
-  "bis": 18.4
+  "von": 17.96,
+  "bis": 18.08
  },
  {
   "wort": "finden",
-  "von": 18.48,
-  "bis": 18.8
+  "von": 18.16,
+  "bis": 18.48
  },
  {
   "wort": "einen",
-  "von": 18.84,
-  "bis": 19.04
+  "von": 18.56,
+  "bis": 18.72
  },
  {
   "wort": "Weg.",
-  "von": 19.12,
-  "bis": 19.68
+  "von": 18.8,
+  "bis": 19.36
  },
  {
   "wort": "Für",
-  "von": 19.76,
-  "bis": 19.84
+  "von": 19.44,
+  "bis": 19.52
  },
  {
   "wort": "dich",
-  "von": 19.88,
-  "bis": 20.16
+  "von": 19.627,
+  "bis": 19.84
  },
  {
   "wort": "und",
-  "von": 20.4,
-  "bis": 20.56
+  "von": 20.0,
+  "bis": 20.16
  },
  {
   "wort": "dein",
-  "von": 20.64,
-  "bis": 20.8
+  "von": 20.24,
+  "bis": 20.4
  },
  {
   "wort": "Auto.",
-  "von": 20.88,
-  "bis": 21.52
+  "von": 20.48,
+  "bis": 21.12
  }
 ]

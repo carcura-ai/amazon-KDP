@@ -6,3 +6,7 @@ ausgabe/*.jpg
 storyboard/frames/
 storyboard/fonts/
 storyboard/*.png
+img/
+ausgabe/frames/
+ausgabe/still/
+ausgabe/*.log
