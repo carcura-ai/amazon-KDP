@@ -205,14 +205,6 @@
   "text": "BMW X2 vom Autohändler, 140 €; Uhrzeit offen (18:00 Platzhalter). Rechnung mit Leistungsdatum ausstellen."
  },
  {
-  "uid": "carcura-auftrag-012-20261217",
-  "start": "2026-12-17T18:00",
-  "minuten": 180,
-  "erinnern_min": 60,
-  "titel": "Carcura: Auftrag – Fahrzeug Autohändler, Innen- und Außenreinigung",
-  "text": "Weiteres Auto vom Autohändler, 140 €; Fahrzeug und Uhrzeit offen (18:00 Platzhalter). Rechnung mit Leistungsdatum ausstellen."
- },
- {
   "uid": "carcura-anruf-m3-20270118",
   "start": "2027-01-18T18:00",
   "minuten": 60,
