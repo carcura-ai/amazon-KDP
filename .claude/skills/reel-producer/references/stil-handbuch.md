@@ -102,3 +102,9 @@ Platzierung: neben dem Gesicht, nie darueber; Groesse 220–320 px; erscheint ex
 - Für Carcura als Schreibregel übernommen (siehe regie-regeln.md „2 + 2 statt 4“).
 - DhBYLz3oBG6 (17.12.2026, „Same Claude. The direction“): billig wirkende KI-Animationen fehlt Regie, nicht Prompt-Länge. Vier Entscheidungen vor Bild 1 –
   Bewegung (Disney-Prinzipien: Ease, Ausholen, Nachschwingen), Licht (ein heller Punkt), Kamera (Start/Ende/Grund), Ton (jede Bewegung hörbar, eine Stille). Umgesetzt in `projekte/keramik-700-anzeige`.
+- Dg-UofmIUpS (17.12.2026, „9 Tools gratis auf GitHub“, @emricbuilds): 71 s Motion-Graphics ohne Sprecherbild, 208 Wörter/Min, −14 LUFS, nur 2 harte Schnitte –
+  der Wechsel kommt aus der Grafik, nicht aus dem Schnitt. Werkzeuge: (1) **Kosten-Zähler** oben, der mit jedem Punkt sinkt ($686 → $99) = roter Faden;
+  (2) Kapitel-Titel mit **einem Wort im gelben Kasten** („Cancel **All Nine**“); (3) Untertitel Wort für Wort, Schlüsselwort gelb, Rest grau;
+  (4) Icon-Raster, aktives Element leuchtet, Rest dunkel; (5) Endkarte hell statt dunkel = Signal „jetzt handeln“. Für Carcura: Schadens-/Kosten-Zähler
+  (Steinschlag, Rost, Wertverlust) gegen „Keramik ab 700 €“, gelber Wortkasten in Carcura-Gelb #E8F320. Das gezeigte „Open Generative AI“ ist nur eine
+  Oberfläche: Erzeugung läuft über bezahlte MuAPI-Credits (oder eigene GPU) und wirbt mit „keine Filter“ → nicht installieren; KI-Bilder von Ergebnissen wären in Anzeigen irreführend.
