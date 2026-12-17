@@ -7,7 +7,8 @@ Soll-Daten überall gleich (Name wie bei Google): **Carcura · Hauptstr. 7 · 57
 | Google-Unternehmensprofil | vorhanden (5★-Bewertung Tiguan beantwortet) | pflegen |
 | 11880.com | vorhanden: „Carcura“, Autopflege, Adresse/Telefon/Website korrekt, Zeiten Mo–Do 17–22, Fr 14–21, Sa 9–20 | Samstag auf 8–20 Uhr (Google) |
 | SumUp Bookings (sumupbookings.com/carcura-gbr) | 10.12. korrigiert: Hauptstraße 7 Walterschen, Zeiten wie Google. Seitentitel noch „Carcura GbR - Waldbröl“, keine Leistungen | Titel/Ort im SumUp-Profil prüfen; Seite ohne Leistungen deaktivieren oder Leistungen eintragen |
-| Gelbe Seiten (+ Das Örtliche, Das Telefonbuch) | Grundeintrag am 10.12. von Alex eingereicht, Verlag prüft | Prüfung 17.12. (Claude) |
+| Gelbe Seiten | **online seit spätestens 17.12.**: „Carcura“, Fahrzeugaufbereitung, Hauptstr. 7, 57632 Walterschen, 0170 6669516 (geprüft 17.12.) | – |
+| Das Örtliche, Das Telefonbuch (gleicher Verlag) | am 17.12. nicht prüfbar (Seiten sperren automatische Abrufe) | Alex prüft per Handy |
 | Bing Places | vorhanden, veröffentlicht (Alex, 10.12.; meine Websuche war ein Fehlalarm). Daten wie Google, Ort klein „walterschen“ | Ort auf „Walterschen“ |
 | Apple Karten | vorhanden (Alex, 10.12.) | Daten mit Google abgleichen |
 | Das Örtliche, Das Telefonbuch, Yelp | nicht prüfbar (Seiten sperren automatische Abrufe), in Suchmaschinen kein Treffer | Alex prüft per Handy, sonst eintragen |
