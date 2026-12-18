@@ -155,3 +155,8 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - Neue Anzeigen **52575680220207** (IG) und **52575680262807** (FB), Button „Angebot anfordern“, Text mit Reparaturkosten (bis 300 €/Stelle, bis 800 €/Bauteil, als übliche Spannen gekennzeichnet),
   „ab 700 € – nur bis zum 31.12.2026“, „Sprecherstimme KI-generiert. Animation, vereinfachte Darstellung.“
 - Max. ca. 105 € (15 Tage × 7 €). Abbruchregel: 50 € ohne Anfrage → Angebot/Video tauschen.
+
+## 18.12.2026 – Auswertung Keramik Salz (geplante Prüfung, Kampagne 52575169133407)
+- Seit 14.12. (Windsor, Cache): **11,18 €**, 769 Impressionen, 17 Klicks, **0 Leads** (15.12.: 6,22 € · 16.12.: 4,96 €; ab 17.12. keine Ausgaben, Kampagne pausiert).
+- Abbruchregel (50 € ohne Anfrage) nicht erreicht. Die neuen 700-€-Anzeigen 52575680220207 (IG) / 52575680262807 (FB) sind nicht gestartet, Freigabe von Alex fehlt weiter.
+- Budget nicht geändert.
