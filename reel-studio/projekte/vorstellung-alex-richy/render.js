@@ -12,7 +12,8 @@ const path = require('path');
   const FPS = 30;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + path.resolve(__dirname, 'vorstellung.html'));   // FASSUNG=B → Physik + Filmlook
+  const [seite, abfrage = ''] = (process.env.SEITE || 'vorstellung.html').split('?');   // SEITE='hooks.html?v=B' für die Einstiegs-Varianten
+  await p.goto('file://' + path.resolve(__dirname, seite) + (abfrage ? '?' + abfrage : ''));   // FASSUNG=B → Physik + Filmlook
   await p.waitForFunction('window.bereit === true', null, { timeout: 60000 });
   if (!(await p.evaluate('window.schriftOk'))) { console.error('Poppins nicht geladen – Abbruch'); process.exit(1); }
   const fehler = []; p.on('pageerror', e => fehler.push(e.message));

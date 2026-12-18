@@ -10,3 +10,5 @@ img/
 ausgabe/frames/
 ausgabe/still/
 ausgabe/*.log
+ausgabe/hook*/
+ausgabe/hf*/

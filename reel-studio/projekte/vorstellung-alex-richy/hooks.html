@@ -1,0 +1,189 @@
+<!doctype html>
+<!-- Carcura · Vorstellung · Einstiegs-Varianten (reine Animation, kein Foto) · 1080×1920.
+     ?v=A|B|C wählt die Variante. Seitenvertrag wie vorstellung.html: window.render(t), DAUER, bereit, schriftOk.
+     A Lichtzeichnung: ein Lichtpunkt zeichnet ein Auto, Linie wird Vorhang
+     B Wirbel: Dreck wird vom Polierpad eingesaugt, „Dreck? Weg.“, Pad öffnet als Iris
+     C Fragen-Stakkato: Probleme schlagen im gelben Kasten ein, Kasten wird Kreis, Kreis öffnet -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script>
+const W = 1080, H = 1920, cv = document.getElementById('c'), x = cv.getContext('2d');
+const GELB = '#E8F320', DUNKEL = '#09090A', WEISS = '#F4F5F7';
+const OBEN = 269, UNTEN = 1150;
+const V = (new URLSearchParams(location.search).get('v') || 'A').toUpperCase();
+const HOOK = 2.6, DAUER = HOOK + .7;
+
+const p = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), cl = k => Math.min(1, Math.max(0, k)), lerp = (a, b, k) => a + (b - a) * k;
+const eo3 = k => 1 - Math.pow(1 - cl(k), 3), eo5 = k => 1 - Math.pow(1 - cl(k), 5), eio = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const eBack = k => { k = cl(k); const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function rng(s) { return () => (s = (s * 16807) % 2147483647, (s - 1) / 2147483646); }
+
+const BILD = {};
+const laden = [['team', 'img/carcura-team-alexander-richy.jpg']].map(([k, f]) => new Promise(r => { const im = new Image(); im.onload = () => { BILD[k] = im; r(); }; im.onerror = r; im.src = f; }));
+function cover(im, s = 1, fx = .5, fy = .5) { if (!im) return; const b = Math.max(W / im.naturalWidth, H / im.naturalHeight) * s, w = im.naturalWidth * b, h = im.naturalHeight * b;
+  x.drawImage(im, Math.min(0, Math.max(W - w, W / 2 - fx * w)), Math.min(0, Math.max(H - h, H / 2 - fy * h)), w, h); }
+
+function wort(s, cx, y, o = {}) {
+  const { size = 64, w = 700, col = WEISS, a = 1, blur = 0, sc = 1 } = o; if (a <= 0) return;
+  x.save(); x.globalAlpha = a; if (blur > .3) x.filter = `blur(${blur}px)`; x.translate(cx, y); x.scale(sc, sc);
+  x.font = `${w} ${size}px Poppins`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(s, 0, 0); x.restore();
+}
+function breite(s, size, w) { x.save(); x.font = `${w} ${size}px Poppins`; const b = x.measureText(s).width; x.restore(); return b; }
+let KORN; function macheKorn() { KORN = []; const r = rng(7); for (let n = 0; n < 6; n++) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 20; } g.putImageData(d, 0, 0); KORN.push(c); } }
+function korn(t) { const c = KORN[Math.floor(t * 24) % KORN.length]; x.save(); x.globalCompositeOperation = 'overlay'; x.fillStyle = x.createPattern(c, 'repeat'); x.fillRect(0, 0, W, H); x.restore(); }
+function vignette(fy = 760, r = 520, st = .7) { const v = x.createRadialGradient(W / 2, fy, r, W / 2, fy, r + 950); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${st})`); x.fillStyle = v; x.fillRect(0, 0, W, H); }
+
+function paar(t, w1, w2, t1, t2, y, size, aus, kasten) {   // zwei Wörter mittig, Wort für Wort aus der Unschärfe
+  const abst = size * .32, pad = kasten ? size * .2 : 0, b1 = breite(w1, size, 800), b2 = breite(w2, size, 800) + pad * 2, X = W / 2 - (b1 + abst + b2) / 2;
+  const e1 = eo5(p(t, t1, t1 + .35)), e2 = eo5(p(t, t2, t2 + .35));
+  wort(w1, X + b1 / 2, y + (1 - e1) * 28, { size, w: 800, a: e1 * aus, blur: (1 - e1) * 10 });
+  if (kasten && e2 > 0) { x.save(); x.globalAlpha = aus; x.fillStyle = GELB; const bw = b2 * eo3(p(t, t2 - .04, t2 + .16)); x.fillRect(X + b1 + abst, y - size * .66, bw, size * 1.3); x.restore(); }
+  wort(w2, X + b1 + abst + b2 / 2, y + (1 - e2) * 28, { size, w: 800, col: kasten ? DUNKEL : GELB, a: e2 * aus, blur: (1 - e2) * 10 });
+}
+// Ziel des Übergangs: das Team (wie im Film)
+function team(t) { cover(BILD.team, lerp(1.12, 1.04, eo3(p(t, HOOK, DAUER))), .5, .42);
+  const g = x.createLinearGradient(0, 1100, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.8)'); x.fillStyle = g; x.fillRect(0, 1100, W, H - 1100); }
+function iris(t, cx, cy, r0) {          // Kreis öffnet sich zum Team
+  const r = lerp(r0, 1700, eio(p(t, HOOK - .5, HOOK + .1)));
+  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip(); team(t); x.restore(); return r;
+}
+
+// ---------- A · Lichtzeichnung ----------
+const CW = 920, CX0 = 80, CY0 = 560;
+function bahn(cmds) {               // Pfad → dichte Punktliste
+  const pts = []; let cx = 0, cy = 0;
+  for (const c of cmds) {
+    if (c[0] === 'M') { cx = c[1]; cy = c[2]; pts.push([cx, cy]); }
+    else if (c[0] === 'L') { for (let i = 1; i <= 20; i++) pts.push([lerp(cx, c[1], i / 20), lerp(cy, c[2], i / 20)]); cx = c[1]; cy = c[2]; }
+    else if (c[0] === 'Q') { for (let i = 1; i <= 30; i++) { const k = i / 30, a = (1 - k) * (1 - k), b = 2 * k * (1 - k), d = k * k; pts.push([a * cx + b * c[1] + d * c[3], a * cy + b * c[2] + d * c[4]]); } cx = c[3]; cy = c[4]; }
+    else if (c[0] === 'A') { for (let i = 1; i <= 40; i++) { const a = lerp(c[4], c[5], i / 40); pts.push([c[1] + c[3] * Math.cos(a), c[2] + c[3] * Math.sin(a)]); } const a = c[5]; cx = c[1] + c[3] * Math.cos(a); cy = c[2] + c[3] * Math.sin(a); }
+  }
+  const P = pts.map(([u, v]) => [CX0 + u * CW, CY0 + v * CW]); const L = [0];
+  for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  return { P, L, len: L[L.length - 1] };
+}
+const PI = Math.PI;
+const KAROSSE = bahn([['M', .03, .29], ['L', .01, .235], ['Q', 0, .19, .05, .175], ['L', .28, .145], ['Q', .38, .06, .47, .04], ['Q', .58, .025, .66, .05],
+  ['Q', .80, .11, .92, .135], ['L', .985, .15], ['Q', 1.0, .2, .99, .255], ['L', .985, .29], ['L', .865, .29], ['A', .78, .29, .085, 0, -PI],
+  ['L', .295, .29], ['A', .21, .29, .085, 0, -PI], ['L', .03, .29]]);
+const FENSTER = bahn([['M', .33, .14], ['Q', .42, .065, .49, .058], ['L', .60, .06], ['Q', .68, .08, .74, .13], ['L', .33, .14]]);
+const RAD1 = bahn([['M', .21 + .066, .29], ['A', .21, .29, .066, 0, 2 * PI]]), RAD2 = bahn([['M', .78 + .066, .29], ['A', .78, .29, .066, 0, 2 * PI]]);
+function zeichne(b, k, breiteL = 7, col = WEISS) {     // Pfad bis Anteil k, gibt Spitze zurück
+  if (k <= 0) return null; const ziel = b.len * cl(k); let i = 1; x.save(); x.strokeStyle = col; x.lineWidth = breiteL; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(...b.P[0]); while (i < b.P.length && b.L[i] <= ziel) { x.lineTo(...b.P[i]); i++; }
+  let spitze = b.P[i - 1]; if (i < b.P.length) { const f = (ziel - b.L[i - 1]) / (b.L[i] - b.L[i - 1]); spitze = [lerp(b.P[i - 1][0], b.P[i][0], f), lerp(b.P[i - 1][1], b.P[i][1], f)]; x.lineTo(...spitze); }
+  x.stroke(); x.restore(); return spitze;
+}
+function hookA(t) {
+  x.fillStyle = DUNKEL; x.fillRect(0, 0, W, H);
+  const zu = eio(p(t, 2.0, 2.45));                       // Auto flacht zur Linie ab (wird Vorhang)
+  x.save(); x.translate(W / 2, 760); x.scale(lerp(1, 1.5, zu), lerp(1, .004, zu)); x.translate(-W / 2, -760);
+  const k = eo3(p(t, .18, 1.3));                          // schnell, dann ruhig
+  // Boden-Reflex: ein Licht
+  const l = x.createRadialGradient(W / 2, 830, 10, W / 2, 830, 620); l.addColorStop(0, `rgba(232,243,32,${.10 * k})`); l.addColorStop(1, 'rgba(232,243,32,0)'); x.fillStyle = l; x.fillRect(0, 300, W, 1000);
+  const sp = zeichne(KAROSSE, k, 7);
+  zeichne(RAD1, eo3(p(t, .85, 1.35)), 6); zeichne(RAD2, eo3(p(t, .95, 1.45)), 6);
+  zeichne(FENSTER, eo3(p(t, 1.15, 1.55)), 5, 'rgba(244,245,247,.7)');
+  // Lichtlauf über die Karosserie
+  const s = p(t, 1.45, 1.95); if (s > 0 && s < 1) { const lx = lerp(-100, W + 100, eio(s)), g = x.createLinearGradient(lx - 160, 0, lx + 160, 0);
+    g.addColorStop(0, 'rgba(232,243,32,0)'); g.addColorStop(.5, 'rgba(232,243,32,1)'); g.addColorStop(1, 'rgba(232,243,32,0)'); zeichne(KAROSSE, 1, 11, g); zeichne(FENSTER, 1, 8, g); }
+  // Lichtpunkt an der Spitze
+  if (sp && k < 1) { const pop = eBack(p(t, 0, .2)); x.save(); x.fillStyle = GELB; x.shadowColor = GELB; x.shadowBlur = 40; x.beginPath(); x.arc(sp[0], sp[1], 16 * pop, 0, 2 * PI); x.fill(); x.restore(); }
+  else if (t < .18) { const pop = eBack(p(t, 0, .2)), q = KAROSSE.P[0]; x.save(); x.fillStyle = GELB; x.shadowColor = GELB; x.shadowBlur = 40; x.beginPath(); x.arc(q[0], q[1], 16 * pop, 0, 2 * PI); x.fill(); x.restore(); }
+  x.restore();
+  // Text Wort für Wort
+  const aus = 1 - p(t, 1.95, 2.2);
+  paar(t, 'Dein', 'Auto.', 1.5, 1.68, 430, 100, aus, true);
+  return 760;
+}
+
+// ---------- B · Wirbel ----------
+const STAUB = (() => { const r = rng(42), a = []; for (let i = 0; i < 4200; i++) { const px = r() * W, py = r() * H; a.push({ px, py, s: 2 + r() * 5, c: 90 + r() * 80, ph: r() * 6.3,
+  d0: Math.hypot(px - 540, py - 720), w0: Math.atan2(py - 720, px - 540) }); } return a; })();
+function hookB(t) {
+  const C = [540, 720];
+  // Untergrund: stumpf/schmutzig → frei gewirbelter, tiefschwarzer Lack
+  x.fillStyle = '#3a332b'; x.fillRect(0, 0, W, H);
+  const frei = lerp(0, 1500, eio(p(t, .6, 1.75)));
+  x.save(); x.beginPath(); x.arc(...C, frei, 0, 2 * PI); x.clip();
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#15171b'); g.addColorStop(.5, '#050506'); g.addColorStop(1, '#0d0e11'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const s = p(t, 1.55, 2.15); if (s > 0 && s < 1) { x.save(); x.globalCompositeOperation = 'screen'; x.translate(lerp(-500, W + 500, eio(s)), H / 2); x.rotate(-.45);
+    const q = x.createLinearGradient(-200, 0, 200, 0); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(.5, 'rgba(255,255,255,.22)'); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(-200, -H, 400, 2 * H); x.restore(); }
+  x.restore();
+  // Staub: treibt, wird spiralförmig ins Pad gezogen (nah zuerst)
+  for (const d of STAUB) {
+    const tc = .6 + d.d0 / 1350 * 1.0, q = p(t, tc, tc + .45); if (q >= 1) continue;
+    const r = d.d0 * (1 - eio(q)), w = d.w0 + q * q * 5;
+    const X = q > 0 ? C[0] + r * Math.cos(w) : d.px + Math.sin(t * .8 + d.ph) * 10, Y = q > 0 ? C[1] + r * Math.sin(w) : d.py + Math.cos(t * .6 + d.ph) * 8;
+    x.fillStyle = `rgba(${d.c + 30},${d.c + 18},${d.c},${.85 * (1 - q * q)})`; x.fillRect(X, Y, d.s, d.s);
+  }
+  // Polierpad: fällt rein, federt, dreht immer schneller
+  const fall = eBack(p(t, .1, .55)), py = lerp(-260, C[1], fall), dreh = 2 * PI * (.6 * t + 2.2 * Math.pow(p(t, .45, 1.8), 2)), R = 150;
+  const r = t > HOOK - .5 ? iris(t, C[0], py, R) : R;
+  x.save(); x.translate(C[0], py); x.strokeStyle = GELB; x.lineWidth = 16; x.beginPath(); x.arc(0, 0, r, 0, 2 * PI); x.stroke();
+  if (r < 400) { x.rotate(dreh); x.lineWidth = 8; x.lineCap = 'round'; for (let i = 0; i < 12; i++) { x.rotate(PI / 6); x.beginPath(); x.moveTo(r * .55, 0); x.lineTo(r * .78, 0); x.stroke(); }
+    x.fillStyle = GELB; x.beginPath(); x.arc(0, 0, 14, 0, 2 * PI); x.fill(); }
+  x.restore();
+  // „Dreck?“ wird mit eingesaugt → „Weg.“
+  const e = eo5(p(t, .2, .5)), sog = eio(p(t, 1.0, 1.4));
+  if (sog < 1) { const X = lerp(W / 2, C[0], sog), Y = lerp(420, C[1], sog); x.save(); x.translate(X, Y); x.rotate(sog * 3); x.translate(-X, -Y);
+    wort('Dreck?', X, Y + (1 - e) * 30, { size: 120, w: 800, a: e * (1 - sog * .6), blur: (1 - e) * 10, sc: 1 - sog }); x.restore(); }
+  const e2 = eo5(p(t, 1.55, 1.85)), aus = 1 - p(t, HOOK - .3, HOOK);
+  if (e2 > 0) { const b = breite('Weg.', 120, 800), bw = (b + 50) * eo3(p(t, 1.53, 1.72)); x.save(); x.globalAlpha = aus; x.fillStyle = GELB; x.fillRect(W / 2 - bw / 2, 420 - 76, bw, 152); x.restore();
+    wort('Weg.', W / 2, 424 + (1 - e2) * 26, { size: 120, w: 800, col: DUNKEL, a: e2 * aus, blur: (1 - e2) * 8 }); }
+  return null;
+}
+
+// ---------- C · Fragen-Stakkato ----------
+const FRAGEN = [['Hundehaare?', .12], ['Kaffeefleck?', .52], ['Kratzer?', .86], ['Leasing?', 1.14]];
+function hookC(t) {
+  x.fillStyle = DUNKEL; x.fillRect(0, 0, W, H);
+  const C = [540, 720];
+  // Tempolinien: strahlen aus der Mitte, werden schneller
+  const r = rng(3), tempo = .25 + 2.4 * p(t, 0, 1.4) - 2.2 * p(t, 1.4, 1.7);
+  x.save(); x.strokeStyle = 'rgba(244,245,247,.10)'; x.lineWidth = 3;
+  for (let i = 0; i < 46; i++) { const w = r() * 2 * PI, o = r(), d = ((o + t * tempo) % 1), a = lerp(120, 1500, d * d), b = a + lerp(30, 260, d);
+    x.beginPath(); x.moveTo(C[0] + Math.cos(w) * a, C[1] + Math.sin(w) * a); x.lineTo(C[0] + Math.cos(w) * b, C[1] + Math.sin(w) * b); x.stroke(); }
+  x.restore();
+  // aktuelles Wort + Kasten, der seine Breite von Wort zu Wort verwandelt
+  let i = -1; FRAGEN.forEach(([, t0], j) => { if (t >= t0 - .04) i = j; });
+  const SZ = 112, bs = FRAGEN.map(([w]) => breite(w, SZ, 800) + 70);
+  const kreis = eio(p(t, 1.5, 1.8));                                    // Kasten → Quadrat → Kreis
+  let bw = 0;
+  if (i >= 0) { const m = eo5(p(t, FRAGEN[i][1] - .06, FRAGEN[i][1] + .08)); bw = lerp(i ? bs[i - 1] : 0, bs[i], m); }
+  bw = lerp(bw, 150, kreis); const bh = lerp(160, 150, kreis);
+  // Kamerastoß bei jedem Einschlag
+  let sx = 0, sy = 0; if (i >= 0) { const a = 1 - p(t, FRAGEN[i][1], FRAGEN[i][1] + .2); const rr = rng(i + 9); sx = (rr() - .5) * 30 * a; sy = (rr() - .5) * 30 * a; }
+  if (t < HOOK - .5 && bw > 0) { const atmen = 1 + .04 * Math.sin(p(t, 1.8, 2.1) * PI);
+    x.save(); x.translate(C[0] + sx, C[1] + sy); x.scale(atmen, atmen); x.fillStyle = GELB; x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, lerp(6, 75, kreis)); x.fill(); x.restore(); }
+  if (i >= 0 && kreis < .3) { const e = eo5(p(t, FRAGEN[i][1] + .03, FRAGEN[i][1] + .18));
+    wort(FRAGEN[i][0], C[0] + sx, C[1] + 6 + sy, { size: SZ, w: 800, col: DUNKEL, a: e * (1 - kreis / .3), sc: lerp(1.12, 1, e), blur: (1 - e) * 6 }); }
+  if (t >= HOOK - .5) { const rr = iris(t, C[0], C[1], 75); x.save(); x.strokeStyle = GELB; x.lineWidth = 14; x.beginPath(); x.arc(C[0], C[1], rr, 0, 2 * PI); x.stroke(); x.restore(); }
+  // Antwort, Wort für Wort
+  const aus = 1 - p(t, HOOK - .25, HOOK);
+  paar(t, 'Kein', 'Problem.', 1.78, 1.92, 430, 96, aus, false);
+  return null;
+}
+
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  const yLinie = ({ A: hookA, B: hookB, C: hookC })[V](t);
+  if (V === 'A' && t >= 2.4) {          // Linie öffnet sich wie im Film zum Team
+    const k = eio(p(t, 2.42, HOOK + .25)), top = yLinie * (1 - k), bot = yLinie + (H - yLinie) * k;
+    x.save(); x.beginPath(); x.rect(0, top, W, bot - top); x.clip(); team(t); x.restore();
+    x.save(); x.fillStyle = 'rgba(244,245,247,.95)'; x.fillRect(0, top - 3, W, 6); x.fillRect(0, bot - 3, W, 6); x.restore();
+  }
+  vignette(760, 520, .55); korn(t);
+  if (window.ZONEN) { x.save(); x.strokeStyle = 'rgba(255,0,0,.9)'; x.lineWidth = 4; x.setLineDash([18, 12]);
+    x.beginPath(); x.moveTo(0, OBEN); x.lineTo(W, OBEN); x.moveTo(0, UNTEN); x.lineTo(W, UNTEN); x.stroke();
+    x.setLineDash([]); x.fillStyle = 'rgba(255,255,255,.93)'; x.beginPath(); x.roundRect(W * .16, H * .64, W * .68, H * .28, 34); x.fill(); x.restore(); }
+}
+window.DAUER = DAUER; window.render = render; window.bereit = false;
+Promise.all([...laden, document.fonts.load('800 100px Poppins'), document.fonts.load('500 40px Poppins')]).then(() => {
+  window.schriftOk = document.fonts.check('800 100px Poppins'); macheKorn(); window.bereit = true;
+  const q = new URLSearchParams(location.search); if (q.has('t')) render(parseFloat(q.get('t')));
+  else if (!navigator.webdriver) (function tick(n) { render((n / 1000) % DAUER); requestAnimationFrame(tick); })(0);
+});
+</script></body></html>
