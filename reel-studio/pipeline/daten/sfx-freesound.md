@@ -32,3 +32,11 @@
 | freesound/car_windshield_wipers_spray_water_squeak.mp3 | wiping car | CC0 | https://freesound.org/people/RutgerMuller/sounds/50905/ |
 | freesound/windscreen_wipers_wav_by_lyndseymel.mp3 | wiping car | CC0 | https://freesound.org/people/lyndseymel/sounds/241369/ |
 | freesound/car_windshield_wipers_by_kev_durr.mp3 | wiping car | CC0 | https://freesound.org/people/kev_durr/sounds/349188/ |
+| freesound/door_metal_heavy_close_both_sides_same_t.mp3 | heavy metal impact | CC0 | https://freesound.org/people/kyles/sounds/407301/ |
+| freesound/metal_impact_by_jeffpearson.mp3 | heavy metal impact | CC0 | https://freesound.org/people/JeffPearson/sounds/850040/ |
+| freesound/foley_impact_metal_long_mono_wav_by_nox_.mp3 | heavy metal impact | CC0 | https://freesound.org/people/Nox_Sound/sounds/569555/ |
+| freesound/pressure_washer_by_richwise.mp3 | pressure washer | CC0 | https://freesound.org/people/richwise/sounds/580534/ |
+| freesound/hidrolavadora_wav_by_valeulloam97.mp3 | pressure washer | CC0 | https://freesound.org/people/valeulloam97/sounds/532823/ |
+| freesound/car_door_slam_by_mandymatz.mp3 | car door slam | CC0 | https://freesound.org/people/mandymatz/sounds/424031/ |
+| freesound/car_door_slam_by_sheyvan.mp3 | car door slam | CC0 | https://freesound.org/people/Sheyvan/sounds/474048/ |
+| freesound/roller_shutter_by_nicola_ariutti.mp3 | roller shutter | CC0 | https://freesound.org/people/nicola_ariutti/sounds/335364/ |

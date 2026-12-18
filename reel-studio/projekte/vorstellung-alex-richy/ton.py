@@ -13,7 +13,7 @@ SR = 48000
 RNG = np.random.default_rng(11)
 q = (HIER.parent / "keramik-story" / "ton.py").read_text(encoding="utf-8")
 exec(compile(q[q.index("def tt("):q.index("# ---------- Musik ----------")], "ton.py", "exec"))
-V = 1.8
+V = 3.2                                                                  # Einstieg C, Stimme ab 3,2 s
 W = {}
 for w in json.load(open(AUS / "stimme.woerter.json", encoding="utf-8")):
     W.setdefault(w["wort"].strip("„“.,:!?").lower(), []).append(w["von"] + V)
@@ -22,12 +22,11 @@ DAUER = ENDE + 3.1
 N = int(DAUER * SR) + SR
 def t(wort, n=0):
     return W[wort][n]
-TEAM, CHAT, LOGO = 1.62, t("du", 1) - .25, ENDE + .1
+TEAM, CHAT, LOGO = 2.82, t("du", 1) - .25, ENDE + .1
 
 # Musik: Hook dunkel und gespannt → Beat setzt mit dem Team ein → Chat atmet (nur Fläche) → Logo: voller Akkord, ausklingen
 musik = np.zeros(N)
-lege(musik, flaeche([45, 52, 57], 1.9, hell=700), 0, -8)
-lege(musik, riser(1.5), .1, -14)
+# Einstieg ohne Musik: nur echte Aufnahmen aus hook_C.wav (hooks_ton.py), Musik setzt mit dem Rolltor ein
 TAKT = 2.0
 AKK = [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]]
 ARP = [[57, 60, 64, 69], [57, 60, 65, 69], [60, 64, 67, 72], [59, 62, 67, 71]]
@@ -49,11 +48,6 @@ aus = np.ones(N); k0 = int((DAUER - 1.4) * SR); aus[k0:] = np.clip(np.linspace(1
 musik = hall(musik * aus, 2.4, .3)
 
 fx = np.zeros(N)
-lege(fx, aufschlag(), 0, -3)                                               # erstes Bild: Einschlag
-lege(fx, whoosh(.7, 600, 9000), .55, -9)                                   # Lichtbalken wischt den Dreck weg
-lege(fx, glitzer(), 1.2, -8)                                               # sauber
-lege(fx, whoosh(.5, 300, 3000), TEAM - .2, -10)                            # Vorhang zum Team
-lege(fx, aufschlag()[:int(.7 * SR)] * huelle(int(.7 * SR), .001, .3), TEAM, -9)
 lege(fx, pop(), t("ritschi"), -11)                                         # gelber Kasten „Richy.“
 lege(fx, whoosh(.6, 400, 5000), t("egal") - .45, -10)                      # Fahrt in die Halle
 lege(fx, glitzer(), t("egal") + .3, -13)                                   # Lichtstreifen über den M2
@@ -84,9 +78,9 @@ ms = int(V * 1000)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(AUS / "stimme.mp3"), "-af",
                 f"aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-2,aresample=48000,adelay={ms}|{ms},apad=whole_dur={DAUER:.3f}",
                 "-ar", "48000", str(AUS / "stimme_lang.wav")], check=True)
-kette = ("[2]asplit=2[v][sc];[0]volume=0.22[m];"
+kette = ("[2]asplit=2[v][sc];[0]volume=0.22[m];[3]volume=0.7,afade=t=out:st=3.3:d=0.6[h];"
          "[m][sc]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[md];"
-         f"[1]volume=0.4[f];[v][md][f]amix=inputs=3:normalize=0:duration=longest,atrim=0:{DAUER:.3f},loudnorm=I=-14:TP=-1.5:LRA=9[a]")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(AUS / "musik.wav"), "-i", str(AUS / "effekte.wav"), "-i", str(AUS / "stimme_lang.wav"),
+         f"[1]volume=0.4[f];[v][md][f][h]amix=inputs=4:normalize=0:duration=longest,atrim=0:{DAUER:.3f},loudnorm=I=-14:TP=-1.5:LRA=9[a]")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(AUS / "musik.wav"), "-i", str(AUS / "effekte.wav"), "-i", str(AUS / "stimme_lang.wav"), "-i", str(AUS / "hook_C.wav"),
                 "-filter_complex", kette, "-map", "[a]", "-ar", "48000", str(AUS / "ton.wav")], check=True)
 print(f"ton.wav fertig ({DAUER:.2f} s)")

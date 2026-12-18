@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Carcura · Vorstellung Alex & Richy · 1080×1920 · nur echte Fotos.
+<!-- Carcura · Vorstellung Alex & Richy · 1080×1920 · Einstieg reine Animation, danach nur echte Fotos.
      Seitenvertrag: window.render(t), window.DAUER, window.bereit, window.schriftOk. ?t=… zeigt ein Standbild. -->
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=block" rel="stylesheet">
@@ -11,14 +11,14 @@ const GELB = '#E8F320', DUNKEL = '#09090A', WEISS = '#F4F5F7', GRAU = '#A9ADB5';
 const OBEN = 269, UNTEN = 1150;
 
 // ---------- Zeiten: Hook 1,8 s, dann Stimme (Wortzeiten + V) ----------
-const V = 1.8;
+const V = 3.2, HOOK = 3.2, PI = Math.PI;   // Einstieg C (Fragen-Stakkato, 18.12.), Stimme ab 3,2 s
 const T = { das: 0, alex: .56, richy: 1.16, carcura: 1.92, walt: 3.08, egal: 4.0, faehrst: 4.76, wir: 5.44, drum: 6.28,
   innen: 6.96, hand: 7.92, politur: 8.72, keramik: 9.52, tier: 10.40, flecken: 11.32, geruch: 12.04, leasing: 12.80,
   sogar: 14.0, wohn: 14.32, du: 15.36, davon: 16.13, schreib: 16.76, einfach: 17.20, wir2: 17.96, weg: 18.80, fuer: 19.44, auto: 20.48, ende: 21.08 };
 for (const k in T) T[k] += V;
 const DAUER = T.ende + 3.1;
 // Szenengrenzen
-const S = { team: 1.62, halle: T.egal - .22, leist: T.innen - .12, leist2: T.tier - .1, chat: T.du - .25, antwort: T.wir2 - .1, logo: T.ende + .1 };
+const S = { team: 2.82, halle: T.egal - .22, leist: T.innen - .12, leist2: T.tier - .1, chat: T.du - .25, antwort: T.wir2 - .1, logo: T.ende + .1 };
 
 // ---------- Hilfen ----------
 const cl = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k, p = (t, a, b) => cl((t - a) / (b - a));
@@ -90,23 +90,78 @@ function streifen(k, a = .55, breiteS = 260, winkel = -.5) {
   x.fillStyle = g; x.fillRect(-breiteS, -H * 1.5, breiteS * 2, H * 3); x.restore();
 }
 
-// ---------- 1 · Hook: Vorher → Nachher ----------
-function hook(t) {
-  const s = lerp(1.12, 1.24, eo3(p(t, 0, 1.8))), fx = .42, fy = .62;
-  const wy = lerp(-120, H + 120, eio(p(t, .62, 1.22)));            // Lichtbalken von oben nach unten
-  cover(BILD.tankV, s, fx, fy);
-  x.save(); x.beginPath(); x.rect(0, 0, W, wy); x.clip(); cover(BILD.tankN, s, fx, fy); x.restore();
-  if (wy > -100 && wy < H + 100) {   // der Balken selbst
-    const g = x.createLinearGradient(0, wy - 90, 0, wy + 90); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = g; x.fillRect(0, wy - 90, W, 180); x.restore();
-    x.save(); x.fillStyle = 'rgba(255,255,255,.95)'; x.fillRect(0, wy - 3, W, 6); x.restore();
+// ---------- 1 · Einstieg: Fragen-Stakkato → Stille → „Kein Problem.“ → Kreis wird Rolltor ----------
+const eBack = k => { k = cl(k); const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function wortM(s, cx, y, o = {}) {
+  const { size = 64, w = 700, col = WEISS, a = 1, blur = 0, sc = 1 } = o; if (a <= 0) return;
+  x.save(); x.globalAlpha = a; if (blur > .3) x.filter = `blur(${blur}px)`; x.translate(cx, y); x.scale(sc, sc);
+  x.font = `${w} ${size}px Poppins`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(s, 0, 0); x.restore();
+}
+function paar(t, w1, w2, t1, t2, y, size, aus, kasten) {   // zwei Wörter mittig, Wort für Wort aus der Unschärfe
+  const abst = size * .32, pad = kasten ? size * .2 : 0, b1 = breite(w1, size, 800), b2 = breite(w2, size, 800) + pad * 2, X = W / 2 - (b1 + abst + b2) / 2;
+  const e1 = eo5(p(t, t1, t1 + .35)), e2 = eo5(p(t, t2, t2 + .35));
+  wortM(w1, X + b1 / 2, y + (1 - e1) * 28, { size, w: 800, a: e1 * aus, blur: (1 - e1) * 10 });
+  if (kasten && e2 > 0) { x.save(); x.globalAlpha = aus; x.fillStyle = GELB; const bw = b2 * eo3(p(t, t2 - .04, t2 + .16)); x.fillRect(X + b1 + abst, y - size * .66, bw, size * 1.3); x.restore(); }
+  wortM(w2, X + b1 + abst + b2 / 2, y + (1 - e2) * 28, { size, w: 800, col: kasten ? DUNKEL : GELB, a: e2 * aus, blur: (1 - e2) * 10 });
+}
+const FRAGEN = [['Hundehaare?', .15], ['Kaffeefleck?', .55], ['Kratzer?', .9], ['Leasing?', 1.18]];
+let TOR;
+function macheTor() {                    // Rolltor-Lamellen, einmal vorgezeichnet
+  TOR = document.createElement('canvas'); TOR.width = W; TOR.height = H; const g = TOR.getContext('2d');
+  for (let y = 0; y < H; y += 64) {
+    const q = g.createLinearGradient(0, y, 0, y + 64); q.addColorStop(0, '#4a4e56'); q.addColorStop(.5, '#2c2f35'); q.addColorStop(1, '#16181b');
+    g.fillStyle = q; g.fillRect(0, y, W, 64); g.fillStyle = '#08090a'; g.fillRect(0, y + 60, W, 4); g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(0, y + 1, W, 2);
   }
-  vignette(1100, 480, .6);
-  // Etikett Vorher / Nachher (oben, im sicheren Bereich)
-  const nach = t > .95, e = eo5(p(t, .05, .4)), e2 = eo5(p(t, .95, 1.25));
-  const txt = nach ? 'Nachher' : 'Vorher', sz = 78, b = breite(txt, sz, 800), pad = 26, y = 380;
-  x.save(); x.globalAlpha = nach ? e2 : e; x.fillStyle = nach ? GELB : 'rgba(9,9,10,.82)'; x.fillRect(W / 2 - b / 2 - pad, y - sz * .9, b + pad * 2, sz * 1.18); x.restore();
-  wort(txt, W / 2, y + (1 - (nach ? e2 : e)) * 20, { size: sz, w: 800, col: nach ? DUNKEL : WEISS, a: nach ? e2 : e, blur: (1 - (nach ? e2 : e)) * 8 });
+  const s = g.createLinearGradient(0, 0, W, 0); s.addColorStop(0, 'rgba(0,0,0,.45)'); s.addColorStop(.5, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = s; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#0b0c0d'; g.fillRect(0, H - 34, W, 34); g.fillStyle = GELB; g.fillRect(0, H - 34, W, 6);
+}
+function hookC(t) {
+  x.fillStyle = DUNKEL; x.fillRect(0, 0, W, H);
+  const C = [540, 720];
+  // letzter Einschlag bestimmt Kamerastoß + Zoom-Punch
+  let st = 0, i = -1; FRAGEN.forEach(([, t0], j) => { if (t >= t0 - .04) i = j; });
+  const stoss = (t0, k) => t < t0 ? 0 : Math.pow(1 - p(t, t0, t0 + .28), 2) * k;
+  if (i >= 0) st = stoss(FRAGEN[i][1], 1 + i * .35);
+  const pr = stoss(2.12, 1.6);                                          // „Problem.“ schlägt ein
+  const rr = rng(Math.floor(t * 30) + 5), sx = (rr() - .5) * 46 * (st + pr), sy = (rr() - .5) * 46 * (st + pr);
+  x.save(); x.translate(W / 2 + sx, 760 + sy); const z = 1 + .07 * (st + pr) * .6; x.scale(z, z); x.translate(-W / 2, -760);
+  // Tempolinien: werden schneller, stehen bei der Stille still
+  const r = rng(3), tempo = (.3 + 3.2 * p(t, 0, 1.3)) * (1 - p(t, 1.38, 1.5));
+  x.save(); x.strokeStyle = `rgba(244,245,247,${.07 + .1 * p(t, 0, 1.3)})`; x.lineWidth = 3;
+  for (let n = 0; n < 60; n++) { const w = r() * 2 * PI, o = r(), d = ((o + (t < 1.5 ? t : 1.5) * tempo) % 1), a = lerp(120, 1500, d * d), b = a + lerp(30, 320, d) * (1 - p(t, 1.4, 1.6));
+    x.beginPath(); x.moveTo(C[0] + Math.cos(w) * a, C[1] + Math.sin(w) * a); x.lineTo(C[0] + Math.cos(w) * b, C[1] + Math.sin(w) * b); x.stroke(); }
+  x.restore();
+  // Kasten verwandelt seine Breite von Wort zu Wort, wird dann Quadrat → Kreis
+  const SZ = 116, bs = FRAGEN.map(([w]) => breite(w, SZ, 800) + 70), kreis = eio(p(t, 1.42, 1.72));
+  let bw = 0; if (i >= 0) { const m = eo5(p(t, FRAGEN[i][1] - .06, FRAGEN[i][1] + .08)); bw = lerp(i ? bs[i - 1] : 0, bs[i], m); }
+  bw = lerp(bw, 150, kreis); const bh = lerp(166, 150, kreis);
+  const herz = 1 + .05 * Math.sin(p(t, 1.72, 1.95) * PI) + .22 * pr;     // atmet in der Stille, springt beim Einschlag
+  const auf = eio(p(t, 2.45, 2.8)), R = lerp(75, 1500, auf);
+  if (bw > 0 && auf <= 0) { x.save(); x.translate(...C); x.scale(herz, herz); x.fillStyle = GELB; x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, lerp(6, 75, kreis)); x.fill(); x.restore(); }
+  if (i >= 0 && kreis < .3) { const e = eo5(p(t, FRAGEN[i][1] + .03, FRAGEN[i][1] + .16));
+    wortM(FRAGEN[i][0], C[0], C[1] + 6, { size: SZ, w: 800, col: DUNKEL, a: e * (1 - kreis / .3), sc: lerp(1.12, 1, e), blur: (1 - e) * 6 }); }
+  x.restore();
+  // Antwort, Wort für Wort, „Problem.“ mit Wucht
+  paar(t, 'Kein', 'Problem.', 1.95, 2.12, 430, 100, 1 - p(t, 2.55, 2.8), false);
+  // Kreis wird zum Rolltor, Tor fährt hoch → Team
+  if (auf > 0) {
+    const hoch = eio(p(t, 2.82, HOOK + .15)) * H;
+    if (hoch > 0) { team(t); const l = x.createLinearGradient(0, H - hoch, 0, H - hoch + 260); l.addColorStop(0, 'rgba(255,248,225,.35)'); l.addColorStop(1, 'rgba(255,248,225,0)');
+      x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = l; x.fillRect(0, H - hoch, W, 260); x.restore(); }
+    x.save(); x.beginPath(); x.arc(...C, R, 0, 2 * PI); x.clip(); x.drawImage(TOR, 0, -hoch); x.restore();
+    if (R < 1400) { x.save(); x.strokeStyle = GELB; x.lineWidth = 14; x.beginPath(); x.arc(...C, R, 0, 2 * PI); x.stroke(); x.restore(); }
+  }
+  // Schwarzblitz: zwei Bilder Schwarz vor jedem Einschlag
+  if (FRAGEN.some(([, t0]) => t > t0 - .07 && t < t0 - .005) || (t > 2.05 && t < 2.115)) { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); }
+  return null;
+}
+
+// Rolltor fährt hoch und gibt euch frei (Fortsetzung des Einstiegs über dem Teambild)
+function torUeber(t) {
+  const hoch = eio(p(t, S.team, HOOK + .15)) * H; if (hoch >= H) return;
+  const l = x.createLinearGradient(0, H - hoch, 0, H - hoch + 260); l.addColorStop(0, 'rgba(255,248,225,.35)'); l.addColorStop(1, 'rgba(255,248,225,0)');
+  x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = l; x.fillRect(0, H - hoch, W, 260); x.restore();
+  x.drawImage(TOR, 0, -hoch);
 }
 
 // ---------- 2 · Ihr zwei (2,5D-Tiefenfahrt) ----------
@@ -223,10 +278,10 @@ function untertitel(t) {
 // ---------- Bild zusammensetzen ----------
 function render(t) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = DUNKEL; x.fillRect(0, 0, W, H);
-  if (t < S.team + .35) hook(t);
+  if (t < S.team) hookC(t);
   if (t >= S.team && t < S.halle + .35) {
     // Vorhang: der Lichtbalken wird zur Linie in der Mitte, die sich zum Teamfoto öffnet
-    const k = eio(p(t, S.team, S.team + .45));
+    const k = 1;   // kein Vorhang mehr: das Rolltor gibt das Team frei
     x.save(); x.beginPath(); x.rect(0, H / 2 - k * H / 2 - 2, W, k * H + 4); x.clip();
     if (t < S.halle) { team(t); unten(.7); }
     else {                       // Fahrt in die dunkle Lücke zwischen euch → Halle taucht auf
@@ -249,6 +304,7 @@ function render(t) {
   }
   if (t >= S.chat + .4 && t < S.logo + .6) chat(t);
   if (t >= S.logo - .2) { x.save(); x.globalAlpha = eo3(p(t, S.logo - .2, S.logo + .6)); logoEnde(t); x.restore(); }
+  if (t >= S.team && t < HOOK + .2) torUeber(t);
   untertitel(t);
   vignette(700, 640, .35); korn(t);
   if (window.ZONEN) { x.save(); x.strokeStyle = 'rgba(255,0,0,.9)'; x.lineWidth = 4; x.setLineDash([18, 12]);
@@ -259,7 +315,7 @@ function render(t) {
 window.DAUER = DAUER; window.render = render;
 window.bereit = false;
 Promise.all([...laden, document.fonts.load('800 100px Poppins'), document.fonts.load('500 40px Poppins')]).then(() => {
-  window.schriftOk = document.fonts.check('800 100px Poppins'); macheKorn(); window.bereit = true;
+  window.schriftOk = document.fonts.check('800 100px Poppins'); macheKorn(); macheTor(); window.bereit = true;
   const q = new URLSearchParams(location.search); if (q.has('t')) render(parseFloat(q.get('t')));
   else if (!navigator.webdriver) (function tick(n) { render((n / 1000) % DAUER); requestAnimationFrame(tick); })(0);
 });
