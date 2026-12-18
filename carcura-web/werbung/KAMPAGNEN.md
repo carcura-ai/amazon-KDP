@@ -160,3 +160,10 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - Seit 14.12. (Windsor, Cache): **11,18 €**, 769 Impressionen, 17 Klicks, **0 Leads** (15.12.: 6,22 € · 16.12.: 4,96 €; ab 17.12. keine Ausgaben, Kampagne pausiert).
 - Abbruchregel (50 € ohne Anfrage) nicht erreicht. Die neuen 700-€-Anzeigen 52575680220207 (IG) / 52575680262807 (FB) sind nicht gestartet, Freigabe von Alex fehlt weiter.
 - Budget nicht geändert.
+
+## 18.12.2026 – Alle Werbung im privaten Konto gestoppt (Alex)
+- Grund: Ab 2027 läuft Werbung nur noch über das **Geschäfts-Werbekonto der Carcura GbR**, nicht mehr über Alex' privates Konto.
+- Meta (Konto 4466807416930043): alle 16 Kampagnen PAUSED bzw. archiviert (BMW-340i-Beitrag), keine aktiv.
+- Google Ads (919-151-5213): 24368404785, 24490421919, 24615401728 PAUSED, keine aktiv.
+- Geplante Aufgaben: „Werbung nach Silvester neu starten“ (02.01.) und „Google-Suchanfragen wöchentlich“ deaktiviert; „Neujahrs-Werbung vorbereiten“ (28.12.) und „Weihnachts-Aktion aufräumen“ (02.01.) umgeschrieben – kein Neustart im privaten Konto.
+- Alte Kampagnen nie wieder einschalten. Offene Rechnung/Zahlungsmittel im privaten Konto nach letzter Abbuchung prüfen.
