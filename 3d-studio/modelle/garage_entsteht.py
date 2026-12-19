@@ -111,7 +111,12 @@ raum = [
 sockel = plane("Sockel", (2 * B, 1.0), (0, T - 0.01, 0.5), (math.radians(90), 0, 0), mat_flat("Sockel", (0.03, 0.06, 0.09), 0.55))
 
 # ---------- Hauptobjekte ----------
-car, car_m = importiere(CAR, loc=(0.15, 0.6, 0), rot_z=math.radians(-32))
+FAERBEN = "--faerben" in argv
+car, car_m = importiere(CAR, loc=(0.15, 0.6, 0), rot_z=math.radians(-32), skal=(1.17 if FAERBEN else None))
+if FAERBEN and STEP >= 3:  # graues Nutzermodell nach Geometrie einfärben (lib/auto_faerben.py)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+    import auto_faerben
+    auto_faerben.faerbe(car_m, car)
 for o in car_m:  # Logos/Kennzeichen des Platzhalters ausblenden
     if any(k in o.name for k in ("Emblem", "License")): o.hide_render = True
 p = os.path.join
