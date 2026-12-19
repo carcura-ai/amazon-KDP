@@ -6,17 +6,19 @@ Stand 19.12.2026. Die Preise sind Marktspannen aus einer Websuche, keine Angebot
 
 | Posten | Menge | Annahme | Kosten |
 |---|---|---|---|
-| ASA, schwarz (Alternative PETG) | 59 g | 21–26 €/kg (PETG 14–16 €/kg) | 1,25–1,55 € (PETG 0,85–0,95 €) |
+| ASA, schwarz (Alternative PETG) | 73 g (Entwurf 2) | 21–26 €/kg (PETG 14–16 €/kg) | 1,55–1,90 € (PETG 1,05–1,15 €) |
 | TPU 95A (Dämpfer) | 2 g | 18–27 €/kg | 0,05 € |
-| Druckfeder, Edelstahl, Ø 4 × 8–10 mm | 1 | Sortiment | 0,10–0,20 € |
-| Schrauben M5 × 30 + Muttern, A2 | 2 | Sortiment | 0,25–0,40 € |
+| Druckfeder, Edelstahl, Ø 4 × 12 mm | 1 | Sortiment | 0,10–0,20 € |
+| M5 × 25 + Stoppmutter, A2 (Schelle) | 2 | Sortiment | 0,25–0,40 € |
+| M4 × 30 Senkkopf + Scheibe DIN 9021 + Stoppmutter, A2 (Dämpfer) | 4 | Sortiment | 0,40–0,70 € |
+| Gummistreifen 1 mm für die Schelle | 1 | Meterware | 0,05 € |
 | 3M-VHB-Klebepad, Ø 40 mm | 1 | vorgestanzt | 0,30–0,60 € |
 | Strom | 3–5 h | 0,15 kW × 0,35 €/kWh | 0,15–0,25 € |
 | Fehldrucke und Verschleiß | | 10 % | 0,20 € |
 | Verpackung (Tütchen, Karte, Karton) | | | 0,50–0,80 € |
-| **Material gesamt** | | | **≈ 2,80–4,00 €** |
+| **Material gesamt** | | | **≈ 3,50–4,80 €** |
 | Arbeit des Druckers | ca. 15 min | Teile entgraten, Feder einsetzen, montieren | 3–6 € nach Absprache |
-| **Herstellkosten** | | | **≈ 6–10 €** |
+| **Herstellkosten** | | | **≈ 7–10 €** |
 
 - **Druckzeit pro Set:** 3–5 h. Schnelle Drucker der Klasse Bambu oder Prusa MK4 schaffen eher 3 h.
 - **Kapazität:** Ein Drucker schafft realistisch 4–6 Sets am Tag. Beim Druck auf einer Platte werden Puck, Riegel und Klemme zusammen gedruckt.
@@ -60,3 +62,16 @@ Stand 19.12.2026. Die Preise sind Marktspannen aus einer Websuche, keine Angebot
 5. **Verpackungsgesetz:** LUCID-Registrierung und Systembeteiligung vor dem ersten Versand.
 6. **Werbeaussagen:** „Schützt die Kamera“ nur mit Beleg (UWG). Erlaubt ist z. B. „mit Vibrationsdämpfern aus TPU“. Dazu der Hinweis zu § 23 Abs. 1a StVO (Bedienung während der Fahrt).
 7. **Steuer:** Ob der Verkauf über die Carcura GbR (Kleinunternehmergrenze) oder getrennt läuft, mit dem Steuerberater klären.
+
+## Festigkeit Entwurf 2 (Abschätzung, ersetzt keinen Test)
+
+| Last | Abschätzung |
+|---|---|
+| Wind bei 130 km/h auf das Handy (0,0128 m², c_w ≈ 1,2) | ≈ 12 N |
+| Schlagloch / Vibration, 20 g auf 250 g Handy + Hülle | ≈ 50 N |
+| Riegel 3 mm ASA, Scherung auf halbem Umfang | ≈ 1.500–1.800 N |
+| Hals Ø 16 mm, Schichthaftung ASA (vorsichtig 8 MPa) | ≈ 1.600 N |
+| VHB-Pad Ø 40 mm auf glatter Hülle (Zug) | ≈ 500–700 N, bei Schälzug deutlich weniger → schwächstes Glied |
+| Dämpfer | Schraube M4 durch die Tülle, Scheibe Ø 12 mm hinter Steg-Loch Ø 9,2 mm → hält auch bei gerissenem TPU |
+
+Rechnerisch also 10-fache Sicherheit am Puck, das Klebepad ist das Limit. Pflicht vor Verkauf bleibt der echte Test (Zug, Rütteln, Hitze, Sturz).
