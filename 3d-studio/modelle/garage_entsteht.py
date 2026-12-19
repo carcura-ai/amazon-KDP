@@ -230,5 +230,6 @@ sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.cycles.transmissio
 sc.render.resolution_x, sc.render.resolution_y = RES; sc.render.resolution_percentage = 100
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
 sc.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
-print("FERTIG", OUT)
+if "--kein-render" not in argv:
+    bpy.ops.render.render(write_still=True)
+    print("FERTIG", OUT)
