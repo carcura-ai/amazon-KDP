@@ -1,6 +1,6 @@
 # Vorstellungsvideo „Alex & Richy“ (17.12.2026)
 
-9:16, ≈27,8 s, 30 fps. Durchgehend gesprochen (19.12.: auch Fragen am Anfang + „Carcura. Walterschen.“ am Ende). Stimme ElevenLabs (KI), Take k2 („Karkura“, „Ritschi“). Musik „Red Eyed Beast“ (CC BY), keine Effekte.
+9:16, ≈34,3 s, 30 fps. 19.12.: Ende „Carcura. Walterschen, bei Altenkirchen.“ + „Bis 10 km um unsere Halle holen wir dein Auto sogar kostenlos ab.“ (Leistung CC-901). Durchgehend gesprochen (19.12.: auch Fragen am Anfang + „Carcura. Walterschen.“ am Ende). Stimme ElevenLabs (KI), Take k2 („Karkura“, „Ritschi“). Musik „Red Eyed Beast“ (CC BY), keine Effekte.
 Bildquellen: eigene Fotos aus `carcura-assistent/website-bilder` (Freisteller mit rembg) + 3 Fotos von Alex (17.12.: M2 im Schaum = Handwäsche, Wohnmobil, Anhänger). Kennzeichen und fremde Logos/Schriftzüge auf dem Anhänger weichgezeichnet. Keine Fremd-Assets.
 
 ## Ablauf
@@ -28,10 +28,11 @@ Verworfen: synthetische Effekte (17.12.), echte Foley-Effekte Autotür/Metall/Ro
 Gleiches Video, Titelbild `ausgabe/Carcura-Vorstellung-Titelbild.jpg` (Standbild 5,0 s). Beim Hochladen „KI-Info“ einschalten (KI-Stimme).
 Beitragstext:
 Das sind wir: Alex und Richy von Carcura 👋
-Wir machen Autos in unserer Halle in Walterschen wieder sauber, und zwar richtig.
+Wir machen Autos in unserer Halle in Walterschen bei Altenkirchen wieder sauber, und zwar richtig.
 Innenraum, Handwäsche, Politur, Keramik, Tierhaare, Flecken, Gerüche und Leasingrückgabe. Sogar Wohnmobile und Anhänger.
+Bis 10 km um unsere Halle holen wir dein Auto kostenlos ab und bringen es wieder zurück.
 Was braucht dein Auto? Schreib uns einfach per DM oder WhatsApp, Link in der Bio.
-📍 Walterschen · 45 km Umkreis
+📍 Walterschen bei Altenkirchen · 45 km Umkreis
 Die Stimme im Video ist KI-generiert.
 Musik: „Red Eyed Beast“ – SkyeJordan (ccmixter.org), CC BY 3.0
 #carcura #fahrzeugaufbereitung #autoaufbereitung #westerwald #altenkirchen #siegburg #autopflege #innenraumreinigung #keramikversiegelung

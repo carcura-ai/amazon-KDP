@@ -16,7 +16,8 @@ const T = { das: 0, alex: .56, richy: 1.16, carcura: 1.92, walt: 3.08, egal: 4.0
   innen: 6.96, hand: 7.92, politur: 8.72, keramik: 9.52, tier: 10.40, flecken: 11.32, geruch: 12.04, leasing: 12.80,
   sogar: 14.0, wohn: 14.32, du: 15.36, davon: 16.13, schreib: 16.76, einfach: 17.20, wir2: 17.96, weg: 18.80, fuer: 19.44, auto: 20.48, ende: 21.08 };
 for (const k in T) T[k] += V;
-const DAUER = T.ende + 3.1;
+const ABH = T.ende + 3.59;   // Nutzer 19.12.: „Walterschen bei Altenkirchen“ + kostenlose Abholung bis 10 km
+const DAUER = T.ende + 9.64;
 // Szenengrenzen
 const S = { team: 3.17, halle: T.egal - .22, leist: T.innen - .12, leist2: T.tier - .1, chat: T.du - .25, antwort: T.wir2 - .1, logo: T.ende + .1 };
 
@@ -254,14 +255,20 @@ function logoEnde(t) {
   team(t, 1);
   x.save(); x.fillStyle = `rgba(9,9,10,${.62 * eo3(p(t, S.logo - .2, S.logo + .6))})`; x.fillRect(0, 0, W, H); x.restore();
   const im = BILD.logo, e = eoExp(p(t, S.logo, S.logo + 1.1)); if (!im) return;
-  const bw = lerp(640, 720, e), bh = bw * im.naturalHeight / im.naturalWidth, cy = 640;
+  const bw = lerp(640, 720, e), bh = bw * im.naturalHeight / im.naturalWidth, cy = 640 - 130 * eio(p(t, ABH - .35, ABH + .25));
   x.save(); x.globalAlpha = cl(e * 1.6); if (e < .99) x.filter = `blur(${(1 - e) * 14}px)`; x.drawImage(im, W / 2 - bw / 2, cy - bh / 2 + (1 - e) * 30, bw, bh); x.restore();
   // Lichtstreifen einmal über das Logo (nur auf dem Logo)
   const sk = p(t, S.logo + 1.0, S.logo + 1.9);
   if (sk > 0 && sk < 1) { const c = logoEnde.c || (logoEnde.c = Object.assign(document.createElement('canvas'), { width: W, height: H })), g = c.getContext('2d');
     g.clearRect(0, 0, W, H); g.drawImage(im, W / 2 - bw / 2, cy - bh / 2, bw, bh); g.globalCompositeOperation = 'source-atop'; const lx = lerp(150, 930, eio(sk));
     const gr = g.createLinearGradient(lx - 90, 0, lx + 90, 0); gr.addColorStop(0, 'rgba(232,243,32,0)'); gr.addColorStop(.5, 'rgba(232,243,32,.95)'); gr.addColorStop(1, 'rgba(232,243,32,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; x.drawImage(c, 0, 0); }
-  zeile(t, [['Walterschen', S.logo + .9], ['·', S.logo + 1.0], ['45', S.logo + 1.1], ['km', S.logo + 1.15], ['Umkreis', S.logo + 1.2]], cy + bh / 2 + 110, { size: 44, w: 500 });
+  zeile(t, [['Walterschen', T.ende + 1.44], ['bei', T.ende + 2.39], ['Altenkirchen', T.ende + 2.56]], cy + bh / 2 + 110, { size: 44, w: 500 });
+  if (t >= ABH - .1) {   // Abholung: Wort für Wort zur Stimme
+    const y0 = cy + bh / 2 + 220, o = { size: 58 };
+    zeile(t, [['Bis', ABH + .28], ['10', ABH + .48], ['km', ABH + .8], ['um', ABH + 1.36], ['unsere', ABH + 1.52], ['Halle', ABH + 1.84]], y0, o);
+    zeile(t, [['holen', ABH + 2.32], ['wir', ABH + 2.59], ['dein', ABH + 2.68], ['Auto', ABH + 3.0]], y0 + 80, o);
+    zeile(t, [['sogar', ABH + 3.2], ['kostenlos', ABH + 3.6], ['ab.', ABH + 4.32]], y0 + 160, { ...o, hl: 'kostenlos' });
+  }
 }
 
 // ---------- Untertitel (Wort für Wort, über den Szenen 2, 3, 7) ----------

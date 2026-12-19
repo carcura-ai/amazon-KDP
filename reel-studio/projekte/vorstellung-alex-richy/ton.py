@@ -16,7 +16,7 @@ SCHLAG, SONG_DROP = 16.80, 19.21          # Einsatz eines 808-Schlags, Einsatz d
 STILLE_AB = 2.22                           # Kasten wird Kreis → Musik bricht ab
 w = json.load(open(AUS / "stimme.woerter.json", encoding="utf-8"))
 ENDE = w[-1]["bis"] + V
-DAUER = ENDE + 3.1
+DAUER = ENDE + 9.6   # 19.12.: + „bei Altenkirchen“ + Abholung bis 10 km
 ms = int(V * 1000)
 
 def lauf(args):
@@ -44,9 +44,9 @@ lauf(["-i", str(AUS / "stimme.mp3"), "-af",
 # „Kein Problem.“ direkt danach (Problem knapp nach dem Drop), am Ende „Carcura. Walterschen.“ zum Logo.
 # Schnittgrenzen per silencedetect (−35 dB) aus hook_stimme.mp3 / ende_stimme.mp3 gemessen.
 TEILE = [("hook", .05, .83, .15, 1.25), ("hook", 1.06, 1.76, .753, 1.25), ("hook", 2.06, 2.70, 1.357, 1.25),
-         ("hook", 2.89, 3.56, 1.961, 1.25), ("hook", 3.82, 4.63, 2.46, 1), ("ende", 0, .76, ENDE + .2, 1),
-         ("ende", 1.27, 2.0, ENDE + 1.1, 1)]
-for q in ("hook", "ende"):
+         ("hook", 2.89, 3.56, 1.961, 1.25), ("hook", 3.82, 4.63, 2.46, 1), ("ende", 0, 3.14, ENDE + .2, 1),
+         ("abhol", 0, 4.64, ENDE + 3.55, 1)]
+for q in ("hook", "ende", "abhol"):
     lauf(["-i", str(AUS / f"{q}_stimme.mp3"), "-af", "aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2",
           "-ar", "48000", str(AUS / f"{q}_norm.wav")])
 for j, (q, von, bis, an, tempo) in enumerate(TEILE):

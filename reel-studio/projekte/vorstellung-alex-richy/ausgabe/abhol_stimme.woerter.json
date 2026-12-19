@@ -1,0 +1,72 @@
+[
+ {
+  "wort": "Und",
+  "von": 0.0,
+  "bis": 0.16
+ },
+ {
+  "wort": "bis",
+  "von": 0.28,
+  "bis": 0.4
+ },
+ {
+  "wort": "zehn",
+  "von": 0.48,
+  "bis": 0.72
+ },
+ {
+  "wort": "Kilometer",
+  "von": 0.8,
+  "bis": 1.28
+ },
+ {
+  "wort": "um",
+  "von": 1.36,
+  "bis": 1.44
+ },
+ {
+  "wort": "unsere",
+  "von": 1.52,
+  "bis": 1.76
+ },
+ {
+  "wort": "Halle",
+  "von": 1.84,
+  "bis": 2.16
+ },
+ {
+  "wort": "holen",
+  "von": 2.32,
+  "bis": 2.56
+ },
+ {
+  "wort": "wir",
+  "von": 2.587,
+  "bis": 2.64
+ },
+ {
+  "wort": "dein",
+  "von": 2.68,
+  "bis": 2.88
+ },
+ {
+  "wort": "Auto",
+  "von": 3.0,
+  "bis": 3.12
+ },
+ {
+  "wort": "sogar",
+  "von": 3.2,
+  "bis": 3.52
+ },
+ {
+  "wort": "kostenlos",
+  "von": 3.6,
+  "bis": 4.24
+ },
+ {
+  "wort": "ab.",
+  "von": 4.32,
+  "bis": 4.72
+ }
+]
