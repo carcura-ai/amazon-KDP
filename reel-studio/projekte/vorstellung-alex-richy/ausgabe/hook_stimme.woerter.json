@@ -1,0 +1,32 @@
+[
+ {
+  "wort": "Hundehaare?",
+  "von": 0.0,
+  "bis": 0.8
+ },
+ {
+  "wort": "Kaffeefleck?",
+  "von": 1.04,
+  "bis": 1.92
+ },
+ {
+  "wort": "Kratzer?",
+  "von": 2.08,
+  "bis": 2.8
+ },
+ {
+  "wort": "Leasing?",
+  "von": 2.96,
+  "bis": 3.68
+ },
+ {
+  "wort": "Kein",
+  "von": 3.84,
+  "bis": 4.0
+ },
+ {
+  "wort": "Problem.",
+  "von": 4.08,
+  "bis": 4.88
+ }
+]
