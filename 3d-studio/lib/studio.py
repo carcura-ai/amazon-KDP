@@ -179,7 +179,7 @@ def weich(o):
 
 # ---------- Rendern ----------
 
-def rendern(a, aufloesung=1080, samples=96, hoehe=None):
+def rendern(a, aufloesung=1080, samples=96, hoehe=None, entrauschen=False):
     """aufloesung = Breite; hoehe fuer andere Formate als 1:1 (z. B. 1280 × 720)."""
     s = bpy.context.scene
     s.render.resolution_x, s.render.resolution_y = aufloesung, hoehe or aufloesung
@@ -191,7 +191,9 @@ def rendern(a, aufloesung=1080, samples=96, hoehe=None):
         s.render.resolution_percentage, s.cycles.samples = 50, 16
     s.cycles.use_adaptive_sampling = True
     s.cycles.adaptive_threshold = 0.02
-    s.cycles.use_denoising = False          # Ubuntu-Blender hat kein OpenImageDenoise
+    s.cycles.use_denoising = entrauschen    # nur mit offiziellem Blender (BLENDER=/opt/blender-4.5…), Ubuntu-Blender hat kein OIDN
+    if entrauschen:
+        s.cycles.denoiser = "OPENIMAGEDENOISE"
     s.cycles.sample_clamp_indirect = 3.0    # Gluehwuermchen kappen
     s.cycles.blur_glossy = 1.0              # rauscharme Spiegelungen
     s.cycles.caustics_reflective = s.cycles.caustics_refractive = False

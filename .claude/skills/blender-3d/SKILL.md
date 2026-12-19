@@ -73,3 +73,12 @@ Modelle: `lackschichten`, `sportwagen_form`, `sportwagen_look`, `sportwagen_waes
 
 1. Lackschichten (fertig) · 2. Sportwagen-Waesche (fertig) · 3. Keramik-Schutz Wasser/UV/Schmutz (fertig)
 4. Polierpad entfernt Swirls (Politur) · 5. Felgen-Keramik mit Bremsstaub · 6. Scheinwerfer vergilbt → klar
+
+## Neue Qualitätsstufe (19.12.2026)
+- **Offizielles Blender 4.5 LTS mit OpenImageDenoise** statt Ubuntu-Blender: `/opt/blender-4.5.18-linux-x64/blender` (Download blender.org, SHA256 geprüft;
+  pro Container neu: `curl -LO …/Blender4.5/blender-4.5.18-linux-x64.tar.xz` + `.sha256`). Aufruf `BLENDER=/opt/… render.sh <modell>`; im Modell `st.rendern(..., entrauschen=True)`.
+  48 Samples + OIDN ≈ 35 s je 720×1280-Bild auf 4 Kernen.
+- **Makro-Aufnahmen per Geometrie planen, nicht raten:** Bildbreite = 2·d·tan(FOV/2); Schärfentiefe ≈ 2·N·0,03 mm·d²/f² (135 mm, f/14, 0,8 m ≈ 3 cm).
+  Kamera 15–20° von oben füllt 9:16; flacher als 10° = alles in einem dünnen Streifen.
+- **Spiegelung braucht die richtige Neigung:** Fläche muss zur Lichtquelle hin abfallen, sonst spiegelt sie nur Schwarz. Softbox flach hinten = Lichtband am Horizont.
+- Schwarzlack + Wasser: HDRI ≤ 0,1, Specular IOR Level 0,1, kein Metallic, Coat-Rauheit 0,012; Perlen Kugel z 0,86, IOR 1,333.
