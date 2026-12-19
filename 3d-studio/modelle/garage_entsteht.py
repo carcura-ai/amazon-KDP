@@ -121,7 +121,7 @@ wagen, wagen_m = importiere(p(A, "tool_cart/tool_cart.gltf"), loc=(-2.9, 1.2, 0)
 truhe, truhe_m = importiere(p(A, "metal_tool_chest/metal_tool_chest.gltf"), loc=(3.25, 2.0, 0), rot_z=math.radians(-90))
 lampe, lampe_m = importiere(p(A, "hanging_industrial_lamp/hanging_industrial_lamp.gltf"), loc=(0.3, -0.9, H - 1.36))
 haupt = [(car_m, (0.85, 0.12, 0.1)), (regalL_m, (0.2, 0.65, 0.3)), (regalR_m, (0.95, 0.75, 0.1)),
-         (wagen_m, (0.15, 0.35, 0.85)), (truhe_m, (0.95, 0.45, 0.1)), (lampe_m, (0.9, 0.9, 0.9))]
+         (wagen_m, (0.15, 0.35, 0.85)), (truhe_m, (0.95, 0.45, 0.1)), (lampe_m, (0.35, 0.35, 0.38))]
 
 # ---------- Krempel (ab Schritt 4) ----------
 def regal_fuellung():
@@ -175,7 +175,7 @@ if STEP >= 4:
 # ---------- Schrittabhängiges Aussehen ----------
 if STEP == 1:
     for objs, farbe in haupt: bbox_box(objs, farbe)
-    weiss = mat_flat("RaumHell", (0.72, 0.78, 0.74), 0.8)
+    weiss = mat_flat("RaumHell", (0.45, 0.5, 0.48), 0.8)
     for o in raum + [sockel]: o.data.materials[0] = weiss
 if STEP == 2:
     ton = mat_flat("Ton", (0.75, 0.75, 0.75), 0.7)
@@ -198,9 +198,9 @@ def licht(typ, loc, energie, farbe=(1, 1, 1), groesse=1.0, rot=(0, 0, 0), spot=N
     o = bpy.data.objects.new(typ, l); o.location = loc; o.rotation_euler = rot; sc.collection.objects.link(o); return o
 
 if STEP <= 4:
-    bg.inputs["Strength"].default_value = 1.0 if STEP <= 2 else 0.6
-    licht("AREA", (0, -1.5, H - 0.05), 900 if STEP <= 2 else 600, groesse=4.0)       # Deckenfläche, flach und gleichmäßig
-    licht("AREA", (0, 0.5, H - 0.05), 500 if STEP <= 2 else 350, groesse=4.0)
+    bg.inputs["Strength"].default_value = 0.35 if STEP <= 2 else 0.6
+    licht("AREA", (0, -1.5, H - 0.05), 260 if STEP <= 2 else 600, groesse=4.0)       # Deckenfläche, flach und gleichmäßig
+    licht("AREA", (0, 0.5, H - 0.05), 150 if STEP <= 2 else 350, groesse=4.0)
 else:
     bg.inputs["Strength"].default_value = 0.06                                        # Licht aus …
     warm = (1.0, 0.78, 0.55)
