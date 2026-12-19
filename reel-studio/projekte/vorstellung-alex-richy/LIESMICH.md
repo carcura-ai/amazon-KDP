@@ -23,3 +23,15 @@ Nur Musik + Stimme (`ton.py`). Ein 808-Schlag aus dem Song liegt unter jeder Fra
 Musik: **„Red Eyed Beast“ von SkyeJordan**, ccmixter.org/files/SkyeJordan/64884, Lizenz CC BY 3.0 → Namensnennung in Beschreibung/Anzeige:
 `Musik: „Red Eyed Beast“ – SkyeJordan (ccmixter.org), CC BY 3.0`
 Verworfen: synthetische Effekte (17.12.), echte Foley-Effekte Autotür/Metall/Rolltor (18.12., `hooks_ton.py`), Varianten A/B in `hooks.html`.
+
+## Organischer Post (19.12.2026, Alex: „nicht bewerben, ganz normal hochladen“)
+Gleiches Video, Titelbild `ausgabe/Carcura-Vorstellung-Titelbild.jpg` (Standbild 5,0 s). Beim Hochladen „KI-Info“ einschalten (KI-Stimme).
+Beitragstext:
+Das sind wir: Alex und Richy von Carcura 👋
+Wir machen Autos in unserer Halle in Walterschen wieder sauber, und zwar richtig.
+Innenraum, Handwäsche, Politur, Keramik, Tierhaare, Flecken, Gerüche und Leasingrückgabe. Sogar Wohnmobile und Anhänger.
+Was braucht dein Auto? Schreib uns einfach per DM oder WhatsApp, Link in der Bio.
+📍 Walterschen · 45 km Umkreis
+Die Stimme im Video ist KI-generiert.
+Musik: „Red Eyed Beast“ – SkyeJordan (ccmixter.org), CC BY 3.0
+#carcura #fahrzeugaufbereitung #autoaufbereitung #westerwald #altenkirchen #siegburg #autopflege #innenraumreinigung #keramikversiegelung
