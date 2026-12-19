@@ -1,6 +1,6 @@
 # Vorstellungsvideo „Alex & Richy“ (17.12.2026)
 
-9:16, ≈27,8 s, 30 fps. Stimme ElevenLabs (KI), Take k2 („Karkura“, „Ritschi“). Musik „Red Eyed Beast“ (CC BY), keine Effekte.
+9:16, ≈27,8 s, 30 fps. Durchgehend gesprochen (19.12.: auch Fragen am Anfang + „Carcura. Walterschen.“ am Ende). Stimme ElevenLabs (KI), Take k2 („Karkura“, „Ritschi“). Musik „Red Eyed Beast“ (CC BY), keine Effekte.
 Bildquellen: eigene Fotos aus `carcura-assistent/website-bilder` (Freisteller mit rembg) + 3 Fotos von Alex (17.12.: M2 im Schaum = Handwäsche, Wohnmobil, Anhänger). Kennzeichen und fremde Logos/Schriftzüge auf dem Anhänger weichgezeichnet. Keine Fremd-Assets.
 
 ## Ablauf

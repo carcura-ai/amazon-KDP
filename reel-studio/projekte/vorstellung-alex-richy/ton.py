@@ -39,7 +39,23 @@ lauf(["-ss", str(SONG_DROP), "-t", f"{lb:.3f}", "-i", str(SONG), "-af",
 # Stimme verzögert und auf volle Länge
 lauf(["-i", str(AUS / "stimme.mp3"), "-af",
       f"aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-2,aresample=48000,adelay={ms}|{ms},apad=whole_dur={DAUER:.3f}",
-      "-ar", "48000", str(AUS / "stimme_lang.wav")])
+      "-ar", "48000", str(AUS / "stimme_haupt.wav")])
+# Nutzer 19.12.: Einstieg und Logo auch sprechen. Jede Frage auf ihren Beat (Tempo 1,25, passt in einen Beat),
+# „Kein Problem.“ direkt danach (Problem knapp nach dem Drop), am Ende „Carcura. Walterschen.“ zum Logo.
+# Schnittgrenzen per silencedetect (−35 dB) aus hook_stimme.mp3 / ende_stimme.mp3 gemessen.
+TEILE = [("hook", .05, .83, .15, 1.25), ("hook", 1.06, 1.76, .753, 1.25), ("hook", 2.06, 2.70, 1.357, 1.25),
+         ("hook", 2.89, 3.56, 1.961, 1.25), ("hook", 3.82, 4.63, 2.46, 1), ("ende", 0, .76, ENDE + .2, 1),
+         ("ende", 1.27, 2.0, ENDE + 1.1, 1)]
+for q in ("hook", "ende"):
+    lauf(["-i", str(AUS / f"{q}_stimme.mp3"), "-af", "aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2",
+          "-ar", "48000", str(AUS / f"{q}_norm.wav")])
+for j, (q, von, bis, an, tempo) in enumerate(TEILE):
+    d = bis - von
+    lauf(["-ss", f"{von:.3f}", "-t", f"{d:.3f}", "-i", str(AUS / f"{q}_norm.wav"), "-af",
+          f"atempo={tempo},afade=t=in:d=0.01,afade=t=out:st={d / tempo - .03:.3f}:d=0.03,adelay={int(an * 1000)}|{int(an * 1000)}",
+          "-ar", "48000", str(AUS / f"wort_{j}.wav")])
+lauf(["-i", str(AUS / "stimme_haupt.wav"), *sum([["-i", str(AUS / f"wort_{j}.wav")] for j in range(len(TEILE))], []),
+      "-filter_complex", f"amix=inputs={len(TEILE) + 1}:normalize=0:duration=first", "-ar", "48000", str(AUS / "stimme_lang.wav")])
 # Mix: Einstieg voll laut, unter der Stimme abgesenkt (Sidechain), alles auf −14 LUFS
 kette = ("[1]volume=0.55[b];[0][b]amix=inputs=2:normalize=0:duration=longest[m0];[m0]volume=0.5[m];[2]asplit=2[v][sc];"
          "[m][sc]sidechaincompress=threshold=0.02:ratio=10:attack=10:release=350[md];"
