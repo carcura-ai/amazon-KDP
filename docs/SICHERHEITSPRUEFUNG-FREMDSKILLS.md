@@ -577,3 +577,9 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - Quelle: Instagram-Reel Dg5gpBPT869. Geklont nur in den Scratchpad (nicht ins Repo), nichts ausgeführt.
 - skill-security-auditor: **beide FAIL**. lemo-opuscar: 52 kritisch / 226 hoch (liest `GITHUB_TOKEN`/`GH_TOKEN`, Netzwerkaufrufe, Binärdateien, Symlinks, löscht Dateien). video-shotcraft: 16 kritisch / 12 hoch (Kindprozesse in vite/Render-Skripten, Upload-Skript `publish/upload_post.py`, `rmtree` beim Jianying-Export).
 - Entscheidung: nur als Lesestoff genutzt (Gestaltungsregeln, Taktabstimmung). Eigene Umsetzung ohne Fremdcode in `reel-studio/projekte/salz-keramik-anzeige` (Fassung B). pixelfx ebenfalls nur geklont, nicht geprüft, nicht genutzt.
+
+## director (vom Nutzer im Chat eingefügt) – 19.12.2026
+- Herkunft: Text vom Nutzer in den Chat kopiert, kein Repo, kein Download, kein Installationsbefehl.
+- Vollständig gelesen (1 Datei, ~100 Zeilen): reine Regie-Anleitung (Bewegung, Licht, Kamera, Ton, Selbstcheck). Keine Skripte, keine Links, keine Netzaufrufe, keine Anweisungen zu Zugriffen oder Daten.
+- Scanner: **PASS** (0 kritisch, 0 hoch, 0 Info). → **installiert** nach `.claude/skills/director/`.
+- Angepasst: Projekt-Vorrang-Hinweis oben (sichere Zonen 14–60 %, −14 LUFS, reel-producer/motion-design gehen vor), Blender in der Beschreibung ergänzt.
