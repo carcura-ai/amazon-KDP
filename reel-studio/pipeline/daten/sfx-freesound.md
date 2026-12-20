@@ -40,3 +40,13 @@
 | freesound/car_door_slam_by_mandymatz.mp3 | car door slam | CC0 | https://freesound.org/people/mandymatz/sounds/424031/ |
 | freesound/car_door_slam_by_sheyvan.mp3 | car door slam | CC0 | https://freesound.org/people/Sheyvan/sounds/474048/ |
 | freesound/roller_shutter_by_nicola_ariutti.mp3 | roller shutter | CC0 | https://freesound.org/people/nicola_ariutti/sounds/335364/ |
+| freesound/distant_bike_by_richwise.mp3 | exhaust backfire | CC0 | https://freesound.org/people/richwise/sounds/476244/ |
+| freesound/car_antilag_no_cleanup_32float_by_modusm.mp3 | exhaust backfire | CC0 | https://freesound.org/people/modusmogulus/sounds/797835/ |
+| freesound/trackside_goodwood_by_richwise.mp3 | car exhaust pop | CC0 | https://freesound.org/people/richwise/sounds/462191/ |
+| freesound/car_antilag_no_cleanup_32float_by_modusm.mp3 | car exhaust pop | CC0 | https://freesound.org/people/modusmogulus/sounds/797835/ |
+| freesound/big_garage_door_opening_by_tlalinne.mp3 | garage door opening | CC0 | https://freesound.org/people/tlalinne/sounds/474259/ |
+| freesound/garage_door_opening_wav_by_anarkya.mp3 | garage door opening | CC0 | https://freesound.org/people/ANARKYA/sounds/388190/ |
+| freesound/fluorescent_light_flicker_on_by_qvantor.mp3 | fluorescent light flicker | CC0 | https://freesound.org/people/Qvantor/sounds/881763/ |
+| freesound/fluorescent_light_flickering_1_wav_by_te.mp3 | fluorescent light flicker | CC0 | https://freesound.org/people/TemperMode/sounds/484157/ |
+| freesound/light_switch_click_by_handygaber.mp3 | light switch click | CC0 | https://freesound.org/people/handygaber/sounds/499771/ |
+| freesound/130111_light_switches_clicks_dimmer_slid.mp3 | light switch click | CC0 | https://freesound.org/people/TRP/sounds/713997/ |

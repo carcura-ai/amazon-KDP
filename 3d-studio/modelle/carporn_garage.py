@@ -197,5 +197,7 @@ elif "--frames" in MEIN:
     s, e = [int(v) for v in arg("--frames").split("-")]
     ordner = os.path.abspath(arg("--out")); os.makedirs(ordner, exist_ok=True)
     for f in range(s, e + 1):
-        bild(f, os.path.join(ordner, f"f_{f:04d}.png"))
+        datei = os.path.join(ordner, f"f_{f:04d}.png")
+        if os.path.exists(datei): continue         # Fortsetzen nach Abbruch
+        bild(f, datei)
     print("FERTIG frames", s, e)
