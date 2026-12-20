@@ -50,3 +50,10 @@
 | freesound/fluorescent_light_flickering_1_wav_by_te.mp3 | fluorescent light flicker | CC0 | https://freesound.org/people/TemperMode/sounds/484157/ |
 | freesound/light_switch_click_by_handygaber.mp3 | light switch click | CC0 | https://freesound.org/people/handygaber/sounds/499771/ |
 | freesound/130111_light_switches_clicks_dimmer_slid.mp3 | light switch click | CC0 | https://freesound.org/people/TRP/sounds/713997/ |
+| freesound/first_sunlight_cinematic_riser_sound_abr.mp3 | cinematic riser | CC0 | https://freesound.org/people/Johnmode/sounds/826672/ |
+| freesound/cinematic_riser_3_subtle_by_beaconstudio.mp3 | cinematic riser | CC0 | https://freesound.org/people/BeaconStudio/sounds/859482/ |
+| freesound/fluorescent_lamp_start_8_wav_by_gilligan.mp3 | fluorescent tube start | CC0 | https://freesound.org/people/gilligan_itm/sounds/145120/ |
+| freesound/lasting_deep_metallic_boom_by_rohhsadotc.mp3 | impact boom | CC0 | https://freesound.org/people/ROHHSADOTCOM/sounds/826217/ |
+| freesound/dsgnstngr_basic_trailer_boom_impact_by_h.mp3 | impact boom | CC0 | https://freesound.org/people/harrisonlace/sounds/816376/ |
+| freesound/dsgnwhsh_whoosh_futuristic_synthetic_pas.mp3 | whoosh | CC0 | https://freesound.org/people/JW_Audio/sounds/848212/ |
+| freesound/whoosh_set_3_by_sramse.mp3 | whoosh | CC0 | https://freesound.org/people/sramse/sounds/342984/ |
