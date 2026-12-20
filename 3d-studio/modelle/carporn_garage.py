@@ -51,13 +51,18 @@ EIN = [
     (W(2.3, -1.7, -0.22), W(2.1, 1.3, -0.20), W(0.75, -0.9, -0.05), W(0.75, 2.0, 0.0), 35, "ziel", inout),
     (W(2.05, -2.15, -0.05), W(2.35, -0.55, 0.0), W(0.85, -0.95, -0.15), W(0.85, -0.80, -0.15), 35, "ziel", inout),
     (W(2.5, -3.3, -0.22), W(1.0, -4.0, -0.22), W(0.3, -1.0, -0.05), W(0.0, -1.0, -0.05), 30, "ziel", inout),
-    (W(0.3, 3.4, -0.32), W(0.25, 3.2, 1.05), W(0.0, 1.9, -0.25), W(0.0, 1.6, 0.42), 24, "ziel", inout),
+    (W(0.9, 3.3, 0.0), W(0.6, 3.1, 1.0), W(0.0, 1.9, -0.25), W(0.0, 1.6, 0.42), 26, "ziel", inout),
     (W(0.5, -2.4, 1.5), (0.95, -4.9, 2.5), W(0.0, 0.1, 0.0), W(0.0, 0.2, -0.1), 24, None, ease),
 ]
 ziel = bpy.data.objects.new("Ziel", None); sc.collection.objects.link(ziel)
 for c in list(cam.constraints): cam.constraints.remove(c)
 tc = cam.constraints.new("TRACK_TO"); tc.target = ziel; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
 cd.dof.focus_object = ziel
+
+def _wurzel(o):
+    while o.parent: o = o.parent
+    return o
+REIFEN = [o for o in sc.objects if o.type == "MESH" and "old_tyre" in _wurzel(o).name]
 
 def setze(frame):
     t = (frame - 1) / FPS
@@ -70,6 +75,7 @@ def setze(frame):
     cam.location = mathutils.Vector(a).lerp(mathutils.Vector(b), u)
     ziel.location = mathutils.Vector(za).lerp(mathutils.Vector(zb), u)
     cd.lens = lens
+    for o in REIFEN: o.hide_render = (k == 3)      # Reifenstapel verdeckt sonst das Heldenbild
     cd.dof.aperture_fstop = 2.0 if k == 2 else (4.0 if k in (0, 5) else 2.8)
     return k, u
 
