@@ -110,11 +110,68 @@ raum = [
 # Sockelstreifen (dunkel gestrichen, 1 m) an der Rückwand – ein Hauch Farbe
 sockel = plane("Sockel", (2 * B, 1.0), (0, T - 0.01, 0.5), (math.radians(90), 0, 0), mat_flat("Sockel", (0.03, 0.06, 0.09), 0.55))
 
+# ---------- Vorderwand, Garagentor, Außenbereich (--tor) ----------
+TOR = "--tor" in argv
+TOR_Y, TOR_X, TOR_B, TOR_H = -4.5, 0.2, 3.0, 2.3
+tor_teile = []
+if TOR:
+    aussen = mat_pbr("Putz", "painted_plaster_wall", 1, hell=0.45)
+    def klotz(name, x0, x1, y0, y1, z0, z1, mat):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+        o = bpy.context.object; o.name = name; o.scale = (x1 - x0, y1 - y0, z1 - z0)
+        bpy.ops.object.transform_apply(scale=True)
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.uv.cube_project(cube_size=2.5); bpy.ops.object.mode_set(mode="OBJECT")
+        o.data.materials.append(mat); return o
+    l, r = TOR_X - TOR_B / 2, TOR_X + TOR_B / 2
+    klotz("WandVL", -5.5, l, TOR_Y - 0.25, TOR_Y, 0, 3.6, aussen)
+    klotz("WandVR", r, 5.5, TOR_Y - 0.25, TOR_Y, 0, 3.6, aussen)
+    klotz("Sturz", l, r, TOR_Y - 0.25, TOR_Y, TOR_H, 3.6, aussen)
+    klotz("Dachkante", -5.7, 5.7, TOR_Y - 0.45, TOR_Y + 0.05, 3.6, 3.85, mat_flat("Blech", (0.02, 0.02, 0.022), 0.4, 0.8))
+    # Torlamellen (Sektionaltor, Metall mit Sicken)
+    blech = bpy.data.materials.new("Torblech"); blech.use_nodes = True
+    nt = blech.node_tree; bs = nt.nodes["Principled BSDF"]
+    bs.inputs["Base Color"].default_value = (0.32, 0.33, 0.34, 1); bs.inputs["Metallic"].default_value = 0.7; bs.inputs["Roughness"].default_value = 0.45
+    wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "Z"; wv.inputs["Scale"].default_value = 9
+    tcw = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcw.outputs["Object"], wv.inputs["Vector"])
+    bu = nt.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.35
+    nt.links.new(wv.outputs["Fac"], bu.inputs["Height"]); nt.links.new(bu.outputs["Normal"], bs.inputs["Normal"])
+    n_lam = 5
+    for i in range(n_lam):
+        h = TOR_H / n_lam
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(TOR_X, TOR_Y - 0.12, h * (i + 0.5)))
+        o = bpy.context.object; o.name = f"Tor{i}"; o.scale = (TOR_B + 0.1, 0.05, h - 0.012)
+        o.data.materials.append(blech); tor_teile.append((o, h * (i + 0.5)))
+    # Außen: nasser Asphalt, Nacht
+    asph = mat_pbr("Asphalt", "asphalt_02", 1, hell=0.55)
+    asph.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.6     # nass glänzend
+    plane("Asphalt", (16, 12), (0, TOR_Y - 6.2, -0.005), (0, 0, 0), asph, 3.0)
+    # Wandleuchte außen neben dem Tor (kühl, schwach)
+    # schwaches, kühles Mondlicht von vorn oben, damit Fassade und Tor lesbar sind
+    mo = bpy.data.lights.new("Mond", "SUN"); mo.energy = 0.6; mo.color = (0.6, 0.7, 1.0); mo.angle = math.radians(3)
+    moo = bpy.data.objects.new("Mond", mo); moo.rotation_euler = (math.radians(55), 0, math.radians(200)); sc.collection.objects.link(moo)
+    lw = bpy.data.lights.new("Wandlampe", "POINT"); lw.energy = 80; lw.color = (0.75, 0.85, 1.0); lw.shadow_soft_size = 0.05
+    ow = bpy.data.objects.new("Wandlampe", lw); ow.location = (r + 0.6, TOR_Y - 0.45, 2.6); sc.collection.objects.link(ow)
+
+def setze_tor(auf):
+    """auf 0 = zu, 1 = ganz offen (Lamellen fahren in den Sturz)."""
+    for o, z0 in tor_teile:
+        o.location.z = z0 + auf * (TOR_H + 0.1)
+        o.hide_render = auf >= 0.999
+
 # ---------- Hauptobjekte ----------
 FAERBEN = "--faerben" in argv
 CAR_SKAL = float(arg("--car-skal")) if arg("--car-skal") else (1.17 if FAERBEN else None)
 CAR_ROT = float(arg("--car-rot", "0"))      # Zusatzdrehung, falls die Front des Modells nicht bei -Y liegt
 car, car_m = importiere(CAR, loc=(0.15, 0.6, 0), rot_z=math.radians(-32 + CAR_ROT), skal=CAR_SKAL)
+if "--satin" in argv:   # KI-Modell (Tripo): Normalmap/Rauheitskarte verrauscht → Satin-Lack, glatte Schattierung
+    for o in car_m:
+        for p_ in o.data.polygons: p_.use_smooth = True
+    for mat in {m for o in car_m for m in o.data.materials if m and m.use_nodes}:
+        nt = mat.node_tree; bs = nt.nodes.get("Principled BSDF")
+        for l in list(nt.links):
+            if l.to_node == bs and l.to_socket.name in ("Normal", "Roughness"): nt.links.remove(l)
+        bs.inputs["Roughness"].default_value = 0.38
+        bs.inputs["Coat Weight"].default_value = 0.25; bs.inputs["Coat Roughness"].default_value = 0.12
 if FAERBEN and STEP >= 3:  # graues Nutzermodell nach Geometrie einfärben (lib/auto_faerben.py)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
     import auto_faerben
