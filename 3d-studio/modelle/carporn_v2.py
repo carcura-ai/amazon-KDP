@@ -193,6 +193,7 @@ for o in sc.objects:
     r_ = o
     while r_.parent: r_ = r_.parent
     if o.type == "MESH" and "old_tyre" in r_.name: REIFEN.append(o)
+LAMPE = [o for o in lampe_m if o.type == "MESH"]     # Hängelampe: in Einstellung 2 aus dem Bild
 rnd = random.Random(7)
 WACKEL = [(rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1)) for _ in range(800)]
 
@@ -206,7 +207,8 @@ def setze(frame):
     s = knall(t)
     if k == 6 and s > 0:                               # Wackler beim Knall
         w = WACKEL[frame % 800]; cam.location += mathutils.Vector(w) * 0.012 * s
-    for o in REIFEN: o.hide_render = k in (6, 7)
+    for o in REIFEN: o.hide_render = k in (2, 6, 7)
+    for o in LAMPE: o.hide_render = k == 2
     setze_tor(inout(sat((t - SCHNITTE[1] - 0.15) / 1.4)) if k <= 1 else 1.0)
     if k == 0: setze_tor(0.0)
     return t, k
@@ -229,6 +231,7 @@ def licht(t, k):
         aus_l.energy = 9000 * auf; rim.data.energy = VOLL_R * 0.15
     else:
         rim.data.energy = VOLL_R; aus_l.energy = 600
+        n_an = 0.0
         for j, (p_, l) in enumerate(leisten):
             t_an = SCHNITTE[2] + 0.12 + j * 0.27     # Leisten springen nacheinander an
             d = t - t_an
@@ -236,7 +239,7 @@ def licht(t, k):
             p_.hide_render = an <= 0
             led_n = p_.data.materials[0].node_tree.nodes["Emission"]
             led_n.inputs["Strength"].default_value = LED_E
-            l.energy = LED_W * an
+            l.energy = LED_W * an; n_an += an / 5
         lampe_an = sat((t - SCHNITTE[3]) / 0.08)
         spot.data.energy = VOLL_S * 0.55 * lampe_an; glut.data.energy = VOLL_G * max(lampe_an, 0.02)
         if t >= SCHNITTE[3]:                          # Drop: Scheinwerfer
@@ -245,6 +248,9 @@ def licht(t, k):
             SCHEINW.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3 * sw
             for l in sw_l: l.energy = 300 * sw
         welt_bg.inputs["Strength"].default_value = 0.04
+        if k == 2:                                     # Raum wird erst mit den Leisten hell
+            rim.data.energy = VOLL_R * (0.08 + 0.92 * n_an); aus_l.energy = 600 * (0.3 + 0.7 * n_an)
+            welt_bg.inputs["Strength"].default_value = 0.003 + 0.037 * n_an
     # Flammen
     s = knall(t)
     for i_, f in enumerate(flammen):
