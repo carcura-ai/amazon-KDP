@@ -261,6 +261,7 @@ def bild(frame, pfad):
 
 sc.cycles.samples = int(arg("--samples", "24"))
 sc.cycles.volume_step_rate = 2.0
+sc.render.use_persistent_data = True               # Szene bleibt zwischen den Bildern geladen (schneller)
 if "--still" in MEIN:
     k = int(arg("--still"))
     t = float(arg("--t")) if arg("--t") else (SCHNITTE[k] + SCHNITTE[k + 1]) / 2
