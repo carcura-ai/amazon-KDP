@@ -583,3 +583,13 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - Vollständig gelesen (1 Datei, ~100 Zeilen): reine Regie-Anleitung (Bewegung, Licht, Kamera, Ton, Selbstcheck). Keine Skripte, keine Links, keine Netzaufrufe, keine Anweisungen zu Zugriffen oder Daten.
 - Scanner: **PASS** (0 kritisch, 0 hoch, 0 Info). → **installiert** nach `.claude/skills/director/`.
 - Angepasst: Projekt-Vorrang-Hinweis oben (sichere Zonen 14–60 %, −14 LUFS, reel-producer/motion-design gehen vor), Blender in der Beschreibung ergänzt.
+
+## orbital (Upload „Orbital-Codex-Skill.zip“, Autor laut player.html: Denis Holc / @holcdenis) – 20.12.2026
+- **Inhalt:** Three.js-Kurzfilm (12,7 s, fünf fliegende Röhrenfernseher, Astronaut), Texte über `words.json`, Render per Puppeteer + Chrome + FFmpeg.
+- **Scanner:** FAIL, 1 kritischer Fund: `child_process` in `render.mjs`. **Manuell geprüft:** startet nur `ffmpeg` mit festen Argumenten (Bilder per Pipe → MP4). Kein Shell-Aufruf, keine Nutzereingabe im Befehl → unbedenklich.
+- **Gelesen:** SKILL.md, agents/openai.yaml, package.json, build.mjs, render.mjs, player.html, words.json, synth.py (Anfang, nur Ton-Synthese mit numpy/ffmpeg).
+  `film.js` (826 Zeilen Szenencode): Anfang gelesen, Rest per Suche auf fetch/http/WebSocket/eval/Function/import()/localStorage/cookie/navigator/sendBeacon geprüft → keine Treffer, nur `location.search` für Breite/Format.
+- **Abhängigkeiten:** three 0.185.1, puppeteer-core 25.12.0, esbuild 0.28.2, alle fest versioniert, Lockfile nur von registry.npmjs.org. Installation nur mit `npm ci --ignore-scripts` (so im Skill vorgeschrieben).
+- **Nicht übernommen:** `Preview.html` (1,8 MB fertiger Build, nicht lesbar prüfbar → wird mit `npm run preview` selbst neu gebaut). `music.mp3` liegt nur lokal (in .gitignore).
+- **Lizenz:** Three.js MIT, Schriften Inter/Anton OFL. **Für film.js/Musik liegt keine Lizenz bei** → nur privat/zum Lernen, nicht für Carcura-Werbung, bis der Autor die Nutzung erlaubt.
+- **Ergebnis:** installiert in `.claude/skills/orbital/`.
