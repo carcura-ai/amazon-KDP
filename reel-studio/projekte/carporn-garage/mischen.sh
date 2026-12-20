@@ -13,7 +13,7 @@ ffmpeg -v error -y -framerate 30 -i "$F/f_%04d.png" \
   -i "$S/fluorescent_light_flicker_on_by_qvantor.mp3" \
   -i "$POP" -i "$POP" -i "$POP" -i "$POP" -i "$POP" \
   -filter_complex "
-[0:v]scale=1080:1920:flags=lanczos,format=yuv420p[v];
+[0:v]eq=gamma=1.55:brightness=0.02:enable='lt(t,3.31)',scale=1080:1920:flags=lanczos,format=yuv420p[v];
 [1:a]atrim=0:$LEN,asplit[ma][mb];
 [ma]atrim=0:3.31,lowpass=f=500,volume=0.12[m1];
 [mb]atrim=3.31:$LEN,asetpts=PTS-STARTPTS,volume='if(between(t,9.35,11.4),0.07,0.2)':eval=frame,afade=t=out:st=$(echo "$LEN-3.31-0.8"|bc):d=0.8[m2];
