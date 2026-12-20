@@ -21,7 +21,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 weiter = []
 i = 0
 while i < len(MEIN):                       # --still/--frames/--engine/--samples nicht an die Garage weitergeben
-    if MEIN[i] in ("--still", "--frames", "--engine", "--samples", "--out"): i += 2; continue
+    if MEIN[i] in ("--still", "--frames", "--engine", "--samples", "--out", "--rad-y"): i += 2; continue
     weiter.append(MEIN[i]); i += 1
 sys.argv = [sys.argv[0], "--"] + weiter + ["--step", "5", "--kein-render"]
 exec(compile(open(os.path.join(HIER, "garage_entsteht.py")).read(), "garage_entsteht.py", "exec"))
@@ -39,6 +39,7 @@ def W(x, y, z):
     v = mathutils.Matrix.Rotation(TH, 3, "Z") @ mathutils.Vector((S * x, S * y, 0))
     return mathutils.Vector((C.x + v.x, C.y + v.y, S * (z + 0.53)))
 
+RY = float(arg("--rad-y", "-0.884"))      # Vorderachse im Modellraum (Mischmodell -0.884, Porsche 911 ≈ -1.14)
 cam = sc.camera; cd = cam.data
 cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.8
 
@@ -49,7 +50,7 @@ def inout(t): return t * t * (3 - 2 * t)
 EIN = [
     ((0.80, -5.0, 1.45), (0.72, -4.2, 1.28), (0.05, 1.1, 0.9), (0.05, 1.0, 0.85), 22, None, ease),
     (W(2.3, -1.7, -0.22), W(2.1, 1.3, -0.20), W(0.75, -0.9, -0.05), W(0.75, 2.0, 0.0), 35, "ziel", inout),
-    (W(2.05, -2.15, -0.05), W(2.35, -0.55, 0.0), W(0.85, -0.95, -0.15), W(0.85, -0.80, -0.15), 35, "ziel", inout),
+    (W(2.05, RY - 1.27, -0.05), W(2.35, RY + 0.33, 0.0), W(0.85, RY - 0.07, -0.15), W(0.85, RY + 0.08, -0.15), 35, "ziel", inout),
     (W(2.5, -3.3, -0.22), W(1.0, -4.0, -0.22), W(0.3, -1.0, -0.05), W(0.0, -1.0, -0.05), 30, "ziel", inout),
     (W(0.9, 3.3, 0.0), W(0.6, 3.1, 1.0), W(0.0, 1.9, -0.25), W(0.0, 1.6, 0.42), 26, "ziel", inout),
     (W(0.5, -2.4, 1.5), (0.95, -4.9, 2.5), W(0.0, 0.1, 0.0), W(0.0, 0.2, -0.1), 24, None, ease),

@@ -112,7 +112,9 @@ sockel = plane("Sockel", (2 * B, 1.0), (0, T - 0.01, 0.5), (math.radians(90), 0,
 
 # ---------- Hauptobjekte ----------
 FAERBEN = "--faerben" in argv
-car, car_m = importiere(CAR, loc=(0.15, 0.6, 0), rot_z=math.radians(-32), skal=(1.17 if FAERBEN else None))
+CAR_SKAL = float(arg("--car-skal")) if arg("--car-skal") else (1.17 if FAERBEN else None)
+CAR_ROT = float(arg("--car-rot", "0"))      # Zusatzdrehung, falls die Front des Modells nicht bei -Y liegt
+car, car_m = importiere(CAR, loc=(0.15, 0.6, 0), rot_z=math.radians(-32 + CAR_ROT), skal=CAR_SKAL)
 if FAERBEN and STEP >= 3:  # graues Nutzermodell nach Geometrie einfärben (lib/auto_faerben.py)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
     import auto_faerben
