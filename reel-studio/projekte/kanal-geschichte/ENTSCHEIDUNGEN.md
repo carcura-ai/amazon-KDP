@@ -39,3 +39,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | Reihen | 4 Reihen im Wechsel: Die Hochstapler · Ungelöst · Gelöst – mit Twist · Kurios, aber wahr; immer mit Akte-Nummer |
 | Schluss | harte Pointe; bei „Ungelöst“ zusätzlich Frage an die Zuschauer |
 | Rhythmus | 2 Videos pro Woche (bestätigt) |
+| Akte 02 Hook | „Frau ohne Gesicht“ (Geheimnis zuerst) |
+| Akte 02 Stimmung | Krimi ernst, Pointe trocken (wie Akte 01) |
+| Akte 02 Polizistin 2007 | nur „ein Polizistenmord in Heilbronn“, ohne Namen, ohne Tatbild |
+| Akte 02 Schauplatz | Pinnwand-Raum (3D-Pinnwand, Karte D/A/F, rote Fäden) + kurz Labor und Fließband |
