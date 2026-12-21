@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tonmischung Akte 02: Stimme + Musik (Investigations, Kevin MacLeod, CC BY 4.0, unter der Stimme geduckt) + gezielte Geräusche (CC0).
+"""Tonmischung Akte 02: Stimme + Musik (je Akte eine andere dramatische Musik, hier „Division“ von Kevin MacLeod, CC BY 4.0, unter der Stimme geduckt) + gezielte Geräusche (CC0).
 Bei „Das ist unmöglich.“ verstummt die Musik ganz (Stille als Kontrast), mit dem Licht der Auflösung kommt sie zurück.
 Aufruf: python3 -I mix.py <words.json> <stimme.wav> <musik.mp3> <sfx-ordner> <ausgabe.wav>"""
 import json, subprocess, sys

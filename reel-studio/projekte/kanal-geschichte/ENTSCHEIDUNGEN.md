@@ -49,6 +49,6 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | Akte 02 Look | Nacht-Blau + Schreibtischlampe + rote Fäden; Auflösung = grelles weißes Laborlicht |
 | Akte 02 Fäden | erst 3 einzeln mit Klick, dann Flut von 40 in 2 s |
 | Akte 02 Kamera-Twist | Stillstand + Stille bei „unmöglich“, dann Sturz in ein Wattestäbchen, Licht wird weiß |
-| Akte 02 Musik | wieder „Investigations“ (Kevin MacLeod, CC BY) = Reihen-Sound |
+| Akte 02 Musik | „Division“ (Kevin MacLeod, CC BY) – vom Nutzer gewählt statt „Investigations“ |
 | Akte 02 Stimme | gleiche Stimme wie Akte 01 (Alexander – Deep TV Narrator) |
 | Musik (Nutzer, 21.12.) | Jede Akte bekommt eine **andere** Musik, immer **dramatisch** (Spannung, Thriller, Kino). „Investigations“ ist zu wenig dramatisch und wird nicht mehr genutzt. Vor jedem Video 2–3 Proben mit Stimme zur Auswahl. |
