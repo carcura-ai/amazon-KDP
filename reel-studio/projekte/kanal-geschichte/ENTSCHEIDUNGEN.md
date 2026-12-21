@@ -43,3 +43,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | Akte 02 Stimmung | Krimi ernst, Pointe trocken (wie Akte 01) |
 | Akte 02 Polizistin 2007 | nur „ein Polizistenmord in Heilbronn“, ohne Namen, ohne Tatbild |
 | Akte 02 Schauplatz | Pinnwand-Raum (3D-Pinnwand, Karte D/A/F, rote Fäden) + kurz Labor und Fließband |
+| Akte 02 Hook-Satz | „Sie war an über 40 Tatorten. In drei Ländern. Und niemand hat sie je gesehen.“ |
+| Akte 02 Pointe | „Das Phantom hat nie existiert. 16 Jahre lang suchten sie: ein Wattestäbchen.“ |
+| Akte 02 Phantom | schwarze Silhouette mit Fragezeichen, zerfällt am Ende zu Wattestäbchen |
+| Akte 02 Look | Nacht-Blau + Schreibtischlampe + rote Fäden; Auflösung = grelles weißes Laborlicht |

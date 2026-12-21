@@ -26,6 +26,8 @@
 | 26–31 s | offene Schleife | Geldbündel-Stempel „300.000 €“ | 300.000 Euro Belohnung. Und keine einzige Zeugin, kein einziges Foto. |
 | 31–39 s | Wendung | Labor: Bildschirm „Übereinstimmung“, männliche Akte | Dann, März 2009: Ihre DNA steckt an den Fingerabdrücken eines Mannes. Das ist unmöglich. |
 | 39–46 s | Auflösung | Fließband, Wattestäbchen in Tüten, Licht wird hell | Denn das Phantom gab es nie. Die DNA klebte schon an den Wattestäbchen. Aus der Verpackungsfabrik. |
-| 46–50 s | Pointe | Pinnwand-Fäden fallen ab, Akte zu | Die meistgesuchte Frau Europas war unschuldig. Sie hat nur Wattestäbchen verpackt. |
+| 46–50 s | Pointe | Silhouette zerfällt zu Wattestäbchen, Fäden fallen ab, Akte zu | Das Phantom hat nie existiert. 16 Jahre lang suchten sie: ein Wattestäbchen. |
 
 Untertitel-Zusatz am Ende (Text, keine Stimme): „Bayern fand die Spur nie. Dort nutzte die Polizei andere Stäbchen.“ → in die Caption.
+
+**Freigegeben (21.12.2026):** Hook 1 („40 Tatorte“), Pointe „Gab es nie“, Phantom = schwarze Silhouette, Look Nacht + Rot mit Laborlicht-Wechsel.
