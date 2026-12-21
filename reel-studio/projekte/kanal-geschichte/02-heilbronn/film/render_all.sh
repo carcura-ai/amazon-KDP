@@ -1,7 +1,7 @@
 #!/bin/bash
 # 3 parallele Worker, Teile zu 60 Bildern, fertige Teile werden übersprungen (fortsetzbar nach Neustart)
 cd "$(dirname "$0")"
-N=$(node -e "const w=require('./src/words.json');console.log(Math.round((w[w.length-1].e+0.6)*30))")
+N=$(node -e "const w=require('./src/words.json');console.log(Math.round((w[w.length-1].e+1.4)*30))")
 mkdir -p out/parts
 worker() { for ((a=$1*60; a<N; a+=180)); do b=$((a+59)); [ $b -ge $N ] && b=$((N-1))
   f=out/parts/p_$(printf %05d $a).mp4; [ -s $f ] && continue

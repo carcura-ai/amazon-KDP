@@ -35,7 +35,7 @@ for k, (f, t, v, ss, d, flt) in enumerate(cues):
     inp += ['-i', f]; j = k + 2
     fx = f"atrim={ss}:{ss + d},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.08)}:d=0.08" + (',' + flt if flt else '')
     fl.append(f"[{j}]{fx},aformat=sample_rates=48000:channel_layouts=stereo,volume={v},adelay={int(t * 1000)}:all=1[s{k}]"); labels.append(f"[s{k}]")
-fl.append("[0]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][vk]")
+fl.append(f"[0]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur={END},asplit=2[v][vk]")
 gate = f"volume='if(between(t,{STILL_A - 0.15:.2f},{STILL_B:.2f}),0,if(lt(t,{STILL_A - 0.15:.2f}),1,min(1,(t-{STILL_B:.2f})/0.4)))':eval=frame"
 fl.append(f"[1]atrim=0:{END},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=0.32,{gate},afade=t=out:st={END - 0.4}:d=0.4[m0]")
 fl.append("[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[m]")
