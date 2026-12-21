@@ -142,3 +142,25 @@ Fuers Format: Serien-Zaehler „Tag x/30“ + Halbzeit-Moment als Community-Anke
   3. Filmlook (Idee Lemo-Opuscar): weiches Nachleuchten heller Stellen + Filmkorn mit 12 Bildern/s.
 - librosa (Beat-Raster per Least-Squares-Fit statt tempo-Wert) nur nötig, wenn fremde Musik genutzt wird; eigene Musik kennt ihre Beats schon.
 - Gestaltungsregeln aus video-shotcraft → `reel-producer/references/regie-regeln.md` („Aus video-shotcraft gelernt“).
+
+## 21.12.2026 – DhIxDTipAzn (prompting.atlas, Three.js-Dschungel) und DhLyGbPMac2 (thebotfather.ai, Sculta)
+
+**DhIxDTipAzn – „16 Grafik-Begriffe in einem Three.js-Dschungel“ (55 s)**
+- Kernaussage: Ein Begriff allein („mehr Realismus“) bringt wenig. Jede Technik braucht eine **Aufgabe und einen Ort**.
+  Beispiele: Poisson-Disk-Streuung → Farne am Ufer; Texture Splatting → Moos in Kalkstein; Edge Wear → abgestoßene Planken.
+- Runde 1, Begriffe ohne Ort: Displacement, prozedurale Textur, Alpha-Maske, fraktale Bäume, weiche Schatten,
+  planare Spiegelung, Flow-Map, Partikel, Ambient Occlusion, volumetrisches Licht. Ergebnis: „sieht immer noch nach Spiel aus“.
+- Runde 2, Begriff + Ort: Poisson-Disk, Splatting, Turbulenz-Textur, Edge Wear, Subsurface Scattering, Global Illumination.
+- Format: Hook „Ich wollte X, bekam Origami“. Danach ein Begriff pro 2–3 s, jeweils mit sichtbarem Vorher/Nachher im selben Bild.
+  Am Ende Lehrsatz und „Kommentiere WORT“.
+- Übernommen in die Regie: Jede Welt-Verfeinerung wird als **Technik → Ort** geplant
+  (z. B. für Köpenick: AO in Fensterlaibungen und Rinnsteinen, Splatting = Schmutz/Laub zwischen Pflaster, Edge Wear an Kanten von Treppe und Tresor,
+  volumetrisches Licht aus Laterne und Kassenfenster, Poisson-Disk = Herbstlaub auf dem Gehweg, nasse Spiegelung nur in der Nachtszene).
+
+**DhLyGbPMac2 – „Sculta“ (68 s)**
+- Werkzeug: Sculta (wrong-nebula/sculta, GPL-3.0, Rust), ein CAD-Kern ohne Bildschirm für KI-Agenten.
+  Ausgabe: STEP/STL/3MF/GLB. Vorschau aus 4 Winkeln ohne Grafikkarte.
+- Das Reel sagt selbst: für Bauteile mit echten Maßen; Figuren, Animation und Szenen bleiben bei Blender. **Für unsere Videos ohne Nutzen.**
+- Sternzahlen im Reel (33.000 in 3 Wochen) nicht belegt; eine Zweitquelle nennt ~12.000.
+- Format: Tag-X-Serie („Day 52 of my daily repo series“), Hook mit Zahlen-Kontrast (953 MB → 2 MB), „Kommentiere WORT“.
+- Nicht installiert. Vor jeder Nutzung: Sicherheitsprüfung nach Projektregel.
