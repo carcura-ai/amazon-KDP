@@ -31,3 +31,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 21.12.2026 | Kamera | Schnitt alle 2–3 s + schnelle Schwenks, nie still |
 | 21.12.2026 | Ende | harter Schluss, kein Hinweis |
 | 21.12.2026 | Sprachaufnahme | Take 1, 4 Sätze gestrichen, Pausen gestrafft, +10 % Tempo → 49,6 s; Nutzer: Länge ok, Schnitt sauber |
+
+| Probebilder (21.12.) | Look so gelassen, keine Zusatzdetails (Laub, Lichtkegel, nasses Pflaster: Nutzer „nichts davon“) |
+| Ablauf | gleich ganzes Video rendern, kein Bewegungstest |
+| Sculta (Reel DhLyGbPMac2) | nicht nutzen |
