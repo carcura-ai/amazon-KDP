@@ -20,7 +20,10 @@ From the user's line, decide and write down in one sentence each:
 - **Length and format**: default 8–15 s, 9:16 for reels, 16:9 otherwise, 30 fps.
 - **Beats**: 3–6 moments, each 1–3 s, with one change per beat (enter, reveal, transform, climax, settle).
 
-Never ask more than one question. If the idea is thin, pick strong defaults and say what you picked.
+**Projektregel (Interview-Modus, CLAUDE.md, 21.12.2026):** First search the web for 3–6 references and show what can be
+rebuilt or improved. Then interview the user in rounds (1–4 questions each, options with a recommendation) until subject,
+feeling, beats, look, movement, camera and sound are clear, and show stills before the expensive render. Pick defaults
+yourself only when the user says "keine Fragen" / "mach einfach".
 
 ## 1. Movement
 

@@ -27,6 +27,21 @@ und kombiniert sie, wenn sinnvoll. Der Nutzer kann einen Modus mit `/name` erzwi
 - Die Modi ändern nie die Regeln dieses Projekts: keine erfundenen Zahlen,
   harte Tore im KDP-Prozess, KI-Angabepflicht gegenüber KDP, Freigaben beim Menschen.
 
+## Interview-Modus (vom Nutzer festgelegt, 21.12.2026) – gilt bei jedem Ergebnis
+
+Vorrang vor „Rückfrage nur, wenn wesentlich“ (Programmierregel 1, director „one question“) bei allem, was gestaltet,
+gebaut oder formuliert wird (Animation, Video, Design, Website, Text, Strategie, Code mit sichtbarem Ergebnis).
+
+1. **Referenzen zuerst:** Vor der ersten Frage im Internet 3–6 Referenzen suchen (Websuche, Reels, Dribbble, Sketchfab,
+   Werbearchive), kurz zeigen, was man nachbauen oder verbessern kann. Keine Kopie fremder Werke, nur Techniken übernehmen.
+2. **Schritt für Schritt ausfragen:** Runden mit je 1–4 Fragen (AskUserQuestion), jede mit Optionen und Empfehlung.
+   Reihenfolge: Ziel/Zweck → Stimmung → Aufbau/Ablauf → Look (Farbe, Licht, Schrift) → Bewegung/Kamera → Ton → Details.
+   Nichts annehmen, was sich erfragen lässt – lieber eine Frage zu viel.
+3. **Vorschau vor dem großen Bau:** Standbilder/Skizze/Entwurf zeigen und abfragen, bevor teuer gerendert oder live gestellt wird.
+4. **Nachfragen bis es stimmt:** Nach jeder Lieferung gezielt fragen, was abweicht; so lange Runden, bis der Nutzer zufrieden ist.
+5. **Ausnahmen (bleiben ohne Rückfrage):** Erinnerungen und Kundenaufträge eintragen, Bargeld privat eintragen,
+   reine Faktenfragen/Status. Wenn der Nutzer „keine Fragen“ oder „mach einfach“ sagt, gilt das für diese Aufgabe.
+
 ## Effizienz (vom Nutzer festgelegt, 04.12.2026) – sparen nie an der Prüfung
 
 - **Antwortlänge nach Bedarf:** Faktenfrage = 1–5 Zeilen, keine Wiederholung der Frage, kein Rückblick auf Erledigtes.
