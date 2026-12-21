@@ -52,3 +52,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | Akte 02 Musik | „Division“ (Kevin MacLeod, CC BY) – vom Nutzer gewählt statt „Investigations“ |
 | Akte 02 Stimme | gleiche Stimme wie Akte 01 (Alexander – Deep TV Narrator) |
 | Musik (Nutzer, 21.12.) | Jede Akte bekommt eine **andere** Musik, immer **dramatisch** (Spannung, Thriller, Kino). „Investigations“ ist zu wenig dramatisch und wird nicht mehr genutzt. Vor jedem Video 2–3 Proben mit Stimme zur Auswahl. |
+| Neue Reihe (Nutzer, 21.12.) | „Dunkle Akten“: True Crime, Spuk, Dämonen, Hexen. Eigener kälterer Look (Nachtblau, Kerzenlicht), eigener Akte-Stempel. Themenliste + Leitplanken: THEMEN-DUNKEL.md |
+| Gewalt (Nutzer, 21.12.) | nur andeuten: Tür, Schatten, Stille, Schnitt. Kein Blut, keine Leichen |
+| Dunkle Akten Runde 1 | nur Spuk/Dämonen: Amityville, Annabelle, Teufelsspuren von Devon |
+| Tempo | offen (Frage übersprungen); vorerst: 3 Skripte, dann eine Fragerunde |
