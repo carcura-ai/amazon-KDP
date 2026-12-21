@@ -27,3 +27,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 21.12.2026 | Palette | Backsteinrot + Preußenblau |
 | 21.12.2026 | Musik | Spannungs-Streicher (Pizzicato + tiefe Streicher), zur Wendung dünner |
 | 21.12.2026 | Orte | 3: Archiv-Akte → Straße/Soldaten → Rathaus Köpenick (außen + Kassenraum) |
+| 21.12.2026 | Untertitel | ein Wort, weiß, schwarzer Rand, ~60 % Höhe |
+| 21.12.2026 | Kamera | Schnitt alle 2–3 s + schnelle Schwenks, nie still |
+| 21.12.2026 | Ende | harter Schluss, kein Hinweis |
+| 21.12.2026 | Sprachaufnahme | Take 1, 4 Sätze gestrichen, Pausen gestrafft, +10 % Tempo → 49,6 s; Nutzer: Länge ok, Schnitt sauber |
