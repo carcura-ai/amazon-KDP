@@ -13,7 +13,7 @@ Keine Opfernamen. Täter nur als Rolle („der älteste Sohn“).
 - 1979 sagt der Anwalt des Täters (People, laut Snopes, Biography, SPR-Enzyklopädie): „I know this book is a hoax.
   We created this horror story over many bottles of wine.“
 - Die Familie hielt bis zuletzt an ihrer Version fest (Lügendetektor 1979). Das sagen wir fair dazu.
-- *Noch zu prüfen:* „Spätere Bewohner berichteten von nichts.“ Kommt erst nach einer zweiten Quelle ins Skript.
+- Folgebesitzer 1977–1987 (Newsday-Zitat, laut AOL + HowStuffWorks): „Nothing weird ever happened, except for people coming by because of the book and the movie.“ ✔
 
 **Text:**
 > Dieses Haus ist das berühmteste Spukhaus der Welt.
@@ -21,7 +21,8 @@ Keine Opfernamen. Täter nur als Rolle („der älteste Sohn“).
 > Ein Jahr später zieht eine neue Familie ein. Billig – wegen der Geschichte.
 > Sie berichtet von Fliegenschwärmen im Winter. Von Stimmen. Von Augen am Fenster.
 > Nach 28 Tagen flieht sie. Nur mit ihren Kleidern.
-> Ein Buch wird zum Bestseller. Dann ein Film. Dann zwölf weitere.
+> Ein Buch wird zum Bestseller. Dann ein Film. Dann viele weitere.
+> Die nächsten Besitzer wohnen zehn Jahre dort. Sie sagen: Nichts Seltsames ist je passiert.
 > Doch dann redet ausgerechnet der Anwalt des Täters.
 > Er sagt: Wir haben diese Horrorgeschichte erfunden.
 > Bei vielen Flaschen Wein.
@@ -30,7 +31,6 @@ Keine Opfernamen. Täter nur als Rolle („der älteste Sohn“).
 **Pointe:** Die letzte Zeile. Sie kippt den Grusel in Ernst und bleibt respektvoll.
 **Bild:** Haus mit den zwei „Augen“-Fenstern bei Nacht (eigene Form, kein Filmplakat). Fliegen, Tür, Umzugswagen.
 Weinflaschen auf dem Anwaltstisch, eine fällt und rollt. Das Haus wird zum Kartonmodell.
-*Prüfen:* „zwölf weitere Filme“ ist eine Schätzung. Wenn sie sich nicht belegen lässt, heißt es „Dann viele weitere.“
 
 ---
 
@@ -69,23 +69,21 @@ Weinflaschen auf dem Anwaltstisch, eine fällt und rollt. Das Haus wird zum Kart
 - Gesamtlänge laut Quellen 40–100 Meilen (64–160 km). Wir sagen „über 60 Kilometer“, das deckt beides.
 - Erklärungen: Mäuse oder Ratten, die im Schnee hüpfen (schon 1855 vorgeschlagen), ein Ballon mit Fesselkette, Streiche.
   Mike Dash (1994): Keine einzelne Theorie erklärt alle Spuren.
-- *Noch zu prüfen:* „Männer gingen mit Gewehren der Spur nach.“ Steht in mehreren Nacherzählungen und kommt erst nach einer zweiten Quelle hinein.
+- Über 30 Orte in Devon, einige in Dorset (Wikipedia, The Vintage News) ✔. Die Gewehr-Episode ist nicht belegt und bleibt draußen.
 
 **Text:**
 > In einer Nacht im Februar 1855 schneit es in Südengland.
 > Am Morgen finden die Menschen Spuren. Hufe. Nur einer. Immer hintereinander.
 > Sie laufen durch Gärten. Über Mauern. Über Dächer.
 > Sie führen in ein Abflussrohr, so breit wie eine Hand. Und auf der anderen Seite wieder hinaus.
-> Über sechzig Kilometer. Durch mehr als ein Dutzend Orte. In einer einzigen Nacht.
-> Der Pfarrer sagt: Der Teufel war hier.
+> Über sechzig Kilometer. An über dreißig Orten. In einer einzigen Nacht.
+> Die Leute sagen: Der Teufel war hier.
 > Forscher sagen: Mäuse. Ein Ballon. Ein Streich.
 > Doch keine Erklärung passt zu allen Spuren.
 > Bis heute weiß niemand, was in dieser Nacht durch Devon gelaufen ist.
 > Was glaubst du?
 
 **Schluss:** Frage an die Zuschauer, wie bei „Ungelöst“ festgelegt.
-*Prüfen:* „Der Pfarrer sagt: Der Teufel“ ist eine Zuspitzung. Wenn sich kein Beleg findet, heißt es „Die Leute sagen: Der Teufel war hier.“
-„Mehr als ein Dutzend Orte“ muss noch geprüft werden (Quellen nennen etwa 30).
 
 ---
 

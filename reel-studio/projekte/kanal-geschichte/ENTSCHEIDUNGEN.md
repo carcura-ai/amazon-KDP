@@ -56,3 +56,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | Gewalt (Nutzer, 21.12.) | nur andeuten: Tür, Schatten, Stille, Schnitt. Kein Blut, keine Leichen |
 | Dunkle Akten Runde 1 | nur Spuk/Dämonen: Amityville, Annabelle, Teufelsspuren von Devon |
 | Tempo | offen (Frage übersprungen); vorerst: 3 Skripte, dann eine Fragerunde |
+| D01 Amityville Schluss | „Der Spuk war erfunden. Die sechs Toten nicht.“ |
+| D02 Annabelle Twist | Porzellan-Silhouette im Dunkeln → Stille → Schnitt auf lächelnde Stoffpuppe im hellen Licht |
+| D03 Devon Schluss | „Was glaubst du?“ + neue Hufspur läuft durch den Schnee aus dem Bild |
+| Runde 1 Ablauf | erst Musikproben (2–3 je Akte, mit Stimme) + Vorschau-Standbilder, dann rendern |
