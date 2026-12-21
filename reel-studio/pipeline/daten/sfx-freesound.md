@@ -78,3 +78,25 @@
 | freesound/lock_unlock_wooden_door_by_plumaudio.mp3 | metal door clunk | CC0 | https://freesound.org/people/plumaudio/sounds/513819/ |
 | freesound/metal_hit_echo_mp3_by_hitsoundz.mp3 | metal door clunk | CC0 | https://freesound.org/people/hitsoundz/sounds/413503/ |
 | freesound/checkingthemail20210831_wav_by_kb7clx.mp3 | metal door clunk | CC0 | https://freesound.org/people/kb7clx/sounds/648861/ |
+| freesound/200th_sound_lenovo_desktop_ram_error_bee.mp3 | computer beep alert | CC0 | https://freesound.org/people/chungus43A/sounds/817703/ |
+| freesound/computer_glitch_3_by_cb9382.mp3 | computer beep alert | CC0 | https://freesound.org/people/cb9382/sounds/870127/ |
+| freesound/computer_glitch_2_by_cb9382.mp3 | computer beep alert | CC0 | https://freesound.org/people/cb9382/sounds/870126/ |
+| freesound/industrial_conveyor_belt_by_kinoton.mp3 | conveyor belt factory | CC0 | https://freesound.org/people/Kinoton/sounds/519027/ |
+| freesound/industrial_ambiance_by_cedric_villain.mp3 | conveyor belt factory | CC0 | https://freesound.org/people/cedric_villain/sounds/323797/ |
+| freesound/industrial_ambiance_by_cedric_villain.mp3 | conveyor belt factory | CC0 | https://freesound.org/people/cedric_villain/sounds/323796/ |
+| freesound/paper_crumple_1_by_wasabiwielder.mp3 | paper crumple | CC0 | https://freesound.org/people/WasabiWielder/sounds/334201/ |
+| freesound/papercrumpling_2_by_lematt.mp3 | paper crumple | CC0 | https://freesound.org/people/lematt/sounds/725251/ |
+| freesound/crumple_05_ogg_by_drooler.mp3 | paper crumple | CC0 | https://freesound.org/people/drooler/sounds/508598/ |
+| freesound/old_scots_clock_ticking_wav_by_fauxpress.mp3 | clock ticking | CC0 | https://freesound.org/people/fauxpress/sounds/42139/ |
+| freesound/es_stamp_wav_by_eddies2000.mp3 | rubber stamp | CC0 | https://freesound.org/people/eddies2000/sounds/448474/ |
+| freesound/traditional_stamp_wav_by_i_fekry.mp3 | rubber stamp | CC0 | https://freesound.org/people/I.fekry/sounds/470710/ |
+| freesound/17_stamp_rubber_plastic_wav_by_15fpanska.mp3 | rubber stamp | CC0 | https://freesound.org/people/15FPanska_KristynaHaupt/sounds/461888/ |
+| freesound/switch_light_05_wav_by_tbrook.mp3 | light switch | CC0 | https://freesound.org/people/tbrook/sounds/348225/ |
+| freesound/flipping_light_switch_5_by_justamudkip.mp3 | light switch | CC0 | https://freesound.org/people/justamudkip/sounds/840876/ |
+| freesound/light_switch_on_by_philip_berger.mp3 | light switch | CC0 | https://freesound.org/people/Philip_Berger/sounds/788643/ |
+| freesound/clock_tick_far_t002_by_jjtaynos.mp3 | clock tick | CC0 | https://freesound.org/people/JJTaynos/sounds/733929/ |
+| freesound/old_scots_clock_ticking_wav_by_fauxpress.mp3 | clock tick | CC0 | https://freesound.org/people/fauxpress/sounds/42139/ |
+| freesound/ticking_of_the_clock_01_wav_by_blukotek.mp3 | clock tick | CC0 | https://freesound.org/people/blukotek/sounds/412751/ |
+| freesound/rolled_paper_slapping_8_wav_by_nahmandub.mp3 | paper slap | CC0 | https://freesound.org/people/nahmandub/sounds/131359/ |
+| freesound/book_smack_and_clap_wav_by_ezzin.mp3 | paper slap | CC0 | https://freesound.org/people/eZZin/sounds/641756/ |
+| freesound/book_light_noise_wav_by_donjmyers.mp3 | paper slap | CC0 | https://freesound.org/people/donjmyers/sounds/162355/ |
