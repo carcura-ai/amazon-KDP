@@ -19,3 +19,6 @@ Skill: `master-animated-shorts` + `director`. Diese Punkte nie erneut fragen.
 | 21.12.2026 | Rolle | Rahmen: öffnet die Akte am Anfang (1–2 s), schließt sie am Ende mit einem trockenen Satz |
 
 CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', outfit:'tweed', hat:'peaked', hatCol:'#26382E', glasses:true, mustache:true, beard:'#B9B4AA', beardStyle:'stache', walrus:true, headShape:'egg', headTilt:-0.04, bodyShape:'bean', scarf:'#B8322C', propR:'book' }`
+| 21.12.2026 | Stimme | ElevenLabs „Alexander – Deep TV Narrator“ (voice_id kkJxCnlRCckmfFvzDW5Q), Modell eleven_v3, Deutsch |
+| 21.12.2026 | Tempo | zügig, mit kurzen Spannungspausen vor Wendungen |
+| 21.12.2026 | Länge Köpenick | 45 Sekunden |
