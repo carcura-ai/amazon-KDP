@@ -25,7 +25,7 @@
 | 20–26 s | Höhepunkt | Ermittler vor voller Wand, Zeitungen | 2007 sogar bei einem Polizistenmord in Heilbronn. Die Presse nennt sie: das Phantom. |
 | 26–31 s | offene Schleife | Geldbündel-Stempel „300.000 €“ | 300.000 Euro Belohnung. Und keine einzige Zeugin, kein einziges Foto. |
 | 31–39 s | Wendung | Labor: Bildschirm „Übereinstimmung“, männliche Akte | Dann, März 2009: Ihre DNA steckt an den Fingerabdrücken eines Mannes. Das ist unmöglich. |
-| 39–46 s | Auflösung | Fließband, Wattestäbchen in Tüten, Licht wird hell | Denn das Phantom gab es nie. Die DNA klebte schon an den Wattestäbchen. Aus der Verpackungsfabrik. |
+| 39–46 s | Auflösung | Fließband, Wattestäbchen in Tüten, Licht wird hell | Die Lösung: Die DNA klebte schon an den Wattestäbchen der Polizei. Steril, aber nicht DNA-frei. Verunreinigt beim Verpacken. |
 | 46–50 s | Pointe | Silhouette zerfällt zu Wattestäbchen, Fäden fallen ab, Akte zu | Das Phantom hat nie existiert. 16 Jahre lang suchten sie: ein Wattestäbchen. |
 
 Untertitel-Zusatz am Ende (Text, keine Stimme): „Bayern fand die Spur nie. Dort nutzte die Polizei andere Stäbchen.“ → in die Caption.
