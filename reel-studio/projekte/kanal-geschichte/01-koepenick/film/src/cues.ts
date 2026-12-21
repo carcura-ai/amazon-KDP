@@ -76,12 +76,12 @@ const K = (): Key[] => {
   const c = (n: number) => cutOf(n), end = (n: number) => cutOf(n + 1);
   return [
     // 1 Hook: über dem Archivtisch, die Akte klappt auf, die Kamera stürzt hinein auf das Uniform-Blatt
-    { t: c(1), p: A(0.05, 1.75, 0.95), l: A(0, DESK_Y, 0.1), f: 52, cut: true, ap: 12, near: 0.01 },
-    { t: T.uniform, p: A(0.0, 1.25, 0.45), l: A(0, DESK_Y, 0.08), f: 50, ap: 12 },
-    { t: end(1), p: A(0.0, DESK_Y + 0.22, 0.14), l: A(0, DESK_Y, 0.06), f: 50, ap: 6 },
+    { t: c(1), p: A(0.02, 1.62, 0.5), l: A(0, DESK_Y, 0.1), f: 50, cut: true, ap: 12, near: 0.01 },
+    { t: T.uniform, p: A(0.0, 1.25, 0.3), l: A(0, DESK_Y, 0.09), f: 48, ap: 12 },
+    { t: end(1), p: A(0.0, DESK_Y + 0.3, 0.16), l: A(0, DESK_Y, 0.08), f: 46, ap: 8 },
     // 2 „und eroberte damit ein Rathaus“: tief vor dem Rathaus, Voigt und die Soldaten klein davor, Kamera steigt
-    { t: c(2), p: [-3.5, 0.5, RATHAUS_Z + 24], l: [1, 9, RATHAUS_Z], f: 62, cut: true, ap: 6, fd: 14 },
-    { t: end(2), p: [-2.2, 1.6, RATHAUS_Z + 20], l: [1.5, 12, RATHAUS_Z], f: 58, ap: 6, fd: 12 },
+    { t: c(2), p: [-3.5, 0.6, RATHAUS_Z + 22], l: [0.5, 6.5, RATHAUS_Z], f: 64, cut: true, ap: 6, fd: 13 },
+    { t: end(2), p: [-2.4, 1.2, RATHAUS_Z + 20], l: [1, 8, RATHAUS_Z], f: 60, ap: 6, fd: 11 },
     // 3 „Berlin 1906“: hoch über der Straße, Kran senkt sich
     { t: c(3), p: [1.5, 11, 12], l: [0, 2, -30], f: 56, cut: true, ap: 8, fd: 30 },
     { t: end(3), p: [1.2, 6.5, 8], l: [0, 1.8, -30], f: 54, ap: 8, fd: 28 },
@@ -95,38 +95,38 @@ const K = (): Key[] => {
     { t: c(6), p: [3.6, 0.35, TROEDEL_Z + 3.2], l: [5.4, 1.9, TROEDEL_Z + 0.8], f: 58, cut: true, ap: 10 },
     { t: end(6), p: [3.9, 0.45, TROEDEL_Z + 2.6], l: [5.4, 2.0, TROEDEL_Z + 0.8], f: 54, ap: 10 },
     // 7 „und dann probiert er sie aus“: Gesicht groß, er grinst
-    { t: c(7), p: [4.3, 1.72, TROEDEL_Z + 2.6], l: [5.4, 1.85, TROEDEL_Z + 0.8], f: 40, cut: true, ap: 16 },
-    { t: end(7), p: [4.6, 1.78, TROEDEL_Z + 2.1], l: [5.4, 1.9, TROEDEL_Z + 0.8], f: 36, ap: 17 },
+    { t: c(7), p: [4.1, 1.62, TROEDEL_Z + 3.3], l: [5.4, 1.6, TROEDEL_Z + 0.8], f: 44, cut: true, ap: 16 },
+    { t: end(7), p: [4.35, 1.66, TROEDEL_Z + 2.8], l: [5.4, 1.62, TROEDEL_Z + 0.8], f: 41, ap: 17 },
     // 8 „Am 16. Oktober … vor vier Soldaten“: seitlich, vier Grenadiere marschieren, Voigt tritt vor sie
     { t: c(8), p: [-3.8, 1.3, -11], l: [0.5, 1.3, -17], f: 54, cut: true, ap: 9 },
     { t: end(8), p: [-3.2, 1.2, -13], l: [0.5, 1.3, -17.5], f: 50, ap: 10 },
     // 9 „Auf Befehl, mir folgen!“: hinter den Soldaten auf Voigt, Punch-in auf „Befehl“
-    { t: c(9), p: [-0.6, 1.7, -20.6], l: [0.2, 1.7, -16.2], f: 48, cut: true, ap: 14 },
-    { t: T.befehl, p: [-0.5, 1.72, -19.6], l: [0.2, 1.75, -16.2], f: 40, ap: 15 },
-    { t: end(9), p: [-0.45, 1.74, -19.2], l: [0.2, 1.78, -16.2], f: 36, ap: 16 },
+    { t: c(9), p: [1.3, 1.25, -12.8], l: [0.4, 1.45, -16.2], f: 48, cut: true, ap: 13 },
+    { t: T.befehl, p: [1.1, 1.3, -13.6], l: [0.4, 1.5, -16.2], f: 42, ap: 14 },
+    { t: end(9), p: [1.05, 1.32, -13.9], l: [0.4, 1.52, -16.2], f: 40, ap: 15 },
     // 10 „sie gehorchen“: hinter Voigt, die Soldaten grüßen
-    { t: c(10), p: [0.9, 1.9, -14.2], l: [-0.2, 1.4, -19], f: 50, cut: true, ap: 11 },
-    { t: end(10), p: [1.1, 1.75, -14.8], l: [-0.2, 1.4, -19], f: 47, ap: 11 },
+    { t: c(10), p: [-3.0, 1.35, -22.0], l: [0.3, 1.25, -17.0], f: 52, cut: true, ap: 10 },
+    { t: end(10), p: [-2.6, 1.3, -21.4], l: [0.3, 1.25, -17.0], f: 49, ap: 10 },
     // 11 „Rathaus Köpenick“: schneller Schwenk über den Platz auf Fassade und Turm
-    { t: c(11), p: [-9, 3, RATHAUS_Z + 26], l: [-4, 8, RATHAUS_Z], f: 60, cut: true, ap: 6, fd: 26 },
-    { t: c(11) + 0.5, p: [-4, 4.5, RATHAUS_Z + 20], l: [4, 14, RATHAUS_Z], f: 60, ap: 6, fd: 22 },
-    { t: end(11), p: [-2, 5, RATHAUS_Z + 18], l: [6, 18, RATHAUS_Z], f: 58, ap: 6, fd: 20 },
+    { t: c(11), p: [-10, 2.5, RATHAUS_Z + 34], l: [-5, 5, RATHAUS_Z], f: 58, cut: true, ap: 6, fd: 18 },
+    { t: c(11) + 0.5, p: [-6, 3.5, RATHAUS_Z + 31], l: [3, 11, RATHAUS_Z], f: 58, ap: 6, fd: 16 },
+    { t: end(11), p: [-4.5, 3.8, RATHAUS_Z + 30], l: [5, 15, RATHAUS_Z], f: 56, ap: 6, fd: 15 },
     // 12 „Ausgänge besetzen“: am Portal, zwei Grenadiere mit Gewehr links und rechts
-    { t: c(12), p: [2.6, 1.2, RATHAUS_Z + 6.5], l: [0, 1.8, RATHAUS_Z], f: 50, cut: true, ap: 10 },
-    { t: end(12), p: [2.1, 1.25, RATHAUS_Z + 5.4], l: [0, 1.9, RATHAUS_Z], f: 47, ap: 10 },
+    { t: c(12), p: [0.4, 1.3, RATHAUS_Z + 8.5], l: [0, 1.9, RATHAUS_Z + 1], f: 52, cut: true, ap: 10 },
+    { t: end(12), p: [0.2, 1.32, RATHAUS_Z + 7.4], l: [0, 1.95, RATHAUS_Z + 1], f: 50, ap: 10 },
     // 13 „Bürgermeister verhaften“: Amtszimmer/Kassenraum, Bürgermeister geschockt, Grenadier daneben
     { t: c(13), p: KR(-2.0, 1.45, 2.6), l: KR(-0.6, 1.4, -0.4), f: 46, cut: true, ap: 13 },
     { t: end(13), p: KR(-1.6, 1.5, 2.0), l: KR(-0.6, 1.5, -0.4), f: 42, ap: 14 },
     // 14 „dann die Stadtkasse. Über 4.000 Mark“: der offene Tresor, Voigt davor, Geldbündel
-    { t: c(14), p: KR(-0.6, 1.2, 1.4), l: KR(1.2, 1.0, -2.3), f: 50, cut: true, ap: 12 },
-    { t: T.mark, p: KR(-0.2, 1.15, 0.6), l: KR(1.2, 0.95, -2.3), f: 46, ap: 13 },
-    { t: end(14), p: KR(0.0, 1.1, 0.3), l: KR(1.2, 0.95, -2.3), f: 44, ap: 13 },
+    { t: c(14), p: KR(1.5, 1.3, 1.6), l: KR(1.75, 1.05, -2.2), f: 54, cut: true, ap: 11 },
+    { t: T.mark, p: KR(1.55, 1.28, 1.0), l: KR(1.75, 1.05, -2.2), f: 50, ap: 12 },
+    { t: end(14), p: KR(1.58, 1.27, 0.8), l: KR(1.75, 1.05, -2.2), f: 48, ap: 12 },
     // 15 „Er schreibt sogar eine Quittung“: Nah am Zahltisch, Voigt schreibt, die Quittung im Bild
-    { t: c(15), p: KR(-1.6, 1.55, 0.2), l: KR(-0.6, 1.0, -0.8), f: 44, cut: true, ap: 15 },
-    { t: end(15), p: KR(-1.35, 1.45, -0.05), l: KR(-0.6, 1.0, -0.8), f: 40, ap: 16 },
+    { t: c(15), p: KR(-1.5, 1.6, 0.9), l: KR(-0.6, 1.15, -1.5), f: 46, cut: true, ap: 14 },
+    { t: end(15), p: KR(-1.3, 1.55, 0.55), l: KR(-0.6, 1.15, -1.5), f: 43, ap: 15 },
     // 16 „Zehn Tage später verrät ihn ein alter Zellengenosse“: Nacht, Laterne, der Zellengenosse flüstert
-    { t: c(16), p: [3.2, 1.5, -26], l: [5.2, 1.5, -30.6], f: 46, cut: true, ap: 13 },
-    { t: end(16), p: [3.6, 1.5, -27.2], l: [5.2, 1.55, -30.6], f: 40, ap: 14 },
+    { t: c(16), p: [2.6, 1.3, -25.2], l: [5.2, 2.0, -30.6], f: 52, cut: true, ap: 12 },
+    { t: end(16), p: [3.0, 1.35, -26.2], l: [5.2, 2.0, -30.6], f: 48, ap: 13 },
     // 17 „doch ganz Europa spottet“: Bogen um die Litfaßsäule mit den Zeitungen
     { t: c(17), p: [-2.4, 1.6, LITFASS[2] + 3.6], l: [LITFASS[0], 2.0, LITFASS[2]], f: 48, cut: true, ap: 10 },
     { t: end(17), p: [-3.4, 1.8, LITFASS[2] + 2.8], l: [LITFASS[0], 2.1, LITFASS[2]], f: 46, ap: 10 },
@@ -134,8 +134,8 @@ const K = (): Key[] => {
     { t: c(18), p: [2.6, 0.25, -24], l: [0, 1.7, -30], f: 60, cut: true, ap: 9 },
     { t: end(18), p: [2.2, 0.3, -26.5], l: [0, 1.8, -31], f: 56, ap: 9 },
     // 19 „Die Uniform war echt. Der Hauptmann nicht.“: Archiv, der Archivar schließt die Akte, Blick in die Kamera
-    { t: c(19), p: A(0.0, 1.32, 1.35), l: A(0, 1.2, -0.25), f: 44, cut: true, ap: 14 },
-    { t: DURATION, p: A(0.0, 1.32, 1.0), l: A(0, 1.25, -0.25), f: 40, ap: 15 },
+    { t: c(19), p: A(0.0, 1.5, 2.4), l: A(0, 1.32, -0.5), f: 42, cut: true, ap: 13 },
+    { t: DURATION, p: A(0.0, 1.5, 2.0), l: A(0, 1.35, -0.5), f: 40, ap: 14 },
   ];
 };
 let KEYS: Key[] | null = null;

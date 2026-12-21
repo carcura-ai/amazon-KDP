@@ -55,19 +55,17 @@ export function castAt(t: number, _cam: V3): Actor[] {
   const sold = (i: number, pos: V3, f: F[], facing: 1 | -1 = 1) => out.push({ id: id('s' + i), pos, facing, spec: mix(SOLDAT(i), ...f, life(t, i * 1.3)) });
   switch (n) {
     case 1: { // der Archivar hinter dem Tisch, schlägt die Akte auf (er sieht hinab, ernst)
-      const op = act(t, 0.35, 0.25, 0.3);
-      out.push({ id: id('arch'), pos: A(0, -0.62), facing: 1, spec: mix(ARCHIVAR, beats(t, [[0, 'intent', { look: 0, headDY: 6 }]]),
-        { armR: lerp(0.5, 1.4, op), bendR: 40, armL: 0.6, bendL: 40, propR: 'none', lean: 0.06 }, life(t, 0.2)) });
+      // nur die Akte im Bild: aus der Draufsicht wirkt eine flache Figur falsch
       break;
     }
     case 2: { // vor dem Rathaus: Voigt vorn, zehn Mann dahinter (klein im Bild)
-      out.push({ id: id('voigt'), pos: [0, 0, RATHAUS_Z + 8], facing: 1, spec: mix(VOIGT_OFF, face('stern'), HIPS, life(t, 0.4)) });
-      for (let i = 0; i < 6; i++) sold(i, [-2.2 + (i % 3) * 1.1 + (i > 2 ? 0.5 : 0), 0, RATHAUS_Z + 10 + (i > 2 ? 1.2 : 0)], [face('deadpan'), AT_REST()]);
+      out.push({ id: id('voigt'), pos: [-0.6, 0, RATHAUS_Z + 9.5], facing: 1, spec: mix(VOIGT_OFF, face('stern'), HIPS, life(t, 0.4)) });
+      for (let i = 0; i < 6; i++) sold(i, [-1.6 + (i % 3) * 1.2 + (i > 2 ? 0.6 : 0), 0, RATHAUS_Z + 7.5 - (i > 2 ? 1.1 : 0)], [face('deadpan'), AT_REST()]);
       break;
     }
     case 3: { // Berlin 1906: Voigt im Zivil, klein auf dem Gehweg, geht die Straße hinab
       const z = lerp(-1, -4, dt / 2.2), w = Math.sin(t * 6);
-      out.push({ id: id('voigt'), pos: [5.6, 0, z], facing: -1, spec: mix(VOIGT_CIV, face('tired'), { legL: 0.25 * w, legR: -0.25 * w, armL: -0.15 * w, armR: 0.15 * w }) });
+      out.push({ id: id('voigt'), pos: [3.2, 0, z - 3], facing: -1, spec: mix(VOIGT_CIV, face('tired'), { legL: 0.25 * w, legR: -0.25 * w, armL: -0.15 * w, armR: 0.15 * w }) });
       break;
     }
     case 4: { // „Wilhelm Voigt, 57. Schuster. 25 Jahre seines Lebens saß er hinter Gittern.“ müde, Blick auf „Gittern“ gesenkt
@@ -104,7 +102,7 @@ export function castAt(t: number, _cam: V3): Actor[] {
       const p = act(t, T.befehl, 0.3, 0.12);
       out.push({ id: id('voigt'), pos: [0.4, 0, -16.2], facing: 1, spec: mix(VOIGT_OFF, beats(t, [[0, 'stern'], [T.befehl, 'stern', { mouth: 'open', brow: 0.9 }]]),
         { armR: lerp(0.3, 1.75, p), bendR: lerp(15, 0, p), armL: -0.55, bendL: -95, lean: 0.05 * p }, life(t, 0.4)) });
-      for (let i = 0; i < 2; i++) sold(i, [(i % 2) * 0.85 - 0.1, 0, -17.6], [face('deadpan'), AT_REST()]);
+      for (let i = 0; i < 4; i++) sold(i, [(i % 2) * 0.85 - 0.1, 0, -17.6 - Math.floor(i / 2) * 1.0], [face('deadpan'), AT_REST()]);
       break;
     }
     case 10: { // „Und sie gehorchen.“ alle vier grüßen zugleich, gestaffelt um 2 Bilder
@@ -119,8 +117,8 @@ export function castAt(t: number, _cam: V3): Actor[] {
       break;
     }
     case 12: { // „Ausgänge besetzen“: zwei Grenadiere links und rechts vom Portal, Gewehr bei Fuß
-      sold(0, [-1.7, 0, RATHAUS_Z + 1.4], [face('stern'), AT_REST()], 1);
-      sold(1, [1.7, 0, RATHAUS_Z + 1.4], [face('stern'), AT_REST()], -1);
+      sold(0, [-1.15, 0, RATHAUS_Z + 2.2], [face('stern'), AT_REST()], 1);
+      sold(1, [1.15, 0, RATHAUS_Z + 2.2], [face('stern'), AT_REST()], -1);
       break;
     }
     case 13: { // „Bürgermeister verhaften“: der Bürgermeister fährt hoch, Hände halb erhoben; ein Grenadier daneben
@@ -132,13 +130,13 @@ export function castAt(t: number, _cam: V3): Actor[] {
     }
     case 14: { // „dann die Stadtkasse. Über 4.000 Mark“: vor dem offenen Tresor; auf „Mark“ hebt er das Geldbündel
       const lift = act(t, T.mark, 0.3, 0.16);
-      out.push({ id: id('voigt'), pos: K(0.5, -1.5), facing: -1, spec: mix(VOIGT_OFF, beats(t, [[0, 'intent', { look: 0.6 }], [T.mark, 'greedy']]),
+      out.push({ id: id('voigt'), pos: K(2.05, -1.7), facing: -1, spec: mix(VOIGT_OFF, beats(t, [[0, 'intent', { look: 0.6 }], [T.mark, 'greedy']]),
         { propR: lift > 0.2 ? 'cash' : 'none', armR: lerp(0.4, 2.0, lift), bendR: lerp(20, 70, lift), armL: 0.3 }, life(t, 0.4)) });
       break;
     }
     case 15: { // „Er schreibt sogar eine Quittung.“ am Zahltisch, Feder in der Hand, zufrieden
       const w = Math.sin(t * 11) * 0.06;
-      out.push({ id: id('voigt'), pos: K(-0.6, -1.25), facing: 1, spec: mix(VOIGT_OFF, beats(t, [[0, 'intent', { headDY: 6, look: 0.2 }], [T.quittung, 'smug', { headDY: 4 }]]),
+      out.push({ id: id('voigt'), pos: K(-0.6, -1.95), facing: 1, spec: mix(VOIGT_OFF, beats(t, [[0, 'intent', { headDY: 6, look: 0.2 }], [T.quittung, 'smug', { headDY: 4 }]]),
         { propR: 'quill', armR: 1.05 + w, bendR: 60, armL: 0.9, bendL: 50, lean: 0.08 }, life(t, 0.4)) });
       break;
     }
@@ -149,12 +147,12 @@ export function castAt(t: number, _cam: V3): Actor[] {
     }
     case 17: { // „doch ganz Europa spottet“: ein Bürger mit Zeitung vor der Litfaßsäule, lacht
       const lol = Math.sin(t * 14) * 2;
-      out.push({ id: id('buerger'), pos: [LITFASS[0] + 1.3, 0, LITFASS[2] + 1.0], facing: -1, spec: mix({ ...MAYOR, coat: '#4A3A2E', beard: '#7A6A5A', beardStyle: 'stache', glasses: false } as CharSpec,
-        beats(t, [[0, 'deadpan', { look: -0.5 }], [T.spottet, 'laugh']]), { propR: 'newspaper', paperHead: 'KÖPENICK!', armR: 1.2, bendR: 60, armL: -1.2, bendL: -60, headDY: lol * (t > T.spottet ? 1 : 0) }) });
+      out.push({ id: id('buerger'), pos: [LITFASS[0] + 1.25, 0, LITFASS[2] + 0.6], facing: -1, spec: mix({ ...MAYOR, coat: '#4A3A2E', beard: '#7A6A5A', beardStyle: 'stache', glasses: false } as CharSpec,
+        beats(t, [[0, 'deadpan', { look: -0.5 }], [T.spottet, 'laugh']]), { propR: 'newspaper', paperHead: 'BERLINER BLATT', paperTxt: 'HAUPTMANN/VON KÖPENICK', armR: 1.2, bendR: 60, armL: -1.2, bendL: -60, headDY: lol * (t > T.spottet ? 1 : 0) }) });
       break;
     }
     case 18: { // „über Preußens blinden Gehorsam“: Reihe marschierender Grenadiere quer durchs Bild
-      for (let i = 0; i < 5; i++) sold(i, [2.6 - i * 1.15 - dt * 1.1, 0, -30], [face('deadpan', { eyes: 'line' }), MARCH(t, 0)], -1);
+      for (let i = 0; i < 7; i++) sold(i, [3.4 - i * 1.0 - dt * 1.3, 0, -30], [face('deadpan', { eyes: 'line' }), MARCH(t, 0)], -1);
       break;
     }
     case 19: { // „Die Uniform war echt. Der Hauptmann nicht.“ der Archivar klappt die Akte zu und sieht in die Kamera

@@ -327,7 +327,7 @@ const Kasse: React.FC<{ t: number }> = ({ t }) => {
   const note = tm('note', banknoteTex(), { rough: 0.9 });
   const quitt = tm('quitt', quittungTex(), { rough: 0.9, bump: 0.2 });
   const sky = useMemo(() => new THREE.MeshBasicMaterial({ color: '#F2B884', toneMapped: false }), []);
-  const doorA = n >= 14 ? -1.9 : 0;
+  const doorA = n >= 14 ? -1.9 : 0;   // Scharnier links: die Tür schwingt nach vorn-links auf, Voigt steht rechts
   return (
     <group>
       <Plane p={[kx, 0, kz]} s={[10, 10]} r={[-Math.PI / 2, 0, 0]} m={floor} />
@@ -339,9 +339,13 @@ const Kasse: React.FC<{ t: number }> = ({ t }) => {
       <Beam from={[kx - 2.8, 2.6, kz - 0.6]} to={[kx - 0.4, 0, kz - 0.9]} w={1.2} col="#FFC890" o={0.12} />
       {/* der Tresor */}
       <group position={TRESOR}>
-        <Box p={[0, 0.8, 0]} s={[1.0, 1.6, 0.8]} m={steel} />
-        <Box p={[0, 0.8, 0.401]} s={[0.84, 1.42, 0.01]} m={inside} cast={false} />
+        {/* hohler Tresor: fünf Wände, innen dunkel, damit das Geld auf den Böden sichtbar ist */}
+        <Box p={[0, 0.8, -0.36]} s={[1.0, 1.6, 0.08]} m={steel} />
+        <Box p={[-0.46, 0.8, 0]} s={[0.08, 1.6, 0.8]} m={steel} /><Box p={[0.46, 0.8, 0]} s={[0.08, 1.6, 0.8]} m={steel} />
+        <Box p={[0, 0.04, 0]} s={[1.0, 0.08, 0.8]} m={steel} /><Box p={[0, 1.56, 0]} s={[1.0, 0.08, 0.8]} m={steel} />
+        <Box p={[0, 0.8, -0.31]} s={[0.84, 1.44, 0.01]} m={inside} cast={false} />
         {[0.45, 0.85, 1.25].map((y) => <Box key={y} p={[0, y, 0.2]} s={[0.8, 0.02, 0.4]} m={steel} cast={false} />)}
+        {n >= 14 && <Glow p={[0, 0.9, 0.2]} s={1.2} col="#FFD890" o={0.3} />}
         {n >= 14 && [0.5, 0.9, 1.3].map((y) => [-0.24, 0, 0.24].map((x) => <Box key={x + '_' + y} p={[x, y + 0.04, 0.25]} s={[0.2, 0.06, 0.1]} m={note} cast={false} />))}
         <group position={[-0.5, 0.8, 0.41]} rotation={[0, doorA, 0]}>
           <Box p={[0.5, 0, 0.05]} s={[1.0, 1.58, 0.1]} m={steel} />
@@ -369,9 +373,9 @@ const Sky: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
 // ---------------------------------------------------------------- Lichter: höchstens 3 Punktlichter pro Einstellung
 export const fxLights = (t: number): { pos: V3; col: string; i: number }[] => {
   const n = shotNo(t), tod = todOf(n);
-  if (tod === 'archiv') return [{ pos: [LAMPE[0] - 0.06, LAMPE[1] - 0.08, LAMPE[2]], col: '#FFC888', i: 3.2 }];
+  if (tod === 'archiv') return [{ pos: [LAMPE[0] - 0.06, LAMPE[1] - 0.08, LAMPE[2]], col: '#FFC888', i: n === 1 ? 1.1 : 3.2 }];
   if (tod === 'kasse') return [{ pos: [KASSE[0], 3.2, KASSE[2] - 0.5], col: '#FFD8A0', i: 2.2 }];
-  if (n === 16) return [{ pos: [6, 3.4, -30], col: '#FFB868', i: 14 }];
+  if (n === 16) return [{ pos: [6, 3.4, -30], col: '#FFB868', i: 9 }];
   if (n === 5 || n === 6 || n === 7) return [{ pos: [STREET_W - 1.2, 1.7, TROEDEL_Z], col: '#FFA860', i: 5 }];
   return [];
 };
