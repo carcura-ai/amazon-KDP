@@ -35,3 +35,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | Probebilder (21.12.) | Look so gelassen, keine Zusatzdetails (Laub, Lichtkegel, nasses Pflaster: Nutzer „nichts davon“) |
 | Ablauf | gleich ganzes Video rendern, kein Bewegungstest |
 | Sculta (Reel DhLyGbPMac2) | nicht nutzen |
+| Themen (21.12.) | Recherche in THEMEN-RECHERCHE.md; Akte 02 = Phantom von Heilbronn |
+| Reihen | 4 Reihen im Wechsel: Die Hochstapler · Ungelöst · Gelöst – mit Twist · Kurios, aber wahr; immer mit Akte-Nummer |
+| Schluss | harte Pointe; bei „Ungelöst“ zusätzlich Frage an die Zuschauer |
+| Rhythmus | 2 Videos pro Woche (bestätigt) |
