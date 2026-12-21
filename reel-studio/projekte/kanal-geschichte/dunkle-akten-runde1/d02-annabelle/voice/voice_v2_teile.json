@@ -1,0 +1,104 @@
+[
+ {
+  "t0": 0.05699999999999987,
+  "t1": 4.06,
+  "pause": 0.15,
+  "text": "Sie gilt als die gefährlichste Puppe der Welt."
+ },
+ {
+  "t0": 4.517,
+  "t1": 8.620000000000001,
+  "pause": 0.15,
+  "text": "Neunzehnhundertsiebzig bekommt eine junge Krankenschwester ein Geschenk."
+ },
+ {
+  "t0": 8.874999999999993,
+  "t1": 12.540000000000001,
+  "pause": 0.3,
+  "text": "Kurz darauf liegt die Puppe jeden Abend woanders."
+ },
+ {
+  "t0": 12.829999999999998,
+  "t1": 13.86500000000002,
+  "pause": 0.15,
+  "text": "Auf dem Sofa."
+ },
+ {
+  "t0": 13.860000000000001,
+  "t1": 15.230000000000008,
+  "pause": 0.15,
+  "text": "Auf dem Bett."
+ },
+ {
+  "t0": 15.967,
+  "t1": 17.191999999999982,
+  "pause": 0.15,
+  "text": "Hinter der Tür."
+ },
+ {
+  "t0": 18.224000000000025,
+  "t1": 20.067,
+  "pause": 0.35,
+  "text": "Dann tauchen Zettel auf."
+ },
+ {
+  "t0": 20.094,
+  "t1": 21.38199999999999,
+  "pause": 0.15,
+  "text": "In Kinderschrift."
+ },
+ {
+  "t0": 21.850000000000023,
+  "t1": 26.067,
+  "pause": 0.15,
+  "text": "Ein Medium sagt: In ihr wohnt ein totes Mädchen."
+ },
+ {
+  "t0": 26.167,
+  "t1": 28.067,
+  "pause": 0.15,
+  "text": "Annabelle."
+ },
+ {
+  "t0": 28.767000000000003,
+  "t1": 30.651999999999994,
+  "pause": 0.35,
+  "text": "Zwei Geisterjäger nehmen sie mit."
+ },
+ {
+  "t0": 30.659,
+  "t1": 32.72200000000001,
+  "pause": 0.15,
+  "text": "Seitdem sitzt sie hinter Glas."
+ },
+ {
+  "t0": 32.65699999999996,
+  "t1": 36.17200000000002,
+  "pause": 0.15,
+  "text": "Mit einem Schild: Auf keinen Fall öffnen."
+ },
+ {
+  "t0": 37.004999999999896,
+  "t1": 40.33900000000002,
+  "pause": 0.4,
+  "text": "Hollywood macht daraus eine Porzellanpuppe mit totem Blick."
+ },
+ {
+  "t0": 41.412999999999975,
+  "t1": 44.762,
+  "pause": 0.6,
+  "text": "Aber die echte Annabelle sieht so aus."
+ },
+ {
+  "t0": 45.35999999999992,
+  "t1": 47.202000000000005,
+  "pause": 1.0,
+  "text": "Eine lächelnde Stoffpuppe."
+ },
+ {
+  "t0": 47.202,
+  "t1": 48.732000000000006,
+  "pause": 0.15,
+  "text": "Mit roten Wollhaaren."
+ }
+]

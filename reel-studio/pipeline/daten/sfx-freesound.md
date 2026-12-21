@@ -100,3 +100,31 @@
 | freesound/rolled_paper_slapping_8_wav_by_nahmandub.mp3 | paper slap | CC0 | https://freesound.org/people/nahmandub/sounds/131359/ |
 | freesound/book_smack_and_clap_wav_by_ezzin.mp3 | paper slap | CC0 | https://freesound.org/people/eZZin/sounds/641756/ |
 | freesound/book_light_noise_wav_by_donjmyers.mp3 | paper slap | CC0 | https://freesound.org/people/donjmyers/sounds/162355/ |
+| freesound/helicopter_and_plane_flying_over_the_des.mp3 | fly buzzing | CC0 | https://freesound.org/people/felix.blume/sounds/706413/ |
+| freesound/fly_buzzing_around_wav_by_kevinhilt.mp3 | fly buzzing | CC0 | https://freesound.org/people/KevinHilt/sounds/381572/ |
+| freesound/lake_lapping_and_flies_buzzing_by_burger.mp3 | fly buzzing | CC0 | https://freesound.org/people/burgersmoke/sounds/642011/ |
+| freesound/door_wood_creak_open_slow_flac_by_kyles.mp3 | door creak slow | CC0 | https://freesound.org/people/kyles/sounds/637484/ |
+| freesound/wood_door_old_open_close_slow_creak_step.mp3 | door creak slow | CC0 | https://freesound.org/people/kyles/sounds/455852/ |
+| freesound/windy_night_in_berlin_by_bruno_auzet.mp3 | winter wind night | CC0 | https://freesound.org/people/bruno.auzet/sounds/727292/ |
+| freesound/woodcrek_winter_tree_branch_squeak_cold_.mp3 | winter wind night | CC0 | https://freesound.org/people/Dakenber/sounds/846045/ |
+| freesound/vent_sanatorium_by_nicotep.mp3 | winter wind night | CC0 | https://freesound.org/people/nicotep/sounds/725815/ |
+| freesound/auto_performance_car_ext_pull_up_slowly_.mp3 | car drive away | CC0 | https://freesound.org/people/kyles/sounds/450771/ |
+| freesound/car_start_drive_away_wav_by_monotraum.mp3 | car drive away | CC0 | https://freesound.org/people/monotraum/sounds/210859/ |
+| freesound/car_startdriveaway_aif_by_kbnevel.mp3 | car drive away | CC0 | https://freesound.org/people/kbnevel/sounds/119829/ |
+| freesound/bottle_rolling_2_by_limpinglizards.mp3 | glass bottle roll | CC0 | https://freesound.org/people/limpinglizards/sounds/789462/ |
+| freesound/glass_pill_bottle_rolling_on_floor_by_pl.mp3 | glass bottle roll | CC0 | https://freesound.org/people/Play_Pause_Record/sounds/554887/ |
+| freesound/shard_of_glass_rolling_back_and_fourth_o.mp3 | glass bottle roll | CC0 | https://freesound.org/people/cb9382/sounds/883994/ |
+| freesound/sharpie_marker_pen_writing_and_scribblin.mp3 | marker scribble | CC0 | https://freesound.org/people/luke2578/sounds/400914/ |
+| freesound/writing_with_marker_wav_by_krb21.mp3 | marker scribble | CC0 | https://freesound.org/people/krb21/sounds/118621/ |
+| freesound/pencil_or_marker_writing_and_scribble_on.mp3 | marker scribble | CC0 | https://freesound.org/people/khenshom/sounds/530190/ |
+| freesound/footstep_in_the_snow_02_raw_by_cabled_me.mp3 | footsteps snow crunch | CC0 | https://freesound.org/people/cabled_mess/sounds/384422/ |
+| freesound/walking_through_crunching_snow_by_cbrews.mp3 | footsteps snow crunch | CC0 | https://freesound.org/people/cbrews/sounds/790539/ |
+| freesound/footsteps_in_fresh_snow_by_florianreiche.mp3 | footsteps snow crunch | CC0 | https://freesound.org/people/florianreichelt/sounds/453168/ |
+| freesound/wind_howling_synthesized_by_qvantor.mp3 | winter wind howling | CC0 | https://freesound.org/people/Qvantor/sounds/877970/ |
+| freesound/howling_winter_storm_ambient_sounds_by_d.mp3 | winter wind howling | CC0 | https://freesound.org/people/DBlover/sounds/505999/ |
+| freesound/music_box_j_brahms_opus_39_waltz_no_3_by.mp3 | music box | CC0 | https://freesound.org/people/Flying_Deer_Fx/sounds/369405/ |
+| freesound/music_box_wind_up_05_wav_by_anthousai.mp3 | music box | CC0 | https://freesound.org/people/Anthousai/sounds/336610/ |
+| freesound/broken_music_box_2_by_f_r_a_g_i_l_e.mp3 | music box | CC0 | https://freesound.org/people/f-r-a-g-i-l-e/sounds/613091/ |
+| freesound/jm_movie_clapperboard_wav_by_julien_matt.mp3 | clapperboard | CC0 | https://freesound.org/people/Julien_Matthey/sounds/484323/ |
+| freesound/clapperboard_filmklappe_regieklappe_by_j.mp3 | clapperboard | CC0 | https://freesound.org/people/jeromeblum/sounds/716967/ |
+| freesound/clapboard_sound_by_ueffects.mp3 | clapperboard | CC0 | https://freesound.org/people/uEffects/sounds/207867/ |

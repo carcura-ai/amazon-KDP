@@ -63,3 +63,6 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | D01 Musik | „This House“ (Kevin MacLeod, CC BY 4.0) |
 | D02 Musik | „Darkest Child“ (Kevin MacLeod, CC BY 4.0) |
 | D03 Musik | „Devastation and Revenge“ (Kevin MacLeod, CC BY 4.0) |
+| 21.12.2026 | D01 Vorschau freigegeben („Passt, fertig machen“) | Rendern, mit „This House“ ab 188 s mischen |
+| 21.12.2026 | D02 Vorschau freigegeben: Puppe bis zum Schluss schwarzer Umriss, am Ende eigene neutrale Stoffpuppe im hellen Licht | kein Filmdesign nachgebaut (Rechte) |
+| 21.12.2026 | D03 Vorschau freigegeben: Spur Garten → Mauer → Dach → Rohr, Karte, Dorfleute, Forscher, Feld; Stempel UNGELÖST | Schluss „Was glaubst du?“ + neue Abdrücke |
