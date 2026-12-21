@@ -18,11 +18,12 @@
 ## Skript-Entwurf (mit Hook 1, ca. 150 Wörter)
 | Zeit | Takt | Text |
 |---|---|---|
-| 0–2 s | Archivar öffnet Akte | (ohne Text, Geräusch: Aktendeckel, Staub) |
-| 2–6 s | Hook | Ein Schuster, 25 Jahre Gefängnis hinter sich, kaufte eine gebrauchte Uniform. Und eroberte damit ein Rathaus. |
+| 0–4 s | Hook (Bild: Archivar-Hände schlagen die Akte auf, darin die Uniform, Kamera fliegt hinein) | Ein Schuster, 25 Jahre Gefängnis hinter sich, kaufte eine gebrauchte Uniform. Und eroberte damit ein Rathaus. |
 | 6–14 s | Wiederholung | Berlin, 1906. Wilhelm Voigt, 57. Keiner gibt ihm Arbeit. Also kauft er, Laden für Laden, die Uniform eines Hauptmanns zusammen. |
 | 14–17 s | offene Schleife | Und dann probiert er sie aus. |
 | 17–25 s | Steigerung | Am 16. Oktober stellt er sich vor vier Soldaten: „Auf Befehl, mir folgen!“ Sie gehorchen. Er holt sich sechs weitere. |
-| 25–31 s | Die Forderung | Rathaus Köpenick: Ausgänge besetzen. Bürgermeister verhaften. Dann die Stadtkasse. 4.002 Mark. Er schreibt sogar eine Quittung. |
+| 25–31 s | Die Forderung | Rathaus Köpenick: Ausgänge besetzen. Bürgermeister verhaften. Dann die Stadtkasse. Über 4.000 Mark. Er schreibt sogar eine Quittung. |
 | 31–38 s | Wendung | Zehn Tage später verrät ihn ein alter Zellengenosse. Vier Jahre Haft. |
 | 38–45 s | Doppelte Wendung + Archivar | Doch ganz Europa spottet. Nicht über ihn. Über Preußens blinden Gehorsam. Der Kaiser begnadigt ihn. — Archivar: „Die Uniform war echt. Der Hauptmann nicht.“ (Akte zu) |
+
+**Freigegeben (21.12.2026):** Hook 1, Eröffnung „Akte öffnet sich ins Bild“, Betrag „über 4.000 Mark“, Schlusssatz bleibt.
