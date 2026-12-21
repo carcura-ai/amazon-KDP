@@ -4,7 +4,7 @@
 
 Ein Schuster kauft sich eine gebrauchte Uniform und nimmt damit ein ganzes Rathaus ein. 🪖
 
-Berlin-Köpenick, 16. Oktober 1906: Wilhelm Voigt, 57, hält auf der Straße eine Gruppe Soldaten an. Er lässt das Rathaus besetzen, den Bürgermeister verhaften und die Stadtkasse auszahlen: über 4.000 Mark. Den Empfang quittiert er auch noch.
+Berlin-Köpenick, 16. Oktober 1906: Wilhelm Voigt, 57, hält auf der Straße eine Gruppe Soldaten an. Er lässt das Rathaus besetzen, den Bürgermeister verhaften und die Stadtkasse auszahlen: rund 4.000 Mark. Den Empfang quittiert er auch noch.
 Zehn Tage später wird er gefasst. Gelacht hat ganz Europa, aber nicht über ihn, sondern über Preußens blinden Gehorsam.
 
 Welche Akte sollen wir als Nächstes öffnen? 👇
