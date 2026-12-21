@@ -60,3 +60,6 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | D02 Annabelle Twist | Porzellan-Silhouette im Dunkeln → Stille → Schnitt auf lächelnde Stoffpuppe im hellen Licht |
 | D03 Devon Schluss | „Was glaubst du?“ + neue Hufspur läuft durch den Schnee aus dem Bild |
 | Runde 1 Ablauf | erst Musikproben (2–3 je Akte, mit Stimme) + Vorschau-Standbilder, dann rendern |
+| D01 Musik | „This House“ (Kevin MacLeod, CC BY 4.0) |
+| D02 Musik | „Darkest Child“ (Kevin MacLeod, CC BY 4.0) |
+| D03 Musik | „Devastation and Revenge“ (Kevin MacLeod, CC BY 4.0) |
