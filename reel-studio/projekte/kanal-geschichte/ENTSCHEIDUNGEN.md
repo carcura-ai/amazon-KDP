@@ -23,3 +23,7 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 21.12.2026 | Tempo | zügig, mit kurzen Spannungspausen vor Wendungen |
 | 21.12.2026 | Länge Köpenick | 45 Sekunden |
 | 21.12.2026 | Köpenick-Skript | Hook 1, Akte öffnet sich ins Bild (Hook ab 0 s), „über 4.000 Mark“, Schluss „Die Uniform war echt. Der Hauptmann nicht.“ |
+| 21.12.2026 | Licht | Herbst-Dämmerung, 16.10. nachmittags: tiefe Sonne, lange Schatten, Gaslaternen |
+| 21.12.2026 | Palette | Backsteinrot + Preußenblau |
+| 21.12.2026 | Musik | Spannungs-Streicher (Pizzicato + tiefe Streicher), zur Wendung dünner |
+| 21.12.2026 | Orte | 3: Archiv-Akte → Straße/Soldaten → Rathaus Köpenick (außen + Kassenraum) |
