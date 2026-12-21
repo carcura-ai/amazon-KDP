@@ -57,3 +57,24 @@
 | freesound/dsgnstngr_basic_trailer_boom_impact_by_h.mp3 | impact boom | CC0 | https://freesound.org/people/harrisonlace/sounds/816376/ |
 | freesound/dsgnwhsh_whoosh_futuristic_synthetic_pas.mp3 | whoosh | CC0 | https://freesound.org/people/JW_Audio/sounds/848212/ |
 | freesound/whoosh_set_3_by_sramse.mp3 | whoosh | CC0 | https://freesound.org/people/sramse/sounds/342984/ |
+| freesound/snare_premier_artist_maple_loose_buzz_ro.mp3 | snare drum roll | CC0 | https://freesound.org/people/bigjoedrummer/sounds/111653/ |
+| freesound/coins_jingle_by_yuliana_yurukova.mp3 | coins jingle | CC0 | https://freesound.org/people/yuliana_yurukova/sounds/776101/ |
+| freesound/keys_coins_and_paper_jingling_in_pockets.mp3 | coins jingle | CC0 | https://freesound.org/people/9335125814/sounds/848859/ |
+| freesound/coin_jingling_by_chridopher.mp3 | coins jingle | CC0 | https://freesound.org/people/chridopher/sounds/713447/ |
+| freesound/slamming_book_closed_rapidly_loud_wav_by.mp3 | book close thud | CC0 | https://freesound.org/people/mht23SD/sounds/707336/ |
+| freesound/book_slamming_shut_1_by_zmobie.mp3 | book close thud | CC0 | https://freesound.org/people/zmobie/sounds/319809/ |
+| freesound/book_drop_10_by_spacejoe.mp3 | book close thud | CC0 | https://freesound.org/people/SpaceJoe/sounds/484906/ |
+| freesound/quill_pen_writing_on_hard_paper_various_.mp3 | quill writing paper | CC0 | https://freesound.org/people/marcoman89/sounds/194905/ |
+| freesound/ink_quill_writing_on_parchment_asmr_by_b.mp3 | quill writing paper | CC0 | https://freesound.org/people/brktkrgll/sounds/856167/ |
+| freesound/paper_rustling_03_by_spaghetto87.mp3 | paper rustle | CC0 | https://freesound.org/people/Spaghetto87/sounds/731484/ |
+| freesound/rustling_paper_wav_by_keweldog.mp3 | paper rustle | CC0 | https://freesound.org/people/keweldog/sounds/181774/ |
+| freesound/paperrustling01_wav_by_nickyg11p.mp3 | paper rustle | CC0 | https://freesound.org/people/nickyg11p/sounds/390863/ |
+| freesound/distant_marching_band_by_soundsaregr8.mp3 | marching | CC0 | https://freesound.org/people/SoundsAreGr8/sounds/340939/ |
+| freesound/marching_concrete_loop_aif_by_stib.mp3 | marching | CC0 | https://freesound.org/people/stib/sounds/240732/ |
+| freesound/school_marching_band_in_central_america_.mp3 | marching | CC0 | https://freesound.org/people/zachrau/sounds/812937/ |
+| freesound/snaresd_snares_mix_9_wav_by_annannienann.mp3 | snare roll | CC0 | https://freesound.org/people/annannienann/sounds/13221/ |
+| freesound/mapex_snare_roll_105bpm_wav_by_laffik.mp3 | snare roll | CC0 | https://freesound.org/people/laffik/sounds/667762/ |
+| freesound/techno_snare_roll_by_ani_music.mp3 | snare roll | CC0 | https://freesound.org/people/ani_music/sounds/165330/ |
+| freesound/lock_unlock_wooden_door_by_plumaudio.mp3 | metal door clunk | CC0 | https://freesound.org/people/plumaudio/sounds/513819/ |
+| freesound/metal_hit_echo_mp3_by_hitsoundz.mp3 | metal door clunk | CC0 | https://freesound.org/people/hitsoundz/sounds/413503/ |
+| freesound/checkingthemail20210831_wav_by_kb7clx.mp3 | metal door clunk | CC0 | https://freesound.org/people/kb7clx/sounds/648861/ |
