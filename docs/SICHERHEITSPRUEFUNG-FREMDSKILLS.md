@@ -593,3 +593,13 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - **Nicht übernommen:** `Preview.html` (1,8 MB fertiger Build, nicht lesbar prüfbar → wird mit `npm run preview` selbst neu gebaut). `music.mp3` liegt nur lokal (in .gitignore).
 - **Lizenz:** Three.js MIT, Schriften Inter/Anton OFL. **Für film.js/Musik liegt keine Lizenz bei** → nur privat/zum Lernen, nicht für Carcura-Werbung, bis der Autor die Nutzung erlaubt.
 - **Ergebnis:** installiert in `.claude/skills/orbital/`.
+
+## master-animated-shorts (Google-Drive-Ordner des Nutzers, Autor: Talha Clips / @talhaclipss, Gewinnspiel „Win Claude Pro“) – 21.12.2026
+- **Inhalt:** Skill für animierte Hochformat-Shorts (40–65 s, Erklär-Drama), Remotion + three.js, Python-Werkzeuge für Ton, Untertitel, Kontaktbögen und Überlappungs-Prüfungen. 128 Dateien, zwei Beispielfilme (Leuchtturm, Beobachtungsbaum).
+- **Scanner:** **PASS** (0 kritisch, 0 hoch, 0 Info).
+- **Gelesen:** SKILL.md vollständig (716 Zeilen): keine Prompt-Injection, keine Anweisungen zu Zugriffen oder Datenabfluss. LICENSE.md, Quick-Start- und Gewinnspiel-PDF gelesen.
+  Restliche Dateien per Suche geprüft: Netzaufrufe nur zu `api.elevenlabs.io` (gen_take/list_history/fetch_history.mjs, lesen den Schlüssel aus `.env`), sonst nur Quellen-Links in PRODUCTION_BRIEF.md.
+- **Konflikt mit Projektregel:** Die ElevenLabs-Skripte erwarten `ELEVENLABS_API_KEY` in `.env` → **verboten** (CLAUDE.md). Stimme nur über den ElevenLabs-MCP-Server oder das Network Secret.
+- **Lizenz (Entwurf des Verkäufers):** persönliche Nutzung und eigene Videos (auch kommerziell) erlaubt; Weitergabe, Veröffentlichung oder Weiterverkauf des Skills verboten. → nur in diesem privaten Repo, nie öffentlich teilen.
+- **Nicht übernommen ins Git:** Beispielbilder (*.jpg/*.png, ~9 MB, „keine Medien im Repo“) und `brand.json` (wird per Interview angelegt).
+- **Ergebnis:** installiert in `.claude/skills/master-animated-shorts/`, mit Projekt-Vorrang-Hinweis.

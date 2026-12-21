@@ -85,6 +85,20 @@ Output this table, then build exactly what it says:
 - Typography moves too: reveal text word by word or letter by letter with a mask, emphasise the key word with colour, weight or a second typeface, and let it react to the action (a word that "jumps" jumps).
 - Keep one idea per beat; cut anything that does not serve the subject.
 
+## 6b. Gelernt aus „Master Animated Shorts“ (Talha Clips, 21.12.2026) – gilt für jedes Video
+
+Animierte Erklär-Shorts mit Figuren: Skill `master-animated-shorts` vollständig anwenden. Für alle anderen Videos (Reels, Carporn, Blender, Anzeigen) gilt daraus:
+
+- **Echte Referenzen je Einstellung:** vor dem Bauen 2–4 echte Fotos/Videos pro Set und Hauptobjekt suchen, URL + nachzubauende Details im Regieblatt notieren, Standbilder damit vergleichen. Kein Objekt ohne Referenz gilt als fertig.
+- **Eine sichtbare Lichtquelle pro Einstellung** (Lampe, Fenster, Scheinwerfer, Bildschirm); sie leuchtet, beleuchtet, zeichnet die Kante, wirft den Schatten und spiegelt sich im Boden. Schatten farbig (blau-violett), nie grau oder schwarz.
+- **Kamera nie stehend,** alle 2–4 s eine neue Bildidee (harter Schnitt, schneller Schwenk ~0,5 s, Vordergrund-Wischer, Fahrt durch). Schärfentiefe bei jeder Einstellung, Vordergrund unscharf als Rahmen.
+- **Bewegung: Halten – Ausholen – kurze schnelle Bewegung – Halten.** Kein Dauerwackeln, kein Überschwingen; Energie trägt die Kamera, nicht das Objekt.
+- **Erstes Bild zeigt schon das Merkwürdige, in Bewegung,** ohne Aufblende aus Schwarz. Ende hart: letztes Wort/Bild ≤ 1,2 s vor Schluss, kein Abspann.
+- **Jede gesprochene Behauptung ist im Bild, wenn sie fällt.** Erklärungen in der Welt (Schilder, Zettel, Querschnitt), keine Infografik-Einblendungen.
+- **Prüfschleife:** nach jeder Korrekturrunde ein Standbild **jeder** Einstellung (Anfang, Mitte, Ende) ansehen: Objektiv nicht verdeckt, nichts abgeschnitten, nichts zu dunkel, nichts durchdringt sich, Kamera nicht im Objekt. Erst dann rendern.
+- **Ton:** jedes physische Ereignis bekommt Ursache – Weg – Aufprall – Nachklang; pro Ort ein eigenes Grundgeräusch; −14 LUFS, Spitze < −1 dBTP; Spuren getrennt aufheben, damit man später einzelne Sätze schneiden kann.
+- **Ehrlich berichten:** was recherchiert, was erfunden, was nicht geprüft (Ton gehört, Bewegung im Lauf).
+
 ## 7. Self-check before delivering
 
 Score 1 point each; fix anything under 8:
