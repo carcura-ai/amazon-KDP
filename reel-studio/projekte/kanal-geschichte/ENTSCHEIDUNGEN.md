@@ -66,3 +66,6 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 21.12.2026 | D01 Vorschau freigegeben („Passt, fertig machen“) | Rendern, mit „This House“ ab 188 s mischen |
 | 21.12.2026 | D02 Vorschau freigegeben: Puppe bis zum Schluss schwarzer Umriss, am Ende eigene neutrale Stoffpuppe im hellen Licht | kein Filmdesign nachgebaut (Rechte) |
 | 21.12.2026 | D03 Vorschau freigegeben: Spur Garten → Mauer → Dach → Rohr, Karte, Dorfleute, Forscher, Feld; Stempel UNGELÖST | Schluss „Was glaubst du?“ + neue Abdrücke |
+| 21.12.2026 | Runde 2 = „Mysterien“: D04 Djatlow-Pass, D05 Somerton Man, D06 Bell Witch; „Ohne Vorschau“ (direkt rendern) | interne Standbild-Prüfung bleibt |
+| 21.12.2026 | Musik von Claude gewählt (keine Vorschau verlangt): D04 „Oppressive Gloom“ ab 100 s, D05 „The House of Leaves“ ab 84 s, D06 „Come Play with Me“ ab 43 s (alle Kevin MacLeod, CC BY 4.0) | lautester Abschnitt per RMS |
+| 21.12.2026 | Stempel: D04 „VERMUTLICH GELÖST“, D05 „HALB GELÖST“, D06 „LEGENDE“ | ehrlich nach Quellenlage |

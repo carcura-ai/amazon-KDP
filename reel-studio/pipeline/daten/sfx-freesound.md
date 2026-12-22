@@ -128,3 +128,19 @@
 | freesound/jm_movie_clapperboard_wav_by_julien_matt.mp3 | clapperboard | CC0 | https://freesound.org/people/Julien_Matthey/sounds/484323/ |
 | freesound/clapperboard_filmklappe_regieklappe_by_j.mp3 | clapperboard | CC0 | https://freesound.org/people/jeromeblum/sounds/716967/ |
 | freesound/clapboard_sound_by_ueffects.mp3 | clapperboard | CC0 | https://freesound.org/people/uEffects/sounds/207867/ |
+| freesound/clothing_rip_tear_fabric_various_long_sh.mp3 | fabric tear rip | CC0 | https://freesound.org/people/kyles/sounds/455680/ |
+| freesound/sfx_stickerripper_fabric_14_wav_by_mrfos.mp3 | fabric tear rip | CC0 | https://freesound.org/people/MrFossy/sounds/590318/ |
+| freesound/fabric_tear_by_exterminat.mp3 | fabric tear rip | CC0 | https://freesound.org/people/exterminat/sounds/164805/ |
+| freesound/typewriter_typing_04_by_nvmbky.mp3 | typewriter typing | CC0 | https://freesound.org/people/nvmbky/sounds/801121/ |
+| freesound/typing_on_a_typewriter_by_videog.mp3 | typewriter typing | CC0 | https://freesound.org/people/videog/sounds/240839/ |
+| freesound/olimpia_typewriter_typing1_by_ikomlino.mp3 | typewriter typing | CC0 | https://freesound.org/people/ikomlino/sounds/852748/ |
+| freesound/megabass_whitenoise_10sec_wav_by_hear_no.mp3 | avalanche rumble | CC0 | https://freesound.org/people/hear-no-elvis/sounds/120899/ |
+| freesound/stone_muted_scraping_with_grass_by_vryma.mp3 | avalanche rumble | CC0 | https://freesound.org/people/Vrymaa/sounds/802692/ |
+| freesound/the_aberfan_nightmare_wav_by_beautifulda.mp3 | avalanche rumble | CC0 | https://freesound.org/people/beautifuldaymonster1968/sounds/661211/ |
+| freesound/gentle_ocean_waves_loop_by_kkenny101.mp3 | ocean waves gentle beach | CC0 | https://freesound.org/people/kkenny101/sounds/852826/ |
+| freesound/gentle_waves_at_priory_bay_isle_of_wight.mp3 | ocean waves gentle beach | CC0 | https://freesound.org/people/richwise/sounds/848039/ |
+| freesound/clothes_fabric_cut_down_scissors_metal_w.mp3 | scissors cutting cloth | CC0 | https://freesound.org/people/ValentinPetiteau/sounds/627627/ |
+| freesound/digital_data_beeps_aif_by_jasonlon.mp3 | computer beep data | CC0 | https://freesound.org/people/jasonLON/sounds/125400/ |
+| freesound/11_scratching_wood_wav_by_16hpanskazavad.mp3 | scratching wood | CC0 | https://freesound.org/people/16HPanskaZavadovsky_Igor/sounds/498508/ |
+| freesound/clawing_or_scratching_at_wood_by_wiggles.mp3 | scratching wood | CC0 | https://freesound.org/people/Wigglesworth/sounds/830466/ |
+| freesound/scratching_wood_by_takeabeat.mp3 | scratching wood | CC0 | https://freesound.org/people/takeabeat/sounds/464126/ |
