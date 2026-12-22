@@ -17,4 +17,4 @@ falscher Chronometer); UCL-Meldung 2006 (Andrea Sella: Alkoholdampf-Verpuffung o
 Fakten: gefunden 4./5.12.1872 von der Dei Gratia; 1.701 Fässer Industriealkohol nach Genua; Kapitän Briggs, Frau, Tochter, 7 Mann;
 Beiboot fehlte; letzter Eintrag 24./25.11. bei Santa Maria (Azoren); neun Fässer leer (Quellen: Wikipedia, Smithsonian);
 Conan Doyles Erzählung von 1884 verbreitete Ausschmückungen. Beide Erklärungen werden als „vielleicht“ erzählt, nicht als Lösung.
-Der Logbuch-Text im Bild ist nachgestellt (vermerkt). Die Besatzung wird nie gezeigt, keine Namen im Video.
+Der Logbuch-Text im Bild ist nachgestellt (vermerkt). Nachtrag 22.12. (Nutzer): Finder und Besatzung als eigene, generische Figuren; Besatzung nur in der Vermutungs-Szene. Keine Namen im Video.

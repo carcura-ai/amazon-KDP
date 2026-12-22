@@ -3,7 +3,7 @@
 // Die Besatzung wird nie gezeigt. Materialien nur über tm()/bm() (Cache, keine Hooks in Bedingungen).
 import React from 'react';
 import * as THREE from 'three';
-import { V3, shotNo, todOf, T, cutOf, clamp, smooth, rnd, DECK, WHEEL, DAVIT, LP, KP, DESK_Y } from './cues';
+import { V3, shotNo, todOf, T, cutOf, clamp, smooth, rnd, DECK, WHEEL, DAVIT, LP, KP, DESK_Y, boat3, boat13, boat13Leave } from './cues';
 import { Actor } from './cast';
 import { ct, glowTex } from './tex2';
 import { tm } from './tex3';
@@ -136,18 +136,18 @@ const Sea: React.FC<{ t: number }> = ({ t }) => {
 // ---------------------------------------------------------------- Orte
 const See: React.FC<{ t: number; n: number }> = ({ t, n }) => {
   const away = n === 13 ? smooth(clamp((t - (T.weiter - 1.2)) / 3.0)) : n === 14 ? 1 : 0;
-  const boatLeave = n === 13 ? smooth(clamp((t - (T.alle - 0.2)) / 2.4)) : 0;
+  void boat13Leave;
   return (
     <group>
       <Sea t={t} />
-      <group position={[n === 14 ? 7 : away * 10, 0, 0]}><Ship t={t} boatOn={n === 13 && boatLeave < 0.05} sails={n === 13 || n === 14 ? 0.95 : 0.75} /></group>
+      <group position={[n === 14 ? 7 : away * 10, 0, 0]}><Ship t={t} boatOn={false} sails={n === 13 || n === 14 ? 0.95 : 0.75} /></group>
       {/* das andere Schiff im Dunst und sein Ruderboot (3) */}
       {n === 3 && <group>
         <group position={[-13, 0, -7]} scale={0.9}><Ship t={t + 2} boatOn sails={0.9} /></group>
-        <Rowboat t={t} lantern p={[-2.5 - 4 * (1 - smooth(clamp((t - cutOf(3)) / 4))), 0, 3.2]} r={-0.3} />
+        <Rowboat t={t} lantern p={boat3(t)} r={-0.3} />
       </group>}
       {/* das Rettungsboot rudert weg (13) */}
-      {n === 13 && boatLeave > 0.02 && <Rowboat t={t} p={[-3.6 - boatLeave * 1.5, 0, 1.2 + boatLeave * 3]} r={-0.6} />}
+      {n === 13 && <Rowboat t={t} p={boat13(t)} r={-0.6} />}
       <Motes t={t} c={[0, 2, 2]} r={[8, 2, 6]} n={24} col="#E0E8F4" o={0.2} s={0.02} />
     </group>
   );

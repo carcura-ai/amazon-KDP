@@ -73,3 +73,5 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 22.12.2026 | Runde 3 = „Weitere Mysterien“ | Themenwahl folgt |
 | 22.12.2026 | Runde 3 = nur D07 Mary Celeste, ohne Vorschau | Musik von Claude: „Myst on the Moor“ ab 62 s (Kevin MacLeod, CC BY 4.0); Stempel „UNGELÖST“ |
 | 22.12.2026 | D07 Mary Celeste abgenommen („Passt so“) | keine Änderung |
+| 22.12.2026 | D07: Figuren ergänzt (Finder an Bord, Besatzung im Beiboot nur in der Vermutung) | Nutzer: „Finder + Besatzung“, Look wie bisherige Figuren |
+| 22.12.2026 | Beschreibungen für alle Videos in ALLE-BESCHREIBUNGEN.md | 5 Hashtags je Beitrag (Instagram-Grenze) |

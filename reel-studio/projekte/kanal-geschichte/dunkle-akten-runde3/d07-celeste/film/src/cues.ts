@@ -73,7 +73,7 @@ const K = (): Key[] => {
     { t: c(2), p: [-1.3, DECK + 0.85, 1.4], l: [WHEEL[0], WHEEL[1] - 0.05, 0], f: 40, cut: true, ap: 12 },
     { t: end(2), p: [-1.6, DECK + 0.8, 1.1], l: [WHEEL[0], WHEEL[1] - 0.05, 0], f: 40, ap: 12 },
     // 3 „Seeleute eines anderen Schiffs gehen an Bord“: Ruderboot fährt heran, das andere Schiff im Dunst
-    { t: c(3), p: [6, 1.8, 11], l: [-4, 1.0, 0], f: 40, cut: true, ap: 6 },
+    { t: c(3), p: [-0.8, 1.3, 8.5], l: [-5, 0.8, 2.6], f: 40, cut: true, ap: 6 },
     { t: end(3), p: [5, 1.7, 9.5], l: [-3.5, 1.1, 0.5], f: 40, ap: 6 },
     // 4 „Im Laderaum: über 1700 Fässer Alkohol“
     { t: c(4), p: LP(0, 1.9, 3.2), l: LP(0, 0.3, -1.4), f: 40, cut: true, ap: 10 },
@@ -81,13 +81,13 @@ const K = (): Key[] => {
     // 5 „Essen für Monate. Die Sachen der Besatzung liegen noch da.“
     { t: c(5), p: KP(-2.5, 1.2, 1.5), l: KP(-2.6, 1.0, -1.0), f: 40, cut: true, ap: 11 },
     { t: T.sachen - 0.1, p: KP(-2.5, 1.15, 1.2), l: KP(-2.6, 1.0, -1.0), f: 40, ap: 11 },
-    { t: T.sachen, p: KP(0.9, 1.1, 1.6), l: KP(1.0, 0.5, -0.6), f: 40, cut: true, ap: 11 },
+    { t: T.sachen, p: KP(0.6, 1.3, 2.7), l: KP(0.8, 0.7, -0.7), f: 40, cut: true, ap: 11 },
     { t: end(5), p: KP(0.9, 1.05, 1.3), l: KP(1.0, 0.45, -0.6), f: 40, ap: 11 },
     // 6 „Aber kein einziger Mensch. Zehn waren an Bord.“: die Musterrolle, zehn Zeichen
     { t: c(6), p: KP(0, 1.75, 0.3), l: KP(0, DESK_Y, 0.06), f: 40, cut: true, ap: 13 },
     { t: end(6), p: KP(0, 1.55, 0.26), l: KP(0, DESK_Y, 0.06), f: 40, ap: 13 },
     // 7 „Und das Rettungsboot fehlt“: leere Davits am Heck, Taue schwingen
-    { t: c(7), p: [-1.6, DECK + 1.0, 2.2], l: [DAVIT[0], DAVIT[1] + 0.2, 0], f: 40, cut: true, ap: 10 },
+    { t: c(7), p: [-0.4, DECK + 1.2, 3.2], l: [-2.6, DAVIT[1] + 0.1, -0.3], f: 40, cut: true, ap: 10 },
     { t: end(7), p: [-1.9, DECK + 0.95, 1.8], l: [DAVIT[0], DAVIT[1] + 0.2, 0], f: 40, ap: 10 },
     // 8 das Logbuch
     { t: c(8), p: KP(-0.96, 1.9, 0.3), l: KP(-0.96, DESK_Y, 0.06), f: 40, cut: true, ap: 13 },
@@ -99,14 +99,14 @@ const K = (): Key[] => {
     { t: c(10), p: LP(1.3, 1.5, 1.6), l: LP(0.2, 0.5, -0.8), f: 40, cut: true, ap: 11 },
     { t: end(10), p: LP(1.1, 1.4, 1.3), l: LP(0.2, 0.5, -0.8), f: 40, ap: 11 },
     // 11 „Eine Pumpe ist zerlegt. Im Rumpf steht Wasser.“
-    { t: c(11), p: LP(-0.7, 1.3, 2.3), l: LP(-1.4, 0.1, 0.6), f: 40, cut: true, ap: 12 },
-    { t: T.wasser - 0.3, p: LP(-0.8, 1.2, 2.0), l: LP(-1.4, 0.1, 0.6), f: 40, ap: 12 },
+    { t: c(11), p: LP(-0.3, 1.5, 3.3), l: LP(-1.2, 0.4, 0.6), f: 40, cut: true, ap: 12 },
+    { t: T.wasser - 0.3, p: LP(-0.4, 1.4, 3.0), l: LP(-1.2, 0.3, 0.6), f: 40, ap: 12 },
     { t: end(11), p: LP(-0.6, 0.55, 2.6), l: LP(-0.2, 0.25, -1), f: 40, ap: 10 },
     // 12 „Vielleicht glaubt der Kapitän, das Schiff sinkt. … der Alkohol explodiert.“: Dunst über den Fässern
     { t: c(12), p: LP(0, 1.3, 2.8), l: LP(0, 0.7, -1.5), f: 40, cut: true, ap: 10 },
     { t: end(12), p: LP(0, 1.2, 2.1), l: LP(0, 0.7, -1.5), f: 40, ap: 10 },
     // 13 „Also alle ins kleine Boot. Und das Schiff segelt ohne sie weiter.“
-    { t: c(13), p: [-4, 2.2, 12], l: [-1, 1.0, 2], f: 40, cut: true, ap: 6 },
+    { t: c(13), p: [-1.5, 1.8, 11], l: [-3.8, 0.8, 2.5], f: 40, cut: true, ap: 6 },
     { t: end(13), p: [-5, 2.6, 14], l: [1, 1.0, 1], f: 40, ap: 6 },
     // 14 „Das Schiff wurde gefunden. Die zehn Menschen nie.“: leeres Meer, das Schiff klein
     { t: c(14), p: [-14, 2.0, 22], l: [4, 1.6, 0], f: 40, cut: true, ap: 6 },
@@ -138,3 +138,8 @@ export const camAt = (t: number) => {
   const dist = Math.hypot(l[0] - p[0], l[1] - p[1], l[2] - p[2]);
   return { p, l, f: gg((k) => k.f), r: gg((k) => k.r ?? 0), ap: gg((k) => k.ap ?? 10), fd: gg((k) => k.fd ?? dist), near: ks[0].near ?? 0.03 };
 };
+
+// Ruderboote (Welt und Figuren nutzen dieselbe Bahn)
+export const boat3 = (t: number): V3 => [-2.5 - 4 * (1 - smooth(clamp((t - cutOf(3)) / 4))), 0, 3.2];
+export const boat13Leave = (t: number) => smooth(clamp((t - (T.alle - 0.2)) / 2.4));
+export const boat13 = (t: number): V3 => { const b = boat13Leave(t); return [-3.6 - b * 1.5, 0, 1.2 + b * 3]; };

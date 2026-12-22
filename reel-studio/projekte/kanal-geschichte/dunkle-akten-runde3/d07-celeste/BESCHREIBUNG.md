@@ -15,7 +15,7 @@ Das Schiff wurde gefunden. Die Menschen nie.
 📁 Dunkle Akte 07 · Ungelöst
 👇 Was hättest du an Bord gemacht?
 
-#unglaublichaberwahr #dunkleakten #maryceleste #geisterschiff #mysterium #ungelöst #wahregeschichte #geschichte
+#dunkleakten #maryceleste #geisterschiff #ungelöst #unglaublichaberwahr
 
 ---
 Musik: „Myst on the Moor“ von Kevin MacLeod (incompetech.com), lizenziert unter Creative Commons: By Attribution 4.0 – creativecommons.org/licenses/by/4.0/
