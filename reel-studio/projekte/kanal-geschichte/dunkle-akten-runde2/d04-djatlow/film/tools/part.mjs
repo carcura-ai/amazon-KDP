@@ -12,3 +12,4 @@ await renderMedia({ serveUrl, composition, codec: 'h264', outputLocation: out, i
   chromiumOptions: opt, browserExecutable: '/opt/pw-browsers/chromium', timeoutInMilliseconds: 240000,
   onProgress: ({ progress }) => { if (Math.round(progress * 100) % 20 === 0) process.stdout.write(`${a}: ${Math.round(progress * 100)}%\n`); } });
 console.log('wrote', out);
+(await import('node:fs')).rmSync(serveUrl, { recursive: true, force: true });   // Bundle wieder löschen, sonst läuft /tmp voll
