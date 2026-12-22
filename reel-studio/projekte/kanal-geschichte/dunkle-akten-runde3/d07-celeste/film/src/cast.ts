@@ -49,12 +49,20 @@ export function castAt(t: number, _cam: V3): Actor[] {
     }
     case 4: // im Laderaum: der Maat mit der Laterne zwischen den Fässern
       out.push({ id: id('maat'), pos: LP(-0.45, 0, 0.55), facing: 1, s: 0.55, spec: mix(MAAT, beats(t, [[0, 'intent', { look: 0.3 }], [T.alkohol, 'stern', { look: 0.5 }]]), { armR: 1.1, bendR: 70, propR: 'none' }, life(t, 0.4)) });
+      out.push({ id: id('see'), pos: LP(0.3, 0, 0.55), facing: -1, s: 0.55, spec: mix(SEEMANN, beats(t, [[0, 'intent', { look: 0.2 }], [T.alkohol, 'shock', { look: 0.3 }]]), { armR: 0.5, bendR: 30 }, life(t, 0.8)) });
       break;
     case 5: // in der Kajüte: der Seemann an der offenen Kiste
+      if (t < T.sachen) out.push({ id: id('maat'), pos: KP(-2.15, 0, -0.4), facing: -1, s: 0.55, spec: mix(MAAT, beats(t, [[0, 'intent', { look: 0.2 }]]), { armL: 1.3, bendL: 40, propL: 'finger' }, life(t, 0.3)) });
       if (t >= T.sachen) out.push({ id: id('see'), pos: KP(1.3, 0, -0.1), facing: -1, s: 0.55, spec: mix(SEEMANN, beats(t, [[0, 'intent', { look: 0.2 }]]), { armL: 1.2, bendL: 70, armR: 0.5, bendR: 30 }, life(t, 0.6)) });
       break;
     case 7: // an Deck: der Maat zeigt auf die leeren Davits
       out.push({ id: id('maat'), pos: [-3.0, DECK + 0.05, -0.7], facing: 1, s: 0.55, spec: mix(MAAT, beats(t, [[0, 'intent', { look: 0.4 }], [T.fehlt, 'shock', { look: 0.5, eyes: 'ring' }]]), { armR: lerp(0.4, 1.7, clamp(act(t, T.boot, 0.25, 0.15))), bendR: 10, propR: 'finger' }, life(t, 0.3)) });
+      break;
+    case 8: // der Maat am Tisch über dem Logbuch, dann nah aufs Buch
+      if (t < T.logbuch + 0.25) out.push({ id: id('maat'), pos: KP(-0.25, 0, 0.55), facing: -1, s: 0.55, spec: mix(MAAT, beats(t, [[0, 'intent', { look: 0.1 }]]), { armL: 0.9, bendL: 60 }, life(t, 0.2)) });
+      break;
+    case 10: // der Seemann zählt die leeren Fässer
+      out.push({ id: id('see'), pos: LP(0.35, 0, 0.2), facing: 1, s: 0.55, spec: mix(SEEMANN, beats(t, [[0, 'intent', { look: 0.4 }], [T.leer, 'shock', { look: 0.4 }]]), { armR: lerp(0.4, 1.5, clamp(act(t, T.neun, 0.25, 0.15))), bendR: 10, propR: 'finger' }, life(t, 0.6)) });
       break;
     case 11: // im Laderaum: der Seemann an der zerlegten Pumpe
       out.push({ id: id('see'), pos: LP(-0.7, 0, 1.1), facing: -1, s: 0.55, spec: mix(SEEMANN, beats(t, [[0, 'intent', { look: 0.1 }], [T.wasser, 'shock', { look: 0.2 }]]), { armR: 0.9, bendR: 60, armL: 0.6, bendL: 40 }, life(t, 0.5)) });

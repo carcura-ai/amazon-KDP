@@ -90,7 +90,8 @@ const K = (): Key[] => {
     { t: c(7), p: [-0.4, DECK + 1.2, 3.2], l: [-2.6, DAVIT[1] + 0.1, -0.3], f: 40, cut: true, ap: 10 },
     { t: end(7), p: [-1.9, DECK + 0.95, 1.8], l: [DAVIT[0], DAVIT[1] + 0.2, 0], f: 40, ap: 10 },
     // 8 das Logbuch
-    { t: c(8), p: KP(-0.96, 1.9, 0.3), l: KP(-0.96, DESK_Y, 0.06), f: 40, cut: true, ap: 13 },
+    { t: c(8), p: KP(0.4, 1.45, 2.6), l: KP(-0.8, 0.85, -0.1), f: 40, cut: true, ap: 12 },
+    { t: T.logbuch + 0.25, p: KP(-0.96, 1.9, 0.3), l: KP(-0.96, DESK_Y, 0.06), f: 40, cut: true, ap: 13 },
     { t: end(8), p: KP(-0.96, 1.72, 0.26), l: KP(-0.96, DESK_Y, 0.06), f: 40, ap: 13 },
     // 9 die Legenden an der Pinnwand
     { t: c(9), p: KP(0.6, 1.5, 3.2), l: KP(0.6, 1.42, -1.2), f: 40, cut: true, ap: 11 },
