@@ -72,3 +72,4 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 22.12.2026 | Runde 2 (D04–D06) abgenommen: „Passt alles“ | keine Änderungen |
 | 22.12.2026 | Runde 3 = „Weitere Mysterien“ | Themenwahl folgt |
 | 22.12.2026 | Runde 3 = nur D07 Mary Celeste, ohne Vorschau | Musik von Claude: „Myst on the Moor“ ab 62 s (Kevin MacLeod, CC BY 4.0); Stempel „UNGELÖST“ |
+| 22.12.2026 | D07 Mary Celeste abgenommen („Passt so“) | keine Änderung |
