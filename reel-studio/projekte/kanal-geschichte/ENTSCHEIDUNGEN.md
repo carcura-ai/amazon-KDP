@@ -69,3 +69,5 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 21.12.2026 | Runde 2 = „Mysterien“: D04 Djatlow-Pass, D05 Somerton Man, D06 Bell Witch; „Ohne Vorschau“ (direkt rendern) | interne Standbild-Prüfung bleibt |
 | 21.12.2026 | Musik von Claude gewählt (keine Vorschau verlangt): D04 „Oppressive Gloom“ ab 100 s, D05 „The House of Leaves“ ab 84 s, D06 „Come Play with Me“ ab 43 s (alle Kevin MacLeod, CC BY 4.0) | lautester Abschnitt per RMS |
 | 21.12.2026 | Stempel: D04 „VERMUTLICH GELÖST“, D05 „HALB GELÖST“, D06 „LEGENDE“ | ehrlich nach Quellenlage |
+| 22.12.2026 | Runde 2 (D04–D06) abgenommen: „Passt alles“ | keine Änderungen |
+| 22.12.2026 | Runde 3 = „Weitere Mysterien“ | Themenwahl folgt |
