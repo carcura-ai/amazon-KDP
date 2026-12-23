@@ -234,5 +234,20 @@
   "titel": "Carcura: Keramik-Salz-Anzeige endet heute 23:59 (Claude)",
   "text": "Die Anzeige endet automatisch, Claude meldet die Bilanz.",
   "alarm": false
+ },
+ {
+  "uid": "carcura-auftrag-014-20261229",
+  "start": "2026-12-29T18:00",
+  "minuten": 180,
+  "titel": "Carcura: Auftrag – Volvo XC90, Innenaufbereitung komplett",
+  "text": "150 €. Uhrzeit offen (Platzhalter 18:00), Dauer 3 Std. angenommen.",
+  "erinnern_min": 60
+ },
+ {
+  "uid": "carcura-auftrag-015-termin-klaeren-20261227",
+  "start": "2026-12-27T18:00",
+  "minuten": 60,
+  "titel": "Carcura: Termin für Felgen-Keramikversiegelung klären",
+  "text": "Auftrag 200 €: Kunden nach Termin fragen (Ende Dezember oder Anfang Januar) und Claude Bescheid geben."
  }
 ]
