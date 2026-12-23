@@ -18,3 +18,16 @@ Fakten: gefunden 4./5.12.1872 von der Dei Gratia; 1.701 Fässer Industriealkohol
 Beiboot fehlte; letzter Eintrag 24./25.11. bei Santa Maria (Azoren); neun Fässer leer (Quellen: Wikipedia, Smithsonian);
 Conan Doyles Erzählung von 1884 verbreitete Ausschmückungen. Beide Erklärungen werden als „vielleicht“ erzählt, nicht als Lösung.
 Der Logbuch-Text im Bild ist nachgestellt (vermerkt). Nachtrag 22.12. (Nutzer): Finder und Besatzung als eigene, generische Figuren; Besatzung nur in der Vermutungs-Szene. Keine Namen im Video.
+
+## D08 – Hinterkaifeck (≈64 s) · Stempel „UNGELÖST“
+Nutzer 23.12.2026: „was fesselndes gruseliges. Frage nach nichts, entscheide alles selber nach empfohlen“. Ohne Vorschau.
+Stimme wie Runde 2/3, Nachbearbeitung silenceremove + atempo 1,18 (Take sonst 67 s).
+
+Text: siehe `d08-hinterkaifeck/voice/take1.txt` (150 Wörter).
+
+Quellen: Wikipedia „Mordfall Hinterkaifeck“ / „Hinterkaifeck murders“; Mental Floss; Atlas Obscura.
+Fakten: sechs Tote in der Nacht zum 1. April 1922 (Tat am Abend des 31. März), die neue Magd kam am selben Tag; Spuren aus dem Wald zum Hof,
+keine zurück; Schritte auf dem Dachboden; Münchner Zeitung, die niemand bezogen hatte; Hausschlüssel fehlte; frühere Magd hatte rund ein halbes Jahr
+vorher gekündigt, angeblich wegen Geräuschen (Zeitangabe schwankt je Quelle, daher „Monate vorher“ und „soll gesagt haben“); danach Vieh versorgt,
+Essen verzehrt, Nachbar sah Rauch; entdeckt am 4. April; Abriss 1923, die Reuthaue lag unter den Dielen des Dachbodens; rund 100 Verdächtige, ungelöst,
+Akte 1955 geschlossen. Darstellung: keine Tat, keine Opfer, keine Namen; Familie nur vor der Tat; Zeitung, Pinnwand und Gedenkstein nachgestellt.

@@ -1,0 +1,10 @@
+[leise] März neunzehnhundertzweiundzwanzig. Ein einsamer Hof in Oberbayern, direkt am Waldrand.
+[gespannt] Eines Morgens findet der Bauer Spuren im Schnee. Sie führen aus dem Wald zum Hof. Aber keine führt zurück.
+[flüsternd] Nachts hört die Familie Schritte auf dem Dachboden. Der Bauer sieht nach. Niemand ist da.
+[gespannt] Im Haus liegt eine Zeitung aus München. Keiner hier hat sie gekauft. Und ein Hausschlüssel ist verschwunden.
+[leise] Die alte Magd hatte schon Monate vorher gekündigt. Sie soll gesagt haben: Auf dem Dachboden ist jemand.
+[ernst] Am einunddreißigsten März kommt eine neue Magd. In der Nacht sind sechs Menschen tot. Sie war nicht einmal einen Tag auf dem Hof.
+[flüsternd] Und dann wird es noch unheimlicher. Jemand füttert danach das Vieh. Das Brot wird aufgegessen. Ein Nachbar sieht Rauch aus dem Kamin.
+[ernst] Erst Tage später kommen Nachbarn nachsehen.
+[leise] Als der Hof abgerissen wird, liegt die Tatwaffe versteckt unter den Dielen des Dachbodens.
+[ernst] Rund hundert Verdächtige. Kein Täter. Bis heute.

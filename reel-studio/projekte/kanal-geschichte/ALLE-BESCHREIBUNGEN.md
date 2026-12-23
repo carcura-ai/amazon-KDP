@@ -194,3 +194,25 @@ Musik: „Myst on the Moor“ von Kevin MacLeod (incompetech.com), Lizenz CC BY 
 Geräusche: freesound.org (CC0)
 Stimme: KI-generiert (ElevenLabs)
 ```
+
+## Dunkle Akte 08 – Hinterkaifeck
+
+```
+März 1922, ein einsamer Hof in Oberbayern, direkt am Waldrand.
+
+Der Bauer findet Spuren im Schnee. Sie kommen aus dem Wald und führen zum Hof. Zurück führt keine. Nachts hört die Familie Schritte auf dem Dachboden, aber oben ist niemand. Im Haus liegt eine Münchner Zeitung, die keiner gekauft hat. Ein Hausschlüssel fehlt. Die frühere Magd hatte schon Monate vorher gekündigt. Es heißt, weil sie oben jemanden gehört hatte.
+
+Am 31. März kommt eine neue Magd. In derselben Nacht sterben sechs Menschen. Danach wird das Vieh gefüttert, das Brot gegessen, aus dem Kamin steigt Rauch. Erst Tage später schauen Nachbarn nach.
+
+Als der Hof abgerissen wird, liegt die Tatwaffe unter den Dielen des Dachbodens. Rund hundert Verdächtige. Kein Täter. Bis heute.
+
+📁 Dunkle Akte 08 · Ungelöst
+👇 Wer war auf dem Dachboden?
+
+#dunkleakten #hinterkaifeck #truecrime #ungelöst #unglaublichaberwahr
+
+—
+Musik: „Drums of the Deep“ von Kevin MacLeod (incompetech.com), Lizenz CC BY 4.0, creativecommons.org/licenses/by/4.0/
+Geräusche: freesound.org (CC0)
+Stimme: KI-generiert (ElevenLabs)
+```
