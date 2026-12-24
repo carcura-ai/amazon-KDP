@@ -44,8 +44,8 @@ const SC=[];const add=(a,b,f,o={})=>SC.push({a,b,f,...o});
 // 1 Hook: Preis knallt auf den Tisch, dann Stille
 add(0,at0(12),t=>{bg();spot(540,FL,470,.14);floor();const sl=T(2),y=t<sl?lerp(430,772,inn(p(t,-.12,sl+.12))):772,q=T(4);
   if(t<sl)rays(540,y,.1,t*.5,'255,176,50');
-  const nerv=p(t,3.4,2);fig(250,FL,480,{hero:1,look:2,al:[.2,.2],ar:t<q?[1.25,-.2+.25*Math.sin(t*14)]:[lerp(1.25,.3,out(p(t,q,.4))),lerp(-.2,.6,out(p(t,q,.4)))]});
-  fig(830+nerv*3*Math.sin(t*38),FL,480,{v:165,look:-2,lean:-.03*nerv,al:[.25,.3],ar:[.3+nerv*2.2,.1+nerv*1.5]});
+  const nerv=p(t,3.4,2);fig(250,FL,480,{hero:1,look:2,al:[-.25,0],ar:t<q?[1.25,-.2+.25*Math.sin(t*14)]:[lerp(1.25,.3,out(p(t,q,.4))),lerp(-.2,.6,out(p(t,q,.4)))]});
+  fig(830+nerv*3*Math.sin(t*38),FL,480,{v:165,look:-2,lean:-.03*nerv,al:[.25,.3],ar:[-.25+nerv*2.75,.1+nerv*1.5]});
   if(nerv>.1)for(let i=0;i<3;i++){const k=(t*1.1+i/3)%1;c.fillStyle=`rgba(255,255,255,${1-k})`;c.beginPath();c.ellipse(770+i*62,560+k*110,6,10,0,0,7);c.fill()}
   table(120,960);const am=t<q?46:46*(1-out(p(t,q,.75)));if(t<T(8))wave(345,560,640,Math.max(am,1.5),t);
   tag(540,y,t<sl?lerp(1.35,1,p(t,-.1,sl)):1+.12*(1-out(p(t,sl,.3))),'$10,000',{r:t<sl?-.12:0});burst(540,780,t,sl,18,GOLD);
@@ -108,18 +108,18 @@ const cliff=()=>{for(const [x,w] of [[-20,300],[800,300]]){c.fillStyle='#101010'
 add(at0(108),at0(118),t=>{const s=at0(108),q=T(112),k=out(p(t,q,.45)),br=io(p(t,q+.35,.8)),wk=p(t,T(115)-.2,1.5);c.translate(0,-190);for(let i=0;i<22;i++){const x=345+(i%4)*130+(Math.floor(i/4)%2)*26-10,ty=1290-Math.floor(i/4)*105,u=p(t,s+.05+i*.055,.38),y=lerp(-150,ty,inn(u));if(u<=0)continue;at(x,y,1,()=>{rr(-58,-42,116,84,20);c.fillStyle='#0f0f0f';c.fill();c.strokeStyle='#cfcfcf';c.lineWidth=5;c.stroke();line(-32,-12,30,-12,6,'#cfcfcf');line(-32,12,8,12,6,'#cfcfcf')},(rnd(i)-.5)*.5,1-k)}
   cliff();if(br>0){c.fillStyle=GOLD;c.fillRect(280,797,260*br,10);c.fillRect(800-260*br,797,260*br,10)}fig(150,800,330,{hero:1,look:2,ar:t<q?[1.2+.3*Math.sin(t*15),.5]:[.2,.1]});fig(lerp(930,330,io(wk)),800,330,{v:195,look:-2,walk:wk>0&&wk<1?t*13:0,ar:t<q?[2.4,1.4]:[.2,.2],al:t<q?[2.4,1.4]:[.2,.2]});},{nofl:1});
 // 18 Nenn deine Zahl
-add(at0(118),at0(126),t=>{const sl=T(125)-.02;bg();spot(540,FL,470,.14);floor();fig(250,FL,480,{hero:1,look:2,ar:t<sl?[lerp(.3,2.2,out(p(t,sl-1.1,.7))),.2]:[1.0,.4]});fig(830,FL,480,{v:165,look:-2});table(120,960);if(t>sl-1.1){const y=t<sl?lerp(lerp(700,470,out(p(t,sl-1.1,.7))),772,inn(p(t,sl-.25,.25))):772;tag(540,y,out(p(t,sl-1.1,.3))*(1+.12*(1-out(p(t,sl,.3)))*(t>sl)),'$10,000')}burst(540,780,t,sl,18,GOLD)},{shake:[T(125)]});
+add(at0(118),at0(126),t=>{const sl=T(125)-.02;bg();spot(540,FL,470,.14);floor();fig(250,FL,480,{hero:1,look:2,al:[-.25,0],ar:t<sl?[lerp(.3,2.2,out(p(t,sl-1.1,.7))),.2]:[1.0,.4]});fig(830,FL,480,{v:165,look:-2,ar:[-.25,0]});table(120,960);if(t>sl-1.1){const y=t<sl?lerp(lerp(700,470,out(p(t,sl-1.1,.7))),772,inn(p(t,sl-.25,.25))):772;tag(540,y,out(p(t,sl-1.1,.3))*(1+.12*(1-out(p(t,sl,.3)))*(t>sl)),'$10,000')}burst(540,780,t,sl,18,GOLD)},{shake:[T(125)]});
 // 19 Mund zu
 add(at0(126),at0(131),t=>{const q=T(128),k=out(p(t,q,.45));spot(540,FL,420,.12);at(540,1130,1,()=>{const f=c.createLinearGradient(0,-300,0,0);f.addColorStop(0,'#fff');f.addColorStop(1,'#777');c.fillStyle=f;c.beginPath();c.moveTo(-370,0);c.quadraticCurveTo(-350,-230,-140,-245);c.lineTo(140,-245);c.quadraticCurveTo(350,-230,370,0);c.fill();c.fillStyle='#000';c.beginPath();c.moveTo(-120,-246);c.lineTo(120,-246);c.lineTo(0,-20);c.fill();c.fillStyle=GOLD;c.beginPath();c.moveTo(-42,-235);c.lineTo(42,-235);c.lineTo(28,-180);c.lineTo(52,0);c.lineTo(-52,0);c.lineTo(-28,-180);c.fill();c.fillStyle='#f4f4f4';c.beginPath();c.arc(0,-480,265,0,7);c.fill()});
   for(let x=-120;x<=120;x+=20){const a=(1-k)*62*(.3+.7*Math.abs(Math.sin(x*.05+t*14)))*Math.cos(x/160);line(540+x,730-a,540+x,730+a,11,'#000')}if(k>0)line(420,730,420+240*k,730,13,'#000')},{nofl:1,z:[1,1.1]});
 // 20 Eins, zwei, drei
 add(at0(131),at0(134),t=>{const i=t>=at0(133)?2:t>=at0(132)?1:0,s=at0(131+i),k=p(t,s,.9);for(let r=0;r<3;r++){const u=cl(k*1.2-r*.14);if(u>0){c.strokeStyle=`rgba(255,176,50,${(1-u)*.8})`;c.lineWidth=9;c.beginPath();c.arc(540,660,170+430*out(u),0,7);c.stroke()}}at(540,660,1.0+.45*(1-out(p(t,s,.3))),()=>txt(String(i+1),0,0,520,GOLD,{w:900,f:'Inter'}));floor(.2);fig(170,FL,170,{hero:1,look:1.5});fig(910,FL,170,{v:150,look:-1.5,lean:.03*i*Math.sin(t*30)})},{});
 // 21 Lass sie zuerst reden
-add(at0(134),at0(138),t=>{const d=T(136)+.1;bg();spot(540,FL,470,.14);floor();fig(250,FL,480,{hero:1,look:2});fig(830,FL,480,{v:lerp(165,230,p(t,d,.3)),look:-2,al:t>d?[1.15,.5]:[.3,.3],ar:[.2,.2]});table(120,960);tag(540,772,1,'$10,000');bub(730,430,430,170,80,{k:p(t,d,.4),text:t<T(137)+.1?'…':'Deal.',size:104});burst(730,430,t,T(137)+.1,18,GOLD,330)},{});
+add(at0(134),at0(138),t=>{const d=T(136)+.1;bg();spot(540,FL,470,.14);floor();fig(250,FL,480,{hero:1,look:2,al:[-.25,0]});fig(830,FL,480,{v:lerp(165,230,p(t,d,.3)),look:-2,al:t>d?[1.15,.5]:[.3,.3],ar:[-.25,0]});table(120,960);tag(540,772,1,'$10,000');bub(730,430,430,170,80,{k:p(t,d,.4),text:t<T(137)+.1?'…':'Deal.',size:104});burst(730,430,t,T(137)+.1,18,GOLD,330)},{});
 // 22 Der Preis war nie das Problem
 add(at0(138),at0(144),t=>{const k=out(p(t,at0(138),.5));rays(540,700,.07,t*.15,'255,176,50');spot(540,FL,330,.22);floor();c.fillStyle='#141414';c.fillRect(400,880,280,200);c.strokeStyle='#fff';c.lineWidth=6;c.strokeRect(400,880,280,200);tag(540,780+8*Math.sin(t*2.4),lerp(.8,1.35,k),'$10,000')},{z:[1,1.08]});
 // 23 Die Stille war es -> Rückkehr zum ersten Bild
-add(at0(144),DUR,t=>{const s=at0(144),k=out(p(t,T(146),.4)),b=p(t,DUR-.75,.7);bg();spot(540,FL,470,.14);floor();fig(250,FL,480,{hero:1,look:2,al:[.2,.2],ar:[lerp(.3,1.25,io(b)),lerp(.6,-.2,io(b))]});fig(830,FL,480,{v:165,look:-2});table(120,960);tag(540,lerp(772,430,io(b)),lerp(1,1.35,io(b)),'$10,000',{r:-.12*io(b)});
+add(at0(144),DUR,t=>{const s=at0(144),k=out(p(t,T(146),.4)),b=p(t,DUR-.75,.7);bg();spot(540,FL,470,.14);floor();fig(250,FL,480,{hero:1,look:2,al:[-.25,0],ar:[lerp(.3,1.25,io(b)),lerp(.6,-.2,io(b))]});fig(830,FL,480,{v:165,look:-2,ar:[-.25,0]});table(120,960);tag(540,lerp(772,430,io(b)),lerp(1,1.35,io(b)),'$10,000',{r:-.12*io(b)});
   c.globalAlpha=1-io(b);txt('SAY IT.',540,300,108,'#fff',{w:900});at(540,425,lerp(1.4,1,k),()=>txt('THEN WAIT.',0,0,108,GOLD,{w:900}),0,k);c.globalAlpha=1;wave(345,735,600,1.5,t)},{});
 
 // ---------- Untertitel: Wortgruppen, aktuelles Wort hell ----------
