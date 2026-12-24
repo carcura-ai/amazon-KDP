@@ -31,3 +31,15 @@ keine zurück; Schritte auf dem Dachboden; Münchner Zeitung, die niemand bezoge
 vorher gekündigt, angeblich wegen Geräuschen (Zeitangabe schwankt je Quelle, daher „Monate vorher“ und „soll gesagt haben“); danach Vieh versorgt,
 Essen verzehrt, Nachbar sah Rauch; entdeckt am 4. April; Abriss 1923, die Reuthaue lag unter den Dielen des Dachbodens; rund 100 Verdächtige, ungelöst,
 Akte 1955 geschlossen. Darstellung: keine Tat, keine Opfer, keine Namen; Familie nur vor der Tat; Zeitung, Pinnwand und Gedenkstein nachgestellt.
+
+## D09 – Bella in der Ulme (≈65 s) · Stempel „WAHR ODER ERFUNDEN?“
+Nutzer 24.12.2026: „wieder wie letztes Mal gruselig ohne mich zu fragen … recherchiere nach wirklich gruseligen Story wie bei Faktor X und frage am Ende
+denkst du diese Geschichte ist wahr oder frei erfunden“. Neues Format: Frage am Ende, Auflösung („wahr“) in Beschreibung und angepinntem Kommentar.
+Stimme wie D08 (silenceremove + atempo 1,18). Text: `d09-bella/voice/take1.txt`.
+
+Quellen: Wikipedia „Who put Bella in the Wych Elm?“; CrimeReads; Mental Floss (Gesichtsrekonstruktion); Atlas Obscura.
+Fakten: 18.04.1943 Hagley Wood (Worcestershire, bei Birmingham), vier Jungen beim Wildern/Nesterausnehmen; einer sieht in einer hohlen Bergulme einen Schädel
+mit Haaren und Zähnen; sie schweigen zuerst, der Älteste erzählt es den Eltern; fast vollständiges Skelett, Strickjacke, Rock, blaue Schuhe, Ehering;
+Handknochen abseits; Gerichtsmediziner Webster: Tod mind. 18 Monate vorher, in den Stamm gelegt kurz nach dem Tod; nie identifiziert.
+Graffiti ab Ende 1943/1944 („Who put Luebella/Bella down the wych elm – Hagley Wood?“), seit den 1970ern am Obelisken bei Wychbury, 1999 „witch elm“.
+Theorien: Hexerei (Margaret Murray), Spionagering, Partner. Die Überreste sind verschollen. Bewusst weggelassen: Detail zur Todesursache.
