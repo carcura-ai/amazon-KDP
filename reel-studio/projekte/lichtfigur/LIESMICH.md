@@ -10,3 +10,16 @@ Eigenes Aussehen: Figur mit Beinen, goldene Krawatte, Gold als einzige Farbe, Un
 
 Technik: `film.js` zeichnet alles auf Canvas, abhängig nur von der Zeit; `render.mjs still <s…>` für Standbilder, `render.mjs vid <von> <bis> 60 <datei>` für Teile (4 parallel); `mix.py` erzeugt Musik und Ton.
 Fakten: Die Studie zeigt bessere Ergebnisse für beide Seiten nach Pausen ab 3 s, nicht einen größeren Anteil für den Schweigenden. Nie „der Stille bekommt mehr“ behaupten. Quelle: pubmed.ncbi.nlm.nih.gov/33764081
+
+## Stand 24.12.2026: feste Reihe
+
+| Entscheidung | Wert |
+|---|---|
+| Stimme (Nutzer: „07“) | Harper, ElevenLabs `c1uwEpPUcC16tq1udqxk`, speed 1.17, rund 180 Wörter/Min. |
+| Musik (Nutzer: „immer dieselbe, aber geile Musik“ wie beim Vorbild) | Track B2, langsamer Phonk, 92 BPM, Moll, viel Tiefbass; erzeugt mit `kit/musik.py`. Datei nicht im Repo |
+| Länge | 45 bis 50 s |
+
+- Vorbild gemessen: Moll, etwa 90 bis 100 BPM, starker Tiefbass, wenig Höhen, wechselnde Tracks. Seine Musik nie übernehmen.
+- **Musikrechte:** ElevenLabs Music im Starter-Tarif nur für normale Beiträge, nicht für bezahlte Werbung, gesponserte Beiträge oder Kundenaufträge (elevenlabs.io/eleven-music-v1-terms, vor Werbung neu prüfen).
+- Ablauf je Video: `take.txt` → `kit/gen.py` → `film.js` (Szenen) → `sheet.sh` → `sfx.json` + `kit/mix.py` → `vid.sh` → `chk.py`.
+- Belege: 02 73/27 → 31/69 % (Anteil unter denen, die wählten); 03 Aussage der Forscher (34 → 39 $: ein Drittel mehr, 44 $ kein Unterschied); 04 Rad 10/65 → 25/45 %.
