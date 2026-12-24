@@ -14,16 +14,15 @@ Regeln wie D11: stärkste Stelle zuerst, ≤ 45 s, Frage am Ende, Auflösung in 
 
 Auflösung: Die Spuren sind überliefert („Devil's Footprints“, Nacht 8./9.2.1855 und ein, zwei Nächte danach). Erklärung offen: Mäuse, Esel, Dachs, Streiche. Wenige Originaldokumente, Berichte widersprechen sich.
 
-## D13 – Die Tote, die ihren Mörder nennt (West Virginia, 1897)
-[flüsternd] Eine Tote kommt zurück. Und sagt, wer sie umgebracht hat.
-[ernst] West Virginia, Januar 1897. Eine junge Frau liegt tot in ihrem Haus. Herzkrankheit, heißt es. Schon am nächsten Tag ist sie begraben.
-[leise] Dann sagt ihre Mutter: Meine Tochter war bei mir. [flüsternd] Sie sagt, ihr Mann hat ihr das Genick gebrochen.
-[gespannt] Die Mutter geht zum Staatsanwalt. Stundenlang redet sie auf ihn ein. Vier Wochen nach der Beerdigung wird das Grab geöffnet.
-[leise] Die Ärzte untersuchen den Hals. [ernst] Das Genick ist gebrochen.
-Der Ehemann bekommt lebenslang.
-[gespannt] Ist diese Geschichte wahr? Oder frei erfunden?
+## D13 – Die Tote, die ihren Mörder nennt (West Virginia, 1897) – GEBAUT, Endfassung
+Eine Tote kommt zurück. Und sagt, wer sie umgebracht hat.
+West Virginia, 1897. Eine junge Frau liegt tot in ihrem Haus. Ein natürlicher Tod, heißt es. Doch als der Arzt ihren Hals untersuchen will, wird ihr Mann wütend.
+Nach der Beerdigung sagt ihre Mutter: Vier Nächte lang kam meine Tochter zu mir. Sie sagt, ihr Mann hat ihr das Genick gebrochen. Dann dreht sie den Kopf. Einmal ganz herum.
+Die Mutter geht zum Staatsanwalt. Vier Wochen nach dem Tod wird das Grab geöffnet. Das Genick ist gebrochen. Der Ehemann bekommt lebenslang.
+Ist diese Geschichte wahr? Oder frei erfunden?
 
-Auflösung: Tod, Obduktion und Urteil (11.7.1897) sind echt („Greenbrier Ghost“). Der Geist war nicht Teil der Anklage; eine Autorin vermutet, die Mutter habe ihn erfunden, damit neu ermittelt wird. Keine Namen im Video.
+Auflösung: Tod, Obduktion (22.2.1897) und Urteil (11.7.1897) sind echt („Greenbrier Ghost“). Der Geist war nicht Teil der Anklage. Keine Namen im Video.
+Erste Todesursache in den Quellen widersprüchlich, deshalb „natürlicher Tod“. Zweite Quelle: Skeptoid #679.
 
 ## D14 – Das Grab, das nicht verwest (Serbien, 1732)
 [leise] Ärzte der Armee öffnen siebzehn Gräber. [flüsternd] Zwölf der Toten sehen aus, als würden sie schlafen.
@@ -48,4 +47,4 @@ Vor dem Bau je Fall eine zweite Quelle prüfen (Regel aus THEMEN-DUNKEL.md).
 | 4 | Tessa Dorn – True Crime & Thrillers | oc0M07Py5aq6uqLaDMew |
 | 5 | Nadine – Whispering Witch | xBIfEFAROTtux2FvqTLj |
 
-Wahl des Nutzers: offen.
+Wahl des Nutzers (24.12.2026): **Stimme 1, Vincent Crowe**, als Erzähler der Reihe.
