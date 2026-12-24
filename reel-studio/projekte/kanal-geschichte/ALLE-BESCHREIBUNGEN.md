@@ -241,3 +241,28 @@ Musik: „Ghost Story“ von Kevin MacLeod (incompetech.com), Lizenz CC BY 4.0, 
 Geräusche: freesound.org (CC0)
 Stimme: KI-generiert (ElevenLabs)
 ```
+
+## Dunkle Akte 10 – Lady Be Good
+
+```
+April 1943, nachts über Nordafrika.
+
+Ein amerikanischer Bomber ist auf dem Rückweg zu seinem Stützpunkt in Libyen. Das Peilgerät funktioniert nicht, unten ist alles schwarz. Die Crew glaubt, sie fliegt noch über dem Meer. Sie fliegt über den Stützpunkt hinweg, immer weiter. Als der Treibstoff ausgeht, springen neun Männer mit dem Fallschirm ab. Das Flugzeug fliegt allein weiter.
+
+Fünfzehn Jahre später findet man es mitten in der Sahara, Hunderte Kilometer vom Stützpunkt entfernt. Die Maschinengewehre funktionieren, das Funkgerät auch, in einer Thermoskanne ist noch trinkbarer Tee. Von der Crew keine Spur.
+
+Erst Jahre später findet man die Männer. Ein Tagebuch erzählt von acht Tagen Marsch mit einer einzigen Feldflasche Wasser.
+
+👇 Was glaubst du: wahr oder frei erfunden?
+
+Auflösung (erst nach dem Tippen lesen 😉): Die Geschichte ist wahr. Das Flugzeug hieß „Lady Be Good“.
+
+📁 Dunkle Akte 10
+
+#dunkleakten #ladybegood #mysterium #wahroderfalsch #unglaublichaberwahr
+
+—
+Musik: „Lightless Dawn“ von Kevin MacLeod (incompetech.com), Lizenz CC BY 4.0, creativecommons.org/licenses/by/4.0/
+Geräusche: freesound.org (CC0)
+Stimme: KI-generiert (ElevenLabs)
+```

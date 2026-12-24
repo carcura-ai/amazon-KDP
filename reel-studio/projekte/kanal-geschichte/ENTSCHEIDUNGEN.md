@@ -79,3 +79,4 @@ CharSpec (draw.ts): `{ coat:'#5B4330', trousers:'#2E2A26', accent:'#B8322C', out
 | 22.12.2026 | D07 mit mehr Figuren abgenommen („Passt so“) | fertig |
 | 23.12.2026 | D08 Hinterkaifeck (gruselig, ohne Rückfragen) | Claude wählt: Thema Hinterkaifeck, Musik „Drums of the Deep“ ab 34 s, Wind statt Musik vor der Pointe, Stempel „UNGELÖST“ |
 | 24.12.2026 | D09 Bella in der Ulme, neues Format „Wahr oder erfunden?“ (Frage am Ende, ohne Rückfragen) | Claude wählt: wahrer, ungelöster Fall; Auflösung in Beschreibung/angepinntem Kommentar; Musik „Ghost Story“ (neu, Kevin MacLeod, CC BY 4.0); Stempel „WAHR ODER ERFUNDEN?“ |
+| 24.12.2026 | D09 abgenommen („Okay super“), D10 Lady Be Good im selben Format | Claude wählt: wahrer Fall, Musik „Lightless Dawn“ ab 168 s (neu, CC BY 4.0), Motorbrummen synthetisch, Stempel „WAHR ODER ERFUNDEN?“ |

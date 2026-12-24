@@ -43,3 +43,14 @@ mit Haaren und Zähnen; sie schweigen zuerst, der Älteste erzählt es den Elter
 Handknochen abseits; Gerichtsmediziner Webster: Tod mind. 18 Monate vorher, in den Stamm gelegt kurz nach dem Tod; nie identifiziert.
 Graffiti ab Ende 1943/1944 („Who put Luebella/Bella down the wych elm – Hagley Wood?“), seit den 1970ern am Obelisken bei Wychbury, 1999 „witch elm“.
 Theorien: Hexerei (Margaret Murray), Spionagering, Partner. Die Überreste sind verschollen. Bewusst weggelassen: Detail zur Todesursache.
+
+## D10 – Lady Be Good (≈67 s) · Stempel „WAHR ODER ERFUNDEN?“
+Nutzer 24.12.2026: „Okay super nächstes Video“ (D09 abgenommen). Gleiches Format wie D09, wieder ein wahrer Fall, Auflösung in Beschreibung/Kommentar.
+Text: `d10-ladybegood/voice/take1.txt`. Stimme wie D08/D09.
+
+Quelle: Wikipedia „Lady Be Good (aircraft)“.
+Fakten: B-24D, Einsatz 4.4.1943 gegen Neapel, Rückflug nach Soluch (Libyen); Peilgerät (ADF) defekt, Peilung falsch gelesen, Crew glaubte sich über dem Meer;
+überflog den Stützpunkt, flog ca. zwei Stunden weiter nach Süden; Absprung gegen 2 Uhr, das leere Flugzeug flog weiter und landete auf dem Bauch;
+1958 entdeckt (Flugzeug gesichtet am 16.5., BP-Team am 9.11.), 710 km südöstlich von Soluch; MGs und Funkgerät funktionsfähig, Thermoskanne mit trinkbarem Tee;
+1960 Überreste von acht der neun Männer gefunden; Tagebuch des Kopiloten: acht Tage mit einer Feldflasche Wasser, niemand ahnte, wie weit im Landesinneren sie waren;
+Teile wurden in andere Flugzeuge eingebaut, eine C-47 mit dem Funkempfänger stürzte ins Mittelmeer (laut Wikipedia mit Quelle, kein „Fluch“ behauptet).

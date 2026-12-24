@@ -1,0 +1,12 @@
+[leise] April neunzehnhundertdreiundvierzig. Ein amerikanischer Bomber fliegt nachts zurück zu seinem Stützpunkt in Libyen.
+[gespannt] Das Peilgerät ist kaputt. Unten ist alles schwarz. Die Crew glaubt, sie fliegt noch über dem Meer.
+[ernst] Sie fliegen über ihren Stützpunkt hinweg. Immer weiter. Zwei Stunden lang.
+[gespannt] Dann ist der Tank fast leer. Neun Männer springen mit dem Fallschirm ab. Ins Dunkle.
+[leise] Das Flugzeug fliegt allein weiter. Und verschwindet.
+[gespannt] Fünfzehn Jahre später entdeckt man es mitten in der Sahara. Hunderte Kilometer vom Stützpunkt entfernt.
+[flüsternd] Die Maschinengewehre funktionieren. Das Funkgerät funktioniert. In einer Thermoskanne ist noch Tee. Trinkbar.
+[ernst] Aber von der Crew keine Spur.
+[leise] Erst Jahre später findet man die Männer. Bei einem liegt ein Tagebuch. Acht Tage sind sie gelaufen. Mit einer einzigen Feldflasche Wasser.
+[flüsternd] Sie ahnten nicht, wie tief sie in der Wüste waren.
+[ernst] Teile des Flugzeugs wurden später in andere Maschinen eingebaut. Eine davon stürzte ins Meer.
+[gespannt] Und jetzt du. Ist diese Geschichte wahr? Oder frei erfunden?
