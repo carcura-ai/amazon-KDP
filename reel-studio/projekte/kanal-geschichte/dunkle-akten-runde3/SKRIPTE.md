@@ -54,3 +54,14 @@ Fakten: B-24D, Einsatz 4.4.1943 gegen Neapel, Rückflug nach Soluch (Libyen); Pe
 1958 entdeckt (Flugzeug gesichtet am 16.5., BP-Team am 9.11.), 710 km südöstlich von Soluch; MGs und Funkgerät funktionsfähig, Thermoskanne mit trinkbarem Tee;
 1960 Überreste von acht der neun Männer gefunden; Tagebuch des Kopiloten: acht Tage mit einer Feldflasche Wasser, niemand ahnte, wie weit im Landesinneren sie waren;
 Teile wurden in andere Flugzeuge eingebaut, eine C-47 mit dem Funkempfänger stürzte ins Mittelmeer (laut Wikipedia mit Quelle, kein „Fluch“ behauptet).
+
+## D11 – Die Nacht von Kelly (≈44 s) · Stempel „WAHR ODER ERFUNDEN?“
+Nutzer 24.12.2026: „Mache weiteres Horror Video wie eben besprochen mit mehr Aktion“. Erste Folge nach den neuen Regeln (siehe ENTSCHEIDUNGEN).
+Text: `d11-kelly/voice/take1.txt` (atempo 1,2). Schusszeiten: `d11-kelly/voice/guns.json`.
+
+Quelle: Wikipedia „Kelly–Hopkinsville encounter“ (Artikel nur teilweise lesbar gewesen).
+Fakten: Nacht 21./22.8.1955, fünf Erwachsene und sieben Kinder kamen zur Polizei in Hopkinsville und gaben an, „fast vier Stunden“ geschossen zu haben;
+kleine dunkle Gestalten an Tür und Fenstern; 16 Beamte (4 Stadtpolizei, 5 State Troopers, 3 Deputies, 4 Militärpolizei) fanden zerbrochene Fenster und Löcher
+in Fliegengittern, möglicherweise von Schüssen, sonst nichts; laut Nachbarn zog die Familie weg, nachdem die Wesen gegen 3:30 Uhr zurückgekehrt sein sollen.
+Große Ohren, Krallen und gelbe Augen stammen aus späteren Berichten, „grün“ wurde erst später ergänzt (nicht gezeigt). Skeptiker: Uhus. Project Blue Book: „hoax“.
+Zuspitzung im Video: „Einschusslöcher“ statt „möglicherweise von Schüssen“, in der Beschreibung richtiggestellt. Nicht belegt und deshalb weggelassen: Brunnen, Hand vom Dach.
