@@ -1,6 +1,6 @@
 # Wochenablauf Lichtfigur-Kanal (Auftrag Alex, 25.12.2026)
 
-Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplante Aufgabe). Kanalname `@countthezeros` ist ein Vorschlag, noch nicht bestätigt.
+Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplante Aufgabe). Konto: **`countthezeros`** (von Alex am 25.12.2026 per Screenshot bestätigt). Nur auf dieses Konto posten. Stand 25.12., 01:39 Uhr: 2 Beiträge, 0 Follower, 916 Aufrufe in 30 Tagen. Laut Vorschaubildern vermutlich 10 ($765) und 02 (Free) online, vor der Planung prüfen.
 
 1. **Zahlen holen** (Windsor, Connector `instagram`, nur das Konto dieses Kanals, nie Carcura). Je Reel, das mindestens 48 Std. online ist: Aufrufe, erreichte Konten, durchschnittliche Wiedergabedauer, geteilt, gespeichert, neue Follower. Nicht verfügbare Werte als „nicht abrufbar“ nennen, nie schätzen.
 2. **Auswerten:** Rang nach (a) Wiedergabedauer ÷ Videolänge, (b) Teilen + Speichern je 1.000 Aufrufe, (c) Aufrufe. Mit dem Median des Kanals vergleichen, auf gleiches Alter achten. Unter 8 Videos nur Hinweise, keine Schlüsse. Merkmale je Video: Thema, Hook-Art, Länge, Uhrzeit.
