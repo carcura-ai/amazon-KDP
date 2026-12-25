@@ -41,3 +41,7 @@ Nie: Aufrufe/Follower kaufen, Follow-für-Follow, schwache Videos massenhaft neu
 - TikTok Creator Rewards: 10.000 Follower, 100.000 Aufrufe in 30 Tagen, Videos ab 1 Minute, Deutschland gelistet. Deshalb 2 von 7 neuen Videos mit 61–70 s testen.
 - Instagram: Geschenke laut Ratgebern ab 500 Followern, Bonus nur auf Einladung.
 - Vor bezahlter Kooperation oder Werbung: ElevenLabs-Musik im Starter-Tarif deckt das nicht ab, höheren Tarif oder andere Musik klären.
+
+## Weitere Kanäle (geprüft 25.12.2026, noch nicht eingerichtet)
+- TikTok `countthezeros`: kein Konto gefunden, wahrscheinlich frei. YouTube `@countthezeros`: vergeben (Pete Cuthbert). Frei laut 404: `@countthezeros_`, `@countthezerosofficial`, `@countthezeros.money`. Endgültig erst bei der Anmeldung sicher.
+- Weg: Buffer (Gratis-Tarif, 3 Kanäle, 10 geplante Beiträge je Kanal, Connector vorhanden, Video-Upload möglich). Windsor könnte auch posten, ist aber mit 3 von 3 Quellen voll, nächster Tarif 118 $/Monat.
