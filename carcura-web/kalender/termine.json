@@ -243,13 +243,7 @@
   "text": "150 €. Uhrzeit offen (Platzhalter 18:00), Dauer 3 Std. angenommen.",
   "erinnern_min": 60
  },
- {
-  "uid": "carcura-auftrag-015-termin-klaeren-20261227",
-  "start": "2026-12-27T18:00",
-  "minuten": 60,
-  "titel": "Carcura: Termin für Felgen-Keramikversiegelung klären",
-  "text": "Auftrag 200 €: Kunden nach Termin fragen (Ende Dezember oder Anfang Januar) und Claude Bescheid geben."
- },
+ {"uid": "carcura-auftrag-015-20261226", "start": "2026-12-26T18:00", "minuten": 60, "titel": "Carcura: Auftrag – Felgen, Keramikversiegelung (Abholung)", "text": "200 €. Felgen abholen und versiegeln. Uhrzeit offen (Platzhalter 18:00).", "erinnern_min": 60},
   {"uid": "claude-lichtfigur-woche", "start": "2026-12-27T11:41", "minuten": 60, "titel": "Carcura: Video-Kanal Auswertung und neue Videos (Claude)", "text": "Claude wertet die Woche aus und baut die neuen Videos. Du musst nichts tun.", "rrule": "FREQ=WEEKLY;BYDAY=SU", "alarm": false},
   {"uid": "claude-lichtfigur-posten", "start": "2026-12-25T20:47", "minuten": 15, "titel": "Carcura: Tägliches Video auf countthezeros (Claude)", "text": "Claude postet das Video des Tages auf dem extra Konto. Du musst nichts tun.", "rrule": "FREQ=DAILY", "alarm": false}
 ]
