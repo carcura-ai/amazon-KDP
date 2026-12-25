@@ -23,3 +23,10 @@ Fakten: Die Studie zeigt bessere Ergebnisse für beide Seiten nach Pausen ab 3 s
 - **Musikrechte:** ElevenLabs Music im Starter-Tarif nur für normale Beiträge, nicht für bezahlte Werbung, gesponserte Beiträge oder Kundenaufträge (elevenlabs.io/eleven-music-v1-terms, vor Werbung neu prüfen).
 - Ablauf je Video: `take.txt` → `kit/gen.py` → `film.js` (Szenen) → `sheet.sh` → `sfx.json` + `kit/mix.py` → `vid.sh` → `chk.py`.
 - Belege: 02 73/27 → 31/69 % (Anteil unter denen, die wählten); 03 Aussage der Forscher (34 → 39 $: ein Drittel mehr, 44 $ kein Unterschied); 04 Rad 10/65 → 25/45 %.
+
+## Runde „Crazy Money“ (Nutzer am 24.12.2026: „genau solche Videos wollen wir haben, mach noch mehr mit Crazy Money Sachen“)
+
+- Folgen 05 Penny, 06 81 Billionen, 07 Pengő. Stimme, Musik und Look sind damit bestätigt.
+- Namensvorschlag für den eigenen Kanal: `countthezeros` (am 25.12.2026 kein Profil gefunden; vom Nutzer noch nicht bestätigt).
+- Belege: 06 Verdopplung der US-Wirtschaft mit rund 29 Bio. $ gerechnet; Bank im Video nicht genannt. 07 Quellen nennen 11 bis 16 Stunden je Verdopplung, deshalb „less than a day“.
+- Nächste Ideen (noch zu prüfen): Eiffelturm zweimal verkauft, 10.000 Bitcoin für zwei Pizzen, Tulpenzwiebeln.

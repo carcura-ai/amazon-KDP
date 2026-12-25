@@ -48,3 +48,9 @@ const box=(x,y,w,h,r=16,fill='#141414',col='#fff',lw=6)=>{rr(x-w/2,y-h/2,w,h,r);
 const ped=(x,top,w=220)=>{c.fillStyle='#141414';c.fillRect(x-w/2,top,w,FL-top);c.strokeStyle='#fff';c.lineWidth=6;c.strokeRect(x-w/2,top,w,FL-top)};
 const cross=(x,y,r,k,col='#fff',w=16)=>{if(k<=0)return;const a=cl(k*2),b=cl(k*2-1);line(x-r,y-r,x-r+2*r*a,y-r+2*r*a,w,col);if(b)line(x+r,y-r,x+r-2*r*b,y-r+2*r*b,w,col)};
 const E3=(t,a,d=.4)=>out(p(t,a,d));
+// --- Geld-Teile ---
+const coinF=(x,y,r,sp=0,text='1¢')=>at(x,y,1,()=>{c.scale(Math.max(.06,Math.abs(Math.cos(sp))),1);c.fillStyle='#8a5a10';c.beginPath();c.arc(0,0,r,0,7);c.fill();c.fillStyle=GOLD;c.beginPath();c.arc(0,0,r*.9,0,7);c.fill();c.strokeStyle='#8a5a10';c.lineWidth=r*.06;c.beginPath();c.arc(0,0,r*.74,0,7);c.stroke();txt(text,0,r*.05,r*.8,'#3a2504',{w:900,f:'Inter'})});
+const coinS=(x,y,w=70,i=0)=>{rr(x-w/2,y-9,w,17,6);c.fillStyle=i%2?'#D98E14':GOLD;c.fill();c.strokeStyle='#3a2504';c.lineWidth=2;c.stroke()};
+const bill=(x,y,s,text='$',o={})=>at(x,y,s,()=>{rr(-200,-95,400,190,16);c.fillStyle=o.fill||GOLD;c.fill();c.strokeStyle='rgba(0,0,0,.65)';c.lineWidth=5;rr(-182,-77,364,154,10);c.stroke();if(!o.blank){c.beginPath();c.arc(-118,0,42,0,7);c.stroke();c.beginPath();c.arc(-118,-10,14,0,7);c.fillStyle='rgba(0,0,0,.65)';c.fill();c.beginPath();c.arc(-118,30,24,Math.PI,0);c.fill();txt(text,58,4,o.size||64,'#000',{w:900,f:'Inter'})}},o.r||0,o.al??1);
+const num=(v,d=0)=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const Bg=(s,x,y,size,col='#fff')=>txt(s,x,y,size,col,{w:900,f:'Inter'});
