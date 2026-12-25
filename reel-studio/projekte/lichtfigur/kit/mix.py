@@ -12,7 +12,8 @@ def put(bus,a,at,v,d=None):
     n=min(len(a),int(.06*SR));a=a.copy();a[-n:]*=np.linspace(1,0,n)[:,None];i=int(at*SR);a=a[max(0,-i):];i=max(0,i);a=a[:max(0,N-i)];bus[i:i+len(a)]+=a*v
 rms=lambda x:np.sqrt(np.mean(x[np.abs(x).max(1)>.01]**2))
 vb=np.zeros((N,2));put(vb,load('take.mp3','highpass=f=85,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=1'),OFF,1);vb*=.13/rms(vb)
-m=load(sys.argv[1]);mb=np.zeros((N,2));put(mb,m,0,1);mb*=.085/rms(mb)
+mb=np.zeros((N,2))
+if sys.argv[1]!='-':put(mb,load(sys.argv[1]),0,1);mb*=.085/rms(mb)
 lev=np.convolve(np.abs(vb).max(1)[::480],np.ones(16)/16,'same');sp=np.clip(np.repeat(lev,480),0,.05)[:N]/.05;sp=np.pad(sp,(0,N-len(sp)))
 # Mitten der Musik unter der Stimme absenken, Bass bleibt stehen
 S=np.fft.rfft(mb,axis=0);f=np.fft.rfftfreq(N,1/SR);lo=1/(1+(f/170)**4);bass=np.fft.irfft(S*lo[:,None],N,axis=0);mid=mb-bass

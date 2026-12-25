@@ -45,3 +45,9 @@ Fakten: Die Studie zeigt bessere Ergebnisse für beide Seiten nach Pausen ab 3 s
 | mindmotion02 DhN5RXcNzFi | 103 | Neujahr, bezahlte Werbung | – |
 
 Dgy7690N2OP und Df5LJlOtXKC waren gesperrt (HTTP 429), noch ansehen. Profilbild: `profilbild/pb.mjs` (3 Fassungen, Empfehlung goldene Null).
+
+## Musik nach Referenz (Nutzer am 25.12.2026: „Musik aus den geschickten Videos nehmen“)
+
+- Tonspuren fremder Reels werden nicht herausgeschnitten (Urheberrecht). Weg: eigener Track C1 (84 BPM, a-Moll, schwerer Subbass, Einsatz bei 11,4 s auf den Wendepunkt gelegt, `kit/musik-c1.py`) plus Fassung **ohne Musik** (`mix.py - ton_ohne.m4a`), auf die der Nutzer den Originaltitel in Instagram legt.
+- Titel steht im Einbettungscode `/reel/<id>/embed/captioned/` unter `artist_name`/`song_name`: purc „two faced“ (Dg-jPSZxIsc, 8.938 Likes), Txmy „Solace“ (DgXU4W1ISQS), MC DA$ILVA, ARXF „FUNK ZAFIRA“ (DhN5RXcNzFi), kaathy „Everything in Its Right Place (Instrumental Slowed)“ (DgVrzVcNK1Y). Die übrigen Reels: nur „Original audio“.
+- Belege 08: Stanley, 733 Antworten, Schnitt 2,9 (Umfrage, Überlebensverzerrung). 09: Kanada, +1.000 C$ = +2,4 %. 10: Experian Q2 2026 765 $; 240 Raten = 183.600 $, bei 7 % p. a. monatlich 398.509 $.

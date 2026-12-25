@@ -54,3 +54,17 @@ const coinS=(x,y,w=70,i=0)=>{rr(x-w/2,y-9,w,17,6);c.fillStyle=i%2?'#D98E14':GOLD
 const bill=(x,y,s,text='$',o={})=>at(x,y,s,()=>{rr(-200,-95,400,190,16);c.fillStyle=o.fill||GOLD;c.fill();c.strokeStyle='rgba(0,0,0,.65)';c.lineWidth=5;rr(-182,-77,364,154,10);c.stroke();if(!o.blank){c.beginPath();c.arc(-118,0,42,0,7);c.stroke();c.beginPath();c.arc(-118,-10,14,0,7);c.fillStyle='rgba(0,0,0,.65)';c.fill();c.beginPath();c.arc(-118,30,24,Math.PI,0);c.fill();txt(text,58,4,o.size||64,'#000',{w:900,f:'Inter'})}},o.r||0,o.al??1);
 const num=(v,d=0)=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const Bg=(s,x,y,size,col='#fff')=>txt(s,x,y,size,col,{w:900,f:'Inter'});
+// --- Auto, Haus, Stempel ---
+const carS=(x,y,s,o={})=>at(x,y,s,()=>{const col=o.col||'#f2f2f2',ink=o.ink||'#0a0a0a';c.fillStyle=col;c.beginPath();
+ if(o.old){c.moveTo(-205,-40);c.lineTo(-205,-98);c.lineTo(-120,-104);c.lineTo(-92,-172);c.lineTo(78,-172);c.lineTo(112,-104);c.lineTo(200,-96);c.lineTo(205,-40)}
+ else{c.moveTo(-235,-42);c.quadraticCurveTo(-240,-92,-190,-104);c.quadraticCurveTo(-120,-112,-92,-132);c.quadraticCurveTo(-30,-178,50,-170);c.quadraticCurveTo(110,-162,150,-112);c.quadraticCurveTo(225,-100,236,-70);c.lineTo(236,-42)}
+ c.closePath();c.fill();c.fillStyle=ink;c.beginPath();
+ if(o.old){c.moveTo(-82,-156);c.lineTo(-14,-156);c.lineTo(-14,-110);c.lineTo(-102,-110);c.closePath();c.moveTo(4,-156);c.lineTo(68,-156);c.lineTo(92,-110);c.lineTo(4,-110)}
+ else{c.moveTo(-70,-124);c.quadraticCurveTo(-30,-156,14,-157);c.lineTo(14,-116);c.lineTo(-78,-116);c.closePath();c.moveTo(30,-157);c.quadraticCurveTo(86,-152,116,-116);c.lineTo(30,-116)}
+ c.closePath();c.fill();if(o.old){c.strokeStyle=ink;c.lineWidth=5;c.beginPath();c.moveTo(-190,-70);c.lineTo(-150,-58);c.lineTo(-135,-74);c.stroke();c.beginPath();c.arc(150,-66,13,0,7);c.stroke()}
+ [-130,132].forEach(q=>{c.fillStyle=ink;c.beginPath();c.arc(q,-40,48,0,7);c.fill();c.save();c.translate(q,-40);c.rotate(o.sp||0);c.fillStyle=col;c.beginPath();c.arc(0,0,37,0,7);c.fill();c.fillStyle=ink;for(let i=0;i<5;i++){c.rotate(1.2566);c.beginPath();c.arc(0,-21,8,0,7);c.fill()}c.restore()})},0,o.al??1);
+const house=(x,y,s,o={})=>at(x,y,s,()=>{const col=o.col||'#e6e6e6',ink='#0a0a0a';c.fillStyle=col;c.fillRect(-100,-130,200,130);c.beginPath();c.moveTo(-125,-125);c.lineTo(0,-225);c.lineTo(125,-125);c.fill();c.fillStyle=o.dark?'#333':ink;c.fillRect(-22,-72,44,72);c.fillStyle=o.lit?GOLD:ink;c.fillRect(-78,-104,40,36);c.fillRect(38,-104,40,36)},0,o.al??1);
+const stamp=(s,x,y,k,size=90,col=GOLD,r=-.12)=>{if(k<=0)return;c.font=`900 ${size}px Inter`;const w=c.measureText(s).width+60;at(x,y,lerp(1.7,1,out(k)),()=>{rr(-w/2,-size*.72,w,size*1.44,16);c.fillStyle='rgba(8,8,8,.88)';c.fill();c.strokeStyle=col;c.lineWidth=10;c.stroke();Bg(s,0,4,size,col)},r,cl(k*3))};
+const cap=(x,y,s)=>at(x,y,s,()=>{c.fillStyle='#111';c.strokeStyle='#fff';c.lineWidth=5;c.beginPath();c.moveTo(-70,0);c.lineTo(0,-28);c.lineTo(70,0);c.lineTo(0,28);c.closePath();c.fill();c.stroke();line(52,6,52,46,5,GOLD)});
+const bar=(x,w,h,col)=>{c.fillStyle=col;c.fillRect(x-w/2,FL-h,w,h)};
+const pileB=(x,y,s=1,n=6)=>{for(let r=0;r<n;r++)for(let k=0;k<3;k++)bill(x+(k-1)*88*s,y-20*s-r*40*s,.21*s,'$',{size:110,fill:(r+k)%2?'#D98E14':GOLD})};
