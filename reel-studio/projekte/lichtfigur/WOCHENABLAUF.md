@@ -21,3 +21,23 @@ Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplan
 - Windsor: Connector `instagram`, Konto `countthezeros`, ID 17841479802568577. Verbunden, Lesen geht (`media_views`, `media_reach`, `media_reel_avg_watch_time` in Millisekunden, `media_saved`, `media_shares`). Follower je Reel gibt es nicht.
 - Upload: `upload_files` (Aktion `upload_video`) liefert einen Link, dann `curl -F 'file=@video.mp4;type=video/mp4' <Link>` ergibt die `video_url` (30 Min. gültig). Damit `create_video_post` mit `caption` und `is_ai_generated: true`. Der Upload-Test lief, das Veröffentlichen selbst ist noch nicht getestet.
 - Aufrufwerte direkt nach dem Posten sind verzögert (0 Aufrufe trotz Wiedergabedauer), deshalb erst ab 48 Std. werten.
+
+## Reaktionsregeln (eigene Startwerte vom 25.12.2026, ab 20 Videos durch den Kanal-Median ersetzen)
+Gewertet wird 48 Std. nach dem Posten. Erst Wiedergabedauer, dann Aufrufe, denn wenige Aufrufe allein sagen bei einem neuen Konto wenig.
+
+| Befund | Deutung | Reaktion |
+|---|---|---|
+| Aufrufe niedrig, Ø Wiedergabe unter 40 % | Einstieg zieht nicht | Neuer erster Satz und erstes Bild, Thema bleibt; Länge auf 25–35 s testen |
+| Aufrufe niedrig, Ø Wiedergabe über 60 % | Video gut, wurde kaum verteilt | Nicht ändern; Folge zum Thema, andere Uhrzeit testen |
+| Aufrufe hoch, kaum geteilt/gespeichert | Neugier ohne Nutzen | Stärkere Schlussaussage, klare Lehre |
+| Mindestens 3-facher Median | Gewinner | In derselben Woche 2 Folgen im gleichen Muster |
+| 2 Wochen in Folge alle unter 200 Aufrufen | Format greift nicht | 3 neue Einstiegsarten und kürzere Videos testen |
+| Nach 60 Videos Median unter 500, kein Video über 10.000 | Kanal trägt nicht | Alex ehrlich Stopp oder Neuausrichtung vorschlagen |
+
+Nie: Aufrufe/Follower kaufen, Follow-für-Follow, schwache Videos massenhaft neu hochladen.
+
+## Verdienst (geprüft 25.12.2026)
+- YouTube Shorts: ab 01.02.2027 Werbeanteil nur bei mindestens 10 Mio. qualifizierten Shorts-Aufrufen in 90 Tagen (support.google.com/youtube/answer/12504220), Einstieg für neue Kanäle wird strenger.
+- TikTok Creator Rewards: 10.000 Follower, 100.000 Aufrufe in 30 Tagen, Videos ab 1 Minute, Deutschland gelistet. Deshalb 2 von 7 neuen Videos mit 61–70 s testen.
+- Instagram: Geschenke laut Ratgebern ab 500 Followern, Bonus nur auf Einladung.
+- Vor bezahlter Kooperation oder Werbung: ElevenLabs-Musik im Starter-Tarif deckt das nicht ab, höheren Tarif oder andere Musik klären.
