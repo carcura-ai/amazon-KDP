@@ -1,6 +1,6 @@
 # Wochenablauf Lichtfigur-Kanal (Auftrag Alex, 25.12.2026)
 
-Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplante Aufgabe). Konto: **`countthezeros`** (von Alex am 25.12.2026 per Screenshot bestätigt). Nur auf dieses Konto posten. Stand 25.12., 01:39 Uhr: 2 Beiträge, 0 Follower, 916 Aufrufe in 30 Tagen. Laut Vorschaubildern vermutlich 10 ($765) und 02 (Free) online, vor der Planung prüfen.
+Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplante Aufgabe). Konto: **`countthezeros`** (von Alex am 25.12.2026 per Screenshot bestätigt). Nur auf dieses Konto posten. Stand 25.12., 01:39 Uhr: 2 Beiträge, 0 Follower, 916 Aufrufe in 30 Tagen. Online: 02 (Free) und 10 ($765), beide am 25.12. Vorrat: 03 bis 09.
 
 1. **Zahlen holen** (Windsor, Connector `instagram`, nur das Konto dieses Kanals, nie Carcura). Je Reel, das mindestens 48 Std. online ist: Aufrufe, erreichte Konten, durchschnittliche Wiedergabedauer, geteilt, gespeichert, neue Follower. Nicht verfügbare Werte als „nicht abrufbar“ nennen, nie schätzen.
 2. **Auswerten:** Rang nach (a) Wiedergabedauer ÷ Videolänge, (b) Teilen + Speichern je 1.000 Aufrufe, (c) Aufrufe. Mit dem Median des Kanals vergleichen, auf gleiches Alter achten. Unter 8 Videos nur Hinweise, keine Schlüsse. Merkmale je Video: Thema, Hook-Art, Länge, Uhrzeit.
@@ -13,3 +13,8 @@ Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplan
 
 ## Musik
 **Fester Sound für jedes Video (Alex, 25.12.2026: „Erstes Lied“): Reihenmusik** (`kit/reihen-musik.mp3`, 92 BPM, liegt nicht im Repo, Alex hat die Datei). Kein Wechsel. C1 und C2 sind nur Reserve. Die Songs aus den Referenz-Reels („two faced“, „Solace“, „FUNK ZAFIRA“) werden nicht heruntergeladen oder eingebaut: keine Lizenz dafür. Wer sie will, wählt sie beim Posten in Instagram.
+
+## Technik (am 25.12.2026 getestet)
+- Windsor: Connector `instagram`, Konto `countthezeros`, ID 17841479802568577. Verbunden, Lesen geht (`media_views`, `media_reach`, `media_reel_avg_watch_time` in Millisekunden, `media_saved`, `media_shares`). Follower je Reel gibt es nicht.
+- Upload: `upload_files` (Aktion `upload_video`) liefert einen Link, dann `curl -F 'file=@video.mp4;type=video/mp4' <Link>` ergibt die `video_url` (30 Min. gültig). Damit `create_video_post` mit `caption` und `is_ai_generated: true`. Der Upload-Test lief, das Veröffentlichen selbst ist noch nicht getestet.
+- Aufrufwerte direkt nach dem Posten sind verzögert (0 Aufrufe trotz Wiedergabedauer), deshalb erst ab 48 Std. werten.
