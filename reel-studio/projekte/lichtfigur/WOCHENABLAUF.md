@@ -6,10 +6,13 @@ Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplan
 2. **Auswerten:** Rang nach (a) Wiedergabedauer ÷ Videolänge, (b) Teilen + Speichern je 1.000 Aufrufe, (c) Aufrufe. Mit dem Median des Kanals vergleichen, auf gleiches Alter achten. Unter 8 Videos nur Hinweise, keine Schlüsse. Merkmale je Video: Thema, Hook-Art, Länge, Uhrzeit.
 3. **Anpassen:** 4 Videos nach dem Muster der Gewinner, 2 Abwandlungen, 1 Experiment. Pro Woche höchstens ein Merkmal bewusst testen. Schwächstes Viertel zweimal in Folge = Muster streichen. Eintrag in `AUSWERTUNG.md`: Zahlen, Folgerung, Änderung.
 4. **Bauen:** nur bis 7 ungepostete Videos bereitliegen. Fakten mit mindestens einer belastbaren Quelle. ElevenLabs vorher prüfen (`/v1/user/subscription`; rund 800 Zeichen je Video, Starter 40.000/Monat).
-5. **Prüfen und liefern:** Länge, 1080×1920/60, Schwarzbilder, −14 LUFS, Sprachcheck, Kontaktbogen. Beschreibung mit höchstens 5 Hashtags und Quelle. Alex gibt das Paket frei.
+5. **Prüfen:** Länge, 1080×1920/60, Schwarzbilder, −14 LUFS, Sprachcheck, Kontaktbogen, Fakten mit Quelle. Beschreibung mit höchstens 5 Hashtags. Fertige Videos nach `vorrat/` und mit Datum in `postplan.json`, jedes Video zusätzlich per SendUserFile an Alex (Sicherung, der Container kann verloren gehen).
+
+**FREIGABE (Alex, 25.12.2026): „du darfst jz alles automatisch machen und anpassen ohne mich zu fragen gebe mir nur manchmal Feedback“.** Bauen, posten und anpassen läuft ohne Rückfrage, nur für dieses Konto und dieses Format. Nicht umfasst: Geld ausgeben (Tarife, Werbung), Kommentare/Nachrichten an Dritte, andere Konten, Löschen von Beiträgen. Rückmeldung an Alex: einmal pro Woche kurz, sonst nur bei Fehlern.
+
 **SPERRE (Alex, 25.12.2026): Nie auf das Carcura-Konto posten.** Die Videos gehören nur auf das extra Konto. Vor jedem Upload Kontonamen über Windsor abfragen und mit dem von Alex genannten Namen vergleichen. Stimmt er nicht genau oder ist er unbekannt: nicht hochladen, Alex fragen.
 
-6. **Hochladen:** erst wenn Alex das Konto verbunden und das Paket freigegeben hat. Immer `is_ai_generated: true`.
+6. **Hochladen, täglich 20:47 Uhr** (geplante Aufgabe): `python3 posten.py` → Kontoname prüfen → letzte Beiträge lesen (nicht doppelt posten) → Upload → `create_video_post` mit Beschreibung, `thumb_offset`, `is_ai_generated: true` → nachlesen, ob online → `posten.py fertig <ordner> <media_id>` → committen. Nach einem unklaren Fehler erst nachlesen, dann höchstens einmal wiederholen. Fehlt die Datei (Container neu): aus dem Projektordner nicht mit neuer Stimme raten, sondern Alex um die Datei bitten.
 
 ## Musik
 **Fester Sound für jedes Video (Alex, 25.12.2026: „Erstes Lied“): Reihenmusik** (`kit/reihen-musik.mp3`, 92 BPM, liegt nicht im Repo, Alex hat die Datei). Kein Wechsel. C1 und C2 sind nur Reserve. Die Songs aus den Referenz-Reels („two faced“, „Solace“, „FUNK ZAFIRA“) werden nicht heruntergeladen oder eingebaut: keine Lizenz dafür. Wer sie will, wählt sie beim Posten in Instagram.

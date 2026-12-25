@@ -250,5 +250,6 @@
   "titel": "Carcura: Termin für Felgen-Keramikversiegelung klären",
   "text": "Auftrag 200 €: Kunden nach Termin fragen (Ende Dezember oder Anfang Januar) und Claude Bescheid geben."
  },
-  {"uid": "claude-lichtfigur-woche", "start": "2026-12-27T11:41", "minuten": 60, "titel": "Carcura: Video-Kanal Auswertung und neue Videos (Claude)", "text": "Claude wertet die Woche aus und baut die neuen Videos. Danach kurz ansehen und freigeben.", "rrule": "FREQ=WEEKLY;BYDAY=SU", "alarm": false}
+  {"uid": "claude-lichtfigur-woche", "start": "2026-12-27T11:41", "minuten": 60, "titel": "Carcura: Video-Kanal Auswertung und neue Videos (Claude)", "text": "Claude wertet die Woche aus und baut die neuen Videos. Du musst nichts tun.", "rrule": "FREQ=WEEKLY;BYDAY=SU", "alarm": false},
+  {"uid": "claude-lichtfigur-posten", "start": "2026-12-25T20:47", "minuten": 15, "titel": "Carcura: Tägliches Video auf countthezeros (Claude)", "text": "Claude postet das Video des Tages auf dem extra Konto. Du musst nichts tun.", "rrule": "FREQ=DAILY", "alarm": false}
 ]
