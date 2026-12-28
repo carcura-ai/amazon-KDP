@@ -65,3 +65,4 @@ Dgy7690N2OP und Df5LJlOtXKC waren gesperrt (HTTP 429), noch ansehen. Profilbild:
 ## 14 bis 16 (28.12.2026, Machart der Referenzkanäle, eigene Inhalte)
 - 14 Dollar-Auktion: Martin Shubik, Journal of Conflict Resolution 1971 (dort mit 1-$-Schein, hier auf 100 $ übertragen). 15 Rätsel vom fehlenden Dollar: 25 + 2 + 3 = 30. 16 Taschenrechner: Tversky/Kahneman, Science 1981, Problem 10, 68 % gegen 29 % (im Original nachgelesen).
 - Schnellere Szenenfolge (etwa alle 2 s), Schleife, Aufforderung zum Verschicken in der Beschreibung. Wirkung im Wochenlauf 03.01. mit 02, 09, 10 vergleichen.
+- **Stimme offen (28.12.2026):** Alex findet Marlowe nicht gut genug. 8 Proben verschickt (James, Michael, Adam, Davis, Jessa, Brittney, Samara, Zara). 13 bis 16 erst nach seiner Wahl neu vertonen und **nicht vorher posten**; Musik A bleibt.
