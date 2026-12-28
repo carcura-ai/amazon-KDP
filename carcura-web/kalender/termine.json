@@ -55,19 +55,6 @@
   "text": "Claude wertet die Instagram-Werbung aus und pausiert Anzeigen über 25 € ohne Anfrage. Du bekommst einen kurzen Bericht."
  },
  {
-  "uid": "carcura-claude-suchanfragen-mo",
-  "start": "2026-12-07T10:15",
-  "minuten": 15,
-  "alarm": false,
-  "titel": "Carcura: Google-Suchanfragen prüfen (Claude)",
-  "text": "Claude prüft die Google-Suchanfragen der Woche, schließt Unpassendes aus und schickt dir 3–5 Zeilen Bericht.",
-  "rrule": "FREQ=WEEKLY;BYDAY=MO;UNTIL=20271227T225959Z",
-  "exdate": [
-   "2026-12-21T10:15",
-   "2026-12-28T10:15"
-  ]
- },
- {
   "uid": "carcura-claude-websitecheck-3w",
   "start": "2026-12-07T09:45",
   "minuten": 30,
@@ -83,22 +70,6 @@
   "alarm": false,
   "titel": "Carcura: Werbung endet – Weihnachtspause (Claude)",
   "text": "Instagram-Werbung endet, Claude pausiert Google und schickt dir die Dezember-Abrechnung (Ziel ca. 200 €)."
- },
- {
-  "uid": "carcura-neujahrswerbung-20261228",
-  "start": "2026-12-28T11:00",
-  "minuten": 60,
-  "erinnern_min": 0,
-  "titel": "Carcura: Neujahrs-Werbung ansehen und freigeben",
-  "text": "Claude schickt Entwurf, Motive und Januar-Budget. Bitte ansehen und freigeben. Vorher Vorher/Nachher-Videos von versalzenen Autos schicken."
- },
- {
-  "uid": "carcura-werbung-start-20270102",
-  "start": "2027-01-02T08:30",
-  "minuten": 30,
-  "erinnern_min": 0,
-  "titel": "Carcura: Werbung neu starten – Freigabe geben",
-  "text": "Claude zeigt dir die Vorschau der neuen Werbung. Erst nach deinem OK geht sie live."
  },
  {
   "uid": "carcura-auftrag-004-20261209",
