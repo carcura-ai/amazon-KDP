@@ -1,5 +1,5 @@
 // Dollar-Auktion nach Martin Shubik (Journal of Conflict Resolution, 1971): Höchster bekommt den Schein, Zweiter zahlt auch. Beträge auf 100 $ übertragen
-const DUR=39.9,A=at0;
+const DUR=48.8,A=at0;
 const B100=(x,y,s,o={})=>bill(x,y,s,'$100',{size:88,...o});
 const me=(x,h,o={})=>fig(x,FL,h,{hero:1,...o}),he=(x,h,o={})=>fig(x,FL,h,{v:165,...o});
 const auc=(t,m,h,o={})=>{spot(200,FL,190,o.a??.22);spot(880,FL,190,o.b??.22);floor();ped(540,880,250);B100(540,815+Math.sin(t*3)*8,.62);me(190,350,{look:1.4,...(o.me||{})});he(890,350,{look:-1.4,...(o.he||{})});if(m)tag(200,640,.82*(o.mk??1),m);if(h)tag(880,640,.82*(o.hk??1),h,{fill:'#cfcfcf'});lab('YOU',190,540,38,GOLD);lab('HIM',890,540,38)};
@@ -18,10 +18,10 @@ add(A(64),A(72),t=>{const h=T(66),n=T(70);spot(540,FL,420,.2);floor();me(540,360
 add(A(72),A(77),t=>{const h=T(75);auc(t,'$100','$99',{a:.1,b:.36,he:{nod:t>h?2.5:0,al:[2.2,.9],ar:[2.2,.9]}});word('-$99',540,400,240,'#fff',p(t,h-.05,.3))},{shake:[T(75)]});
 add(A(77),A(84),t=>{const h=T(80);auc(t,'$100',t>h-.05?'$101':'$99',{he:{al:[2.6,.1],ar:[2.6,.1]},hk:pk(t,h-.05)*(t>h?1.15:1),a:.1,b:.34});word('$101',540,400,250,'#fff',p(t,h-.05,.3))},{shake:[T(80),T(83)]});
 add(A(84),A(88),t=>{const h=T(86);rays(540,700,.1,t*.4);spot(540,FL,350,.2);floor();B100(540,790,1.5);tag(560,1000,1.25,'$101',{fill:'#f4f4f4',r:-.07});word('FOR $100?!',540,420,170,GOLD,p(t,h-.05,.3))},{shake:[T(86)]});
-const tow=(t,n)=>{const q=FL-300;line(90,q,990,q,6,GOLD);txt('$100 BILL',540,q+36,40,GOLD,{w:900});for(const [x,o,H] of [[260,0,1],[820,1,0]]){const l=Math.floor((n+o)/2)*2-o,hh=Math.max(0,300+l*24);bar(x,220,hh,H?GOLD:'#cfcfcf');for(let y=FL-36;y>FL-hh;y-=36)line(x-110,y,x+110,y,3,'rgba(0,0,0,.4)');Bg('$'+(100+l),x,FL-hh+60,70,'#111');fig(x,FL-hh,200,{hero:H,v:H?255:165,look:H?1.3:-1.3,al:[2.2,.4],ar:[2.2,.4]})}};
-add(A(88),A(92),t=>{floor();tow(t,1+Math.floor((t-A(88))*4.2));word("CAN'T STOP",540,1010,96,'#fff',p(t,T(91)-.05,.3))},{shake:[T(91)],z:[.92,.98]});
+const tow=(t,n)=>{const q=FL-300;line(90,q,990,q,6,GOLD);txt('$100 BILL',540,q+36,40,GOLD,{w:900});for(const [x,o,H] of [[260,0,1],[820,1,0]]){const l=Math.floor((n+o)/2)*2-o,hh=Math.max(0,300+l*17);bar(x,220,hh,H?GOLD:'#cfcfcf');for(let y=FL-36;y>FL-hh;y-=36)line(x-110,y,x+110,y,3,'rgba(0,0,0,.4)');Bg('$'+(100+l),x,FL-hh+60,70,'#111');fig(x,FL-hh,200,{hero:H,v:H?255:165,look:H?1.3:-1.3,al:[2.2,.4],ar:[2.2,.4]})}};
+add(A(88),A(92),t=>{floor();tow(t,1+Math.floor((t-A(88))*4.2));word("CAN'T STOP",540,300,110,'#fff',p(t,T(91)-.05,.3))},{shake:[T(91)],z:[.92,.98]});
 add(A(92),A(97),t=>{spot(540,FL,420,.2);floor();me(250,360,{ar:[2.6,.1]});he(830,360,{al:[2.6,.1]});[0,1,2].forEach(i=>{const k=spr(p(t,T(92)+i*.38,.35));if(k)at(540,500+i*150,k,()=>{box(0,0,320,118,18,'#141414',i%2?'#cfcfcf':GOLD,7);Bg('$'+(102+i),-40,4,66,i%2?'#ddd':GOLD);line(84,6,104,28,12,'#fff');line(104,28,138,-20,12,'#fff')})});word('MAKES SENSE',540,350,104,'#fff',p(t,T(95)-.05,.3))},{shake:[T(96)]});
-add(A(97),A(101),t=>{const h=T(100);floor();tow(t,9+Math.floor((t-A(97))*3));word('INSANE',540,330,200,'#fff',p(t,h-.05,.25))},{shake:[T(100)],z:[.84,.88]});
+add(A(97),A(101),t=>{const h=T(100);floor();tow(t,8+Math.min(6,Math.floor((t-A(97))*3)));word('INSANE',540,285,170,'#fff',p(t,h-.05,.25))},{shake:[T(100)],z:[.84,.88]});
 add(A(101),A(109),t=>{const h=T(107);spot(540,FL,400,.24);floor();at(540,760,1,()=>{c.fillStyle='#f0ede4';c.fillRect(-210,-270,420,560);txt('THE DOLLAR',0,-200,44,'#111',{w:900});txt('AUCTION GAME',0,-150,44,'#111',{w:900});line(-160,-108,160,-108,5,'#111');for(let i=0;i<8;i++)line(-160,-60+i*36,-160+320*(i%3==2?.6:1),-60+i*36,9,'#b7b2a4');txt('M. SHUBIK',0,252,30,'#555',{w:800})},-.04);stamp('1971',640,960,p(t,h-.05,.25),150)},{shake:[T(107)]});
 add(A(109),DUR-.45,t=>{const h=T(112),w=p(t,A(109),2.4),x=lerp(430,215,io(w));spot(x,FL,220,.3);floor();ped(800,880,230);B100(800,815,.58);tag(800,975,.6,'$1',{fill:'#f4f4f4'});me(x,390,{walk:w<1?t*11:0,look:-1,ar:w<1?[.3,.2]:[.12,.05]});word('NEVER BID',540,380,150,'#fff',p(t,h-.05,.3));word('FIRST',540,530,170,GOLD,p(t,T(115)-.05,.3))},{shake:[T(115)]});
 add(DUR-.45,DUR,t=>s1(0),{z:[1,1]});

@@ -15,7 +15,7 @@ Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplan
 6. **Hochladen, täglich 20:47 Uhr** (geplante Aufgabe): `python3 posten.py` → Kontoname prüfen → letzte Beiträge lesen (nicht doppelt posten) → Upload → `create_video_post` mit Beschreibung, `thumb_offset`, `is_ai_generated: true` → nachlesen, ob online → `posten.py fertig <ordner> <media_id>` → committen. Nach einem unklaren Fehler erst nachlesen, dann höchstens einmal wiederholen. Fehlt die Datei (Container neu): aus dem Projektordner nicht mit neuer Stimme raten, sondern Alex um die Datei bitten.
 
 ## Musik
-**Fester Sound für jedes neue Video (Alex, 28.12.2026: „alle weiteren Videos so machen“): Stimme Marlowe (`kit/gen-marlowe.py`) + Musik A (`vorrat/ton/musik-a.mp3`, nicht im Repo; Generator `kit/musik-a.py`).** Themenwahl, Aufbau und Beschreibung nach `VIRAL-REGELN.md`.
+**Fester Sound für jedes neue Video (Alex, 28.12.2026: „alle weiteren Videos so machen“): Stimme Jessa (`kit/gen-jessa.py`) + Musik A (`vorrat/ton/musik-a.mp3`, nicht im Repo; Generator `kit/musik-a.py`).** Themenwahl, Aufbau und Beschreibung nach `VIRAL-REGELN.md`.
 
 ## Technik (am 25.12.2026 getestet)
 - Windsor: Connector `instagram`, Konto `countthezeros`, ID 17841479802568577. Verbunden, Lesen geht (`media_views`, `media_reach`, `media_reel_avg_watch_time` in Millisekunden, `media_saved`, `media_shares`). Follower je Reel gibt es nicht.

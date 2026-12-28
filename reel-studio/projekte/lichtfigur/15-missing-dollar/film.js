@@ -1,5 +1,5 @@
 // Klassisches Rätsel vom fehlenden Dollar (gemeinfrei): 3 × 9 = 27 = 25 Zimmer + 2 Page. 27 + 3 zurück = 30
-const DUR=44.2,A=at0;
+const DUR=51.8,A=at0;
 const cn=(x,y,r=40,o={})=>at(x,y,1,()=>coinF(0,0,r,o.sp||0,'$'),0,o.al??1);
 const VS=[150,205,130],fr=(t,o={})=>[250,540,830].forEach((x,i)=>fig(x,FL,o.h||340,{v:i==1?245:215,...(o.f?o.f(i):{})}));
 const bell=(x,h,o={})=>{fig(x,FL,h,{v:190,...o});const s=h/100;at(x+(o.look||0)*2*s,FL-98*s+(o.nod||0)*4*s,s,()=>{rr(-9,-7,18,9,2);c.fillStyle=GOLD;c.fill();c.fillStyle='#7a4c08';c.fillRect(-9,0,18,2.4)})};

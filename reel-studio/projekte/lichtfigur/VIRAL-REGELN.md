@@ -21,10 +21,18 @@ Faustwerte aus Blogs (z. B. „70–80 % angesehen“) sind Meinung, kein Maßst
 3. **Etwa alle 2 s ein neues Bild**, jedes Bild landet auf seinem Wort. Dazwischen steht nie etwas still.
 4. Sätze höchstens rund 10 Wörter, Sprechpausen kurz, höchstens eine bewusste Stille.
 5. **Offene Frage bis kurz vor Schluss**, dann eine Pointe, die auf den Anfang zurückgreift. Letztes Bild = erstes Bild (Schleife).
-6. Länge 35–50 s. Ab 61 s nur, wenn TikTok-Vergütung möglich ist (ab 10.000 Follower).
-7. Stimme **Marlowe** + **Musik A** (Alex, 28.12.2026). Trend-Ton nur, wenn Alex ihn in der App selbst anlegt.
+6. Länge 35–60 s. Ab 61 s nur, wenn TikTok-Vergütung möglich ist (ab 10.000 Follower).
+7. Stimme **Jessa** (etwas langsamer) + **Musik A** (Alex, 28.12.2026). Trend-Ton nur, wenn Alex ihn in der App selbst anlegt.
 8. **Schablone vermeiden:** Aufbau, Szenen und Themen wechseln (Rätsel, Entscheidung, Geschichte, Spiel).
 9. Fakten mit Quelle. Nichts aus fremden Videos übernehmen außer der Machart.
+
+## Offene Schleifen (Alex, 28.12.2026, Reel DgwBNw0RkcV von seo.bros, 580.456 Aufrufe) – Pflicht für jedes Skript
+Prinzip: Etwas sagen, das „Moment, was?“ auslöst. Dann antworten, und die Antwort löst das nächste „Moment, was?“ aus. Bis zum Schluss ist immer genau eine Frage offen.
+1. Skript Zeile für Zeile prüfen: **Welche Frage beantwortet der Satz, welche öffnet er?** Öffnet er keine und ist nicht der letzte, umschreiben oder streichen.
+2. Nie zwei Antworten hintereinander. Zusammenfassungen, Wiederholungen und Erklärungen ohne neue Frage raus.
+3. Kurze Brücken: „Then they changed one number.“ · „Which one?“ · „How?“ · „Except now …“ · „And it gets expensive.“
+4. Bild darf die Antwort nicht vor dem Satz verraten. Die Frage als großes Wort zeigen.
+5. Jede geöffnete Frage wird ehrlich beantwortet, keine leeren Versprechen. Die Auflösung der ersten Frage kommt ganz zum Schluss.
 
 ## Beschreibung
 Ein überraschender Satz → Frage zum Mitmachen 👇 → „Send this to …“ → höchstens 5 passende Hashtags → Quelle.

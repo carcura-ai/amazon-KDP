@@ -1,7 +1,7 @@
 import json,base64,urllib.request
 t=open('take.txt').read().strip()
-r=urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/bw7U2BkuPkNT7YOsif4t/with-timestamps?output_format=mp3_44100_128",
- data=json.dumps({"text":t,"model_id":"eleven_multilingual_v2","voice_settings":{"stability":0.4,"similarity_boost":0.8,"style":0.15,"speed":1.13}}).encode(),headers={"Content-Type":"application/json","xi-api-key":"x"})
+r=urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/yj30vwTGJxSHezdAGsv9/with-timestamps?output_format=mp3_44100_128",
+ data=json.dumps({"text":t,"model_id":"eleven_multilingual_v2","voice_settings":{"stability":0.38,"similarity_boost":0.8,"style":0.2,"speed":1.06}}).encode(),headers={"Content-Type":"application/json","xi-api-key":"x"})
 try: d=json.load(urllib.request.urlopen(r,timeout=100))
 except urllib.error.HTTPError as e: print(e.read()[:400]); raise SystemExit
 open('take.mp3','wb').write(base64.b64decode(d['audio_base64'])); a=d['alignment']
