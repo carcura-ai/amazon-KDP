@@ -208,3 +208,8 @@ Keramik-Lieferant: XPERTCOAT (Nutzer, 13.12.2026); INFINITEC ist kein Keramik-Li
 Bei ca. 13 Aufträgen im Monat: ca. 138 € Kosten je Auftrag, bevor Arbeitszeit bezahlt ist.
 Einmalig, nicht in der Summe: Videograf Joric Possart 238 € (06.11.2026, Marketing).
 Offen: Rechtsschutz ADVOCARD (115,33 €/Monat bis Juli), Kfz-Versicherung Generali (bis Mai), Software-Abos (Lexware „Lizenzen“ 382 €).
+
+## Live seit 28.12.2026 (Alex: „du kannst direkt loslegen“)
+- Plugin-Umstellung ausgelöst, alle 23 Bereiche ok, dazu alte Preise in den strukturierten Daten (JSON-LD) auf 14 Seiten ersetzt. Zurück über die WordPress-Revisionen.
+- Offen: Plugin 1.3.0 hochladen („ab …“ statt „Fahrzeug wählen“, dritte Klasse „Wohnmobil & Wohnwagen“, „auf Anfrage“ statt „nach Fotos“); Google-Unternehmensprofil (Windsor-Anmeldung abgelaufen); Lexware-Artikel noch mit alten Preisen.
+- Prüfen: Wohnmobil-Komplettreinigung kostete 800 €, derselbe Umfang (Schränke, Küche, Bad) steckt jetzt in Innen + Außen ab 480 / 540 €.

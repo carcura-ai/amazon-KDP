@@ -4,7 +4,7 @@
   var KL = [
     { id: 'k', t: 'Klein bis Mittel', s: 'z. B. Polo, Golf, A4, 3er' },
     { id: 'g', t: 'Groß', s: 'SUV, Van, großer Kombi' },
-    { id: 'w', t: 'Wohnmobil', s: 'Kastenwagen bis Liner' }
+    { id: 'w', t: 'Wohnmobil & Wohnwagen', s: 'Kastenwagen, Caravan, Liner' }
   ];
   function get() { try { var v = localStorage.getItem(KEY); return /^[kgw]$/.test(v) ? v : null; } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -69,7 +69,7 @@
       if (!v) {
         // Ohne gewähltes Fahrzeug: kleinster Ab-Preis plus Hinweis; Tippen öffnet die Fahrzeugwahl.
         var basis = el.getAttribute('data-k') || el.getAttribute('data-g') || el.getAttribute('data-w');
-        if (basis) { abPreis(el, basis, true); } else { el.textContent = 'nach Fotos'; }
+        if (basis) { abPreis(el, basis, true); } else { el.textContent = 'auf Anfrage'; }
         var hint = document.createElement('small');
         hint.className = 'ccp-hint';
         hint.textContent = 'je nach Fahrzeuggröße';
@@ -85,7 +85,7 @@
       el.classList.remove('ccp-p--offen');
       if (!a) { el.removeAttribute('role'); el.removeAttribute('tabindex'); }
       var n = el.getAttribute('data-' + v);
-      if (n) { abPreis(el, n, el.hasAttribute('data-ab') || v === 'w'); } else { el.textContent = 'nach Fotos'; }
+      if (n) { abPreis(el, n, el.hasAttribute('data-ab') || v === 'w'); } else { el.textContent = 'auf Anfrage'; }
       // Anfrage-Rechner: Summe nach Fahrzeuggröße
       var it = el.closest('.cc-rq__item'), inp = it && it.querySelector('input[data-price]');
       if (inp && inp.getAttribute('data-price') !== (n || '0')) {

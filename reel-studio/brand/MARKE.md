@@ -34,42 +34,30 @@ Bei Preisaenderungen auf der Website diese Datei aktualisieren (oder Claude neu 
 - Leistungsseiten (mit `?utm_source=instagram&utm_medium=<organic|paid>&utm_campaign=<projekt>`):
   /keramikversiegelung/ · /auto-innenreinigung/ · /scheinwerfer-aufbereiten/ · /gutschein/ · /leistungen/ · /firmenkunde/ (Autohaendler)
 
-## Preisliste (Endpreise, Ab-Preise fuer PKW/Kombi bei normaler Verschmutzung)
+## Preisliste (Endpreise, Ab-Preise, live auf carcura.info seit 28.12.2026)
 
-| Leistung | Preis | Als Zusatz |
-|---|---|---|
-| **Basic Innen & Außen** (Innenraum + Handwaesche) | ab 145 € | |
-| Paket Innen & Außen mit Fleckenbehandlung, Kunststoffpflege, Schnellversiegelung [Name auf Website pruefen] | ab 249 € | |
-| Wohnmobil komplett (innen jeder Winkel + außen) | ab 800 € | |
-| Wohnmobil Basic innen + außen | ab 245 € | |
-| **Familienpaket** innen + außen + Tierhaare | ab 169 € | |
-| Einzelner Sitz (Fleck/Polster) | ab 49 € | |
-| Fleck + Geruch (Polster + Ozon) | ab 119 € | |
-| Notfall-Reinigung (Erbrochenes; Getraenke/Essen laufen ueber Fleck/Polster) | ab 179 € | |
-| Leasingrueckgabe-/Verkaufspaket | ab 229 € | |
-| Einstieg Handwaesche + Spruehversiegelung (XPERTCOAT GRAPHENE SPRAY) | ab 119 € | |
-| **Kombi Care** (Abo: 2× im Monat innen & außen) | 230 € / Monat | |
-| Innenraumreinigung Normal | ab 90 € | |
-| Innenraumreinigung Detailliert | ab 150 € | |
-| Polster-/Sitzreinigung (Spruehextraktion) | ab 79 € | +59 € |
-| Tierhaarentfernung | ab 69 € | +29 € |
-| Ozonbehandlung (Geruch) | ab 59 € | +39 € |
-| Lederreinigung & -pflege | ab 49 € | +39 € |
-| Lederversiegelung | – | +40 € |
-| Schonende Handwaesche | ab 69 € | |
-| Handwaesche mit Wachs | ab 99 € | |
-| Politur 1-stufig (inkl. Waesche, Kneten) | ab 349 € | |
-| Politur 2-stufig (Schleif- + Hochglanzpolitur) | ab 549 € | |
-| Spot-Repair einzelner Kratzer | nach Foto per WhatsApp | |
-| Scheinwerferaufbereitung (beide, inkl. UV-Schutz) | 69 € | |
-| Wachsversiegelung – **NICHT bewerben**, weder im Masterplan noch live (06.11.); erst nach Preis-Bestaetigung durch Alex | – | – |
-| **Keramikversiegelung XPERTCOAT HYBRID** (inkl. Handwaesche, Kneten, 1-stufige Politur; **Aktion bis 31.12.2026: Nanolex-Waschset geschenkt – es gibt KEIN Pflegeset**, Wert nur mit Beleg nennen) | ab 700 € | |
-| Keramikversiegelung mit 2-stufiger Politur | ab 900 € | |
-| Keramik-Pflege alle 2 Monate (Handwaesche mit Reactivating Shampoo) | 79 € pro Termin | |
-| Lederversiegelung (XPERTCOAT LEATHER) | +40 € zur Lederreinigung (in „detailliert“ schon enthalten) | |
-| Hol- & Bringservice | bis 10 km gratis, darueber 2 €/km | |
-| Felgen-Keramik (alle vier) | ab 200 € | +170 € |
-| Scheiben-Keramik (alle Scheiben) | ab 100 € | +80 € |
+Reinigung: ein Preis fuer jeden PKW. Politur/Keramik nach Groesse (Klein bis Mittel / Gross = SUV, Van, grosser Kombi).
+
+| Leistung | Preis |
+|---|---|
+| Aussenreinigung (inkl. Spruehversiegelung) | ab 130 € |
+| Innenreinigung | ab 180 € |
+| Innen- und Aussenreinigung (auch vor Leasingrueckgabe/Verkauf) | ab 270 € |
+| Innen, aussen + 1-stufige Politur | ab 650 / 750 € |
+| Politur 1-stufig / 2-stufig | ab 480 / 570 € · ab 750 / 890 € |
+| **Keramikversiegelung XPERTCOAT HYBRID** (inkl. Waesche, Kneten, 1-stufige Politur) | ab 990 / 1.190 € |
+| Keramik mit 2-stufiger Politur | ab 1.290 / 1.490 € |
+| Felgen-Keramik / Scheiben-Keramik | ab 230 / 250 € · ab 120 / 140 € |
+| Scheinwerfer (beide) / Motorraum | ab 90 € / ab 90 € |
+| Zusaetze zur Innenreinigung: Polster / Tierhaare / Ozon / Leder / Lederversiegelung | +70 / +40 / +50 / +50 / +40 € |
+| Einzelner Sitz / Fleck + Geruch / Notfall | ab 60 / 140 / 200 € |
+| Abo monatlich (12 Monate): Aussen / Innen / Innen + Aussen / Keramik / Keramik + Innen | 100 / 130 / 200 / 120 / 230 € |
+| Wohnmobil bis 7 m / ueber 7 m: Handwaesche · Innen · Innen + aussen | 200 / 200 · 320 / 370 · 480 / 540 € |
+| Wohnmobil bis 7 m / ueber 7 m: Politur · Innen, aussen + Politur · Keramik inkl. Politur | 750 / 960 · 1.020 / 1.230 · 1.790 / 2.290 € |
+| Hol- & Bringservice | bis 10 km gratis, darueber 2 €/km |
+
+Entfallen: Basic, Familienpaket, Leasingpaket 229 €, Wachs, Keramik-Pflege einzeln, Kombi Care, Waschset-Aktion.
+Wachsversiegelung nicht bewerben. Videos und Anzeigen mit alten Preisen (90/145/349/700 € …) nicht mehr verwenden.
 
 Weitere Angebote: Treuekarte (5 Felder sammeln → Innen & Außen gratis), Gutscheine (Leistung oder Wertgutschein), Abo-Modelle, Autohaendler-Kooperation.
 
@@ -78,7 +66,7 @@ Weitere Angebote: Treuekarte (5 Felder sammeln → Innen & Außen gratis), Gutsc
 - **Nie „bessern wir nach“ o. ae. als Besonderheit bewerben** (UWG Anhang Nr. 10: gesetzliche Rechte sind keine Besonderheit). Website-Formulierung: „Fuer unsere Arbeit gilt die gesetzliche Gewaehrleistung“ + kostenlose Nachkontrolle nach 6 Monaten.
 
 - Immer „ab“-Preise wie auf der Website, Formulierung „Endpreis“; verbindlicher Preis „vor dem Termin bestaetigt“.
-- Statt-Preise nur mit dem tatsaechlichen Website-Preis (z. B. Keramik „statt ab 700 €“).
+- Statt-Preise nur mit dem tatsaechlichen niedrigsten Website-Preis der letzten 30 Tage.
 - Website-Belege: Vorher/Nachher BMW M2, Abperleffekt nach Keramik, Felgen-Keramik, Porsche (Nanolex) – vorhandenes Bildmaterial fuer Reels nutzbar.
 
 ## Carcura-Stimme (ElevenLabs, festgelegt 11.12.2026)
