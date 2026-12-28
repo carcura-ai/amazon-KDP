@@ -1,0 +1,36 @@
+# Viral-Regeln countthezeros (Stand 28.12.2026)
+
+Grundlage: 20 Reels von drei Kanälen (hintergedanke1, karstenkannnichtmehr, wanted.engineer), offizielle Seiten der Plattformen,
+eigene Zahlen. **Keine Garantie:** Auf demselben Kanal mit gleicher Machart lagen 3,55 Mio. und 3.457 Aufrufe nebeneinander
+(wanted.engineer, beide etwa alle 2 s ein Schnitt). Den Unterschied macht vermutlich Thema und erster Satz, nicht die Technik.
+
+## Was die Plattformen selbst sagen (offiziell)
+| Plattform | Zählt | Schadet |
+|---|---|---|
+| Instagram | Vorhersage: Teilen, bis zum Ende ansehen, Like, Tippen auf den Ton. Mosseri 2025: Wiedergabedauer, Likes und Weiterleitungen je Reichweite | geringe Auflösung, Wasserzeichen, stumm, Ränder, überwiegend Text, schon einmal gepostet |
+| TikTok | Zu Ende sehen wiegt stark. Followerzahl und frühere Erfolge sind kein direkter Faktor | – |
+| YouTube | Verlauf, Likes, Zufriedenheitsumfragen | Geld gesperrt bei Inhalten, die wie aus einer Schablone wirken. Jede Folge braucht eigenen Inhalt |
+
+Quellen: about.instagram.com/blog/announcements/instagram-ranking-explained · newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you ·
+support.google.com/youtube/answer/16089387 (Empfehlungen), /1311392 (Monetarisierung), /12504220 (Shorts-Einnahmen).
+Faustwerte aus Blogs (z. B. „70–80 % angesehen“) sind Meinung, kein Maßstab der Plattformen.
+
+## Bauregeln für jedes neue Video
+1. **Erster Satz = Widerspruch, Rätsel oder Entscheidung** mit einer Zahl, ganz ohne Anlauf. Erstes Bild zeigt schon das Ergebnis.
+2. **Thema, bei dem jeder mitreden kann.** Vor dem Schreiben fragen: Wem würde ich das schicken? Keine Antwort → anderes Thema.
+3. **Etwa alle 2 s ein neues Bild**, jedes Bild landet auf seinem Wort. Dazwischen steht nie etwas still.
+4. Sätze höchstens rund 10 Wörter, Sprechpausen kurz, höchstens eine bewusste Stille.
+5. **Offene Frage bis kurz vor Schluss**, dann eine Pointe, die auf den Anfang zurückgreift. Letztes Bild = erstes Bild (Schleife).
+6. Länge 35–50 s. Ab 61 s nur, wenn TikTok-Vergütung möglich ist (ab 10.000 Follower).
+7. Stimme **Marlowe** + **Musik A** (Alex, 28.12.2026). Trend-Ton nur, wenn Alex ihn in der App selbst anlegt.
+8. **Schablone vermeiden:** Aufbau, Szenen und Themen wechseln (Rätsel, Entscheidung, Geschichte, Spiel).
+9. Fakten mit Quelle. Nichts aus fremden Videos übernehmen außer der Machart.
+
+## Beschreibung
+Ein überraschender Satz → Frage zum Mitmachen 👇 → „Send this to …“ → höchstens 5 passende Hashtags → Quelle.
+YouTube: Titel als Frage mit Zahl, unter 60 Zeichen (`YOUTUBE-TITEL.txt`). KI-Kennzeichnung einschalten, wo die Plattform sie verlangt.
+Saubere Originaldatei hochladen, nie eine Version mit TikTok- oder Instagram-Zeichen.
+
+## Messen
+Wiedergabedauer ÷ Länge, Weiterleitungen je Reichweite, Aufrufe nach 48 h. Je Woche nur **eine** Sache ändern. Ausgangswert vor dieser
+Umstellung: 39–45 % Wiedergabedauer, 0–1 Weiterleitungen je Video, 52–1.441 Aufrufe.

@@ -15,7 +15,9 @@ Fakten: Die Studie zeigt bessere Ergebnisse für beide Seiten nach Pausen ab 3 s
 
 | Entscheidung | Wert |
 |---|---|
-| Stimme (Nutzer: „07“) | Harper, ElevenLabs `c1uwEpPUcC16tq1udqxk`, speed 1.17, rund 180 Wörter/Min. |
+| Stimme (neue Videos ab 14, Alex 28.12.2026) | Marlowe, ElevenLabs `bw7U2BkuPkNT7YOsif4t`, speed 1.13, `kit/gen-marlowe.py` (01–12: Harper `c1uwEpPUcC16tq1udqxk`) |
+| Musik (neue Videos ab 13) | Musik A, `vorrat/ton/musik-a.mp3`, Generator `kit/musik-a.py` |
+| Aufbau | Bauregeln in `VIRAL-REGELN.md` |
 | Musik (Nutzer: „immer dieselbe, aber geile Musik“ wie beim Vorbild) | Track B2, langsamer Phonk, 92 BPM, Moll, viel Tiefbass; erzeugt mit `kit/musik.py`. Datei nicht im Repo |
 | Länge | 45 bis 50 s |
 
@@ -56,6 +58,10 @@ Dgy7690N2OP und Df5LJlOtXKC waren gesperrt (HTTP 429), noch ansehen. Profilbild:
 ## 13 Same average (28.12.2026, Wunsch: „genau dieselbe Stimme und Musik“ wie Reel Df4uhUbNm4d, cryothum)
 - Gemessen am Reel: 68 s, 186 Wörter/Min., Stimme weiblich, Tonhöhe Mitte rund 200 Hz; Musik c-/g-Moll, 74 bzw. 112 BPM, rund 76 % der Energie unter 120 Hz, ab etwa 33 s deutlich lauter.
 - Dieselbe Stimme war unter 866 geprüften ElevenLabs-Stimmen nicht dabei (bester Wert 0,79 bei gleichem Modell, Harper 0,66; dasselbe Reel gegen sich selbst 0,97). Kein Klonen, Originalmusik nicht übernommen.
-- Wahl des Nutzers: Stimme 1 Marlowe (`bw7U2BkuPkNT7YOsif4t`, speed 1.13) und Musik A (`kit/musik-a.py`, Titel M1; danach Bass −5 dB, Mitten +13 dB, bis „But watch the money“ leiser). Gilt für dieses Video; Reihenstandard bleibt Harper + Reihenmusik, bis Alex etwas anderes sagt.
+- Wahl des Nutzers: Stimme 1 Marlowe (`bw7U2BkuPkNT7YOsif4t`, speed 1.13) und Musik A (`kit/musik-a.py`, Titel M1; danach Bass −5 dB, Mitten +13 dB, bis „But watch the money“ leiser). Gilt für dieses Video; Reihenstandard für alle weiteren Videos seit 28.12.2026: Marlowe + Musik A.
 - Rechnung: 10.000 × 1,05^20 = 26.533 $; 10.000 × (1,5 × 0,6)^10 = 3.487 $.
 - Mall-Studie zu Geldsorgen (13 IQ-Punkte) geprüft und verworfen: Ergebnis umstritten.
+
+## 14 bis 16 (28.12.2026, Machart der Referenzkanäle, eigene Inhalte)
+- 14 Dollar-Auktion: Martin Shubik, Journal of Conflict Resolution 1971 (dort mit 1-$-Schein, hier auf 100 $ übertragen). 15 Rätsel vom fehlenden Dollar: 25 + 2 + 3 = 30. 16 Taschenrechner: Tversky/Kahneman, Science 1981, Problem 10, 68 % gegen 29 % (im Original nachgelesen).
+- Schnellere Szenenfolge (etwa alle 2 s), Schleife, Aufforderung zum Verschicken in der Beschreibung. Wirkung im Wochenlauf 03.01. mit 02, 09, 10 vergleichen.
