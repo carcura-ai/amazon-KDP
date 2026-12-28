@@ -30,9 +30,9 @@ Live-Änderungen nur nach Freigabe von Alex.
 
 **In Ordnung**
 - 27 Seiten in der Sitemap, alle HTTP 200, keine Weiterleitungen. Vereinzelte 502/Abbrüche kamen nur beim Test aus dem Container und verschwanden beim Wiederholen.
-- iPhone 13 (9 Seiten): kein seitliches Scrollen, keine dauerhaften JS-Fehler, Ladezeit 2–4 s, Cookie-Banner ok, Formular auf /anfragen/ da (nicht abgesendet).
+- iPhone 13 (10 Seiten): kein seitliches Scrollen, keine dauerhaften JS-Fehler, Ladezeit 2–4 s, Cookie-Banner ok, Formular auf /anfragen/ da (nicht abgesendet).
 - Tracking: cc_anruf, cc_whatsapp, Google Ads auf allen 27 Seiten, cc_anfrage auf 14 Formularseiten.
-- Kein „inkl. MwSt.“; § 19 UStG auf 21 Seiten. Grundpreise = Lexware-Liste. Adresse überall Hauptstr. 7, 57632 Walterschen. Impressum und /datenschutz/ erreichbar.
+- Kein „inkl. MwSt.“; § 19 UStG auf 20 Seiten (fehlt mit Preisen: anfragen, hol-und-bringservice). Grundpreise = Lexware-Liste. Adresse überall Hauptstr. 7, 57632 Walterschen. Impressum und /datenschutz/ erreichbar.
 - Search Console 07.–27.12.: 31 Klicks, 1.436 Einblendungen (21 Tage davor: 26 / 1.141). Sitemap ohne Fehler. 21 von 27 Seiten im Index.
 
 **Gefunden**
