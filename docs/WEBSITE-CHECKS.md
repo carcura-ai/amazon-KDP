@@ -25,3 +25,25 @@ Live-Änderungen nur nach Freigabe von Alex.
 2. Tote Bild-Tags entfernen oder durch vorhandene Bilder ersetzen (Freigabe nötig).
 3. Abo-Leistungen als Lexware-Artikel anlegen, falls ein Abo verkauft wird.
 4. Search Console in Windsor verbinden (onboard.windsor.ai, Datenquelle searchconsole) oder Prüfung nach dem 15.12. nachholen.
+
+## 28.12.2026
+
+**In Ordnung**
+- 27 Seiten in der Sitemap, alle HTTP 200, keine Weiterleitungen. Vereinzelte 502/Abbrüche kamen nur beim Test aus dem Container und verschwanden beim Wiederholen.
+- iPhone 13 (9 Seiten): kein seitliches Scrollen, keine dauerhaften JS-Fehler, Ladezeit 2–4 s, Cookie-Banner ok, Formular auf /anfragen/ da (nicht abgesendet).
+- Tracking: cc_anruf, cc_whatsapp, Google Ads auf allen 27 Seiten, cc_anfrage auf 14 Formularseiten.
+- Kein „inkl. MwSt.“; § 19 UStG auf 21 Seiten. Grundpreise = Lexware-Liste. Adresse überall Hauptstr. 7, 57632 Walterschen. Impressum und /datenschutz/ erreichbar.
+- Search Console 07.–27.12.: 31 Klicks, 1.436 Einblendungen (21 Tage davor: 26 / 1.141). Sitemap ohne Fehler. 21 von 27 Seiten im Index.
+
+**Gefunden**
+- Grüner Knopf „Fragen?“ verdeckt am Handy den Hauptknopf (keramikversiegelung, anfragen, firmenkunde, gutschein); WhatsApp steht schon in der Leiste darunter.
+- Startseite am Handy: Zeile „Fahrzeugaufbereitung · Walterschen bei Altenkirchen“ läuft unter das BFA-Siegel.
+- 6 Seiten nicht im Google-Index: autositz-reinigen-flecken, tierhaare-auto-entfernen, hachenburg (Google unbekannt); asbach, galerie, geruch-im-auto-entfernen (gefunden, nicht indexiert).
+- 14 tote Bild-/Videoadressen im HTML auf 7 Seiten (anfragen, leistungen, firmenkunde, hol-und-bring, innenreinigung, ueber-uns, geruch), wie am 07.12. im Browser nicht sichtbar.
+- Hinweise „bis 31.12.2026“ auf Start, Keramik, Gutschein: ab 01.01. veraltet, Aufräumen ist für den 02.01. geplant.
+- Bewertungen nicht prüfbar: Google-Profil in Windsor abgemeldet. Website nennt 21.
+
+**Vorschlag** (Freigabe nötig)
+1. „Fragen?“-Knopf am Handy ausblenden, Startseiten-Zeile kürzen auf „Walterschen · Westerwald“.
+2. Tote Adressen entfernen.
+3. Die 6 Seiten in der Search Console zur Indexierung einreichen (macht Alex) und intern besser verlinken.
