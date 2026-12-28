@@ -52,3 +52,10 @@ Dgy7690N2OP und Df5LJlOtXKC waren gesperrt (HTTP 429), noch ansehen. Profilbild:
 - Titel steht im Einbettungscode `/reel/<id>/embed/captioned/` unter `artist_name`/`song_name`: purc „two faced“ (Dg-jPSZxIsc, 8.938 Likes), Txmy „Solace“ (DgXU4W1ISQS), MC DA$ILVA, ARXF „FUNK ZAFIRA“ (DhN5RXcNzFi), kaathy „Everything in Its Right Place (Instrumental Slowed)“ (DgVrzVcNK1Y). Die übrigen Reels: nur „Original audio“.
 - Belege 08: Stanley, 733 Antworten, Schnitt 2,9 (Umfrage, Überlebensverzerrung). 09: Kanada, +1.000 C$ = +2,4 %. 10: Experian Q2 2026 765 $; 240 Raten = 183.600 $, bei 7 % p. a. monatlich 398.509 $.
 - Nachtrag: Alex hat sich für die Reihenmusik entschieden („Erstes Lied“). 08 bis 10 sind darauf umgestellt, C1 ist nur Reserve.
+
+## 13 Same average (28.12.2026, Wunsch: „genau dieselbe Stimme und Musik“ wie Reel Df4uhUbNm4d, cryothum)
+- Gemessen am Reel: 68 s, 186 Wörter/Min., Stimme weiblich, Tonhöhe Mitte rund 200 Hz; Musik c-/g-Moll, 74 bzw. 112 BPM, rund 76 % der Energie unter 120 Hz, ab etwa 33 s deutlich lauter.
+- Dieselbe Stimme war unter 866 geprüften ElevenLabs-Stimmen nicht dabei (bester Wert 0,79 bei gleichem Modell, Harper 0,66; dasselbe Reel gegen sich selbst 0,97). Kein Klonen, Originalmusik nicht übernommen.
+- Wahl des Nutzers: Stimme 1 Marlowe (`bw7U2BkuPkNT7YOsif4t`, speed 1.13) und Musik A (`kit/musik-a.py`, Titel M1; danach Bass −5 dB, Mitten +13 dB, bis „But watch the money“ leiser). Gilt für dieses Video; Reihenstandard bleibt Harper + Reihenmusik, bis Alex etwas anderes sagt.
+- Rechnung: 10.000 × 1,05^20 = 26.533 $; 10.000 × (1,5 × 0,6)^10 = 3.487 $.
+- Mall-Studie zu Geldsorgen (13 IQ-Punkte) geprüft und verworfen: Ergebnis umstritten.
