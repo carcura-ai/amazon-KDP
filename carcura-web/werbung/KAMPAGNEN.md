@@ -167,3 +167,8 @@ Leads landen in der Meta Business Suite → Leads-Center. Rückruf am selben Tag
 - Google Ads (919-151-5213): 24368404785, 24490421919, 24615401728 PAUSED, keine aktiv.
 - Geplante Aufgaben: „Werbung nach Silvester neu starten“ (02.01.) und „Google-Suchanfragen wöchentlich“ deaktiviert; „Neujahrs-Werbung vorbereiten“ (28.12.) und „Weihnachts-Aktion aufräumen“ (02.01.) umgeschrieben – kein Neustart im privaten Konto.
 - Alte Kampagnen nie wieder einschalten. Offene Rechnung/Zahlungsmittel im privaten Konto nach letzter Abbuchung prüfen.
+
+## 28.12.2026 – Werbepause auf unbestimmte Zeit (Alex: „Erstmal keine Werbung irgendwo“)
+- Keine Anzeigen auf Meta, Google oder anderswo starten, vorbereiten oder vorschlagen, bis Alex ausdrücklich wieder Werbung will. Neujahrs-Konzept nicht weiterverfolgt.
+- Stand (Windsor, 01.10.–28.12.): Meta 313,86 € / 11 Formular-Leads (davon 10 aus „Anfragen-Formular“, 94,67 € = 9,47 € je Lead), Google 176,66 € / 304 Klicks / 3 Conversions. Alle Kampagnen pausiert.
+- Vor einem Neustart: Geschäfts-Werbekonto in Windsor verbinden (verbunden ist nur das private).
