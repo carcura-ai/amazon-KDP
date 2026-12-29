@@ -47,3 +47,13 @@ Live-Änderungen nur nach Freigabe von Alex.
 1. „Fragen?“-Knopf am Handy ausblenden, Startseiten-Zeile kürzen auf „Walterschen · Westerwald“.
 2. Tote Adressen entfernen.
 3. Die 6 Seiten in der Search Console zur Indexierung einreichen (macht Alex) und intern besser verlinken.
+
+## 29.12.2026 – umgesetzt (Freigabe Alex, alles live nachgelesen)
+
+- „Fragen?“-Knopf unter 780 px ausgeblendet; Startseiten-Zeile „Walterschen · Westerwald“; „Budget knapp?“ von oben ans Ende verschoben (Start, Innenreinigung).
+- Widersprüche behoben: Innenreinigung überall 2–3 Stunden; leichte Flecken enthalten, Nassreinigung der Polster +70 €; Wohnmobil innen + außen auf der Keramikseite 480 statt 200 €; Tippfehler „abab 60 €“.
+- Keramikseite: neue Überschrift und verständlicher Einstieg. Keramik und Politur zeigen oben „ab 990 €“ bzw. „ab 480 €“ statt „Fahrzeug wählen“ (in den Preiszeilen löst das erst Plugin 1.3.0).
+- § 19 UStG auf anfragen und hol-und-bringservice ergänzt; `valueAddedTaxIncluded` aus den strukturierten Daten entfernt.
+- Neue Seite `/fahrzeugaufbereitung-bad-marienberg/` (ID 2141), in der Sitemap, verlinkt von Start, Hachenburg, Wissen. Grund: 110 Einblendungen in 28 Tagen für „bad marienberg“ auf Position 20–47.
+- Tote Bildadressen bewusst gelassen: Bilder sind auf Unterseiten per CSS ausgeblendet.
+- Offen bei Alex: Plugin 1.3.0 hochladen, 7 Seiten in der Search Console einreichen (die 6 vom 28.12. und Bad Marienberg).

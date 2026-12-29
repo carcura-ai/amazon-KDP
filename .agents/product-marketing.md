@@ -49,7 +49,9 @@ Stand 12/2026: keine bezahlte Werbung, bis der Nutzer es ausdrücklich will. Reg
 |---|---|---|---|---|
 | 2026-12-29 | Engpass ist die Sichtbarkeit: bei „fahrzeugaufbereitung westerwald“ und „autoaufbereitung westerwald“ Platz 49–52, bei „carcura“ Platz 2 | Search Console, 28 Tage: 401 Einblendungen, 0 Klicks | SEO, Inhalte | active |
 | 2026-12-29 | Besucher klappen Preise und Fragen auf, schreiben aber selten | GA4, 28 Tage, nur mit Einwilligung: 76 Aufklapper, 8 Kontakt-Klicks (WhatsApp + Telefon) | Website | watch |
-| 2026-12-29 | Suchen nach Bad Marienberg ohne passende Platzierung | Search Console: 110 Einblendungen, Platz 20–47 | Ortsseiten | watch |
+| 2026-12-29 | Suchen nach Bad Marienberg ohne passende Platzierung | Search Console: 110 Einblendungen, Platz 20–47 | Ortsseiten | watch, Seite seit 29.12.2026 online |
+| 2026-12-29 | Innenreinigung dauert 2–3 Stunden; leichte Flecken sind enthalten, Nassreinigung der Polster +70 € | Angabe Alex | alle Texte | active |
 
 ## Changelog
 - v1 (2026-12-29) — Erste Fassung aus Website, Bewertungen, Search Console und GA4.
+- v1.1 (2026-12-29) — Dauer und Flecken festgelegt, Seite Bad Marienberg online.

@@ -618,3 +618,7 @@ Quelle: coreyhaines31/marketingskills, Commit `52e78c716af7` (21.12.2026), MIT. 
 | product-marketing | PASS | nicht installiert | Nur die Vorlage genutzt: `.agents/product-marketing.md` |
 
 Übernommene Dateien gelesen: keine Skripte, keine Netzwerkbefehle, keine versteckten Anweisungen.
+
+## 29.12.2026 – Virality Predictor (Higgsfield), aus Reel DhgpH1EOB0O
+
+**Nicht installiert.** Laut Anbieterseite Beta nur in bezahlten Tarifen, Konto und Upload der Videos nötig, keine veröffentlichte Trefferquote. Vermutlich auf Metas TRIBE v2 aufgebaut (Lizenz nur nicht-kommerziell), nicht bestätigt. Stattdessen eigenes `reel-studio/projekte/lichtfigur/kit/vorabcheck.py`: Bewegung je Sekunde, Standbilder, Tonlücken. Nur ein Hinweis, keine Vorhersage.
