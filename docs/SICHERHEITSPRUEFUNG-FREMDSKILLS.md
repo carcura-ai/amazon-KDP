@@ -603,3 +603,18 @@ Beschreibungen auf kurze deutsche Fassungen umgestellt (Kontextkosten).
 - **Lizenz (Entwurf des Verkäufers):** persönliche Nutzung und eigene Videos (auch kommerziell) erlaubt; Weitergabe, Veröffentlichung oder Weiterverkauf des Skills verboten. → nur in diesem privaten Repo, nie öffentlich teilen.
 - **Nicht übernommen ins Git:** Beispielbilder (*.jpg/*.png, ~9 MB, „keine Medien im Repo“) und `brand.json` (wird per Interview angelegt).
 - **Ergebnis:** installiert in `.claude/skills/master-animated-shorts/`, mit Projekt-Vorrang-Hinweis.
+
+## Marketing-Skills aus Reel DhgTUF1uICd (@ozdepartment) – geprüft 29.12.2026
+
+Quelle: coreyhaines31/marketingskills, Commit `52e78c716af7` (21.12.2026), MIT. Direkt aus der Originalquelle geklont, nicht über Kommentar-Link oder `npx skills add`.
+
+| Skill | Auditor | Entscheidung | Grund |
+|---|---|---|---|
+| copywriting | PASS | **installiert, angepasst** | 3-Fragen-Test und Regeln für belegbare Aussagen ergänzen `ghost`. `ai-tells.md` (doppelt mit ghost) und `natural-transitions.md` nicht übernommen |
+| marketing-psychology | PASS | **installiert, angepasst** | Neu; mit UWG-/PAngV-Grenzen |
+| ad-creative | PASS | **installiert, gekürzt** | Hook-System und Überschriften; Werkzeug-, Bild-KI- und Massenproduktions-Teile weggelassen (nicht gelesen, nicht übernommen) |
+| content-strategy | – | bereits installiert (06.12.2026) | – |
+| seo-audit | PASS | **weiter abgelehnt** | Doppelt mit `agency-website-builder` und `local-seo-manager` |
+| product-marketing | PASS | nicht installiert | Nur die Vorlage genutzt: `.agents/product-marketing.md` |
+
+Übernommene Dateien gelesen: keine Skripte, keine Netzwerkbefehle, keine versteckten Anweisungen.
