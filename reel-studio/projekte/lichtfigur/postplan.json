@@ -9,7 +9,7 @@
  {"tag": "2027-01-01", "ordner": "11-gym", "video": "11_17_dollar_workout.mp4", "cover_ms": 900, "media_id": null},
  {"tag": "2027-01-02", "ordner": "12-minimum", "video": "12_minimum_payment.mp4", "cover_ms": 900, "media_id": null},
  {"tag": "2027-01-03", "ordner": "13-same-average", "video": "13_same_average.mp4", "cover_ms": 100, "media_id": null},
- {"tag": "2027-01-04", "ordner": "03-nine", "video": "03_round_it_up.mp4", "cover_ms": 3000, "media_id": null},
- {"tag": "2027-01-05", "ordner": "07-pengo", "video": "07_money_is_trust.mp4", "cover_ms": 3000, "media_id": null},
- {"tag": "2027-01-06", "ordner": "04-first", "video": "04_drop_it_first.mp4", "cover_ms": 3000, "media_id": null}
+ {"tag": "zurueckgestellt", "ordner": "03-nine", "video": "03_round_it_up.mp4", "cover_ms": 3000, "media_id": null},
+ {"tag": "zurueckgestellt", "ordner": "07-pengo", "video": "07_money_is_trust.mp4", "cover_ms": 3000, "media_id": null},
+ {"tag": "zurueckgestellt", "ordner": "04-first", "video": "04_drop_it_first.mp4", "cover_ms": 3000, "media_id": null}
 ]

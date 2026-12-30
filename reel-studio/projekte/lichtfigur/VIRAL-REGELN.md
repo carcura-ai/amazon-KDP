@@ -26,6 +26,12 @@ Faustwerte aus Blogs (z. B. „70–80 % angesehen“) sind Meinung, kein Maßst
 8. **Schablone vermeiden:** Aufbau, Szenen und Themen wechseln (Rätsel, Entscheidung, Geschichte, Spiel).
 9. Fakten mit Quelle. Nichts aus fremden Videos übernehmen außer der Machart.
 
+## Aus eigenen Zahlen (30.12.2026) – geht vor
+- **Erster Satz stellt den Zuschauer vor eine Entscheidung oder ein Rätsel** („Would you …?“, „Find it.“, „What do you take?“). Nie mit einer Meldung über Banken, Forscher oder andere Leute anfangen.
+- Ziel: weggewischt unter 35 % (`media_reel_skip_rate`), Ø Wiedergabe über 50 % der Länge. Vergleich nur mit eigenen Videos, Instagram nennt keinen Richtwert.
+- **Grund zum Weiterschicken einbauen:** Streitfrage, Rätsel oder „kennst du auch so jemanden“ im Video selbst, nicht nur in der Beschreibung.
+- Recherche 30.12.: Mosseri nennt Wiedergabedauer, Likes, Weiterleitungen (01/2025), dazu Originalität und Aktualität (09/2026, über Zweitquellen). KI-Hinweise senken die Reichweite laut Instagram nicht (TechCrunch, 02.12.2026). Zahlen wie „200-Aufrufe-Sperre“ oder „Teilen zählt 3–5-fach“ sind unbelegt. Test-Reels brauchen Follower (200 oder 1.000, Quellen uneins).
+
 ## Offene Schleifen (Alex, 28.12.2026, Reel DgwBNw0RkcV von seo.bros, 580.456 Aufrufe) – Pflicht für jedes Skript
 Prinzip: Etwas sagen, das „Moment, was?“ auslöst. Dann antworten, und die Antwort löst das nächste „Moment, was?“ aus. Bis zum Schluss ist immer genau eine Frage offen.
 1. Skript Zeile für Zeile prüfen: **Welche Frage beantwortet der Satz, welche öffnet er?** Öffnet er keine und ist nicht der letzte, umschreiben oder streichen.
