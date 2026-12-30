@@ -1,7 +1,7 @@
 # 39b-rennen
 Pick a color before they drop. 🔴🟡🟢🔵🟣⚪
 
-No cutting, no second try. The physics decide.
+Pegs, ramps, spinners. After the drop, only physics decides.
 
 Did your color win? 👇
 
