@@ -21,6 +21,8 @@ Ein Video pro Tag, gebaut einmal pro Woche als Paket (sonntags 11:41 Uhr, geplan
 ## Technik (am 25.12.2026 getestet)
 - Windsor: Connector `instagram`, Konto `countthezeros`, ID 17841479802568577. Verbunden, Lesen geht (`media_views`, `media_reach`, `media_reel_avg_watch_time` in Millisekunden, `media_saved`, `media_shares`). Follower je Reel gibt es nicht.
 - Upload: `upload_files` (Aktion `upload_video`) liefert einen Link, dann `curl -F 'file=@video.mp4;type=video/mp4' <Link>` ergibt die `video_url` (30 Min. gültig). Damit `create_video_post` mit `caption` und `is_ai_generated: true`. Der Upload-Test lief, das Veröffentlichen selbst ist noch nicht getestet.
+- Upload-Fehler „keeping as many uploaded videos as it can“ (30.12.2026): Speicher bei Windsor voll, nichts veröffentlicht. Alle 3 Min. mit demselben Link wiederholen (60 Min. gültig), klappte nach rund 5 Min.
+- `create_video_post` meldet oft Zeitüberschreitung, obwohl es klappt: `get_action_history` prüfen, nie blind wiederholen.
 - Aufrufwerte direkt nach dem Posten sind verzögert (0 Aufrufe trotz Wiedergabedauer), deshalb erst ab 48 Std. werten.
 
 ## Reaktionsregeln (eigene Startwerte vom 25.12.2026, ab 20 Videos durch den Kanal-Median ersetzen)
