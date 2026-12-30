@@ -1,0 +1,20 @@
+// Tversky & Kahneman, Science 1981, Problem 8/9: Schein verloren 88 % gehen trotzdem, Karte verloren 46 %
+const DUR=36.2;
+S('you',t=>{gl();base();man(270,{al:[1.9,.6],ar:[1.9,.6],nod:.4});ticket(740,820+12*Math.sin(t*3),1.05,{r:.1*Math.sin(t*2),al:.95});cross(740,820,150,1,'#fff',22);big('LOST $10')});
+S('do',t=>{gl();base();man(270,{ar:[1.2+.1*Math.sin(t*6),.3]});ticket(740,820,P('buy'),{r:-.05});big('BUY ANOTHER?',{k:K('buy')})},'buy:cash one:pop');
+S('now',t=>{base();man(540,{ar:[2.2,.3]});big('ONE CHANGE',{k:K('change')})},'change:stamp');
+S('you#3',t=>{base();man(270);ticket(740,820,1,{f:'#3a3a3a'});big('NO TICKET YET',{k:K('no')})},'no:pop');
+S('but',t=>{base();const k=p(t,Q('lose'),1.1);man(270,{look:1.5,al:[1.6*K('lose'),.5],ar:[1.6*K('lose'),.5]});bill(640+260*k,760+240*k+40*Math.sin(t*7),.75,'$10',{r:k*2.2});big('-$10',{c:GOLD,k:K('ten-dollar#2')})},'lose:whip bill:stamp');
+S('do#2',t=>{base();man(540,{al:[1.4,.9],ar:[1.4,.9]});card(200,760,250,140,'GO',{g:1,s:P('still')});card(880,760,250,140,'HOME',{s:P('go')});big('STILL GO?',{k:K('still')})},'still:pop go:impact');
+S('scientists',t=>{base();man(200);man(880,{hero:0,v:180});ticket(540,680,.7*P('both'));bill(540,880,.7*P('questions'),'$10');big('BOTH QUESTIONS',{k:K('both')})},'both:pop questions:pop');
+S('lost#2',t=>{pct(88,'eighty-eight','LOST THE BILL: STILL WENT')},'eighty-eight:impact',{nofl:1});
+S('lost#3',t=>{pct(46,'forty-six','LOST THE TICKET: STILL WENT',{c:'#fff'})},'forty-six:drop',{nofl:1});
+S('same',t=>{base();bill(290,800,.85,'$10',{al:1-.75*K('gone')});ticket(790,800,.85,{al:1-.75*K('gone')});big(ON('gone')?'GONE':'SAME $10',{k:ON('gone')?K('gone'):K('same')})},'same:pop gone:boom');
+S('so',t=>{gl();base();man(540,{al:[1.3,1],ar:[1.3,1]});big('WHY?',{c:GOLD,k:K('why')})},'why:impact');
+S('your#2',t=>{kopf(540,800,250,()=>{eimerK(455,'CASH',.8);eimerK(625,'FUN',.25)});big('SECRET ACCOUNTS',{k:K('secret')})},'secret:pop accounts:ding',{nofl:1});
+S('the#4',t=>{base();const a=K('cash',.8);eimer(290,1.25,'CASH',.85-.12*a);eimer(790,1.25,'FUN',.35);bill(290,lerp(780,560,a),.6,'$10');big('BILL → CASH',{k:K('cash')})},'cash:coin');
+S('the#5',t=>{base();const a=K('fun',.8);eimer(290,1.25,'CASH',.73);eimer(790,1.25,'FUN',.35*(1-a));ticket(790,lerp(780,560,a),.6);big('TICKET → FUN',{k:K('fun')})},'fun:paper');
+S('and',t=>{base();const q=Math.sin(t*30)*8*Math.exp(-Math.max(0,t-Q('empty'))*5);man(250,{look:1.5,nod:.5});eimer(730+q,1.6,'FUN',0);big('EMPTY',{k:K('empty')})},'empty:drop');
+S('so#2',t=>{base();man(330,{ar:[1.1,.8]});bub(690,650,520,170,-150,{k:p(t,Q('i')-.05,.4),text:"I can't afford it",size:62});},'i:pop afford:pop');
+S('ask',t=>{gl();base();eimer(290,1.25,'CASH',.73);eimer(790,1.25,'FUN',.04);const k=Math.sin(t*5);line(540,700,540+110*k,760,14,GOLD);big('WHICH ONE?',{k:K('which')})},'which:stamp talking:ding');
+END();

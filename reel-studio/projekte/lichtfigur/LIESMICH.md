@@ -67,3 +67,11 @@ Dgy7690N2OP und Df5LJlOtXKC waren gesperrt (HTTP 429), noch ansehen. Profilbild:
 - Schnellere Szenenfolge (etwa alle 2 s), Schleife, Aufforderung zum Verschicken in der Beschreibung. Wirkung im Wochenlauf 03.01. mit 02, 09, 10 vergleichen.
 - **Stimme gewählt (28.12.2026):** Nr. 5 Jessa aus 8 Proben, etwa 12 % langsamer als die Probe. 13 bis 16 neu vertont und Bilder angepasst. Musik für Videos über 59 s mit `kit/musik-lang.py` verlängern.
 - Nach dem Reel über offene Schleifen: 13 („Which one?“, „How?“) und 16 („Then they changed one number.“, „Why?“, „And it gets expensive.“) ergänzt; 14 und 15 hatten die Kette schon. Regel in `VIRAL-REGELN.md`.
+
+## Monatsvorrat Januar 2027 (Folgen 19–38, gebaut 30.12.2026)
+
+- Kurze Bauform: `take.txt` → `kit/gen-jessa.py` → `film.js` mit den Bausteinen aus `kit/mehr.js` (`S('stichwort#n', t=>{…}, 'wort:geräusch')` je Szene, am Ende `END()`) → `kit/bogen.sh <ordner>` (Länge, `sfx.json`, Kontaktbogen `s.jpg`) → `kit/fertig.sh <ordner>` (rendern, mischen, `vorrat/`) → `kit/chk.py`, `kit/vorabcheck.py`.
+- `bogen.sh` meldet `SZENE` (Szene kürzer als 0,25 s) und `STICHWORT` (Wort liegt außerhalb der Szene). Beide müssen leer sein. `#n` zählt das n-te Vorkommen des Worts im ganzen Text.
+- Die letzten 0,6 s zeigen wieder Bild 1 (Schleife).
+- Quellen stehen je Folge in `BESCHREIBUNG.md`. Im PDF nachgelesen: 19 (Science 1981), 23, 32, 36. Aus Zweitquellen: 20, 22 (Wikipedia). 24: Höhe der Verluste ist Legende, im Video „the story says“. 37: 72 % nur in drei Ländern gemessen, steht in der Beschreibung.
+- Simulationen: `18-simulationen/` (18a–c) und `39-simulationen-2/` (39a–d).

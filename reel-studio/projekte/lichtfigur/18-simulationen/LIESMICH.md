@@ -1,6 +1,6 @@
 # Drei Simulationen (eigene Mechanik, Farben, Töne)
 
-`bash bau.sh <ringe|takt|faden> <arbeitsordner>` baut ein fertiges Video (1080×1920, 60 B/s, −14 LUFS angestrebt). Nicht im `postplan.json`; erst nach Zusage von Alex.
+`bash bau.sh <ringe|takt|faden> <arbeitsordner>` baut ein fertiges Video (1080×1920, 60 B/s, −14 LUFS angestrebt). Seit 30.12.2026 als 18a, 18b, 18c im `postplan.json` (Monatsvorrat Januar); gültige Beschreibungen in den Ordnern `18a-ringe`, `18b-takt`, `18c-faden`.
 Startwerte in `sim3.cpp` (`SEED`): Ringe 136, Faden 7. Andere Werte ergeben ein anderes Video.
 
 Ton komplett selbst erzeugt (`ton3.py`), keine fremde Musik, keine ElevenLabs-Credits.
