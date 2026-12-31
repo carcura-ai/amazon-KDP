@@ -4,7 +4,7 @@ M=sys.argv[1];J=json.load(open(sys.argv[2]));D=J['dur'];E=[e for e in J['ev'] if
 f=lambda s:f"0:{int(s//60):02d}:{s%60:05.2f}"
 def d(a,b,x,st):
     if b>a:L.append(f"Dialogue: 0,{f(a)},{f(b)},{st},,0,0,0,,{x}")
-H={'ringe':'CAN IT ESCAPE 30 RINGS?','takt':'WAIT UNTIL THEY MEET AGAIN','faden':'IT GROWS WITH EVERY BOUNCE'}[M]
+H={'ringe':'CAN IT ESCAPE 30 RINGS?','takt':'WILL THEY EVER MEET AGAIN?','faden':'WHAT HAPPENS AT 150?'}[M]
 d(0,3.4,r"{\pos(540,350)\fad(0,300)}"+H,'T')
 def z(a,b,l,r,fx=''):
     d(a,b,r"{\pos(560,240)"+fx+"}"+l,'Z');d(a,b,r"{\pos(580,252)}"+r,'M')

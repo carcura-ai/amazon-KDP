@@ -1,6 +1,6 @@
 // Tversky & Kahneman, Science 1981, Problem 8/9: Schein verloren 88 % gehen trotzdem, Karte verloren 46 %
 const DUR=36.2;
-S('you',t=>{gl();base();man(270,{al:[1.9,.6],ar:[1.9,.6],nod:.4});ticket(740,820+12*Math.sin(t*3),1.05,{r:.1*Math.sin(t*2),al:.95});cross(740,820,150,1,'#fff',22);big('LOST $10')});
+S('you',t=>{gl();base();man(270,{al:[1.9,.6],ar:[1.9,.6],nod:.4});ticket(740,820+12*Math.sin(t*3),1.05,{r:.1*Math.sin(t*2),al:.95});cross(740,820,150,1,'#fff',22);big('LOST $10',{y:430});sub('BUY IT AGAIN?',{y:235,z:60})});
 S('do',t=>{gl();base();man(270,{ar:[1.2+.1*Math.sin(t*6),.3]});ticket(740,820,P('buy'),{r:-.05});big('BUY ANOTHER?',{k:K('buy')})},'buy:cash one:pop');
 S('now',t=>{base();man(540,{ar:[2.2,.3]});big('ONE CHANGE',{k:K('change')})},'change:stamp');
 S('you#3',t=>{base();man(270);ticket(740,820,1,{f:'#3a3a3a'});big('NO TICKET YET',{k:K('no')})},'no:pop');

@@ -102,3 +102,8 @@ Vor jeder Animation diese vier Punkte je Szene festlegen (im Code als Kommentar 
 3. **Kamera:** je Szene Startpunkt, Endpunkt und Grund (aufziehen = Zusammenhang zeigen, heranfahren = ins Detail, Neigen = „es wird schlimmer“). Inhalte bleiben auch im Zoom zwischen 14 % und 60 %.
 4. **Ton:** jede große Bewegung hat ein Geräusch. **Eine** Stelle bekommt Stille (0,5–0,7 s, Musik und Effekte aus), direkt vor der Wende, danach ein Einschlag.
 Prüfen: einmal ohne Ton ansehen (versteht man es?), einmal nur hören (trägt der Ton?).
+
+## Regel „Eine Kundenfrage je Reel“ (Nutzer am 31.12.2026, nach Referenzen DhnBN3WN24Q und Dhn0mWvhGx1)
+- Ein Reel beantwortet genau **eine** Frage, die Kunden wirklich stellen („Geht der Hundegeruch wieder raus?“). Frage im ersten Bild, Antwort am Ende, kein zweites Thema.
+- Vergleiche als Rangliste: Sieger bis zum Schluss verdeckt, je Platz ein Bild. Nur mit eigenen, belegbaren Ergebnissen.
+- Die Regeln zu sicherer Zone und Formular-Karte gehen vor.

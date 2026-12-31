@@ -40,6 +40,19 @@ Prinzip: Etwas sagen, das „Moment, was?“ auslöst. Dann antworten, und die A
 4. Bild darf die Antwort nicht vor dem Satz verraten. Die Frage als großes Wort zeigen.
 5. Jede geöffnete Frage wird ehrlich beantwortet, keine leeren Versprechen. Die Auflösung der ersten Frage kommt ganz zum Schluss.
 
+## Eine Frage je Video (Alex, 31.12.2026, Reel DhnBN3WN24Q von speedy_devv) – Pflicht
+Der Anbieter nennt ~3,9 Mio. Aufrufe für „Wie kommt das Muster in die Murmel?“ und 9.787 für „Millionär werden“. Eigene Angaben, er
+verkauft ein Werkzeug, nicht prüfbar. Deshalb: Aufbau übernehmen, Themenwirkung selbst testen.
+1. **Genau eine Hauptfrage.** Sie ist im ersten Bild zu sehen (Wort oder Gegenstand mit Fragezeichen) und spätestens nach rund 5 s gesprochen. Zwischenfragen führen nur zur Antwort hin.
+2. Zuschauer oder ein Gegenstand, den jeder kennt. Nie mit fremden Leuten, einer Studie oder einer bloßen Zahl beginnen.
+3. Die Antwort steht nicht in Titelzeile, Zähler, Vorschaubild oder Beschreibung.
+4. Letztes Bild = erstes Bild. Keine Zusammenfassung am Ende.
+5. **Testreihe Alltagsfragen** („Warum hat … ein …?“) neben den Geldthemen. Start 03.01.2027 mit 40-coin-ridges. Erst nach mindestens drei Folgen urteilen.
+
+## Rangliste mit verdecktem Sieger (Alex, 31.12.2026, Reel Dhn0mWvhGx1 von leo.ai8) – Format zum Testen
+Sieger bleibt verhüllt (Tuch, „?“), nur sein Abstand wird genannt. Dann Platz 5 bis 2 mit je einem Bild und einer eigenen Kategorie, Sieger zuletzt.
+Gemessen: 40 s, im Schnitt 1,9 s je Einstellung, 184 Wörter/min, oben immer eine kurze Zeile. Nur mit belegten Zahlen, eigener Look, keine Figuren von dort.
+
 ## Beschreibung
 Ein überraschender Satz → Frage zum Mitmachen 👇 → „Send this to …“ → höchstens 5 passende Hashtags → Quelle.
 YouTube: Titel als Frage mit Zahl, unter 60 Zeichen (`YOUTUBE-TITEL.txt`). KI-Kennzeichnung einschalten, wo die Plattform sie verlangt.

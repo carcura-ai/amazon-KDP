@@ -4,11 +4,11 @@ f=lambda s:f"0:{int(s//60):02d}:{s%60:05.2f}"
 def d(a,b,x,st,y,fx=''):
     if b-a>.02:L.append(f"Dialogue: 0,{f(a)},{f(b)},{st},,0,0,0,,{{\\an5\\pos(540,{y}){fx}}}{x}")
 pop=r'\fscx116\fscy116\t(0,180,\fscx100\fscy100)'
-d(0,3.2,{'milliarde':'$1 DOUBLES EVERY BOUNCE','rennen':'PICK A COLOR','letzter':'WHICH COLOR SURVIVES?','gebiet':'WHO TAKES THE MOST?'}[M],'T',{'rennen':400}.get(M,365),r'\fad(0,250)')
+d(0,3.2,{'milliarde':'HOW MANY BOUNCES TO $1B?','rennen':'PICK A COLOR','letzter':'WHICH COLOR SURVIVES?','gebiet':'WHO TAKES THE MOST?'}[M],'T',{'rennen':400}.get(M,365),r'\fad(0,250)')
 if M=='milliarde':
     Q=[(0,0)]+[(e[0],int(e[2])) for e in J['ev'] if e[1]==1]
     for i,(a,n) in enumerate(Q):
-        b=Q[i+1][0] if i+1<len(Q) else D;d(a,b,f'${2**n:,}','G' if n==30 else 'Z',245,pop if n else '');d(max(a,3.2),b,f'BOUNCE {n} / 30','M',365)
+        b=Q[i+1][0] if i+1<len(Q) else D;d(a,b,f'${2**n:,}','G' if n==30 else 'Z',245,pop if n else '');d(max(a,3.2),b,f'DOUBLED {n}×','M',365)
 elif M=='letzter':
     Q=[(0,10)]+[(e[0],int(e[2])) for e in J['ev'] if e[1]==1]
     for i,(a,n) in enumerate(Q[:-1]):d(a,Q[i+1][0],f'{n} LEFT','Z',245,pop if i else '')

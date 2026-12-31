@@ -1,0 +1,21 @@
+// DellaVigna & Malmendier, AER 2006: über 70 $/Monat, 4,3 Besuche, über 17 $ je Besuch, 10er-Karte 10 $ (im PDF nachgelesen)
+const DUR=36.4;
+const db=(x,y,s,r=0,col='#fff')=>at(x,y,s,()=>{line(-70,0,70,0,16,'#9a9a9a');[[-78,92],[78,92],[-104,62],[104,62]].forEach(([q,h])=>{rr(q-13,-h/2,26,h,8);c.fillStyle=col;c.fill()})},r);
+const mill=(x,s,t,v=255)=>at(x,FL,s,()=>{rr(-190,-44,330,40,16);c.fillStyle='#161616';c.fill();c.strokeStyle=g(v);c.lineWidth=7;c.stroke();for(let i=0;i<7;i++){const q=((i*48-t*190)%330+330)%330-180;if(q<128)line(q,-24,q+14,-24,6,g(v*.45))}line(130,-36,170,-300,13,g(v));line(170,-300,104,-290,13,g(v));rr(138,-358,64,60,10);c.fillStyle='#0b0b0b';c.fill();c.strokeStyle=g(v);c.lineWidth=6;c.stroke()});
+const run=(x,y,h,t,o={})=>fig(x,y-Math.abs(Math.sin(t*8))*14,h,{walk:t*8,lean:.1,look:1.4,al:[.5+.6*Math.sin(t*8),1.2],ar:[.5-.6*Math.sin(t*8),1.2],...o});
+const wahl=()=>{card(290,800,410,300,'$70',{s:1});card(790,800,410,300,'$10',{g:1,s:1});lab('PER MONTH',290,1010,44,'#fff');lab('PER VISIT',790,1010,44,GOLD)};
+S('the',t=>{gl();base(440);wahl();big('WHICH ONE?')});
+S('which',t=>{gl();base();man(540,{al:[1.4,.9],ar:[1.4,.9]});card(180,720,270,150,'$70/MO',{s:P('which')});card(900,720,270,150,'$10',{g:1,s:P('one')});big('YOU?',{k:K('take')})},'which:pop one:pop take:impact');
+S('the#2',t=>{base();mill(620,1.25,t);run(570,FL-54,370,t,{hero:1});big(ON('smart')?'SMART, RIGHT?':'UNLIMITED',{k:ON('smart')?K('smart'):K('often')})},'often:pop smart:ding');
+S('researchers',t=>{const n=Math.floor(56*io(p(t,Q('researchers'),1.7)));for(let r=0;r<4;r++)for(let i=0;i<14;i++)if(r*14+i<n)fig(60+i*74,FL-(3-r)*66,130+r*12,{v:110+r*40});big('7,752 MEMBERS',{k:K('thousands')})},'checked:tick thousands:stamp');
+S('how',t=>{gl();base();kal(540,800,1.6,'?','MONTH',{g:1});big('HOW OFTEN?',{k:K('often#2')})},'often#2:pop really:pop go#2:drop');
+S('every',t=>{base();card(290,780,420,220,'EVERY DAY?',{g:1,s:P('every')});card(790,780,420,220,'2× A WEEK?',{s:P('twice')});big('YOUR GUESS',{k:1})},'every:pop twice:pop');
+S('about',t=>{base(440,.14);for(let i=0;i<30;i++){const a=[3,10,17,25].indexOf(i),x=205+(i%6)*134,y=610+Math.floor(i/6)*96,k=a<0?0:out(p(t,Q('four')-.05+a*.13,.25));rr(x-52,y-38,104,76,12);c.fillStyle=k>0?GOLD:'#2a2a2a';c.fill();if(k>0)at(x,y,k,()=>db(0,0,.42,-.4,'#1a1000'))}big('4 TIMES',{k:K('four'),c:GOLD})},'four:drop times:pop month#2:pop',{nofl:1});
+S('so',t=>{gl();base();mill(620,1.25,t);run(570,FL-54,370,t,{hero:1});big('PRICE PER WORKOUT?',{k:K('workout')})},'workout:pop cost:tick them:pop');
+S('more',t=>{gl();bars([[290,235,'$10','PASS','#e6e6e6'],[790,400,'$17+','MONTHLY',GOLD,'seventeen']])},'seventeen:drop ten-dollar:pop',{nofl:1});
+S('why',t=>{gl();base();man(540,{al:[1.5,1],ar:[1.5,1]});big('WHY?',{c:GOLD,k:1})},'why:boom pay:pop');
+S('because',t=>{base();mill(600,1.3,0,170);cross(560,820,190,p(t,Q("don't")-.05,.35),'#fff',28);big('NOT THE GYM',{k:K('gym#3')})},"don't:brk gym#3:stamp");
+S('you#4',t=>{gl();base(230,.2,270);man(270,{look:1.4});const k=P('person');if(k>0){spot(780,FL,300,.35*cl(k));at(780,FL,Math.max(.01,k),()=>{fig(0,0,460,{gold:1,hero:1,al:[2.6,.2],ar:[2.6,.2]})})}big('FUTURE YOU',{c:GOLD,k:K('plan#2')})},'person:pop plan#2:impact');
+S('so#2',t=>{base();man(540,{ar:[2.2,.3]});big('BE HONEST',{k:K('honest')})},'honest:stamp');
+S('how#2',t=>{gl();base();man(270);kal(760,800,1.4*P('often#3'),'?','MONTH',{g:1});big(ON('last')?'LAST MONTH?':'HOW OFTEN?',{k:ON('last')?K('last'):K('often#3')})},'often#3:pop last:pop');
+END();

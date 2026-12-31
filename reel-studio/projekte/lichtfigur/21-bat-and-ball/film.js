@@ -1,7 +1,7 @@
 // Frederick 2005 (Cognitive Reflection Test): Ball 0,05 $, Schläger 1,05 $
 const DUR=29.0;
 const bb=(a=1,b=1)=>{keule(400,820,.95*a,-.5);baseb(830,900,105*b)};
-S('a',t=>{gl();base(420);bb();big('$1.10',{c:GOLD});sub('BOTH TOGETHER',{y:215})});
+S('a',t=>{gl();base(420);bb();big('$1.10',{c:GOLD});sub('BOTH TOGETHER',{y:215});Bg('?',830,700,150,'#fff')});
 S('the',t=>{base(420);bb();const k=K('more');if(k)tag(400,600,k,'+$1.00');big('BAT = BALL + $1',{k:K('more')})},'bat#2:whip more:stamp');
 S('how',t=>{gl();base();baseb(540,790,170*(1+.04*Math.sin(t*6)));big('THE BALL?',{k:K('much')})},'much:pop ball#3:ding');
 S('ten#2',t=>{base();baseb(540,830,140);tag(540,620,1.3*P('ten#2'),'10¢');cross(540,620,190,K('wrong'),'#fff',28);big('WRONG',{k:K('wrong')})},'ten#2:pop wrong:drop');
