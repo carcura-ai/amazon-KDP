@@ -133,6 +133,8 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
 
 ## Zahlungen und Bargeld (vom Nutzer festgelegt, 10.12.2026)
 
+- **In Lexware nur auf ausdrücklichen Auftrag buchen** (Nutzer, 01.01.2027): Ein Kalender- oder Auftragsbuch-Eintrag oder „ist fertig/bezahlt“
+  ist kein Buchungsauftrag. Bekannte, nicht gebuchte Einnahmen in Auswertungen (EÜR) trotzdem offen nennen, nie stillschweigend weglassen.
 - **Keine Rechnungen mit PayPal** (Nutzer, 15.12.2026): Auf Rechnungen nur Überweisung (IBAN), nie PayPal-Link/-QR-Code.
   Vor dem Versenden jede Lexware-Rechnung als PDF prüfen (`pdftotext … | grep -i paypal` muss leer sein).
 - **Flatpay-/Kartenbelege sind Einnahmen** (Fehler 10.12.2026: per `lexware.py upload` als Ausgabe gelandet). Nie über `upload`
