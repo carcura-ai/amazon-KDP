@@ -47,7 +47,8 @@ verkauft ein Werkzeug, nicht prüfbar. Deshalb: Aufbau übernehmen, Themenwirkun
 2. Zuschauer oder ein Gegenstand, den jeder kennt. Nie mit fremden Leuten, einer Studie oder einer bloßen Zahl beginnen.
 3. Die Antwort steht nicht in Titelzeile, Zähler, Vorschaubild oder Beschreibung.
 4. Letztes Bild = erstes Bild. Keine Zusammenfassung am Ende.
-5. **Testreihe Alltagsfragen** („Warum hat … ein …?“) neben den Geldthemen. Start 03.01.2027 mit 40-coin-ridges. Erst nach mindestens drei Folgen urteilen.
+5. **Drei Einstiege je Video** schreiben (Alex, 01.01.2027, Reel DhR01FsypuV), den stärksten nehmen und die anderen zwei in `EINSTIEGE.txt` im Folgenordner notieren, für spätere Neufassungen.
+6. **Testreihe Alltagsfragen** („Warum hat … ein …?“) neben den Geldthemen. Start 03.01.2027 mit 40-coin-ridges. Erst nach mindestens drei Folgen urteilen.
 
 ## Rangliste mit verdecktem Sieger (Alex, 31.12.2026, Reel Dhn0mWvhGx1 von leo.ai8) – Format zum Testen
 Sieger bleibt verhüllt (Tuch, „?“), nur sein Abstand wird genannt. Dann Platz 5 bis 2 mit je einem Bild und einer eigenen Kategorie, Sieger zuletzt.
