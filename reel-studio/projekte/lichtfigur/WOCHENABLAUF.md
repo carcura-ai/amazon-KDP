@@ -56,4 +56,4 @@ Nie: Aufrufe/Follower kaufen, Follow-für-Follow, schwache Videos massenhaft neu
 
 ## Weitere Kanäle (geprüft 25.12.2026, noch nicht eingerichtet)
 - TikTok `countthezeros`: kein Konto gefunden, wahrscheinlich frei. YouTube `@countthezeros`: vergeben (Pete Cuthbert). Frei laut 404: `@countthezeros_`, `@countthezerosofficial`, `@countthezeros.money`. Endgültig erst bei der Anmeldung sicher.
-- Weg: Buffer (Gratis-Tarif, 3 Kanäle, 10 geplante Beiträge je Kanal, Connector vorhanden, Video-Upload möglich). Windsor könnte auch posten, ist aber mit 3 von 3 Quellen voll, nächster Tarif 118 $/Monat.
+- Weg (01.01.2027 getestet): Buffer verbunden (Kanal „Count the zeros“, 6b37ff36ff36e1dda2778597), aber Gratis-Tarif postet auf YouTube NICHT automatisch (Fehler 400), nur mit Erinnerung. Kostenlos geht Windsor `youtube` / `upload_video`, dafür muss eine der 3 Quellen weichen (Vorschlag: Google Ads). Wartet auf Alex.
