@@ -65,3 +65,4 @@ umleiten und Links Startseite → 1048 auf die Ortsseiten umstellen.
 - Interne Links: 1048 → Bad Marienberg, Flecken, Tierhaare, Geruch, Galerie; 1261 → Flecken, Tierhaare.
 - Ende Januar prüfen: Positionen von Startseite und 1048. Bleibt 1048 hinter 30, 301 auf die Startseite vorschlagen.
 - Nicht indexiert: Flecken, Tierhaare, Geruch, Hachenburg, Asbach, Bad Marienberg, Galerie. Alex beantragt die Indexierung in der Search Console.
+- 01.01.2027 abends: Alex hat die Indexierung für alle 7 Seiten beantragt. Status beim Website-Check am 18.01. prüfen. Preis-Plugin 1.3.0 live geprüft: kein „Fahrzeug wählen“ mehr.
