@@ -1,5 +1,5 @@
 // DellaVigna & Malmendier, AER 2006: über 70 $/Monat, 4,3 Besuche, über 17 $ je Besuch, 10er-Karte 10 $ (im PDF nachgelesen)
-const DUR=36.4;
+const DUR=38.6;
 const db=(x,y,s,r=0,col='#fff')=>at(x,y,s,()=>{line(-70,0,70,0,16,'#9a9a9a');[[-78,92],[78,92],[-104,62],[104,62]].forEach(([q,h])=>{rr(q-13,-h/2,26,h,8);c.fillStyle=col;c.fill()})},r);
 const mill=(x,s,t,v=255)=>at(x,FL,s,()=>{rr(-190,-44,330,40,16);c.fillStyle='#161616';c.fill();c.strokeStyle=g(v);c.lineWidth=7;c.stroke();for(let i=0;i<7;i++){const q=((i*48-t*190)%330+330)%330-180;if(q<128)line(q,-24,q+14,-24,6,g(v*.45))}line(130,-36,170,-300,13,g(v));line(170,-300,104,-290,13,g(v));rr(138,-358,64,60,10);c.fillStyle='#0b0b0b';c.fill();c.strokeStyle=g(v);c.lineWidth=6;c.stroke()});
 const run=(x,y,h,t,o={})=>fig(x,y-Math.abs(Math.sin(t*8))*14,h,{walk:t*8,lean:.1,look:1.4,al:[.5+.6*Math.sin(t*8),1.2],ar:[.5-.6*Math.sin(t*8),1.2],...o});
@@ -18,4 +18,5 @@ S('because',t=>{base();mill(600,1.3,0,170);cross(560,820,190,p(t,Q("don't")-.05,
 S('you#4',t=>{gl();base(230,.2,270);man(270,{look:1.4});const k=P('person');if(k>0){spot(780,FL,300,.35*cl(k));at(780,FL,Math.max(.01,k),()=>{fig(0,0,460,{gold:1,hero:1,al:[2.6,.2],ar:[2.6,.2]})})}big('FUTURE YOU',{c:GOLD,k:K('plan#2')})},'person:pop plan#2:impact');
 S('so#2',t=>{base();man(540,{ar:[2.2,.3]});big('BE HONEST',{k:K('honest')})},'honest:stamp');
 S('how#2',t=>{gl();base();man(270);kal(760,800,1.4*P('often#3'),'?','MONTH',{g:1});big(ON('last')?'LAST MONTH?':'HOW OFTEN?',{k:ON('last')?K('last'):K('often#3')})},'often#3:pop last:pop');
+S("write#1",t=>ruf('kommentar',"write#1"),"write#1:pop");
 END();

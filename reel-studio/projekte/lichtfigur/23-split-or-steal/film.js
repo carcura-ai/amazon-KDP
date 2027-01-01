@@ -1,5 +1,5 @@
 // Golden Balls: van den Assem, van Dolder, Thaler, Management Science 2012: 53 % kooperieren
-const DUR=33.4;
+const DUR=34.8;
 const paar=(a={},b={})=>{base(440,.22);man(230,{look:1.3,...a});fig(850,FL,400,{v:175,look:-1.3,...b})};
 const topf=(s=1)=>{for(let i=0;i<4;i++)bill(540+(i%2?16:-16),900-i*42,.62*s,'$25K',{size:80})};
 S('one',t=>{gl();paar();topf();card(230,560,280,130,'SPLIT',{g:1});card(850,560,280,130,'STEAL');big('$100,000',{c:GOLD})});
@@ -15,4 +15,5 @@ S('and#3',t=>{base();man(540,{look:0});for(const d of[-1,1])line(540+d*lerp(400,
 S('whatever',t=>{base();[['HE SPLITS','$50K','$100K'],['HE STEALS','$0','$0']].forEach(([l,a,b],i)=>{const y=660+i*230,k=P(i?'stealing':'whatever');if(!k)return;lab(l,210,y,40,'#fff');card(480,y,210,140,a,{s:k});card(780,y,250,140,b,{g:1,s:k})});lab('SPLIT',480,545,38);lab('STEAL',780,545,38,GOLD);big('NEVER LESS',{k:K('never'),y:400})},'whatever:pop stealing:pop never:stamp');
 S('so',t=>{paar({walk:t*8,look:-1,nod:.5},{walk:t*8,look:1,nod:.5});big('$0 + $0',{k:K('nothing')})},'clever:pop nothing:boom');
 S('who',t=>{gl();base();man(540,{ar:[1.3,.6],al:[1.3,.6]});c.fillStyle='#8c8c8c';c.beginPath();c.ellipse(850,1000,120,38,0,0,7);c.fill();c.fillStyle='#C62F2B';c.beginPath();c.ellipse(850,970+6*Math.sin(t*6),92,46,0,0,7);c.fill();big('WHO DO YOU TRUST?',{k:K('trust')})},'trust:stamp button:pop');
+S("send#1",t=>ruf('senden',"send#1"),"send#1:whoosh");
 END();

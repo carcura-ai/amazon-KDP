@@ -54,6 +54,13 @@ verkauft ein Werkzeug, nicht prüfbar. Deshalb: Aufbau übernehmen, Themenwirkun
 Sieger bleibt verhüllt (Tuch, „?“), nur sein Abstand wird genannt. Dann Platz 5 bis 2 mit je einem Bild und einer eigenen Kategorie, Sieger zuletzt.
 Gemessen: 40 s, im Schnitt 1,9 s je Einstellung, 184 Wörter/min, oben immer eine kurze Zeile. Nur mit belegten Zahlen, eigener Look, keine Figuren von dort.
 
+## Aufruf am Ende (Alex, 01.01.2027) – Pflicht für jedes neue Video
+1. Letzter Satz ruft zu **genau einer** Sache auf: kommentieren **oder** an einen bestimmten Freund schicken. Etwa halb/halb, nie beides.
+2. Kommentieren nur mit echter Frage aus dem Video („Write your number in the comments“). Nie „Type YES“, kein Stichwort gegen Belohnung: Meta wertet solche Köder-Kommentare laut eigener Aussage nicht wie echte.
+3. Schicken immer an jemand Konkretes („the friend who loves a discount“), nicht „share this“.
+4. Folgen mit Jessa: `kit/aufruf.py` (Satz + Szene, 2–3 s), danach Schleife zum Anfang. Simulationen: `kit/ruftext.py` (Text bei 3,5–7,5 s und in den letzten 4 s).
+5. In der Wochenauswertung Kommentare und Weiterleitungen je 1.000 Aufrufe vergleichen: Kommentar-Aufruf gegen Schick-Aufruf, und mit den Videos vor dem 01.01.2027.
+
 ## Beschreibung
 Ein überraschender Satz → Frage zum Mitmachen 👇 → „Send this to …“ → höchstens 5 passende Hashtags → Quelle.
 YouTube: Titel als Frage mit Zahl, unter 60 Zeichen (`YOUTUBE-TITEL.txt`). KI-Kennzeichnung einschalten, wo die Plattform sie verlangt.

@@ -1,5 +1,5 @@
 // 100 × 1,5 × 0,5 = 75; nach −50 % braucht es +100 %
-const DUR=24.9;
+const DUR=27.6;
 const zz=(k,o={})=>{achse();const f=q=>q<.5?lerp(180,330,q*2):lerp(330,120,(q-.5)*2);return kurve(f,k,o.c||GOLD,14)};
 S('you',t=>{gl();zz(1);Bg('+50%',420,640,84,'#fff');Bg('-50%',850,760,84,'#fff');big('$100 → ?',{c:GOLD})},'',{nofl:1});
 S('it',t=>{zz(.5*K('up',.9));big('+50%',{c:GOLD,k:K('fifty')})},'up:whip fifty:cash',{nofl:1});
@@ -14,4 +14,5 @@ S('lose',t=>{base(420,.16);bar(540,300,lerp(440,220,K('half#2',.5)),'#cfcfcf');b
 S('and',t=>{gl();base(420,.16);const k=K('hundred#3',.7);bar(540,300,lerp(220,440,k),GOLD);arrowUp(800,FL-220,FL-440,k);big('NEED +100%',{c:GOLD,k:K('hundred#3')})},'hundred#3:impact');
 S('just',t=>{base();man(540,{walk:t*9});big('BACK TO ZERO',{k:K('zero')})},'back:pop zero:drop');
 S('remember',t=>{gl();base();const x=380+30*Math.sin(t*8);man(x,{walk:t*15,lean:.18,ar:[1.6,.2]});bill(780+20*Math.sin(t*5),720+30*Math.sin(t*7),.8,'BIG WIN',{size:46});big('REMEMBER',{k:K('remember')})},'remember:stamp chase:whip win:cash');
+S("send#1",t=>ruf('senden',"send#1"),"send#1:whoosh");
 END();

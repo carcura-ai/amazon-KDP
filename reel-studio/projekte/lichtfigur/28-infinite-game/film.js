@@ -1,5 +1,5 @@
 // St.-Petersburg-Spiel (Nikolaus Bernoulli 1713): Start 2 $, Kopf verdoppelt, Erwartungswert unendlich, 50 % enden bei 2 $
-const DUR=33.6;
+const DUR=36.0;
 const muenze=(x,y,r,v,s)=>coinF(x,y,r,v,s||(Math.cos(v)>0?'H':'T'));
 S('i',t=>{gl();base();man(290,{ar:[1.9,.3],look:1.2});muenze(720,700-80*Math.abs(Math.sin(t*2.4)),130,t*7);big('WHAT WOULD YOU PAY?')});
 S('every',t=>{base();const n=1+Math.floor(4*p(t,Q('heads'),1.3));for(let i=0;i<n;i++)muenze(200+i*170,800,72,.2*Math.sin(t*3+i),'H');big('×2',{c:GOLD,z:300,y:480,k:K('doubles')})},'heads:coin doubles:impact');
@@ -15,4 +15,5 @@ S('half',t=>{pct(50,'half','GO HOME WITH $2',{c:'#fff'})},'half:impact two#4:din
 S('this',t=>{base();const w=1;[1713].forEach(()=>0);at(540,790,1,()=>{rr(-260,-190,520,380,14);c.fillStyle='#e9dfc8';c.fill();for(let i=0;i<5;i++)line(-190,-70+i*50,190-(i%2)*70,-70+i*50,9,'#8d7f62');Bg('1713',0,-130,76,'#3a2a14')},.03*Math.sin(t*2));big('300 YEARS OLD',{k:K('three')})},'three:paper');
 S('an',t=>{base();const k=K('leave',.6);man(300,{al:[2*(1-k),.4],ar:[2*(1-k),.4],nod:.8*k});big(ON('leave')?'...AND LEAVE YOU BROKE':'THE AVERAGE PROMISES',{k:ON('leave')?K('leave'):K('average#2')});wallet(760,860,.95,{n:Math.round(4*(1-k))})},'promise:cash leave:whoosh broke:boom');
 S('so#2',t=>{gl();base();man(300,{ar:[1.6,.3]});muenze(740,730-60*Math.abs(Math.sin(t*3)),130,t*7);big('SO?',{k:K('so#2')})},'so#2:pop price:impact');
+S("write#1",t=>ruf('kommentar',"write#1"),"write#1:pop");
 END();

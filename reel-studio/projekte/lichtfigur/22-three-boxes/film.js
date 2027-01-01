@@ -1,5 +1,5 @@
 // Ziegenproblem mit Geld. Wechseln gewinnt 2/3. Granberg & Brown 1995: 13 % von 228 wechselten
-const DUR=31.1;
+const DUR=33.1;
 const dr=(o={})=>{base(460,.2);[190,540,890].forEach((x,i)=>kist(x,1.15,i+1,(o[i+1]||{})))};
 S('three',t=>{gl();dr();Bg('?',190,620+10*Math.sin(t*4),150,GOLD);Bg('?',540,620+10*Math.sin(t*4+1),150,GOLD);Bg('?',890,620+10*Math.sin(t*4+2),150,GOLD);big('$1,000,000',{c:GOLD})});
 S('pick',t=>{gl();const k=Math.floor(t*7)%3;dr({[k+1]:{g:1}});big('PICK ONE',{k:K('pick')})},'pick:stamp');
@@ -14,4 +14,5 @@ S('so#2',t=>{gl();bars([[300,200,'1/3','KEEP','#cfcfcf','other'],[780,400,'2/3',
 S('in#3',t=>{pct(13,'thirteen','SWITCHED',{c:'#fff'})},'thirteen:drop',{nofl:1});
 S('because',t=>{base();man(330,{nod:.8,al:[.5,1.9],ar:[.5,1.9],lean:.1});kist(760,1.3,1,{open:1});big('FEELS WORSE',{k:K('worse')})},'losing:brk worse:boom');
 S('so#3',t=>{gl();base();man(540,{al:[1.4,.9],ar:[1.4,.9]});card(180,740,270,150,'KEEP',{s:P('keep#2')});card(900,740,270,150,'SWITCH',{g:1,s:P('switch#2')});big('YOU?',{k:K('you#3')})},'you#3:impact keep#2:pop switch#2:pop');
+S("tell#1",t=>ruf('kommentar',"tell#1"),"tell#1:pop");
 END();

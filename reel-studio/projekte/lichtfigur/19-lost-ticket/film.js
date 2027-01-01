@@ -1,5 +1,5 @@
 // Tversky & Kahneman, Science 1981, Problem 8/9: Schein verloren 88 % gehen trotzdem, Karte verloren 46 %
-const DUR=36.2;
+const DUR=38.6;
 S('you',t=>{gl();base();man(270,{al:[1.9,.6],ar:[1.9,.6],nod:.4});ticket(740,820+12*Math.sin(t*3),1.05,{r:.1*Math.sin(t*2),al:.95});cross(740,820,150,1,'#fff',22);big('LOST $10',{y:430});sub('BUY IT AGAIN?',{y:235,z:60})});
 S('do',t=>{gl();base();man(270,{ar:[1.2+.1*Math.sin(t*6),.3]});ticket(740,820,P('buy'),{r:-.05});big('BUY ANOTHER?',{k:K('buy')})},'buy:cash one:pop');
 S('now',t=>{base();man(540,{ar:[2.2,.3]});big('ONE CHANGE',{k:K('change')})},'change:stamp');
@@ -17,4 +17,5 @@ S('the#5',t=>{base();const a=K('fun',.8);eimer(290,1.25,'CASH',.73);eimer(790,1.
 S('and',t=>{base();const q=Math.sin(t*30)*8*Math.exp(-Math.max(0,t-Q('empty'))*5);man(250,{look:1.5,nod:.5});eimer(730+q,1.6,'FUN',0);big('EMPTY',{k:K('empty')})},'empty:drop');
 S('so#2',t=>{base();man(330,{ar:[1.1,.8]});bub(690,650,520,170,-150,{k:p(t,Q('i')-.05,.4),text:"I can't afford it",size:62});},'i:pop afford:pop');
 S('ask',t=>{gl();base();eimer(290,1.25,'CASH',.73);eimer(790,1.25,'FUN',.04);const k=Math.sin(t*5);line(540,700,540+110*k,760,14,GOLD);big('WHICH ONE?',{k:K('which')})},'which:stamp talking:ding');
+S("send#1",t=>ruf('senden',"send#1"),"send#1:whoosh");
 END();

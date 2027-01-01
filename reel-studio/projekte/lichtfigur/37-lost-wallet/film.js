@@ -1,5 +1,5 @@
 // Cohn, Maréchal, Tannenbaum, Zünd, Science 2019: 40 % ohne, 51 % mit Geld; 72 % bei viel Geld (in drei Ländern)
-const DUR=29.6;
+const DUR=32.5;
 S('you',t=>{gl();base();man(250,{ar:[1.1,.4],look:1.3});wallet(700,860,1.2);big('GIVE IT BACK?')});
 S('do',t=>{base();man(540,{al:[1.4,.9],ar:[1.4,.9]});wallet(180,760,.55);card(900,740,260,140,'KEEP?',{s:P('back')});big('EMPTY',{k:K('do')})},'do:pop back:impact');
 S('now',t=>{gl();base();const n=Math.round(6*K('full',.8));wallet(540,930,1.15,{n});big('FULL OF CASH',{c:GOLD,k:K('cash')})},'full:whoosh cash:cash');
@@ -14,4 +14,5 @@ S('why',t=>{gl();base();man(540,{al:[1.3,1],ar:[1.3,1]});big('WHY?',{c:GOLD,k:K(
 S('keeping',t=>{base();man(290,{ar:[1.1,.4]});wallet(720,860,1);big('EMPTY: NO BIG DEAL',{k:K('nothing')})},'empty#2:pop nothing:pop');
 S('keeping#2',t=>{base();if(ON('thief'))thief(290,{ar:[1.1,.4]});else man(290,{ar:[1.1,.4]});wallet(720,860,1.1,{n:6});big(ON('thief')?'THIEF':'FULL...',{k:ON('thief')?K('thief'):K('full#2')})},'full#2:cash thief:drop');
 S('and#2',t=>{gl();base();man(290,{look:1.6});rr(610,560,330,530,150);c.fillStyle='#1b1b1b';c.fill();c.strokeStyle=GOLD;c.lineWidth=14;c.stroke();thief(775,{h:360,look:-1.4});big('LIVE WITH THAT GUY',{k:K('live')})},'live:pop guy:stamp');
+S("would#1",t=>ruf('kommentar',"would#1"),"would#1:pop");
 END();

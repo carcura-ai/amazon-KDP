@@ -1,5 +1,5 @@
 // Piratenspiel (Stewart, Scientific American 1999): Vorschlag 98-0-1-0-1, eigene Stimme + 2
-const DUR=39.3;
+const DUR=41.0;
 const crew=(o={})=>{base(480,.2);for(let i=0;i<5;i++)pirat(140+i*200,{h:i?330:380,b:!i,...(o[i]||{})})};
 S('five',t=>{gl();crew();truhe(540,.9);big('HOW MUCH FOR YOU?')});
 S('you',t=>{gl();base();pirat(300,{b:1,h:430,ar:[1.4,.3]});truhe(760,1.35,'100');big('YOU SPLIT IT',{k:K('split')})},'captain:pop split:stamp');
@@ -16,4 +16,5 @@ S('two#2',t=>{crew({2:{al:[2.4,.1]},4:{al:[2.4,.1]},0:{al:[2.4,.1]}});[540,940].
 S("it's",t=>{base();man(540,{h:0.01,hero:0});['98','0','1','0','1'].forEach((s,i)=>{bar(140+i*200,130,[440,4,16,4,16][i],i?'#cfcfcf':GOLD);Bg(s,140+i*200,FL-[490,54,66,54,66][i],80,i?'#fff':GOLD)});big('NOT FAIR',{x:640,m:700,k:K('fair')})},'not#2:pop fair:stamp');
 S("it's#2",t=>{gl();base();pirat(300,{b:1,h:420,ar:[1.4,.3]});pirat(790,{h:370});coinF(560,740,46,t*3,'1');big('WITHOUT YOU?',{c:GOLD,k:K('without#2')})},'get#2:pop without#2:impact');
 S('would#2',t=>{gl();base();pirat(540,{h:400});coinF(840,740,80,t*3,'1');big('1 COIN. YES?',{k:K('yes#3')})},'vote#3:pop yes#3:stamp coin#2:coin');
+S("tell#1",t=>ruf('kommentar',"tell#1"),"tell#1:pop");
 END();

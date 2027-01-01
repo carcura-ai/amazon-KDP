@@ -1,5 +1,5 @@
 // Solnick & Hemenway 1998: rund 50 % wählten 50.000 $ bei 25.000 $ der anderen statt 100.000 $ bei 200.000 $
-const DUR=25.8;
+const DUR=27.6;
 const welt=(x,me,an,l,g=1)=>{bar(x-70,130,me*1.55*g,GOLD);bar(x+80,130,an*1.55*g,'#bdbdbd');Bg('$'+me+'K',x-70,FL-me*1.55*g-40,56,GOLD);Bg('$'+an+'K',x+80,FL-an*1.55*g-40,56,'#ddd');lab('YOU',x-70,FL+44,36,GOLD);lab('THEM',x+80,FL+44,36,'#fff');if(l)lab(l,x,520,46,'#fff')};
 S('you',t=>{gl();base(460,.16);welt(270,50,25,'WORLD A');welt(790,100,200,'WORLD B');big('A OR B?')});
 S('or',t=>{base(460,.16);welt(540,100,Math.max(1,Math.round(200*K('else',.6))),'WORLD B');big('YOU: $100K',{k:K('hundred')})},'hundred:pop else:whoosh two:stamp');
@@ -13,4 +13,5 @@ S('just',t=>{base(420);ped(540,860,260);ped(260,980,200);ped(820,980,200);fig(26
 S('we',t=>{base();wallet(540,860,1.25,{n:3});big('ENOUGH?',{k:K('enough')});},'enough:pop');
 S('we#2',t=>{base(440);man(260,{look:1.8});fig(820,FL,400,{v:170});for(let i=0;i<4;i++)coinS(420,FL-14-i*22,130,i);for(let i=0;i<8*K('more',.6);i++)coinS(660,FL-14-i*22,130,i);big('MORE THAN YOU?',{c:GOLD,k:K('more')})},'more:coin than:pop');
 S('be#2',t=>{gl();base();man(540,{ar:[1.4,1]});big(ON('which#2')?'A OR B?':'BE HONEST',{k:ON('which#2')?K('which#2'):K('honest')})},'honest:pop which#2:stamp');
+S("tell#1",t=>ruf('kommentar',"tell#1"),"tell#1:pop");
 END();

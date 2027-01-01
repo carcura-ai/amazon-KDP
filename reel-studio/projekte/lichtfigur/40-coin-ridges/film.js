@@ -1,5 +1,5 @@
 // Rillen gegen das Abfeilen von Silber/Gold: U.S. Mint. „Über hundert Rillen“ nur im Bild angedeutet, keine Zahl. Dime bis 1964 Silber
-const DUR=43.0;
+const DUR=45.5;
 const mz=(x,y,r,o={})=>at(x,y,o.s??1,()=>{if(o.cut){c.beginPath();c.rect(-r*1.2,-r,r*1.92,r*2.2);c.clip()}const e=.62,h=r*.34,m=o.p?['#d98a50','#8a4a20','#5a2d10']:['#ededed','#a9a9a9','#3a3a3a'];
  c.fillStyle=m[1];c.beginPath();c.ellipse(0,h,r,r*e,0,0,Math.PI);c.lineTo(-r,0);c.lineTo(r,0);c.fill();c.fillRect(-r,0,2*r,h);
  if(!o.p&&!o.glatt)for(let i=1;i<44;i++){const a=i/44*Math.PI,q=Math.cos(a)*r,w=Math.sin(a)*r*e;if((o.k??1)*44>=i)line(q,w+3,q,w+h-1,Math.max(2,r*.022*Math.sin(a)+1.5),m[2])}
@@ -24,4 +24,5 @@ S('but',t=>{base();mz(540,780,280);big('0% SILVER',{k:K('silver#4')})},'today:po
 S('so#2',t=>{gl();base();man(270,{al:[1.4,.8],ar:[1.4,.8]});mz(740,800,200);big('SO WHY KEEP THEM?',{k:K('ridges#3')})},'ridges#3:pop good:pop');
 S('close',t=>{base(440,.12);const k=io(p(t,Q('eyes')-.1,.3));mz(290,800,190);mz(790,800,190,{p:1});c.fillStyle=`rgba(0,0,0,${.72*k})`;c.fillRect(0,0,1080,1920);big(ON('tell')?'YOU CAN FEEL IT':'CLOSE YOUR EYES',{c:ON('tell')?GOLD:'#fff',k:ON('tell')?K('tell'):K('eyes')})},'eyes:boom still:pop tell:ding');
 S('do',t=>{gl();base();man(540,{al:[.5,1.3],ar:[2,.3]});mz(860,640,110,{s:P('one#2')});big('GOT ONE?',{k:K('have#2')})},'have#2:pop pocket:coin');
+S("send#1",t=>ruf('senden',"send#1"),"send#1:whoosh");
 END();

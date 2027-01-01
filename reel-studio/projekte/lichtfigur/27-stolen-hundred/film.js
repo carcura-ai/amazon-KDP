@@ -1,5 +1,5 @@
 // Gestohlener Schein: Schaden 100 $ (70 $ Ware + 30 $ Wechselgeld)
-const DUR=31.4;
+const DUR=33.1;
 S('a',t=>{gl();base(420);laden(780,1.35);thief(290,{ar:[1.6,.3],look:1.2});bill(500,640+10*Math.sin(t*3),.7,'$100',{size:90,r:-.12});big('HOW MUCH LOST?')});
 S('then',t=>{base(420);laden(800,1.3);thief(lerp(80,420,K('comes',1)),{walk:ON('back')?0:t*12,look:1.2});big('HE\'S BACK',{k:K('back')})},'comes:whip back:stamp');
 S('and',t=>{base(420);thief(230,{ar:[1.4,.3],look:1.2});tuete(780,1.3*P('food'),{t:'$70'});bill(500,640,.6*P('it'),'$100',{size:90});big('$70 OF FOOD',{k:K('seventy')})},'seventy:cash food:paper');
@@ -15,4 +15,5 @@ S('seventy#2',t=>{base();tuete(300,1.35*P('seventy#2'),{t:'$70'});[0,1,2].forEac
 S('one#2',t=>{gl();base();laden(540,1.5);big('-$100',{c:GOLD,z:300,y:470,k:K('one#2')})},'one#2:drop');
 S('the#5',t=>{base(420);laden(800,1.3);thief(260,{look:1.2});tuete(500,.8);big('A NORMAL SALE',{k:K('normal')})},'second:pop normal:stamp');
 S('what#2',t=>{gl();base();man(540,{ar:[1.4,1]});big(ON('be')?'BE HONEST':'YOUR FIRST ANSWER?',{k:ON('be')?K('be'):K('first')})},'first:pop be:impact');
+S("write#1",t=>ruf('kommentar',"write#1"),"write#1:pop");
 END();

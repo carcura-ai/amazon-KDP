@@ -1,5 +1,5 @@
 // Monte Carlo 18.08.1913: 26-mal Schwarz (Überlieferung). Jede Drehung ist unabhängig.
-const DUR=33.5;
+const DUR=35.4;
 const reihe=(n,y=560,r=34)=>{for(let i=0;i<n;i++)chip(135+(i%10)*90,y+Math.floor(i/10)*88,r)};
 S('the',t=>{gl();rad_(540,850,220,t*2.6);reihe(10,560);big('RED NEXT?',{c:'#E0423D'})},'',{nofl:1});
 S('do',t=>{gl();base();man(300,{ar:[1.4,.3]});chip(760,780,130*P('red'),'#C62F2B','?');big('BET ON RED?',{k:K('red')})},'bet:pop red:impact');
@@ -16,4 +16,5 @@ S('every',t=>{const x=i=>i?780:300;[0,1].forEach(i=>{const k=P(i?'odds':'spin');
 S('you#2',t=>{base();kopf(540,790,230,()=>{for(let i=0;i<6;i++)chip(430+(i%3)*110,730+Math.floor(i/3)*110,36)});big('A PATTERN',{k:K('pattern')})},'pattern:pop',{nofl:1});
 S('the#6',t=>{rad_(540,810,270,t*3);big('NOTHING',{k:K('nothing')})},'nothing:drop',{nofl:1});
 S('so',t=>{gl();base();man(540,{h:380});for(let i=0;i<5;i++)kal(160+i*190,590,.5*spr(p(t,Q('five')-.05+i*.1,.35)),':(','DAY '+(i+1));big('ARE YOU DUE?',{k:K('due')})},'five:pop due:impact good:ding');
+S("tell#1",t=>ruf('kommentar',"tell#1"),"tell#1:pop");
 END();

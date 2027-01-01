@@ -1,5 +1,5 @@
 // Kahneman & Tversky, Econometrica 1979, Problem 3/3': 80 % nehmen 3000 sicher; bei Verlusten 92 % das Risiko
-const DUR=31.7;
+const DUR=34.3;
 const zwei=(m,a=1,b=1,g)=>{card(290,760,420,300,m+'$3,000',{s:a,g:!g});card(790,760,420,300,m+'$4,000',{s:b,g});lab('GUARANTEED',290,965,40);lab('80% CHANCE',790,965,40,GOLD)};
 S('three',t=>{gl();base(440);zwei('');big('PICK ONE')});
 S('what',t=>{gl();base();man(540,{al:[1.4,.9],ar:[1.4,.9]});card(180,720,280,140,'$3,000',{s:P('do')});card(900,720,280,140,'$4,000?',{g:1,s:P('you')});big('YOU?',{k:K('take')})},'do:pop you:pop take:impact');
@@ -14,4 +14,5 @@ S('opposite',t=>{base();arrow(520,680,200,K('opposite',.5),GOLD,22);arrow(560,88
 S('when',t=>{base();man(280);at(760,820,1.2*P('safe'),()=>{box(0,0,360,340,24,'#d9d9d9','#777',12);c.fillStyle='#8d8d8d';c.beginPath();c.arc(20,0,84,0,7);c.fill();for(let i=0;i<3;i++){const a=i*1.047+NOW*.5;line(20-Math.cos(a)*70,-Math.sin(a)*70,20+Math.cos(a)*70,Math.sin(a)*70,13,GOLD)}});big('WIN → SAFE',{k:K('safe')})},'win:pop safe:stamp');
 S('when#2',t=>{base();cliffK();man(300+330*K('risks',.8),{h:300,al:[2,.4],ar:[2,.4],lean:.15,y:-90*Math.sin(3.14*K('risks',.8))});big('LOSE → RISK',{c:GOLD,k:K('lose#3')})},'lose#3:boom crazy:pop risks:whip',{nofl:1});
 S('that',t=>{base();const k=p(t,Q('turns'),1.4);bar(540,260,lerp(330,20,k),k>.5?'#777':'#cfcfcf');man(230,{nod:.8*k});big(ON('terrible')?'TERRIBLE DAY':'BAD DAY',{k:ON('terrible')?K('terrible'):K('bad')})},'bad:pop terrible:drop');
+S("what#3",t=>ruf('kommentar',"what#3"),"what#3:pop");
 END();
