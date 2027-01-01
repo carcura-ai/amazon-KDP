@@ -1,0 +1,3 @@
+Genutzt: The end of your tape measure is loose. Please, do not fix it.
+2: Your tape measure has a mistake built in. On purpose.
+3: Why does the end of a tape measure wiggle?

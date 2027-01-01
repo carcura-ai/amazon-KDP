@@ -15,3 +15,10 @@
 Stand 01.01.2027: Umbenennung auf beiden Konten von Alex erledigt und öffentlich geprüft (YouTube-Kanal-ID UC0EpgfzQAVrWPZhTMiAagTw). Buffer zeigt noch den alten Namen, Verbindung steht, gleiche Kanal-IDs.
 
 Prüfung 01.01. 22:30: 41 auf beiden Kanälen veröffentlicht, 42 für 23:00 fehlerfrei geplant. Auffällig: Buffer meldet beim veröffentlichten YouTube-Video `isAiGenerated: false`, geplant war `true`. Hinweis auf KI-Stimme steht in der Beschreibung; Schalter in YouTube Studio prüfen.
+
+## Stil ab Folge 44 (Alex, 01.01.2027, nach Reel DhTMSVVSvGR)
+- Feste Figur „Why“ (Fragezeichen mit Glubschaugen, `kit/why-figur.js`): schaut immer auf das, was wichtig ist, staunt, hüpft auf das Stichwort.
+- Große Untertitel, 1–3 Wörter, aktuelles Wort gelb (das Wort `GROSS` im Kommentar von `film.js` schaltet sie ein).
+- Schnitt etwa alle 1,5–2 s. Kein Köder-Aufruf („Kommentiere …“).
+- Vergleich: 41–43 (alter Stil) gegen ab 44, frühestens nach 48 Std. und mit mindestens drei Folgen je Stil.
+- Earshot (github.com/Leonxlnx/earshot, Soundeffekte): noch nicht geprüft und nicht installiert.
