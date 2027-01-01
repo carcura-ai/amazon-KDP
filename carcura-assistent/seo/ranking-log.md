@@ -57,3 +57,11 @@ umleiten und Links Startseite → 1048 auf die Ortsseiten umstellen.
   - Texte auf allen Hauptseiten gekürzt; Titel, H1, FAQ und Schema blieben unverändert
   - Schema-Preise korrigiert (Wohnmobil 800, Basic 145), 17 Bewertungen auf den Ortsseiten
   - neue Fotos eingebaut, WP Consent API aktiv (GA4 zählt wieder)
+
+## 01.01.2027
+- Suchdaten 02.–30.12.: „fahrzeugaufbereitung westerwald“ Startseite Pos. 38, 1048 Pos. 50,6, Wissen 1261 Pos. 15,9. „autoaufbereitung westerwald“ Startseite 52, 1048 61,6, Wissen 15,3.
+- Live: 1048 Titel jetzt „Autoaufbereitung Westerwald: Preise & Abholung | Carcura“ (Startseite behält „Fahrzeugaufbereitung Westerwald“).
+  1117 Titel „Fahrzeugaufbereitung Altenkirchen: Innen ab 180 €, Abholung“ (vorher „… – Abholung gratis“, 128 Impressionen, 0 Klicks).
+- Interne Links: 1048 → Bad Marienberg, Flecken, Tierhaare, Geruch, Galerie; 1261 → Flecken, Tierhaare.
+- Ende Januar prüfen: Positionen von Startseite und 1048. Bleibt 1048 hinter 30, 301 auf die Startseite vorschlagen.
+- Nicht indexiert: Flecken, Tierhaare, Geruch, Hachenburg, Asbach, Bad Marienberg, Galerie. Alex beantragt die Indexierung in der Search Console.
