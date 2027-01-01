@@ -23,3 +23,5 @@ Prüfung 01.01. 22:30: 41 auf beiden Kanälen veröffentlicht, 42 für 23:00 feh
 - Schnitt etwa alle 1,5–2 s. Kein Köder-Aufruf („Kommentiere …“).
 - Vergleich: 41–43 (alter Stil) gegen ab 44, frühestens nach 48 Std. und mit mindestens drei Folgen je Stil.
 - Earshot (github.com/Leonxlnx/earshot, Soundeffekte): noch nicht geprüft und nicht installiert.
+- **Stil von Alex freigegeben am 01.01.2027 („Stil passt so“):** gilt für alle neuen Folgen, Muster ist 44-tape-hook.
+- Geplante Aufgabe „Whyopener: Videos bauen und prüfen“: mittwochs und samstags 13:17 Uhr, je bis zu 2 Shorts.
