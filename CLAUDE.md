@@ -106,6 +106,11 @@ Termin hat Vorrang, Billigpreise zeitlich begrenzen, Anzahlung bei großen Auftr
 - Ablauf und weitere Regeln: Skill `meta-werbung` (`/meta-werbung` oder „Werbung: …“).
   Ziel nur Instant-Formular oder Chat, nie Profilbesuche, Interaktionen oder Videoaufrufe.
 
+## Trennung Carcura / Video-Kanal (vom Nutzer festgelegt, 01.01.2027)
+
+- Der englische Video-Kanal (`countthezeros`, Ordner `reel-studio/projekte/lichtfigur/`) läuft in einem eigenen Chat und postet über **Buffer**.
+- **Windsor ist nur für Carcura** (Google-Unternehmensprofil, Meta-Werbung, Carcura-Instagram). Carcura-Chats posten nie auf den Kanal, der Kanal-Chat nie auf Carcura.
+
 ## Erinnerungen (vom Nutzer festgelegt, 24.11.2026)
 
 - **Jede Erinnerung ohne Rückfrage eintragen.** Der Nutzer hat das dauerhaft erlaubt („wenn ich sage eintragen, dann einfach machen“).
