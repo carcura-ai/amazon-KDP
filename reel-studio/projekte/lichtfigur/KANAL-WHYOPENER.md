@@ -9,3 +9,7 @@
 | Folge | Instagram | YouTube |
 |---|---|---|
 | 41-plane-window | geplant 01.01. 22:15, 6b38079c4ded4d9c91218199 | geplant 01.01. 22:15, 6b38079abb0f54f22d9fbb4d |
+| 42-pen-cap | geplant 01.01. 23:00, 6b3809607dc5efb2736c09e1 | geplant 01.01. 23:00, 6b38095d5491fab35055a291 |
+| 43-escalator-brush | geplant 02.01. 20:00 | geplant 02.01. 20:00 |
+
+Stand 01.01.2027: Umbenennung auf beiden Konten von Alex erledigt und öffentlich geprüft (YouTube-Kanal-ID UC0EpgfzQAVrWPZhTMiAagTw). Buffer zeigt noch den alten Namen, Verbindung steht, gleiche Kanal-IDs.
