@@ -64,6 +64,6 @@ X(w('send'),{show:[wiese],cam:[[-.2,.3,6.6],[.55,-.25,0],[-.6,.45,7.1],[.5,-.3,0
 function inb(k){return k*k*k}
 // --- Ton (Plan: TON.md) ---
 [['schwung',.95,.5],['schlag',1.07,.9],['plumps',1.75,.55],['hop',1.15,.25],['blip',w('perfect'),.3],['plopp',w('dents'),.6],['hop',w('accident'),.35],['klack',w('smooth',2),.3],['hop',w('strange'),.3],['klack',w('beaten'),.4],
-['schlag',w('flew'),.7],['plumps',w('flew')+.78,.4],['plumps',w('flew')+1.25,.5],['hammer',w('hammer')+.02,.9],['hammer',w('on')+.16,.4],['hammer',w('on')+.61,.35],['blip',w('help'),.3],
+['schlag',w('flew'),.7],['plumps',w('flew')+.78,.4],['plumps',w('flew')+1.25,.5],['hammer',w('hammer')+.02,.9],['hammer',w('on')+.16,.22],['hammer',w('on')+.61,.1],['blip',w('help'),.3],
 ['wind',w('flies')+.3,.5,2],['wind',w('messy')+.3,.4,1.6],['rucken',w('pulls')+.05,.5],['rucken',w('back'),.4],['wind',w('lets')+.2,.45,1.4],['blip',w('huge'),.3],['wirbel',w('stir')+.1,.5,1.2],['wirbel',w('surface'),.4,1],['ding',w('shrinks')+.1,.35],
 ['schlag',w('ball',7)-.08,.7],['plumps',w('ball',7)+1.15,.4],['plumps',w('ball',7)+1.9,.55],['klack',w('not'),.3],['schwung',w('flies',3)-.2,.5],['schlag',w('flies',3)-.08,1],['hop',w('flies',3),.3],['hop',w('golfer'),.35],['blip',w('blames'),.3]].forEach(a=>fx(...a));
