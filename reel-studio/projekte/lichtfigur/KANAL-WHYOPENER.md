@@ -14,8 +14,8 @@
 | 44-tape-hook (neu: Andrew) | geplant 03.01. 20:00 | geplant 03.01. 20:00 |
 | 45-padlock-hole | geplant 04.01. 20:00 | geplant 04.01. 20:00 |
 | 46-golf-dimples | geplant 05.01. 20:00 | geplant 05.01. 20:00 |
-| 47-manhole-round | vorgesehen 06.01. 20:00 | vorgesehen 06.01. 20:00 |
-| 48-keyboard-bumps | vorgesehen 07.01. 20:00 | vorgesehen 07.01. 20:00 |
+| 47-manhole-round | geplant 06.01. 20:00 | geplant 06.01. 20:00 |
+| 48-keyboard-bumps | geplant 07.01. 20:00 | geplant 07.01. 20:00 |
 
 Stand 01.01.2027: Umbenennung auf beiden Konten von Alex erledigt und öffentlich geprüft (YouTube-Kanal-ID UC0EpgfzQAVrWPZhTMiAagTw). Buffer zeigt noch den alten Namen, Verbindung steht, gleiche Kanal-IDs.
 
