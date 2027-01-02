@@ -25,3 +25,5 @@ Prüfung 01.01. 22:30: 41 auf beiden Kanälen veröffentlicht, 42 für 23:00 feh
 - Earshot (github.com/Leonxlnx/earshot, Soundeffekte): noch nicht geprüft und nicht installiert.
 - **Stil von Alex freigegeben am 01.01.2027 („Stil passt so“):** gilt für alle neuen Folgen, Muster ist 44-tape-hook.
 - Geplante Aufgabe „Whyopener: Videos bauen und prüfen“: mittwochs und samstags 13:17 Uhr, je bis zu 2 Shorts.
+- **Ton ab Folge 45 (Alex, 02.01.2027):** vor dem Mischen Skill `team-audio` anwenden, `TON.md` je Folge. Geräusche bevorzugt mit Earshot (Basispaket, `pip install` aus dem geprüften Commit 613c867 in eigene Umgebung, kein Gemini-Schlüssel, nicht als Plugin).
+- **Neue Stimme:** Alex wünscht sie klarer und natürlicher. Modell `eleven_v4`, Proben vom 02.01.: 1 Andrew `gUABw7pXQjhjt0kNFBTF` (Empfehlung), 2 Dallin `alFofuDn3cOwyoz1i44T`, 3 Brad `Dslrhjl3ZpzrctukrQSN`, 4 Ryan `rU18Fk3uSDhmg5Xh41o4`, 5 Sam `WsU5LnUoaSi3ZJ4KjCD8`. Wahl offen; ohne Antwort Andrew nehmen, Steven nicht mehr.

@@ -622,3 +622,15 @@ Quelle: coreyhaines31/marketingskills, Commit `52e78c716af7` (21.12.2026), MIT. 
 ## 29.12.2026 – Virality Predictor (Higgsfield), aus Reel DhgpH1EOB0O
 
 **Nicht installiert.** Laut Anbieterseite Beta nur in bezahlten Tarifen, Konto und Upload der Videos nötig, keine veröffentlichte Trefferquote. Vermutlich auf Metas TRIBE v2 aufgebaut (Lizenz nur nicht-kommerziell), nicht bestätigt. Stattdessen eigenes `reel-studio/projekte/lichtfigur/kit/vorabcheck.py`: Bewegung je Sekunde, Standbilder, Tonlücken. Nur ein Hinweis, keine Vorhersage.
+
+## team-audio (Donchitos/Claude-Code-Game-Studios, MIT) – 02.01.2027
+- Vom Nutzer ausdrücklich verlangt. Commit abc0de7, nur in den Scratchpad geklont. Scanner: **PASS** (0/0/0). SKILL.md vollständig gelesen.
+- Auffällig: Das Original führt beim Laden ein Shell-Skript aus (`yaml-helper.sh`) und startet Unteragenten mit Schreibrecht, dazu Spiel-Dokumente, die es hier nicht gibt.
+- **Installiert als angepasste Fassung** in `.claude/skills/team-audio/` (nur Text, kein Shell-Aufruf, keine Unteragenten). Original und Lizenz liegen in `references/` bzw. `LICENSE`.
+
+## Earshot (Leonxlnx/earshot, MIT) – 02.01.2027
+- Quelle: Instagram-Reel DhTMSVVSvGR. Commit 613c867, im Scratchpad. Scanner: 6 kritische Funde, alle `exec` in `tests/`; im Paket selbst nur ffmpeg/ffprobe-Aufrufe.
+- Netz: Basis-Installation lädt nichts nach. `llm.py` sendet Ton an Gemini nur mit eigenem Schlüssel und Zustimmung → **nicht genutzt, kein Schlüssel gesetzt**.
+- Umfang rund 98.000 Zeilen, **nicht vollständig gelesen**, sondern gezielt auf Netz-, Prozess- und Codeausführung durchsucht.
+- **Nicht ins Repo und nicht als Plugin/MCP installiert.** Nur Basispaket in einer getrennten Python-Umgebung im Scratchpad, erzeugt WAV-Dateien.
+
