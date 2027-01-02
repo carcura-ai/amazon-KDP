@@ -27,4 +27,4 @@ Prüfung 01.01. 22:30: 41 auf beiden Kanälen veröffentlicht, 42 für 23:00 feh
 - Geplante Aufgabe „Whyopener: Videos bauen und prüfen“: mittwochs und samstags 13:17 Uhr, je bis zu 2 Shorts.
 - **Ton ab Folge 45 (Alex, 02.01.2027):** vor dem Mischen Skill `team-audio` anwenden, `TON.md` je Folge. Geräusche bevorzugt mit Earshot (Basispaket, `pip install` aus dem geprüften Commit 613c867 in eigene Umgebung, kein Gemini-Schlüssel, nicht als Plugin).
 - **Feste Stimme ab Folge 45 (Alex, 02.01.2027: „Stimme eins, aber mit mehr Emotionen, mehr Betonung, mehr Wirkung“):** Andrew `gUABw7pXQjhjt0kNFBTF`, Modell `eleven_v4`, `kit/gen-andrew.py`. Regie in take.txt: [intrigued], [urgent], [laughs softly], [astonished] …, Betonung in GROSSBUCHSTABEN, Kunstpausen mit „...“. Je Satz höchstens eine Anweisung.
-- Stärke: Proben A (stability .45), B (.3), C (.15) liegen bei Alex. Ohne Antwort: Einstieg und Pointe wie C, Erklärteil wie B. Steven nicht mehr verwenden.
+- **Stärke: Stufe B (Alex, 02.01.2027: „Nimm b“)**, stability .3 im ganzen Video, je Satz höchstens eine Regieanweisung, kein Flüstern und kein Keuchen wie in C. Steven nicht mehr verwenden.
