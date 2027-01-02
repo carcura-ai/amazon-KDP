@@ -9,11 +9,13 @@
 | Folge | Instagram | YouTube |
 |---|---|---|
 | 41-plane-window | online 01.01. 22:16, instagram.com/reel/Dhqvq8rhkux | online 01.01. 22:15, youtube.com/shorts/Hy7kpqbvwj4 |
-| 42-pen-cap | geplant 01.01. 23:00, 6b3809607dc5efb2736c09e1 | geplant 01.01. 23:00, 6b38095d5491fab35055a291 |
+| 42-pen-cap | online 01.01. 23:01 | online 01.01. 23:00 |
 | 43-escalator-brush (neu: Andrew + Figur) | geplant 02.01. 20:00 | geplant 02.01. 20:00 |
 | 44-tape-hook (neu: Andrew) | geplant 03.01. 20:00 | geplant 03.01. 20:00 |
 | 45-padlock-hole | geplant 04.01. 20:00 | geplant 04.01. 20:00 |
 | 46-golf-dimples | geplant 05.01. 20:00 | geplant 05.01. 20:00 |
+| 47-manhole-round | vorgesehen 06.01. 20:00 | vorgesehen 06.01. 20:00 |
+| 48-keyboard-bumps | vorgesehen 07.01. 20:00 | vorgesehen 07.01. 20:00 |
 
 Stand 01.01.2027: Umbenennung auf beiden Konten von Alex erledigt und öffentlich geprüft (YouTube-Kanal-ID UC0EpgfzQAVrWPZhTMiAagTw). Buffer zeigt noch den alten Namen, Verbindung steht, gleiche Kanal-IDs.
 
