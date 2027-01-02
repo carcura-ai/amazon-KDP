@@ -10,8 +10,10 @@
 |---|---|---|
 | 41-plane-window | online 01.01. 22:16, instagram.com/reel/Dhqvq8rhkux | online 01.01. 22:15, youtube.com/shorts/Hy7kpqbvwj4 |
 | 42-pen-cap | geplant 01.01. 23:00, 6b3809607dc5efb2736c09e1 | geplant 01.01. 23:00, 6b38095d5491fab35055a291 |
-| 43-escalator-brush | geplant 02.01. 20:00 | geplant 02.01. 20:00 |
-| 44-tape-hook | geplant 03.01. 20:00 | geplant 03.01. 20:00 |
+| 43-escalator-brush (neu: Andrew + Figur) | geplant 02.01. 20:00 | geplant 02.01. 20:00 |
+| 44-tape-hook (neu: Andrew) | geplant 03.01. 20:00 | geplant 03.01. 20:00 |
+| 45-padlock-hole | vorgesehen 04.01. 20:00 | vorgesehen 04.01. 20:00 |
+| 46-golf-dimples | vorgesehen 05.01. 20:00 | vorgesehen 05.01. 20:00 |
 
 Stand 01.01.2027: Umbenennung auf beiden Konten von Alex erledigt und öffentlich geprüft (YouTube-Kanal-ID UC0EpgfzQAVrWPZhTMiAagTw). Buffer zeigt noch den alten Namen, Verbindung steht, gleiche Kanal-IDs.
 
@@ -28,3 +30,4 @@ Prüfung 01.01. 22:30: 41 auf beiden Kanälen veröffentlicht, 42 für 23:00 feh
 - **Ton ab Folge 45 (Alex, 02.01.2027):** vor dem Mischen Skill `team-audio` anwenden, `TON.md` je Folge. Geräusche bevorzugt mit Earshot (Basispaket, `pip install` aus dem geprüften Commit 613c867 in eigene Umgebung, kein Gemini-Schlüssel, nicht als Plugin).
 - **Feste Stimme ab Folge 45 (Alex, 02.01.2027: „Stimme eins, aber mit mehr Emotionen, mehr Betonung, mehr Wirkung“):** Andrew `gUABw7pXQjhjt0kNFBTF`, Modell `eleven_v4`, `kit/gen-andrew.py`. Regie in take.txt: [intrigued], [urgent], [laughs softly], [astonished] …, Betonung in GROSSBUCHSTABEN, Kunstpausen mit „...“. Je Satz höchstens eine Anweisung.
 - **Stärke: Stufe B (Alex, 02.01.2027: „Nimm b“)**, stability .3 im ganzen Video, je Satz höchstens eine Regieanweisung, kein Flüstern und kein Keuchen wie in C. Steven nicht mehr verwenden.
+- 02.01.2027: 43 und 44 auf Wunsch von Alex neu vertont (Andrew, `TON.md`, Earshot). Alte Fassungen: `vorrat/*-steven.mp4`, Texte in `alt/`. Mischer hält jeden Satz mindestens 8 dB über Musik und Geräuschen.
